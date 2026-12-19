@@ -40,7 +40,7 @@
 - [x] Map spur-gear radial/tangential force magnitudes into shaft y-z coordinates using explicit designer-supplied orientation and direction signs.
 - [x] Add an integration test proving mapped gear loads can feed the shaft statics solver.
 - [x] Implement Chapter 10 straight spur-gear bending/contact stress and inverse sizing equations (10-4)/(10-7)/(10-10)/(10-11), plus Table 10-5 YFa/YSa interpolation.
-- [ ] Structure gear material allowable-stress tables and load factors KA/KV/KFα/KFβ/KHα/KHβ with source/applicability checks.
+- [ ] Structure gear material allowable-stress tables and complete all load factors KA/KV/KFα/KFβ/KHα/KHβ with source/applicability checks. (KA/KHα/KFα and Table 10-4 KHβ have partial source-backed implementations; KV and Fig.10-13 KFβ remain pending.)
 - [x] Add signed, piecewise-constant shaft torque distribution with equilibrium checks.
 - [x] Add nominal elastic stress calculation for solid circular shaft sections under axial force, bending and torsion (not a design acceptance check).
 - [x] Implement textbook 《机械设计》第十一版 Eq. (15-4)/(15-5) shaft bending/torsion equivalent stress with explicit torque-cycle classification.
@@ -123,8 +123,8 @@ A phase is not complete merely because files or prompts exist. Completion requir
 
 ## Immediate next execution sequence
 1. Verify the transverse contact-ratio geometry equation against the original textbook page; geometry now feeds Yε/Zε and a pair-stress pipeline computes σF/σH from explicit KF/KH/ZE. Table 10-5 scope guards now reject unverified pressure angles and profile shifts. Validate standard external spur gears against a worked example; add shifted gears only after sourcing their matching factors.
-2. Normalize and verify Table 10-3 KHα/KFα selection conditions; do not infer values from incomplete summary rows.
-3. Extract and verify KV and Table 10-4 KHβ/KFβ source data; retain exact precision, width, support and hardness applicability conditions.
+2. Finish validation of Table 10-3 KHα/KFα selection conditions; Table 10-4 KHβ now has 30×15 source-transcribed cells and an exact-grid lookup with three source anomalies blocked by default.
+3. Digitize Fig.10-8 KV and Fig.10-13 KFβ; preserve precision, speed, b/h, width, support and hardness applicability conditions.
 4. Build source-backed allowable contact/bending fatigue stress selection; do not treat Table 10-1 tensile/yield strength as allowable fatigue stress.
 5. Add a complete textbook gear worked-example benchmark with all intermediate factors and an independent hand-calculation record.
 6. Complete the remaining shaft fatigue benchmark/factor review and expand the three-book searchable index.
