@@ -1,1 +1,1 @@
-"""Transmission and powertrain calculations."""
+"""Transmission calculations: powertrain, spur gear forces and reporting."""
