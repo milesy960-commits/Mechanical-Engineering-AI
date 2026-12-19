@@ -14,7 +14,8 @@ class AxisCalibration:
     """Two-point axis calibration; pixel coordinates may increase or decrease.
 
     pixel_start maps to value_start and pixel_end maps to value_end.
-    For logarithmic axes, both values must be strictly positive.
+    For logarithmic axes, both values must be strictly positive. Extrapolation
+    is rejected by default and must be explicitly opted into by the caller.
     """
 
     pixel_start: float
@@ -41,9 +42,13 @@ class AxisCalibration:
         if self.scale == "log10" and min(self.value_start, self.value_end) <= 0:
             raise ValueError("log10 axis anchors must be positive")
 
-    def pixel_to_value(self, pixel: float) -> float:
+    def pixel_to_value(
+        self, pixel: float, allow_extrapolation: bool = False
+    ) -> float:
         if not isfinite(pixel):
             raise ValueError("pixel coordinate must be finite")
+        if not allow_extrapolation and not min(self.pixel_start, self.pixel_end) <= pixel <= max(self.pixel_start, self.pixel_end):
+            raise ValueError("pixel coordinate is outside calibrated axis; extrapolation is disabled")
         fraction = (pixel - self.pixel_start) / (
             self.pixel_end - self.pixel_start
         )
@@ -55,9 +60,13 @@ class AxisCalibration:
         end_log = log10(self.value_end)
         return pow(10.0, start_log + fraction * (end_log - start_log))
 
-    def value_to_pixel(self, value: float) -> float:
+    def value_to_pixel(
+        self, value: float, allow_extrapolation: bool = False
+    ) -> float:
         if not isfinite(value):
             raise ValueError("axis value must be finite")
+        if not allow_extrapolation and not min(self.value_start, self.value_end) <= value <= max(self.value_start, self.value_end):
+            raise ValueError("axis value is outside calibrated range; extrapolation is disabled")
         if self.scale == "log10":
             if value <= 0:
                 raise ValueError("log10 axis values must be positive")
@@ -81,6 +90,11 @@ class AxisCalibration:
         """Return conservative local value uncertainty from a pixel half-width."""
         if not isfinite(half_width_px) or half_width_px < 0:
             raise ValueError("half_width_px must be finite and >= 0")
+        if (
+            pixel - half_width_px < min(self.pixel_start, self.pixel_end)
+            or pixel + half_width_px > max(self.pixel_start, self.pixel_end)
+        ):
+            raise ValueError("pixel uncertainty interval exceeds calibrated axis")
         center = self.pixel_to_value(pixel)
         lower = self.pixel_to_value(pixel - half_width_px)
         upper = self.pixel_to_value(pixel + half_width_px)
