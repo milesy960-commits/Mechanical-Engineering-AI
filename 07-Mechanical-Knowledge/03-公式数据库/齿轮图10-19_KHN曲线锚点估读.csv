@@ -1,0 +1,9 @@
+figure_id,curve_group,material_group_reference,anchor_type,N_cycles,K_HN_estimate,pixel_x_crop_3x,pixel_y_crop_3x,source_printed_page,source_pdf_page,verification_status,notes
+图10-19,1,见材料组映射CSV,N0,1.0e5,1.60,251,72,219,222,manual_scan_anchor_estimate_not_design_release,N0端点按图中标注和坐标轴估读
+图10-19,1,见材料组映射CSV,Nc,1.0e8,1.00,634,352,219,222,manual_scan_anchor_estimate_not_design_release,Nc端点按曲线与图中标注估读
+图10-19,2,见材料组映射CSV,N0,4.0e5,1.60,316,72,219,222,manual_scan_anchor_estimate_not_design_release,N0端点按图中标注和坐标轴估读
+图10-19,2,见材料组映射CSV,Nc,1.0e9,1.00,761,352,219,222,manual_scan_anchor_estimate_not_design_release,Nc端点按曲线与图中标注估读
+图10-19,3,见材料组映射CSV,N0,1.0e5,1.30,251,212,219,222,manual_scan_anchor_estimate_not_design_release,N0端点按图中标注和坐标轴估读
+图10-19,3,见材料组映射CSV,Nc,2.0e6,1.00,410,352,219,222,manual_scan_anchor_estimate_not_design_release,Nc端点按曲线与图中标注估读
+图10-19,4,见材料组映射CSV,N0,1.0e5,1.10,251,306,219,222,manual_scan_anchor_estimate_not_design_release,N0端点按图中标注和坐标轴估读
+图10-19,4,见材料组映射CSV,Nc,1.0e6,1.00,379,352,219,222,manual_scan_anchor_estimate_not_design_release,Nc端点按曲线与图中标注估读
