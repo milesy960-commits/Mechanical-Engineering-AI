@@ -19,6 +19,8 @@ class SpurGearPostNcReviewTests(unittest.TestCase):
             "hardness_value": 280.0,
             "hardness_scale": "HBW",
             "quality_grade": "ME",
+            "material_condition_key": "40Cr_quenched_tempered_core_qualified",
+            "curve_id": "40Cr_quenched_tempered_group_2",
             "engineering_rationale": "Reviewer selected conservative value within the hatched empirical band.",
         }
         values.update(overrides)
@@ -66,6 +68,10 @@ class SpurGearPostNcReviewTests(unittest.TestCase):
             pdf_page=223,
             verification_status="approved_design_release",
             approval_reference="ENG-REVIEW-001",
+            material_condition_key="40Cr_quenched_tempered_core_qualified",
+            curve_id="40Cr_ME_group_1",
+            chart_abscissa_value=280.0,
+            chart_abscissa_quantity="HBW",
         )
         with self.assertRaisesRegex(ValueError, "not approved for design release"):
             calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
