@@ -663,3 +663,109 @@ def calculate_spur_gear_geometry_factors(
             calculate_spur_gear_contact_ratio_factor(epsilon)
         ),
     )
+
+
+@dataclass(frozen=True)
+class SpurGearPairStressResult:
+    """Geometry-connected bending/contact stress results; allowable stresses remain external."""
+
+    geometry_factors: SpurGearGeometryFactors
+    tooth_form_factors: SpurGearToothFormFactors
+    pinion_pitch_diameter_mm: float
+    gear_ratio: float
+    bending_load_factor_KF: float
+    contact_load_factor_KH: float
+    zone_factor_ZH: float
+    elastic_coefficient_ZE_mpa_sqrt: float
+    bending_stress_mpa: float
+    contact_stress_mpa: float
+    source_id: str = "BK-MD11-1to4"
+    bending_formula_id: str = "式(10-4)"
+    bending_printed_page: int = 212
+    bending_pdf_page: int = 215
+    contact_formula_id: str = "式(10-10)"
+    contact_printed_page: int = 214
+    contact_pdf_page: int = 217
+    verification_status: str = "calculation chain connected; KV/KHβ/KFβ and allowable stresses are explicit inputs"
+
+
+def calculate_spur_gear_pair_stresses_from_geometry(
+    torque_nmm: float,
+    module_mm: float,
+    pinion_tooth_count: int,
+    gear_tooth_count: int,
+    face_width_mm: float,
+    bending_load_factor_KF: float,
+    contact_load_factor_KH: float,
+    elastic_coefficient_ZE_mpa_sqrt: float,
+    *,
+    pressure_angle_deg: float = 20.0,
+    addendum_coefficient: float = 1.0,
+    pinion_profile_shift_coefficient: float = 0.0,
+    gear_profile_shift_coefficient: float = 0.0,
+    working_center_distance_mm: float | None = None,
+) -> SpurGearPairStressResult:
+    """Calculate both spur-gear stresses using one geometry-derived εα.
+
+    KV, KHβ/KFβ and allowable fatigue stresses are deliberately not inferred.
+    Pass complete KH/KF products and a material-pair ZE from verified inputs.
+    """
+    _positive("torque_nmm", torque_nmm)
+    _positive("module_mm", module_mm)
+    _positive("face_width_mm", face_width_mm)
+    _positive("bending_load_factor_KF", bending_load_factor_KF)
+    _positive("contact_load_factor_KH", contact_load_factor_KH)
+    _positive("elastic_coefficient_ZE_mpa_sqrt", elastic_coefficient_ZE_mpa_sqrt)
+    for name, value in (
+        ("pinion_tooth_count", pinion_tooth_count),
+        ("gear_tooth_count", gear_tooth_count),
+    ):
+        if not isinstance(value, int) or isinstance(value, bool) or value < 17:
+            raise ValueError(f"{name} must be an integer >= 17 for this Table 10-5 external-gear workflow")
+
+    geometry_factors = calculate_spur_gear_geometry_factors(
+        module_mm,
+        pinion_tooth_count,
+        gear_tooth_count,
+        pressure_angle_deg,
+        addendum_coefficient=addendum_coefficient,
+        pinion_profile_shift_coefficient=pinion_profile_shift_coefficient,
+        gear_profile_shift_coefficient=gear_profile_shift_coefficient,
+        working_center_distance_mm=working_center_distance_mm,
+    )
+    tooth_factors = select_spur_gear_tooth_form_factors(pinion_tooth_count)
+    pitch_diameter = module_mm * pinion_tooth_count
+    ratio = gear_tooth_count / pinion_tooth_count
+    zone_factor = calculate_spur_gear_zone_factor(pressure_angle_deg)
+    bending_stress = calculate_spur_gear_bending_stress(
+        torque_nmm,
+        module_mm,
+        pinion_tooth_count,
+        face_width_mm,
+        bending_load_factor_KF,
+        tooth_factors.tooth_form_factor_YFa,
+        tooth_factors.stress_correction_factor_YSa,
+        geometry_factors.bending_contact_ratio_factor_Yepsilon,
+    )
+    contact_stress = calculate_spur_gear_contact_stress(
+        torque_nmm,
+        pitch_diameter,
+        ratio,
+        face_width_mm,
+        contact_load_factor_KH,
+        zone_factor,
+        elastic_coefficient_ZE_mpa_sqrt,
+        geometry_factors.contact_ratio_factor_Zepsilon,
+    )
+    return SpurGearPairStressResult(
+        geometry_factors=geometry_factors,
+        tooth_form_factors=tooth_factors,
+        pinion_pitch_diameter_mm=pitch_diameter,
+        gear_ratio=ratio,
+        bending_load_factor_KF=bending_load_factor_KF,
+        contact_load_factor_KH=contact_load_factor_KH,
+        zone_factor_ZH=zone_factor,
+        elastic_coefficient_ZE_mpa_sqrt=elastic_coefficient_ZE_mpa_sqrt,
+        bending_stress_mpa=bending_stress,
+        contact_stress_mpa=contact_stress,
+    )
