@@ -27,14 +27,14 @@ class TestRollingBearings(unittest.TestCase):
         self.assertAlmostEqual(result.Y, 1.5)
 
     def test_deep_groove_load_below_e_uses_radial_factor_only(self):
-        result = select_deep_groove_ball_dynamic_factors(5000.0, 100.0, 10000.0)
+        result = select_deep_groove_ball_dynamic_factors(5000.0, 300.0, 10000.0)
         self.assertEqual((result.X, result.Y), (1.0, 0.0))
 
     def test_dynamic_equivalent_load_and_table13_6_factor_range(self):
         result = calculate_bearing_dynamic_equivalent_load(
             1000.0, 500.0, 0.56, 1.5, 1.2
         )
-        self.assertAlmostEqual(result, 2106.0)
+        self.assertAlmostEqual(result, 1572.0)
         factor_range = select_bearing_load_factor_range("no_or_light_impact")
         self.assertEqual((factor_range.minimum, factor_range.maximum), (1.0, 1.2))
 
