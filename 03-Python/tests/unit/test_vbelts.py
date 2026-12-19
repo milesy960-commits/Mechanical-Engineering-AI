@@ -15,6 +15,7 @@ from mechcalc.machine_elements.vbelts import (
     calculate_vbelt_speed,
     calculate_vbelt_theoretical_length,
     select_standard_vbelt_pulley_diameter,
+    select_vbelt_basic_power_per_belt,
     select_vbelt_linear_mass,
     select_vbelt_minimum_diameter,
     select_vbelt_service_factor,
@@ -31,6 +32,21 @@ class TestVBeltDesign(unittest.TestCase):
         self.assertEqual(select_vbelt_minimum_diameter("A"), 75.0)
         self.assertEqual(select_standard_vbelt_pulley_diameter("A", 137.0), 140.0)
         self.assertEqual(select_standard_vbelt_pulley_diameter("B", 125.0), 125.0)
+
+    def test_table8_4_basic_power_exact_grid(self):
+        self.assertEqual(select_vbelt_basic_power_per_belt("A", 90.0, 1450.0), 1.47)
+        self.assertEqual(select_vbelt_basic_power_per_belt("B", 125.0, 1450.0), 2.94)
+        self.assertEqual(select_vbelt_basic_power_per_belt("D", 800.0, 1200.0), 42.77)
+
+    def test_table8_4_rejects_missing_cells_and_non_grid_inputs(self):
+        with self.assertRaises(ValueError):
+            select_vbelt_basic_power_per_belt("D", 800.0, 1450.0)
+        with self.assertRaises(ValueError):
+            select_vbelt_basic_power_per_belt("A", 90.0, 1500.0)
+        with self.assertRaises(ValueError):
+            select_vbelt_basic_power_per_belt("A", 95.0, 1450.0)
+        with self.assertRaises(ValueError):
+            select_vbelt_basic_power_per_belt("E", 500.0, 1450.0)
 
     def test_table8_3_linear_mass(self):
         self.assertEqual(select_vbelt_linear_mass("A"), 0.105)
