@@ -57,7 +57,7 @@ class SpurGearFatigueChartReleaseGateTests(unittest.TestCase):
         life = datum(0.9, "图10-18", status="interpolated_from_manual_endpoints_not_design_release")
         with self.assertRaisesRegex(ValueError, "not approved for design release"):
             calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
-                limit, life, 1.5, stress_mode="bending"
+                limit, life, 1.5, stress_mode="bending", quality_grade="MQ"
             )
 
     def test_wrong_figure_pair_is_rejected(self):
@@ -65,7 +65,7 @@ class SpurGearFatigueChartReleaseGateTests(unittest.TestCase):
         life = datum(0.9, "图10-18")
         with self.assertRaisesRegex(ValueError, "图10-20 is required"):
             calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
-                limit, life, 1.5, stress_mode="bending"
+                limit, life, 1.5, stress_mode="bending", quality_grade="MQ"
             )
 
     def test_material_hardness_and_grade_must_match(self):
@@ -73,19 +73,19 @@ class SpurGearFatigueChartReleaseGateTests(unittest.TestCase):
         life = datum(0.9, "图10-18", material_key="45steel_qt")
         with self.assertRaisesRegex(ValueError, "material_key values must match"):
             calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
-                limit, life, 1.5, stress_mode="bending"
+                limit, life, 1.5, stress_mode="bending", quality_grade="MQ"
             )
 
         life = datum(0.9, "图10-18", hardness_value=260.0)
         with self.assertRaisesRegex(ValueError, "hardness values must match"):
             calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
-                limit, life, 1.5, stress_mode="bending"
+                limit, life, 1.5, stress_mode="bending", quality_grade="MQ"
             )
 
         life = datum(0.9, "图10-18", quality_grade="ME")
         with self.assertRaisesRegex(ValueError, "does not cover requested quality_grade"):
             calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
-                limit, life, 1.5, stress_mode="bending"
+                limit, life, 1.5, stress_mode="bending", quality_grade="MQ"
             )
 
     def test_extrapolated_chart_data_requires_explicit_opt_in(self):
@@ -93,7 +93,7 @@ class SpurGearFatigueChartReleaseGateTests(unittest.TestCase):
         life = datum(0.9, "图10-18")
         with self.assertRaisesRegex(ValueError, "explicit allow_extrapolation"):
             calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
-                limit, life, 1.5, stress_mode="bending"
+                limit, life, 1.5, stress_mode="bending", quality_grade="MQ"
             )
         result = calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
             limit, life, 1.5, stress_mode="bending", quality_grade="MQ", allow_extrapolation=True
