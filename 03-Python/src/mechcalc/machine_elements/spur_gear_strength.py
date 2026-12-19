@@ -1098,6 +1098,9 @@ def calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
         fatigue_limit_datum=fatigue_limit_datum,
         life_factor_datum=life_factor_datum,
     )
+
+
+def calculate_spur_gear_allowable_fatigue_stress(
     fatigue_limit_mpa: float,
     life_factor_KN: float,
     safety_factor: float,
