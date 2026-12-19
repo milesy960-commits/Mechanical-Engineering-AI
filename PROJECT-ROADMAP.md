@@ -16,7 +16,7 @@
 - [x] Create initial chapter cards, formula register and variable dictionary.
 - [x] Extract and image-check a first set of gear formulas and selected tables.
 - [ ] Complete searchable chapter-level indexing for all three books.
-- [ ] Finish missing tables, footnotes, allowable stresses and applicability conditions.
+- [x] Image-check and structure shaft Table 15-1 allowable bending stress data and Table 15-4 section modulus formulas; keyway-section labels/applicability remain pending.
 - [ ] Add source/revision metadata for relevant national/international standards and manufacturer catalogs.
 - [ ] Build retrieval that returns the source page/table/figure and confidence/verification status.
 - [ ] Add a review workflow for OCR corrections and knowledge updates.
@@ -35,6 +35,7 @@
 - [x] Add signed, piecewise-constant shaft torque distribution with equilibrium checks.
 - [x] Add nominal elastic stress calculation for solid circular shaft sections under axial force, bending and torsion (not a design acceptance check).
 - [x] Implement textbook 《机械设计》第十一版 Eq. (15-4)/(15-5) shaft bending/torsion equivalent stress with explicit torque-cycle classification.
+- [x] Add exact Table 15-1 allowable bending stress lookup using material, heat treatment and blank diameter; add Eq. (15-5) allowable-stress comparison without interpolation.
 - [x] Add stepped-shaft geometry segments, local diameter lookup and left/right shoulder boundary handling; connect to section analysis.
 - [x] Map spur-gear radial/tangential force magnitudes into shaft y-z coordinates using explicit designer-supplied orientation and direction signs.
 - [x] Add an integration test proving mapped gear loads can feed the shaft statics solver.
@@ -90,10 +91,11 @@ Each capability is tracked from M0 to M5 as defined in ENGINEERING-DOMAIN-MAP.md
 A phase is not complete merely because files or prompts exist. Completion requires evidence at the appropriate maturity level.
 
 ## Immediate next execution sequence
-1. Structure material allowable-stress, size, surface and stress-concentration factors from the textbook tables; do not infer missing values.
-2. Add shoulder fillet and keyway geometry descriptors with explicit applicability checks before any stress-concentration calculation.
-3. Build source-backed fatigue and safety-factor checks after material, notch and load-spectrum inputs are verified.
-4. Add textbook example benchmarks and independent hand-calculation records for the shaft and gear workflows.
-5. Complete the three-book searchable index and formula/table provenance, prioritizing bearings, keys, V-belts, couplings and lubrication.
-6. Run the complete test suite in the user's Windows environment.
-7. Integrate the validated calculation engine with SolidWorks 2023/CAXA workflows.
+1. Verify the Table 15-4 keyway-section labels and applicability; then add section-modulus support for non-solid sections where justified.
+2. Structure material allowable-stress, size, surface and stress-concentration factors from the remaining textbook tables; do not infer missing values.
+3. Add shoulder fillet and keyway geometry descriptors with explicit applicability checks before any stress-concentration calculation.
+4. Build source-backed fatigue and safety-factor checks after material, notch and load-spectrum inputs are verified.
+5. Add textbook example benchmarks and independent hand-calculation records for the shaft and gear workflows.
+6. Complete the three-book searchable index and formula/table provenance, prioritizing bearings, keys, V-belts, couplings and lubrication.
+7. Run the complete test suite in the user's Windows environment.
+8. Integrate the validated calculation engine with SolidWorks 2023/CAXA workflows.
