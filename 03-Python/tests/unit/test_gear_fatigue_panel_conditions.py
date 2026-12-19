@@ -14,6 +14,10 @@ class Chapter10FatiguePanelConditionTests(unittest.TestCase):
             encoding="utf-8-sig", newline=""
         ) as stream:
             cls.rows = list(csv.DictReader(stream))
+        with (DATA / "第10章图10-20_10-21面板材料条件与数据状态注册表.csv").open(
+            encoding="utf-8-sig", newline=""
+        ) as stream:
+            cls.registry = list(csv.DictReader(stream))
 
     def test_all_ten_material_panels_are_present_once(self):
         keys = [(row["figure_id"], row["panel"]) for row in self.rows]
@@ -84,6 +88,29 @@ class Chapter10FatiguePanelConditionTests(unittest.TestCase):
             self.assertEqual(row["quality_grade_rule"], "ME/MQ/ML")
             self.assertTrue(row["source_condition_or_legend"].strip())
             self.assertTrue(row["design_gate"].strip())
+
+    def test_structured_registry_covers_all_panels_and_preserves_unresolved_status(self):
+        keys = [(row["figure_id"], row["panel"]) for row in self.registry]
+        self.assertEqual(len(keys), 10)
+        self.assertEqual(len(set(keys)), 10)
+        self.assertEqual(
+            set(keys),
+            {(f"图10-{figure}", panel) for figure in (20, 21) for panel in "abcde"},
+        )
+        for row in self.registry:
+            self.assertTrue(row["material_families"].strip())
+            self.assertTrue(row["hardness_condition"].strip())
+            self.assertTrue(row["heat_treatment_condition"].strip())
+            self.assertTrue(row["quality_grade_policy"].strip())
+            self.assertTrue(row["design_gate"].strip())
+        for key in (("图10-20", "d"), ("图10-20", "e"), ("图10-21", "d"), ("图10-21", "e")):
+            row = next(item for item in self.registry if (item["figure_id"], item["panel"]) == key)
+            self.assertIn("HRC", row["hardness_axis"])
+            self.assertIn("不得混用", row["design_gate"])
+        fig20d = next(row for row in self.registry if row["figure_id"] == "图10-20" and row["panel"] == "d")
+        self.assertIn("J=12 mm", fig20d["hardness_condition"])
+        self.assertIn("有效层深", fig20d["design_gate"])
+        self.assertNotIn("approved_design_release", ";".join(row["curve_data_status"] for row in self.registry))
 
     def test_numeric_estimates_remain_non_release(self):
         estimate_rows = [
