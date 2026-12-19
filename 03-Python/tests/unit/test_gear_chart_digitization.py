@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[3]
 FIG_10_13 = (
     REPO_ROOT
     / "07-Mechanical-Knowledge"
