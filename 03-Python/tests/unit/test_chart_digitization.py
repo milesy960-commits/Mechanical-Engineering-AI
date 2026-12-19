@@ -109,5 +109,11 @@ class AxisCalibrationTests(unittest.TestCase):
         self.assertGreater(axis.pixel_to_value(-1, allow_extrapolation=True), 0)
 
 
+    def test_piecewise_extrapolation_uses_correct_end_segment_for_descending_axis(self):
+        axis = PiecewiseAxisCalibration(((0, 100), (50, 50), (100, 10)))
+        self.assertAlmostEqual(axis.value_to_pixel(150, allow_extrapolation=True), -50)
+        self.assertAlmostEqual(axis.value_to_pixel(0, allow_extrapolation=True), 112.5)
+
+
 if __name__ == "__main__":
     unittest.main()
