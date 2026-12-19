@@ -151,5 +151,45 @@ class GearFatigueLifeChartAnchorTests(unittest.TestCase):
                     self.assertTrue(all(a > b for a, b in zip(factors, factors[1:])))
 
 
+    def test_figure_10_20_panel_b_segment_data_matches_axis_calibration(self):
+        calibration = load("齿轮图10-20_b_坐标轴刻度锚点.csv")
+        rows = load("齿轮图10-20_b_正火低碳钢铸钢_σFlim估读.csv")
+        x_rows = sorted(
+            (row for row in calibration if row["axis_name"] == "x"),
+            key=lambda row: float(row["pixel_coordinate"]),
+        )
+        y_rows = sorted(
+            (row for row in calibration if row["axis_name"] == "y"),
+            key=lambda row: float(row["pixel_coordinate"]),
+        )
+        x_axis = PiecewiseAxisCalibration(
+            tuple((float(row["pixel_coordinate"]), float(row["axis_value"])) for row in x_rows)
+        )
+        y_axis = PiecewiseAxisCalibration(
+            tuple((float(row["pixel_coordinate"]), float(row["axis_value"])) for row in y_rows)
+        )
+        self.assertEqual(len(rows), 28)
+        self.assertEqual(
+            {row["curve_id"] for row in rows},
+            {
+                "normalizing_low_carbon_steel_ME",
+                "cast_steel_ME",
+                "normalizing_low_carbon_steel_ML_MQ",
+                "cast_steel_ML_MQ",
+            },
+        )
+        self.assertTrue(all(row["source_printed_page"] == "219" for row in rows))
+        self.assertTrue(all(row["source_pdf_page"] == "222" for row in rows))
+        self.assertTrue(all(row["verification_status"] == "interpolated_from_manual_endpoints_not_design_release" for row in rows))
+        for row in rows:
+            with self.subTest(curve=row["curve_id"], sample=row["sample_index"]):
+                hb = x_axis.pixel_to_value(float(row["pixel_x_figure_crop"]))
+                stress = y_axis.pixel_to_value(float(row["pixel_y_figure_crop"]))
+                self.assertAlmostEqual(hb, float(row["hardness_HBW"]), places=3)
+                self.assertAlmostEqual(stress, float(row["sigma_Flim_MPa"]), places=3)
+                self.assertGreater(float(row["hardness_uncertainty_HBW"]), 0)
+                self.assertGreater(float(row["stress_uncertainty_MPa"]), 0)
+
+
 if __name__ == "__main__":
     unittest.main()
