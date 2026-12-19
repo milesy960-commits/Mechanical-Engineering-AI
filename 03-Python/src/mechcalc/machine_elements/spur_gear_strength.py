@@ -116,6 +116,33 @@ def calculate_spur_gear_load_factor(
     )
 
 
+
+def calculate_spur_gear_bending_load_factor(
+    application_factor_KA: float,
+    dynamic_factor_KV: float,
+    transverse_bending_factor_KFalpha: float,
+    face_bending_factor_KFbeta: float,
+) -> float:
+    """Calculate KF=KA*KV*KFα*KFβ for tooth-root bending fatigue."""
+    return calculate_spur_gear_load_factor(
+        application_factor_KA, dynamic_factor_KV,
+        transverse_bending_factor_KFalpha, face_bending_factor_KFbeta
+    )
+
+
+def calculate_spur_gear_contact_load_factor(
+    application_factor_KA: float,
+    dynamic_factor_KV: float,
+    transverse_contact_factor_KHalpha: float,
+    face_contact_factor_KHbeta: float,
+) -> float:
+    """Calculate KH=KA*KV*KHα*KHβ for tooth-surface contact fatigue."""
+    return calculate_spur_gear_load_factor(
+        application_factor_KA, dynamic_factor_KV,
+        transverse_contact_factor_KHalpha, face_contact_factor_KHbeta
+    )
+
+
 def select_spur_gear_tooth_form_factors(
     tooth_count: float,
 ) -> SpurGearToothFormFactors:
