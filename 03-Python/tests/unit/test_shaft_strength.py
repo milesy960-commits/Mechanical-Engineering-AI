@@ -99,7 +99,7 @@ class TestSolidShaftNominalStress(unittest.TestCase):
     def test_textbook_strength_check_uses_table_15_1_and_passes(self):
         result = evaluate_textbook_shaft_bending_strength(
             0.05, 100.0, 0.0, TorqueLoadCase.STEADY,
-            "45", "normalizing"
+            "45", "normalizing", blank_diameter_mm=60.0
         )
         self.assertTrue(result.passes)
         self.assertEqual(result.allowable_stress.allowable_bending_stress_mpa, 55.0)
@@ -118,7 +118,7 @@ class TestSolidShaftNominalStress(unittest.TestCase):
         with self.assertRaises(ValueError):
             evaluate_textbook_shaft_bending_strength(
                 0.05, 100.0, 0.0, TorqueLoadCase.STEADY,
-                "45", "unknown_treatment"
+                "45", "unknown_treatment", blank_diameter_mm=60.0
             )
 
     def test_rejects_non_positive_diameter_and_negative_magnitudes(self):
