@@ -2,6 +2,7 @@ import math
 import unittest
 
 from mechcalc.machine_elements.gear_shaft_loads import map_spur_gear_forces_to_shaft
+from mechcalc.machine_elements.shaft_statics import calculate_simply_supported_shaft
 from mechcalc.transmission.gear_forces import calculate_spur_gear_mesh_forces
 
 
@@ -43,6 +44,23 @@ class TestGearShaftLoadMapping(unittest.TestCase):
             self.forces.radial_force_n, self.forces.tangential_force_n
         )
         self.assertAlmostEqual(resultant, expected)
+
+    def test_mapped_gear_load_can_feed_shaft_statics(self):
+        mapped = map_spur_gear_forces_to_shaft(
+            self.forces, 1.0, 0.0, 1, 1
+        )
+        shaft = calculate_simply_supported_shaft(
+            2.0, loads=[mapped.as_point_load()]
+        )
+        self.assertAlmostEqual(
+            shaft.reactions.reaction_a_y_n, -mapped.force_y_n / 2.0
+        )
+        self.assertAlmostEqual(
+            shaft.reactions.reaction_b_z_n, -mapped.force_z_n / 2.0
+        )
+        self.assertAlmostEqual(
+            shaft.moment_at(1.0).resultant_moment_nm, 0.0
+        )
 
     def test_requires_explicit_direction_signs(self):
         with self.assertRaises(ValueError):
