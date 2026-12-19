@@ -42,6 +42,9 @@ def calculate_shaft_fatigue_safety_factors(
 ) -> ShaftFatigueSafetyCheck:
     """Calculate S_sigma, S_tau and combined S_ca per Eqs. (15-6)–(15-8).
 
+    The two effective_stress_concentration inputs must be uppercase combined
+    K_sigma/K_tau factors from Eqs. (3-12)/(3-16), not lowercase k.
+
     S_sigma = sigma_-1 / (K_sigma*sigma_a + phi_sigma*sigma_m)
     S_tau   = tau_-1 / (K_tau*tau_a + phi_tau*tau_m)
     S_ca    = 1 / sqrt(1/S_sigma**2 + 1/S_tau**2)
