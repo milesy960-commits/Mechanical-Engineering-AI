@@ -5,11 +5,16 @@ from mechcalc.machine_elements.shaft_strength import (
     TorqueLoadCase,
     calculate_solid_circular_shaft_nominal_stress,
     calculate_textbook_shaft_equivalent_stress,
+    calculate_textbook_shaft_equivalent_stress_from_section_moduli,
     evaluate_textbook_shaft_bending_strength,
+)
+from mechcalc.machine_elements.shaft_sections import (
+    calculate_hollow_circular_section_moduli,
+    calculate_solid_circular_section_moduli,
 )
 
 
-from mechcalc.machine_elements.shaft_sections import (\n    calculate_hollow_circular_section_moduli,\n    calculate_solid_circular_section_moduli,\n)\n\n\nclass TestSolidShaftNominalStress(unittest.TestCase):
+class TestSolidShaftNominalStress(unittest.TestCase):
     def test_bending_and_torsion_hand_calculation(self):
         result = calculate_solid_circular_shaft_nominal_stress(
             0.02, 100.0, 50.0
