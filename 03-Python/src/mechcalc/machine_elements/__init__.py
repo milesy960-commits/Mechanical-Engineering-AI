@@ -23,7 +23,11 @@ from .shaft_materials import (
     select_shaft_allowable_bending_stress,
     select_shaft_fatigue_limits,
 )
-from .shaft_notch_sensitivity import (\n    ShaftNotchSensitivity,\n    lookup_steel_notch_sensitivity_q,\n)\nfrom .shaft_notches import (
+from .shaft_notch_sensitivity import (
+    ShaftNotchSensitivity,
+    lookup_steel_notch_sensitivity_q,
+)
+from .shaft_notches import (
     ShaftNotchCoefficient,
     select_external_spline_effective_stress_concentration,
     select_shaft_keyway_effective_stress_concentration,
@@ -75,7 +79,8 @@ __all__ = [
     "ShaftAllowableStress",
     "ShaftFatigueSafetyCheck",
     "ShaftFatigueLimits",
-    "ShaftNotchCoefficient",\n    "ShaftNotchSensitivity",
+    "ShaftNotchCoefficient",
+    "ShaftNotchSensitivity",
     "TableBackedShaftFatigueCheck",
     "ShaftGeometrySegment",
     "ShaftSectionAnalysis",
@@ -109,7 +114,8 @@ __all__ = [
     "evaluate_textbook_shaft_bending_strength",
     "evaluate_textbook_shaft_strength_from_section_moduli",
     "map_spur_gear_forces_to_shaft",
-    "lookup_shaft_surface_strengthening_factor_range",\n    "lookup_steel_notch_sensitivity_q",
+    "lookup_shaft_surface_strengthening_factor_range",
+    "lookup_steel_notch_sensitivity_q",
     "select_shaft_allowable_bending_stress",
     "select_shaft_fatigue_limits",
     "select_external_spline_effective_stress_concentration",
