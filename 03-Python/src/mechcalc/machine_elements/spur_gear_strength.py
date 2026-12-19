@@ -92,6 +92,8 @@ class SpurGearFatigueChartDatum:
     value_uncertainty: float = 0.0
     chart_abscissa_value: float | None = None
     chart_abscissa_quantity: str = ""
+    material_condition_key: str = ""
+    curve_id: str = ""
 
 
 def build_spur_gear_fatigue_chart_datum_from_trace(
@@ -107,6 +109,8 @@ def build_spur_gear_fatigue_chart_datum_from_trace(
     source_id: str,
     printed_page: int,
     pdf_page: int,
+    material_condition_key: str = "",
+    curve_id: str = "",
 ) -> SpurGearFatigueChartDatum:
     """Interpolate a source-traced chart and return a blocked estimate datum.
 
@@ -145,6 +149,8 @@ def build_spur_gear_fatigue_chart_datum_from_trace(
         value_uncertainty=uncertainty,
         chart_abscissa_value=chart_abscissa_value,
         chart_abscissa_quantity=chart_abscissa_quantity,
+        material_condition_key=material_condition_key,
+        curve_id=curve_id,
     )
 
 
@@ -1135,6 +1141,8 @@ def calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
     validate(life_factor_datum, expected_life_figure)
     if fatigue_limit_datum.material_key != life_factor_datum.material_key:
         raise ValueError("fatigue-limit and life-factor material_key values must match")
+    if fatigue_limit_datum.material_condition_key != life_factor_datum.material_condition_key:
+        raise ValueError("fatigue-limit and life-factor material_condition_key values must match")
     if fatigue_limit_datum.hardness_scale != life_factor_datum.hardness_scale:
         raise ValueError("fatigue-limit and life-factor hardness scales must match")
     if abs(fatigue_limit_datum.hardness_value - life_factor_datum.hardness_value) > 1e-9:
