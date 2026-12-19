@@ -8,7 +8,9 @@
     "render_command": "pdftoppm -f 213 -l 213 -r 600 -png -singlefile",
     "width_px": 4248,
     "height_px": 6006,
-    "sha256": "2414c54eaf8ea6d57ffb4f09283c9844339651981f0d44b410afd1d8cb0f5705"
+    "sha256": "2414c54eaf8ea6d57ffb4f09283c9844339651981f0d44b410afd1d8cb0f5705",
+    "pixel_array_sha256": "56c016f0e0d41864bf186e15ae5562b0c991e334228c27962279e4727ca5b635",
+    "hash_method": "SHA-256 of PNG file bytes; pixel_array_sha256 separately hashes decoded RGB bytes in row-major order."
   },
   "crop": {
     "rectangle_page_px": [
@@ -21,7 +23,15 @@
     "height_px": 2100,
     "sha256": "40baf7b97291833e934d40287141fcbfcab9c45b7b6840168f5054a530f5cb6b",
     "coordinate_origin": "crop top-left",
-    "hash_method": "SHA-256 of the 1800x2100 RGB PNG crop generated from the exact 600-dpi page raster using rectangle [1300,900,3100,3000]."
+    "hash_method": "sha256 is SHA-256 of the canonical 1800x2100 RGB PNG file bytes; pixel_array_sha256 hashes decoded RGB bytes. The source page crop [1300,900,3100,3000] reproduces the same RGB pixel array exactly.",
+    "pixel_array_sha256": "a86a25862667b7b32636713cb3aba90ce4b9b3f547618a86f4428e298c2d85c8",
+    "reproduction_check": {
+      "source_page_crop_pixel_difference_max": 0,
+      "changed_channel_count": 0,
+      "canonical_crop_png_sha256": "40baf7b97291833e934d40287141fcbfcab9c45b7b6840168f5054a530f5cb6b",
+      "alternate_lossless_png_encoding_sha256": "b30e4170083c854afabc8029f900f75e17140b212f29685cdee34a31a98032b3",
+      "alternate_encoding_note": "The alternate PNG has identical decoded RGB pixels but different PNG file bytes; compare pixel_array_sha256 when checking pixel identity."
+    }
   },
   "axis_calibration": {
     "x": {
@@ -173,7 +183,22 @@
     ],
     "sample_count": 53,
     "group_mapping": "top-to-bottom curve order: b/h=∞,12,6,4,3; the b/h=4 and b/h=3 traces leave the readable chart range before KFbeta=4",
-    "uncertainty": "Centerline y half-width 2.0 px and axis calibration allowance 1.0 px combined by root-sum-square; x tick pick half-width 1.5 px plus 1.0 px calibration allowance. Local piecewise axis sensitivity propagates pixel uncertainty to KFbeta and KHbeta."
+    "uncertainty": "Centerline y half-width 2.0 px and axis calibration allowance 1.0 px combined by root-sum-square; x tick pick half-width 1.5 px plus 1.0 px calibration allowance. Local piecewise axis sensitivity propagates pixel uncertainty to KFbeta and KHbeta.",
+    "pixel_uncertainty_components": {
+      "x": {
+        "coordinate_role": "KFbeta major-tick x-coordinate pick",
+        "pick_half_width_px": 1.5,
+        "axis_calibration_allowance_px": 1,
+        "combined_rss_px": 1.8027756377319946
+      },
+      "y": {
+        "coordinate_role": "KHbeta curve-centerline y-coordinate pick",
+        "pick_half_width_px": 2,
+        "axis_calibration_allowance_px": 1,
+        "combined_rss_px": 2.23606797749979
+      },
+      "propagation": "For each sample, multiply the corresponding combined pixel uncertainty by the absolute local piecewise-linear axis sensitivity (value units per pixel); reported values are rounded to 5 decimal places."
+    }
   },
   "review": {
     "manual_seed_y_pixels_at_KFbeta_1_03": [
@@ -253,7 +278,8 @@
           }
         }
       },
-      "caveat": "The three left-boundary seed points lie on the vertical chart boundary/axis and are manually seeded; they are excluded from the nearest-residual metric. The metric is a raster-overlay diagnostic, not a statistical confidence interval or final engineering tolerance."
+      "caveat": "The three left-boundary seed points lie on the vertical chart boundary/axis and are manually seeded; they are excluded from the nearest-residual metric. The metric is a raster-overlay diagnostic, not a statistical confidence interval or final engineering tolerance.",
+      "reproduction_status": "reproduced_from_600dpi_source_crop_and_csv_on_2026-12-20"
     }
   },
   "limits": [
