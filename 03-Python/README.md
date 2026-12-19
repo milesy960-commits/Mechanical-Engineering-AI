@@ -4,7 +4,7 @@
 Build reusable, unit-aware, testable engineering calculation modules. Calculators must be independent of any one course-design assignment.
 
 ## Current package layout
-- src/mechcalc/core/: future shared units, validation, provenance and result types.
+- src/mechcalc/core/: shared explicit-unit quantities, source/formula provenance and structured calculation-result envelope (initial limited unit set).
 - src/mechcalc/transmission/: drivetrain, gear, belt, chain and transmission calculations.
 - src/mechcalc/machine_elements/: future shafts, bearings, keys, splines, fasteners, springs, couplings and seals.
 - src/mechcalc/structures/: future strength, stiffness, buckling, fatigue and structural checks.
@@ -22,16 +22,17 @@ Build reusable, unit-aware, testable engineering calculation modules. Calculator
 - Standard external spur-gear mesh force magnitudes: tangential, radial, normal and zero axial force under the stated spur-gear assumptions.
 - Markdown transmission report generation with shaft-state and per-stage power-loss tables.
 - Shaft statics for two ideal supports with transverse point loads (including overhangs), uniform distributed loads over finite intervals, and applied bending couples; calculates signed reactions, two-plane shear, bending moments, resultant moments and left/right discontinuity stations.
+- Shared core types for explicit units/conversions, source references with printed/PDF page metadata, formula applicability/verification status and structured calculation results.
 - Nine unit tests for nominal calculations, ratio closure, multi-stage shaft states, torque consistency and invalid inputs.
 
 ## Verification result
-The repository currently contains 29 test methods: nine powertrain tests, two spur-gear force tests, one report-rendering test and seventeen shaft-statics tests. Independent arithmetic spot-checks were run for the 20-degree spur-gear force equations and a two-stage power/efficiency example; the expected values matched. GitHub Actions run #8 executed the prior complete suite on Python 3.11/Linux: **24 tests passed**. The latest 29-test suite is awaiting its new CI run. The user's Windows Python environment has not yet been tested, and this is not a textbook benchmark or project validation. This is not a textbook benchmark or project validation.
+The repository currently contains 35 test methods: nine powertrain tests, two spur-gear force tests, one report-rendering test, seventeen shaft-statics tests and six core-data-model tests. Independent arithmetic spot-checks were run for the 20-degree spur-gear force equations and a two-stage power/efficiency example; the expected values matched. GitHub Actions run #8 executed the prior complete suite on Python 3.11/Linux: **24 tests passed**. The latest 35-test suite is awaiting its new CI run. The user's Windows Python environment has not yet been tested, and this is not a textbook benchmark or project validation. This is not a textbook benchmark or project validation.
 
 ## Engineering caveats
-- Function names encode units; this first prototype does not yet use a dimensional-units library.
+- The shared Quantity model currently supports a deliberately small unit set and dimension checking; it is not yet a full dimensional-analysis system and existing calculators have not all been migrated to it.
 - The 9550 conversion factor is the conventional engineering approximation for kW, r/min and N·m.
 - Stage efficiency must be defined per stage and bearing losses must not be double-counted.
-- Shaft statics currently assumes two ideal supports at x=0 and x=L and transverse point loads, including overhung loads outside the supports. It does not handle non-uniform distributed loads, axial loads, torsion distribution, deflection or stress.
+- Shaft statics currently assumes two ideal supports at x=0 and x=L and supports transverse point loads, uniform distributed loads and applied bending couples, including overhung load regions. It does not handle non-uniform distributed loads, axial loads, torsion distribution, deflection or stress.
 - Spur-gear force functions return magnitudes only; load directions, gear-side sign conventions, shaft reactions and bearing loads must be established in the assembly free-body diagram. They do not apply to helical or bevel gears.
 - The textbook ratio split is a preliminary reference only. Gear diameter, immersion depth, lubrication, housing layout and strength may require adjustment.
 - A passing unit test proves only the tested cases; independent textbook benchmark and project review remain required.
