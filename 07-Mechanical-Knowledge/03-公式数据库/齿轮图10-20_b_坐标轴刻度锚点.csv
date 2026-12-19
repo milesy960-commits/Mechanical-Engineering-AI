@@ -1,0 +1,12 @@
+figure_id,panel,axis_name,pixel_coordinate,axis_value,axis_scale,hardness_or_stress_unit,source_printed_page,source_pdf_page,figure_crop_file,verification_status
+图10-20,b,x,756,100,linear,HBW,219,222,fig10_20_ab.png,manual_axis_tick_anchor
+图10-20,b,x,893,150,linear,HBW,219,222,fig10_20_ab.png,manual_axis_tick_anchor
+图10-20,b,x,1030,200,linear,HBW,219,222,fig10_20_ab.png,manual_axis_tick_anchor
+图10-20,b,x,1167,250,linear,HBW,219,222,fig10_20_ab.png,manual_axis_tick_anchor
+图10-20,b,y,696,0,linear,MPa,219,222,fig10_20_ab.png,manual_axis_tick_anchor
+图10-20,b,y,617,100,linear,MPa,219,222,fig10_20_ab.png,manual_axis_tick_anchor
+图10-20,b,y,538,200,linear,MPa,219,222,fig10_20_ab.png,manual_axis_tick_anchor
+图10-20,b,y,460,300,linear,MPa,219,222,fig10_20_ab.png,manual_axis_tick_anchor
+图10-20,b,y,381,400,linear,MPa,219,222,fig10_20_ab.png,manual_axis_tick_anchor
+图10-20,b,y,303,500,linear,MPa,219,222,fig10_20_ab.png,manual_axis_tick_anchor
+图10-20,b,y,224,600,linear,MPa,219,222,fig10_20_ab.png,manual_axis_tick_anchor
