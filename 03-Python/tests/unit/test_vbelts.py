@@ -7,7 +7,6 @@ from mechcalc.machine_elements.vbelts import (
     calculate_vbelt_center_distance_adjustment_range,
     calculate_vbelt_corrected_power_per_belt,
     calculate_vbelt_count,
-    calculate_vbelt_design_capacity_from_tables,
     calculate_vbelt_design_power,
     calculate_vbelt_driven_speed,
     calculate_vbelt_initial_tension,
