@@ -22,8 +22,12 @@
 - [ ] Add a review workflow for OCR corrections and knowledge updates.
 
 ## Phase 2 — Reusable calculation engine
+- [x] Establish initial reusable Python package layout and unit-explicit calculation interfaces.
+- [x] Implement work-machine power/speed/torque, shaft power-speed-torque conversion, single-stage transmission and two-stage ratio split prototypes.
+- [x] Add five unit tests; all five passed in an isolated Python runtime.
 - [ ] Define shared unit-aware input/result/provenance types.
 - [ ] Migrate the A6 preliminary script into a reusable package.
+- [ ] Validate current prototypes against textbook examples and independent hand calculations.
 - [ ] Build and verify core machine-element calculators: shafts, gears, bearings, keys, fasteners, springs, couplings and seals.
 - [ ] Add mechanisms, drivetrain and system-level calculations.
 - [ ] Add material selection, fatigue, stiffness, buckling and reliability checks.
@@ -71,8 +75,10 @@ Each capability is tracked from M0 to M5 as defined in ENGINEERING-DOMAIN-MAP.md
 A phase is not complete merely because files or prompts exist. Completion requires evidence at the appropriate maturity level.
 
 ## Immediate next execution sequence
-1. Audit all three textbook source registrations and finish the chapter/page index.
-2. Complete the remaining gear reference tables and allowable-stress data.
-3. Build the knowledge retrieval prototype with exact source-page citations.
-4. Define shared Python engineering data types and migrate the first calculator.
-5. Expand calculation coverage beyond the reducer while using A6 as the first regression case.
+1. Build the multi-stage transmission-chain calculator and generate shaft power/speed/torque tables.
+2. Add per-stage efficiency accounting and checks against double-counted losses.
+3. Validate the calculator with textbook examples and independent benchmarks.
+4. Complete the remaining gear reference tables and allowable-stress data before implementing full gear strength sizing.
+5. Build shaft loading, support reactions and bending-moment calculation modules.
+6. Continue full-text textbook indexing and knowledge retrieval with exact source-page citations.
+7. Expand calculation coverage beyond the reducer while using A6 as the first regression case.
