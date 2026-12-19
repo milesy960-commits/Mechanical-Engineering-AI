@@ -38,6 +38,12 @@ FIG_10_13_SECOND_PASS = (
     / "03-公式数据库"
     / "齿轮图10-13_KFbeta第二轮叠加目视复核.csv"
 )
+GEAR_LIFE_GROUPS = (
+    REPO_ROOT
+    / "07-Mechanical-Knowledge"
+    / "03-公式数据库"
+    / "齿轮疲劳寿命系数图10-18_10-19材料组映射.csv"
+)
 
 
 def read_csv(path):
@@ -144,6 +150,31 @@ class TestPreliminaryGearChartDigitization(unittest.TestCase):
                     first["KFbeta_estimate"],
                     second["KFbeta_estimate"],
                 )
+
+
+
+    def test_figure_10_18_and_10_19_material_group_mapping_is_source_traced(self):
+        rows = read_csv(GEAR_LIFE_GROUPS)
+        self.assertEqual(len(rows), 8)
+        self.assertEqual(
+            {(row["figure_id"], row["curve_group"]) for row in rows},
+            {
+                ("图10-18", "1"), ("图10-18", "2"),
+                ("图10-18", "3"), ("图10-18", "4"),
+                ("图10-19", "1"), ("图10-19", "2"),
+                ("图10-19", "3"), ("图10-19", "4"),
+            },
+        )
+        self.assertTrue(
+            all(row["verification_status"] == "原书扫描页已核读" for row in rows)
+        )
+        self.assertTrue(
+            all(
+                (row["printed_page"], row["pdf_page"])
+                == (("218", "221") if row["figure_id"] == "图10-18" else ("219", "222"))
+                for row in rows
+            )
+        )
 
 
 
