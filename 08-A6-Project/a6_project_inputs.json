@@ -1,0 +1,34 @@
+{
+  "project": "A6",
+  "reducer_scheme": "two_stage_expanded_parallel_spur_gear",
+  "input": {
+    "traction_force_N": 1500,
+    "belt_speed_m_s": 2.3,
+    "drum_diameter_mm": 270,
+    "work_machine_efficiency": 0.96,
+    "operation": "continuous_unidirectional",
+    "vibration": "slight",
+    "service_years": 10,
+    "working_days_per_year": 300,
+    "shifts_per_day": 2,
+    "shift_hours": null,
+    "output_speed_tolerance_percent": 5,
+    "production_batch": "small"
+  },
+  "derived": {
+    "useful_power_kW": 3.45,
+    "drum_speed_rpm": 162.75,
+    "useful_torque_Nm": 202.5,
+    "drum_input_power_kW": 3.59375,
+    "drum_input_torque_Nm": 210.9375
+  },
+  "unresolved": [
+    "transmission efficiencies",
+    "motor rated power and speed",
+    "belt ratio",
+    "gear stage ratios",
+    "shift hours",
+    "catalogue bearing and coupling data",
+    "confirm effective drum diameter"
+  ]
+}
