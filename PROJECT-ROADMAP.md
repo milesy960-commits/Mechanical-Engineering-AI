@@ -28,9 +28,12 @@
 - [x] Add seven unit tests; all seven passed in an isolated Python runtime.
 - [x] Establish initial shared explicit-unit quantity, formula/source provenance and calculation-result envelope types (migration of all calculators remains pending).
 - [x] Implement A6 work-machine baseline calculations in the reusable package using the task-book F/v/D/eta_w inputs, with exact drum-speed arithmetic.
+- [x] Implement ordinary V-belt geometry, corrected power capacity, belt-count, initial-tension and shaft-load calculations from Chapter 8; add textbook Example 8-3 regression.
+- [x] Structure initial Table 8-3, 8-6, 8-7, 8-8 and 8-9 V-belt lookup data (remaining P0, ΔP0, KL and standard belt-length lookups pending).
 - [x] Implement component-efficiency product calculation with work-machine efficiency kept separate from transmission efficiency.
 - [x] Implement motor/V-belt/two-stage-gear ratio candidate evaluation and working-shaft speed-deviation check against the A6 ±5% requirement.
 - [ ] Complete the A6 design workflow after verifying the designated course-design textbook's efficiency, motor catalogue and ratio recommendations.
+- [ ] Complete V-belt Table 8-4/8-5/8-2 power-rating and standard-length datasets, and Table 8-7 length correction factor lookup.
 - [ ] Validate current prototypes against textbook examples and independent hand calculations.
 - [x] Add a preliminary standard spur-gear mesh force calculator (Ft, Fr, Fn; Fa=0 under spur-gear assumptions).
 - [x] Map spur-gear radial/tangential force magnitudes into shaft y-z coordinates using explicit designer-supplied orientation and direction signs.
