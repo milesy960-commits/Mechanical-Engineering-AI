@@ -8,6 +8,11 @@ from dataclasses import dataclass
 from enum import Enum
 from math import isfinite, pi, sqrt
 
+from mechcalc.machine_elements.shaft_materials import (
+    ShaftAllowableStress,
+    select_shaft_allowable_bending_stress,
+)
+
 
 @dataclass(frozen=True)
 class SolidShaftNominalStress:
@@ -114,4 +119,45 @@ def calculate_textbook_shaft_equivalent_stress(
     ) / section_modulus
     return TextbookShaftEquivalentStress(
         alpha, section_modulus, equivalent, load_case
+    )
+
+
+
+@dataclass(frozen=True)
+class TextbookShaftStrengthCheck:
+    equivalent_stress: TextbookShaftEquivalentStress
+    allowable_stress: ShaftAllowableStress
+    utilization_ratio: float
+    stress_margin_mpa: float
+    passes: bool
+
+
+def evaluate_textbook_shaft_bending_strength(
+    diameter_m: float,
+    bending_moment_nm: float,
+    torque_nm: float,
+    torque_load_case: TorqueLoadCase,
+    material_grade: str,
+    heat_treatment: str,
+) -> TextbookShaftStrengthCheck:
+    """Evaluate solid-round shaft bending/torsion against MD11 Table 15-1.
+
+    Uses Eq. (15-5) and the exact Table 15-1 material/treatment/diameter row.
+    It performs no interpolation, no safety-factor addition, and no notch,
+    keyway, fatigue-spectrum or stress-concentration correction.
+    """
+    equivalent = calculate_textbook_shaft_equivalent_stress(
+        diameter_m, bending_moment_nm, torque_nm, torque_load_case
+    )
+    allowable = select_shaft_allowable_bending_stress(
+        material_grade, heat_treatment, diameter_m * 1000.0
+    )
+    utilization = equivalent.equivalent_stress_pa / (
+        allowable.allowable_bending_stress_mpa * 1e6
+    )
+    margin = allowable.allowable_bending_stress_mpa - (
+        equivalent.equivalent_stress_pa / 1e6
+    )
+    return TextbookShaftStrengthCheck(
+        equivalent, allowable, utilization, margin, utilization <= 1.0
     )
