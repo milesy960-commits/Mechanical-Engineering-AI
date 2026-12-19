@@ -4,7 +4,10 @@ from .gear_shaft_loads import GearShaftLoad, map_spur_gear_forces_to_shaft
 from .shaft_analysis import ShaftSectionAnalysis, analyze_solid_shaft_section
 from .shaft_strength import (
     SolidShaftNominalStress,
+    TextbookShaftEquivalentStress,
+    TorqueLoadCase,
     calculate_solid_circular_shaft_nominal_stress,
+    calculate_textbook_shaft_equivalent_stress,
 )
 from .shaft_torsion import AppliedShaftTorque, calculate_shaft_torque_distribution
 from .shaft_statics import (
@@ -19,12 +22,15 @@ __all__ = [
     "AppliedShaftTorque",
     "GearShaftLoad",
     "ShaftSectionAnalysis",
-    "SolidShaftNominalStress",\n    "TextbookShaftEquivalentStress",\n    "TorqueLoadCase",
+    "SolidShaftNominalStress",
+    "TextbookShaftEquivalentStress",
+    "TorqueLoadCase",
     "TransversePointLoad",
     "UniformDistributedLoad",
     "analyze_solid_shaft_section",
     "calculate_shaft_torque_distribution",
     "calculate_simply_supported_shaft",
-    "calculate_solid_circular_shaft_nominal_stress",\n    "calculate_textbook_shaft_equivalent_stress",
+    "calculate_solid_circular_shaft_nominal_stress",
+    "calculate_textbook_shaft_equivalent_stress",
     "map_spur_gear_forces_to_shaft",
 ]
