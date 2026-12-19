@@ -436,5 +436,56 @@ class TestStraightSpurGearStrength(unittest.TestCase):
 
 
 
+    def test_table_10_3_all_supported_hard_and_soft_spur_rows(self):
+        expected = {
+            ("hard", 5): 1.0,
+            ("hard", 6): 1.0,
+            ("hard", 7): 1.1,
+            ("hard", 8): 1.2,
+            ("soft", 5): 1.0,
+            ("soft", 6): 1.0,
+            ("soft", 7): 1.0,
+            ("soft", 8): 1.1,
+        }
+        for (hardness, grade), value in expected.items():
+            with self.subTest(hardness=hardness, grade=grade):
+                result = select_spur_gear_transverse_load_distribution_factor(
+                    hardness, grade, 100.0
+                )
+                self.assertEqual(result.KHalpha, value)
+                self.assertEqual(result.KFalpha, value)
+                self.assertFalse(result.is_lower_bound)
+                self.assertEqual(result.printed_page, 207)
+                self.assertEqual(result.pdf_page, 210)
+
+    def test_table_10_3_load_threshold_and_lower_bound_scope(self):
+        at_threshold = select_spur_gear_transverse_load_distribution_factor(
+            "hard", 5, 100.0
+        )
+        below_threshold = select_spur_gear_transverse_load_distribution_factor(
+            "hard", 5, 99.999
+        )
+        self.assertFalse(at_threshold.is_lower_bound)
+        self.assertTrue(below_threshold.is_lower_bound)
+        with self.assertRaises(ValueError):
+            select_spur_gear_transverse_load_distribution_factor(
+                "hard", 6, 99.999
+            )
+        # Non-hard spur low-load row is a source lower bound, not a final value.
+        soft_low_load = select_spur_gear_transverse_load_distribution_factor(
+            "soft", 8, 99.999
+        )
+        self.assertTrue(soft_low_load.is_lower_bound)
+        self.assertIn("lower bound", soft_low_load.notes)
+
+    def test_table_10_3_rejects_unlisted_precision_grades_at_normal_load(self):
+        for hardness, grade in (("hard", 4), ("hard", 9), ("soft", 4), ("soft", 9)):
+            with self.subTest(hardness=hardness, grade=grade), self.assertRaises(ValueError):
+                select_spur_gear_transverse_load_distribution_factor(
+                    hardness, grade, 100.0
+                )
+
+
+
 if __name__ == "__main__":
     unittest.main()
