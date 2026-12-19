@@ -55,6 +55,17 @@ class TestPowertrain(unittest.TestCase):
         with self.assertRaises(ValueError):
             transmit_through_stage(ShaftState(5.0, 1500.0, 31.833), 4.0, 1.01)
 
+    def test_rejects_non_finite_inputs(self):
+        with self.assertRaises(ValueError):
+            calculate_work_machine(float("nan"), 2.3, 0.270)
+        with self.assertRaises(ValueError):
+            shaft_state_from_power_speed(5.0, float("inf"))
+
+    def test_rejects_non_finite_efficiency(self):
+        source = shaft_state_from_power_speed(5.0, 1500.0)
+        with self.assertRaises(ValueError):
+            transmit_through_stage(source, 4.0, float("nan"))
+
     def test_rejects_invalid_ratio(self):
         with self.assertRaises(ValueError):
             split_two_stage_expanded_ratio(1.0, 1.35)
