@@ -1,0 +1,16 @@
+{
+  "figure": "10-13",
+  "textbook": "濮良贵等《机械设计》第十一版（第一至四篇）",
+  "source_printed_page": 210,
+  "source_pdf_page": 213,
+  "source_pdf_sha256": "961199b5931f3f4c09fe6387b295ab814ad7a5a26489eafdc4e54343f686dd00",
+  "render": {"tool": "pdftoppm", "dpi": 240, "page_image": "1700x2403", "page_image_sha256": "79a6b2d68f987a62432b3237254f19cb59a297cb794ca8fcfdda2f30bbd845f4"},
+  "crop": {"filename": "fig10_13_crop_v1.png", "rectangle_px_page": [540, 370, 1260, 1210], "size_px": [720, 840], "sha256": "49691ba85c07bb745387d7c2aa9a60e4d09b6016732c30206c977cf495539e14"},
+  "axes": {
+    "x": {"quantity": "KFbeta", "scale": "nonlinear", "anchors_crop_px": [[1.03,45],[1.04,85],[1.06,166],[1.08,225],[1.1,270],[1.2,386],[1.3,449],[1.5,532],[2,614],[3,650],[4,684]]},
+    "y": {"quantity": "KHbeta", "scale": "nonlinear", "anchors_crop_px": [[1.03,56],[1.04,108],[1.06,178],[1.08,225],[1.1,264],[1.2,382],[1.3,447],[1.5,510],[2,585],[3,661],[4,711],[5,756],[6,782]]}
+  },
+  "curve_labels_b_over_h": [3,4,6,12,"infinity"],
+  "important_limit": "The CSV pixel coordinates are reprojected from the pre-existing numeric estimates using manually read tick anchors. This is a reproducible coordinate transform, NOT an independent re-reading of the curve centerlines. The crop binary is not yet committed in this repository. Data remain estimate-only and not approved for design release.",
+  "next_gate": "Commit the crop binary and trace the five curve centerlines independently; quantify line-width, calibration, and residual uncertainty."
+}
