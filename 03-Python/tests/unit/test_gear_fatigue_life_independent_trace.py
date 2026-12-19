@@ -104,6 +104,18 @@ class GearFatigueLifeIndependentTraceTests(unittest.TestCase):
                 self.assertAlmostEqual(cycles[0], fit["N0_cycles"], delta=fit["N0_cycles"] * 1e-6)
                 self.assertAlmostEqual(cycles[-1], fit["Nc_cycles"], delta=fit["Nc_cycles"] * 1e-6)
 
+    def test_axis_scale_metadata_matches_source_chart_axes(self):
+        for figure, factor, csv_name, meta_name, printed, pdf in self.FIGURES:
+            meta = json.loads((DATA / meta_name).read_text(encoding="utf-8"))
+            self.assertEqual(meta["axis_calibration"]["x"]["scale"], "log10")
+            self.assertEqual(meta["axis_calibration"]["y"]["scale"], "linear")
+            x_anchors = meta["axis_calibration"]["x"]["anchors_crop_px"]
+            decades = [
+                math.log10(x_anchors[i + 1][0]) - math.log10(x_anchors[i][0])
+                for i in range(len(x_anchors) - 1)
+            ]
+            self.assertTrue(all(abs(value - 1.0) < 1e-9 for value in decades))
+
     def test_uncertainties_and_source_hashes_are_present(self):
         for figure, factor, csv_name, meta_name, printed, pdf in self.FIGURES:
             rows = read_csv(DATA / csv_name)
