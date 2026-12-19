@@ -51,7 +51,12 @@ from .shaft_strength import (
     evaluate_textbook_shaft_bending_strength,
     evaluate_textbook_shaft_strength_from_section_moduli,
 )
-from .shaft_theoretical_stress_concentration import (\n    TheoreticalStressConcentration,\n    select_shaft_shoulder_theoretical_stress_concentration,\n    select_transverse_hole_theoretical_stress_concentration,\n)\nfrom .shaft_torsion import AppliedShaftTorque, calculate_shaft_torque_distribution
+from .shaft_theoretical_stress_concentration import (
+    TheoreticalStressConcentration,
+    select_shaft_shoulder_theoretical_stress_concentration,
+    select_transverse_hole_theoretical_stress_concentration,
+)
+from .shaft_torsion import AppliedShaftTorque, calculate_shaft_torque_distribution
 from .shaft_statics import (
     AppliedBendingCouple,
     TransversePointLoad,
@@ -71,7 +76,8 @@ __all__ = [
     "ShaftGeometrySegment",
     "ShaftSectionAnalysis",
     "ShaftSectionModuli",
-    "ShaftTorsionSizingResult",\n    "TheoreticalStressConcentration",
+    "ShaftTorsionSizingResult",
+    "TheoreticalStressConcentration",
     "SolidShaftNominalStress",
     "SteppedShaftGeometry",
     "TextbookShaftEquivalentStress",
@@ -101,5 +107,7 @@ __all__ = [
     "select_shaft_allowable_bending_stress",
     "select_shaft_fatigue_limits",
     "select_external_spline_effective_stress_concentration",
-    "select_shaft_keyway_effective_stress_concentration",\n    "select_shaft_shoulder_theoretical_stress_concentration",\n    "select_transverse_hole_theoretical_stress_concentration",
+    "select_shaft_keyway_effective_stress_concentration",
+    "select_shaft_shoulder_theoretical_stress_concentration",
+    "select_transverse_hole_theoretical_stress_concentration",
 ]
