@@ -26,6 +26,7 @@ from .shaft_strength import (
     calculate_textbook_shaft_equivalent_stress,
     calculate_textbook_shaft_equivalent_stress_from_section_moduli,
     evaluate_textbook_shaft_bending_strength,
+    evaluate_textbook_shaft_strength_from_section_moduli,
 )
 from .shaft_torsion import AppliedShaftTorque, calculate_shaft_torque_distribution
 from .shaft_statics import (
@@ -61,6 +62,7 @@ __all__ = [
     "calculate_textbook_shaft_equivalent_stress_from_section_moduli",
     "create_stepped_shaft_geometry",
     "evaluate_textbook_shaft_bending_strength",
+    "evaluate_textbook_shaft_strength_from_section_moduli",
     "map_spur_gear_forces_to_shaft",
     "select_shaft_allowable_bending_stress",
 ]
