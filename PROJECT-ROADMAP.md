@@ -1,41 +1,78 @@
-# 项目建设路线图
+# AI Mechanical Engineer — Project Roadmap
 
-## 第一阶段：开发环境
-- [x] 安装 Git
-- [x] 配置 GitHub 身份验证
-- [x] 创建私有仓库
-- [x] 建立本地仓库
-- [x] 创建项目目录
-- [ ] 完成首次提交
+版本：1.0
+定位：面向长期机械工程工作，不以某一门课程设计或单一机械产品为终点。
 
-## 第二阶段：知识库
-- [ ] 整理机械设计教材
-- [ ] 整理国家标准和设计手册
-- [ ] 建立公式与计算规则库
-- [ ] 建立工程案例库
+## Phase 0 — Development foundation
+- [x] Install/configure Git and connect GitHub.
+- [x] Create private repository and local project workspace.
+- [x] Establish initial module directories.
+- [x] Publish system architecture, domain map and engineering quality gates.
+- [ ] Verify local Python interpreter, package manager and virtual-environment workflow.
+- [ ] Add repository contribution, branching, issue and release conventions.
 
-## 第三阶段：软件自动化
-- [ ] SolidWorks 2023 自动化
-- [ ] CAXA 自动化
-- [ ] Python 机械设计计算
-- [ ] MCP 接口整合
+## Phase 1 — Traceable engineering knowledge
+- [x] Register the three specified textbook PDF sources and page counts.
+- [x] Create initial chapter cards, formula register and variable dictionary.
+- [x] Extract and image-check a first set of gear formulas and selected tables.
+- [ ] Complete searchable chapter-level indexing for all three books.
+- [ ] Finish missing tables, footnotes, allowable stresses and applicability conditions.
+- [ ] Add source/revision metadata for relevant national/international standards and manufacturer catalogs.
+- [ ] Build retrieval that returns the source page/table/figure and confidence/verification status.
+- [ ] Add a review workflow for OCR corrections and knowledge updates.
 
-## 第四阶段：Skills
-- [ ] 建立机械设计 Skill
-- [ ] 建立 SolidWorks Skill
-- [ ] 建立工程制图 Skill
-- [ ] 建立机械计算 Skill
+## Phase 2 — Reusable calculation engine
+- [ ] Define shared unit-aware input/result/provenance types.
+- [ ] Migrate the A6 preliminary script into a reusable package.
+- [ ] Build and verify core machine-element calculators: shafts, gears, bearings, keys, fasteners, springs, couplings and seals.
+- [ ] Add mechanisms, drivetrain and system-level calculations.
+- [ ] Add material selection, fatigue, stiffness, buckling and reliability checks.
+- [ ] Validate every implemented formula against textbook examples and independent benchmarks.
+- [ ] Maintain unit, boundary, regression and property-based tests.
 
-## 第五阶段：AI Agent
-- [ ] 任务理解
-- [ ] 自动规划
-- [ ] 工具调用
-- [ ] 结果校核
-- [ ] 自动生成工程文档
+## Phase 3 — CAD and drawing automation
+- [ ] Verify SolidWorks 2023 API/MCP connection and supported operations.
+- [ ] Build parametric part creation and model inspection workflows.
+- [ ] Build assembly, mate, interference and mass-property checks.
+- [ ] Build drawing generation and drawing/model consistency checks.
+- [ ] Integrate CAXA for 2D drafting and drawing output.
+- [ ] Add neutral-format export/reopen validation.
 
-## 第六阶段：综合实战
-- [ ] 二级减速器设计
-- [ ] 零件三维建模
-- [ ] 装配体生成
-- [ ] 工程图生成
-- [ ] 设计结果验证
+## Phase 4 — CAE and engineering verification
+- [ ] Inventory available simulation software and licensing.
+- [ ] Establish simulation input conventions and material/boundary-condition provenance.
+- [ ] Build appropriate static, modal, thermal, fatigue, motion and fluid-analysis workflows.
+- [ ] Compare simulation results with analytical estimates and physical tests where required.
+- [ ] Record mesh/time-step sensitivity and limitations.
+
+## Phase 5 — Skills and engineering agents
+- [ ] Build reusable skills for requirements intake, source retrieval, calculation, CAD, drawings and review.
+- [ ] Build task planner and engineering workflow state model.
+- [ ] Add tool permissions, human approval checkpoints and recovery behavior.
+- [ ] Build a critic/reviewer agent that checks assumptions, equations, units, geometry and evidence.
+- [ ] Ensure agents cannot silently promote unverified results to released engineering data.
+
+## Phase 6 — Project portfolio and lifecycle
+- [x] Register A6 reducer as the first validation project.
+- [ ] Complete A6 project through calculation, CAD, drawings, assembly and report.
+- [ ] Add independent projects for shafts, mechanisms, fixtures, automation equipment and other real engineering tasks.
+- [ ] Reuse common knowledge/calculation/CAD workflows across projects.
+- [ ] Capture field feedback, defects, revisions and lessons learned.
+
+## Release maturity
+Each capability is tracked from M0 to M5 as defined in ENGINEERING-DOMAIN-MAP.md:
+- M0 Not covered
+- M1 Source-indexed
+- M2 Structured knowledge
+- M3 Calculable and tested
+- M4 Tool-integrated
+- M5 Project-validated
+
+A phase is not complete merely because files or prompts exist. Completion requires evidence at the appropriate maturity level.
+
+## Immediate next execution sequence
+1. Audit all three textbook source registrations and finish the chapter/page index.
+2. Complete the remaining gear reference tables and allowable-stress data.
+3. Build the knowledge retrieval prototype with exact source-page citations.
+4. Define shared Python engineering data types and migrate the first calculator.
+5. Expand calculation coverage beyond the reducer while using A6 as the first regression case.
