@@ -148,8 +148,6 @@ def calculate_spline_shaft_section_moduli(
         raise ValueError("major_diameter_m must be > minor_diameter_m")
     if not isinstance(spline_count, int) or isinstance(spline_count, bool) or spline_count <= 0:
         raise ValueError("spline_count must be a positive integer")
-    if tooth_width_m >= major_diameter_m - minor_diameter_m:
-        raise ValueError("tooth_width_m must be less than the spline radial height")
     numerator = (
         pi * minor_diameter_m**4
         + (major_diameter_m - minor_diameter_m)
