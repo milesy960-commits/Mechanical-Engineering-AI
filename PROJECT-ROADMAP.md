@@ -29,7 +29,7 @@
 - [x] Establish initial shared explicit-unit quantity, formula/source provenance and calculation-result envelope types (migration of all calculators remains pending).
 - [ ] Migrate the A6 preliminary script into a reusable package.
 - [ ] Validate current prototypes against textbook examples and independent hand calculations.
-- [x] Add a preliminary standard spur-gear mesh force calculator (Ft, Fr, Fn; Fa=0 under spur-gear assumptions).
+- [x] Add a preliminary standard spur-gear mesh force calculator (Ft, Fr, Fn; Fa=0 under spur-gear assumptions).\n- [x] Map spur-gear radial/tangential force magnitudes into shaft y-z coordinates using explicit designer-supplied orientation and direction signs.\n- [x] Add an integration test proving mapped gear loads can feed the shaft statics solver.
 - [x] Add Markdown report generation for multi-stage transmission shaft states and stage losses.
 - [x] Run complete committed Python unit suite in GitHub Actions (24 passed on Python 3.11/Linux).
 - [ ] Run the complete committed Python test suite in the user's Windows environment.
