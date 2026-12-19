@@ -28,7 +28,7 @@ from .shaft_materials import (
     select_shaft_allowable_bending_stress,
     select_shaft_fatigue_limits,
 )
-from .shaft_notch_sensitivity import (
+from .shaft_mean_stress import (\n    ShaftMeanStressSensitivity,\n    approximate_torsional_phi_from_bending,\n    build_shaft_mean_stress_sensitivity,\n    calculate_bending_mean_stress_sensitivity_phi,\n    calculate_torsional_mean_stress_sensitivity_phi,\n)\nfrom .shaft_notch_sensitivity import (
     ShaftNotchSensitivity,
     lookup_steel_notch_sensitivity_q,
 )
@@ -93,7 +93,7 @@ __all__ = [
     "ShaftFatigueInfluenceFactors",
     "ShaftFatigueLimits",
     "ShaftNotchCoefficient",
-    "ShaftNotchSensitivity",
+    "ShaftNotchSensitivity",\n    "ShaftMeanStressSensitivity",
     "ShaftSizeFactor",
     "ShaftSurfaceQualityFactor",
     "TableBackedShaftFatigueCheck",
@@ -116,7 +116,7 @@ __all__ = [
     "calculate_keyway_shaft_section_moduli",
     "calculate_transverse_hole_shaft_section_moduli",
     "calculate_shaft_fatigue_safety_factors",
-    "calculate_effective_stress_concentration_from_theoretical",
+    "calculate_effective_stress_concentration_from_theoretical",\n    "calculate_bending_mean_stress_sensitivity_phi",\n    "calculate_torsional_mean_stress_sensitivity_phi",\n    "approximate_torsional_phi_from_bending",\n    "build_shaft_mean_stress_sensitivity",
     "calculate_shaft_fatigue_influence_factors",
     "evaluate_shaft_fatigue_from_table15_1",
     "calculate_shaft_torque_distribution",
