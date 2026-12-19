@@ -1,7 +1,7 @@
 import math
 import unittest
 
-from mechcalc.machine_elements.shaft_analysis import analyze_solid_shaft_section
+from mechcalc.machine_elements.shaft_analysis import analyze_solid_shaft_section\nfrom mechcalc.machine_elements.shaft_strength import TorqueLoadCase
 from mechcalc.machine_elements.shaft_statics import (
     TransversePointLoad,
     calculate_simply_supported_shaft,
@@ -36,6 +36,20 @@ class TestCombinedShaftSectionAnalysis(unittest.TestCase):
             result.nominal_stress.torsional_shear_stress_pa,
             16.0 * 200.0 / (math.pi * 0.05**3)
         )
+
+    def test_textbook_equivalent_stress_requires_explicit_torque_load_case(self):
+        result = analyze_solid_shaft_section(
+            self.statics, self.torsion, 1.0, 0.05,
+            torque_load_case=TorqueLoadCase.STEADY
+        )
+        self.assertIsNotNone(result.textbook_equivalent_stress)
+        self.assertAlmostEqual(result.textbook_equivalent_stress.alpha, 0.3)
+
+    def test_nominal_analysis_does_not_guess_textbook_torque_load_case(self):
+        result = analyze_solid_shaft_section(
+            self.statics, self.torsion, 1.0, 0.05
+        )
+        self.assertIsNone(result.textbook_equivalent_stress)
 
     def test_axial_force_is_forwarded_to_stress_calculation(self):
         result = analyze_solid_shaft_section(
