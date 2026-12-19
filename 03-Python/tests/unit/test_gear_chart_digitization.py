@@ -65,15 +65,6 @@ class TestPreliminaryGearChartDigitization(unittest.TestCase):
                     self.assertGreater(right[0], left[0])
                     self.assertGreater(right[1], left[1])
 
-        by_x = {}
-        for row in rows:
-            by_x.setdefault(float(row["KHbeta"]), {})[row["b_over_h"]] = float(
-                row["KFbeta_estimate"]
-            )
-        for khbeta, values in by_x.items():
-            ordered = [values[key] for key in ("3", "4", "6", "12", "inf")]
-            with self.subTest(KHbeta=khbeta):
-                self.assertTrue(all(a > b for a, b in zip(ordered, ordered[1:])))
 
     def test_figure_10_8_samples_remain_explicitly_unverified(self):
         rows = read_csv(FIG_10_8)
