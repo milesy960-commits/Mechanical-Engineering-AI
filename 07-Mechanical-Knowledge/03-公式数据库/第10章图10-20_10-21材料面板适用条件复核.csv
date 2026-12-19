@@ -1,7 +1,7 @@
 figure_id,panel,source_printed_page,source_pdf_page,axis_x,axis_y,material_or_treatment_family,source_condition_or_legend,quality_grade_rule,design_gate,verification_status
 图10-20,a,219,222,HBW,σFlim_MPa,铸铁,"可锻铸铁；灰铸铁；球墨铸铁",ME/MQ/ML,"脉动循环应力下齿根弯曲疲劳极限；对称循环应力下按脉动循环的70%估算",source_visual_reviewed_metadata_only
 图10-20,b,219,222,HBW,σFlim_MPa,正火处理钢及铸钢,"正火低碳钢；铸钢；两种材料按各自线型读取",ME/MQ/ML,"面板b已有端点驱动估读；不得当作独立曲线数字化",provisional_estimates_not_design_release
-图10-20,c,220,223,HBW,σFlim_MPa,调质钢,"调质合金钢；调质合金铸钢；调质碳钢；调质碳素铸钢；线型分别对应材料",ME/MQ/ML,"不同材料曲线不得合并；须保留各自线型",source_visual_reviewed_metadata_only
+图10-20,c,220,223,HBW,σFlim_MPa,调质钢,"调质合金钢；调质合金铸钢；调质碳钢；调质碳素铸钢；线型分别对应材料",ME/MQ/ML,5条右侧标注曲线已有30点局部Hough估读；材料线型交叉映射和左侧局部曲线段待核验，不得设计放行,partial_hough_trace_material_crosswalk_pending_not_design_release
 图10-20,d,220,223,HRC_and_HV,σFlim_MPa,渗碳钢及表面硬化钢,"渗碳钢：图示心部硬度≥30 HRC；表面硬化钢/铸钢：心部硬度≥25 HRC，且J=12 mm时分为≥28 HRC与<28 HRC两条适用条件；图中另标注保证适当有效层深",ME/MQ/ML,"材料类别、心部硬度、有效层深条件必须同时匹配；不得只按表面硬度读取；HRC/HV双刻度分别标定和读取，不得混用",source_visual_reviewed_conditions_transcribed
 图10-20,e,220,223,HRC_and_HV,σFlim_MPa,渗氮及碳氮共渗钢,"调质后气体渗氮的渗氮钢（不含铝）；调质后气体渗氮的调质钢；调质或正火的碳氮共渗钢；曲线线型不同",ME/MQ/ML,"HRC/HV双刻度分别标定和读取，不得混用；材料线型分别读取，不得跨处理状态套用",source_visual_reviewed_conditions_transcribed
 图10-21,a,221,224,HBW,σHlim_MPa,铸铁,"球墨铸铁；灰铸铁；可锻铸铁",ME/MQ/ML,"接触疲劳极限；材料线型分别读取",source_visual_reviewed_metadata_only
