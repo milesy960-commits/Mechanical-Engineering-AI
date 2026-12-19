@@ -82,7 +82,9 @@
 - [ ] Maintain unit, boundary, regression and property-based tests.
 
 ## Phase 3 — CAD and drawing automation
-- [x] Define a model-neutral, unit-explicit stepped-shaft calculation-to-CAD payload with revolve profile, independent theoretical volume and envelope check values; JSON payload is unit-tested, but no SolidWorks model has yet been created by this bridge.
+- [x] Define a model-neutral, unit-explicit stepped-shaft calculation-to-CAD payload with revolve profile, independent theoretical volume and envelope check values.
+- [x] Add an experimental SolidWorks 2023 VBA macro generator with payload validation and code-generation tests; this is not yet a verified runtime adapter.
+- [ ] Execute the generated macro in the user's SolidWorks 2023 environment; save/reopen the SLDPRT and independently compare body count, envelope and volume.
 - [ ] Verify SolidWorks 2023 API/MCP connection and supported operations.
 - [ ] Build parametric part creation and model inspection workflows.
 - [ ] Build assembly, mate, interference and mass-property checks.
