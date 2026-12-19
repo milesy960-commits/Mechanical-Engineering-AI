@@ -138,6 +138,28 @@ class TestStraightSpurGearStrength(unittest.TestCase):
         self.assertEqual(result.contact_formula_id, "式(10-10)")
         self.assertIn("explicit inputs", result.verification_status)
 
+    def test_geometry_connected_pipeline_rejects_unverified_tooth_form_factor_scope(self):
+        common = dict(
+            torque_nmm=200000.0,
+            module_mm=3.0,
+            pinion_tooth_count=20,
+            gear_tooth_count=60,
+            face_width_mm=60.0,
+            bending_load_factor_KF=1.5,
+            contact_load_factor_KH=1.6,
+            elastic_coefficient_ZE_mpa_sqrt=189.8,
+        )
+        with self.assertRaisesRegex(ValueError, "20-degree"):
+            calculate_spur_gear_pair_stresses_from_geometry(**common, pressure_angle_deg=25.0)
+        with self.assertRaisesRegex(ValueError, "profile-shifted"):
+            calculate_spur_gear_pair_stresses_from_geometry(
+                **common, pinion_profile_shift_coefficient=0.1
+            )
+        with self.assertRaisesRegex(ValueError, "must exceed"):
+            calculate_spur_gear_pair_stresses_from_geometry(
+                **{**common, "pinion_tooth_count": 60, "gear_tooth_count": 20}
+            )
+
     def test_geometry_connected_pair_pipeline_rejects_noninteger_or_undersized_teeth(self):
         with self.assertRaises(ValueError):
             calculate_spur_gear_pair_stresses_from_geometry(
