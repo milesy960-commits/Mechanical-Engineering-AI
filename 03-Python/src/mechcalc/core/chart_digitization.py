@@ -243,3 +243,103 @@ def digitize_pixel_points(
             )
         )
     return tuple(result)
+
+@dataclass(frozen=True)
+class MonotoneCurveTrace:
+    """Shape-preserving cubic interpolation through manually traced chart points.
+
+    x_values must be strictly increasing; y_values must be strictly monotonic
+    (increasing or decreasing). This is an interpolation layer only: it does
+    not extract a curve from an image, validate the source chart, or authorize
+    design release. Point uncertainties are absolute bounds in y units.
+    """
+
+    x_values: tuple[float, ...]
+    y_values: tuple[float, ...]
+    y_uncertainties: tuple[float, ...]
+
+    def __post_init__(self) -> None:
+        count = len(self.x_values)
+        if count < 2 or len(self.y_values) != count or len(self.y_uncertainties) != count:
+            raise ValueError("curve x, y and uncertainty arrays must have equal length >= 2")
+        if not all(isfinite(value) for value in self.x_values + self.y_values + self.y_uncertainties):
+            raise ValueError("curve points and uncertainties must be finite")
+        if any(right <= left for left, right in zip(self.x_values, self.x_values[1:])):
+            raise ValueError("curve x_values must be strictly increasing")
+        if any(value < 0 for value in self.y_uncertainties):
+            raise ValueError("curve y_uncertainties must be >= 0")
+        differences = tuple(right - left for left, right in zip(self.y_values, self.y_values[1:]))
+        if not (all(value > 0 for value in differences) or all(value < 0 for value in differences)):
+            raise ValueError("curve y_values must be strictly monotonic")
+
+    def _slopes(self) -> tuple[float, ...]:
+        """Fritsch-Carlson/PCHIP node slopes for monotone data."""
+        h = tuple(b - a for a, b in zip(self.x_values, self.x_values[1:]))
+        delta = tuple(
+            (b - a) / width
+            for a, b, width in zip(self.y_values, self.y_values[1:], h)
+        )
+        if len(delta) == 1:
+            return (delta[0], delta[0])
+
+        slopes = [0.0] * len(self.x_values)
+        for index in range(1, len(self.x_values) - 1):
+            left, right = delta[index - 1], delta[index]
+            if left * right <= 0:
+                slopes[index] = 0.0
+            else:
+                w1 = 2.0 * h[index] + h[index - 1]
+                w2 = h[index] + 2.0 * h[index - 1]
+                slopes[index] = (w1 + w2) / (w1 / left + w2 / right)
+
+        def endpoint(h0: float, h1: float, d0: float, d1: float) -> float:
+            value = ((2.0 * h0 + h1) * d0 - h0 * d1) / (h0 + h1)
+            if value * d0 <= 0:
+                return 0.0
+            if d0 * d1 < 0 and abs(value) > 3.0 * abs(d0):
+                return 3.0 * d0
+            return value
+
+        slopes[0] = endpoint(h[0], h[1], delta[0], delta[1])
+        slopes[-1] = endpoint(h[-1], h[-2], delta[-1], delta[-2])
+        return tuple(slopes)
+
+    def _segment(self, x: float, allow_extrapolation: bool) -> tuple[int, float]:
+        if not isfinite(x):
+            raise ValueError("interpolation x must be finite")
+        if not allow_extrapolation and not self.x_values[0] <= x <= self.x_values[-1]:
+            raise ValueError("x is outside traced curve; extrapolation is disabled")
+        if x <= self.x_values[0]:
+            index = 0
+        elif x >= self.x_values[-1]:
+            index = len(self.x_values) - 2
+        else:
+            index = next(
+                i for i in range(len(self.x_values) - 1)
+                if self.x_values[i] <= x <= self.x_values[i + 1]
+            )
+        fraction = (x - self.x_values[index]) / (
+            self.x_values[index + 1] - self.x_values[index]
+        )
+        return index, fraction
+
+    def value_at(self, x: float, allow_extrapolation: bool = False) -> float:
+        """Return shape-preserving cubic interpolation at x."""
+        index, t = self._segment(x, allow_extrapolation)
+        x0, x1 = self.x_values[index:index + 2]
+        y0, y1 = self.y_values[index:index + 2]
+        m0, m1 = self._slopes()[index:index + 2]
+        width = x1 - x0
+        h00 = 2.0 * t**3 - 3.0 * t**2 + 1.0
+        h10 = t**3 - 2.0 * t**2 + t
+        h01 = -2.0 * t**3 + 3.0 * t**2
+        h11 = t**3 - t**2
+        return h00 * y0 + h10 * width * m0 + h01 * y1 + h11 * width * m1
+
+    def uncertainty_at(self, x: float) -> float:
+        """Linearly propagate endpoint absolute y-bounds within the segment."""
+        index, t = self._segment(x, allow_extrapolation=False)
+        left = self.y_uncertainties[index]
+        right = self.y_uncertainties[index + 1]
+        return (1.0 - t) * left + t * right
+
