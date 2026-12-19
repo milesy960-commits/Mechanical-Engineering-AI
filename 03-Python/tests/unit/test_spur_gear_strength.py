@@ -3,8 +3,10 @@ import unittest
 
 from mechcalc.machine_elements.spur_gear_strength import (
     calculate_spur_gear_bending_contact_ratio_factor,
+    calculate_spur_gear_bending_load_factor,
     calculate_spur_gear_bending_stress,
     calculate_spur_gear_contact_ratio_factor,
+    calculate_spur_gear_contact_load_factor,
     calculate_spur_gear_contact_stress,
     calculate_spur_gear_elastic_coefficient,
     calculate_spur_gear_force_components,
@@ -28,6 +30,13 @@ class TestStraightSpurGearStrength(unittest.TestCase):
     def test_gear_load_factor_product(self):
         result = calculate_spur_gear_load_factor(1.25, 1.10, 1.05, 1.15)
         self.assertAlmostEqual(result, 1.25 * 1.10 * 1.05 * 1.15)
+
+    def test_bending_and_contact_load_factors_are_distinct(self):
+        kf = calculate_spur_gear_bending_load_factor(1.25, 1.10, 1.05, 1.15)
+        kh = calculate_spur_gear_contact_load_factor(1.25, 1.10, 1.03, 1.20)
+        self.assertAlmostEqual(kf, 1.25 * 1.10 * 1.05 * 1.15)
+        self.assertAlmostEqual(kh, 1.25 * 1.10 * 1.03 * 1.20)
+        self.assertNotAlmostEqual(kf, kh)
 
     def test_table_10_5_tooth_form_factors_exact_rows(self):
         result = select_spur_gear_tooth_form_factors(20)
