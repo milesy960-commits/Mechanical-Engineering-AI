@@ -108,11 +108,19 @@ class TestSolidShaftNominalStress(unittest.TestCase):
     def test_textbook_strength_check_rejects_over_allowable_stress(self):
         result = evaluate_textbook_shaft_bending_strength(
             0.05, 1000.0, 0.0, TorqueLoadCase.STEADY,
-            "45", "normalizing"
+            "45", "normalizing", blank_diameter_mm=60.0
         )
         self.assertFalse(result.passes)
         self.assertGreater(result.utilization_ratio, 1.0)
         self.assertLess(result.stress_margin_mpa, 0.0)
+
+    def test_table_lookup_uses_blank_diameter_not_finished_diameter(self):
+        with self.assertRaises(ValueError):
+            evaluate_textbook_shaft_bending_strength(
+                0.05, 100.0, 0.0, TorqueLoadCase.STEADY,
+                "20Cr", "carburizing_quenching_and_tempering",
+                blank_diameter_mm=80.0
+            )
 
     def test_textbook_strength_check_requires_table_match(self):
         with self.assertRaises(ValueError):
