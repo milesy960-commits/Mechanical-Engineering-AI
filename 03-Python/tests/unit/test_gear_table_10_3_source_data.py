@@ -27,8 +27,8 @@ class GearTable103SourceTests(unittest.TestCase):
 
     def test_source_table_has_sixteen_exact_and_four_lower_bound_rows(self):
         self.assertEqual(len(self.rows), 20)
-        exact = [row for row in self.rows if row["is_lower_bound"] == "False"]
-        lower = [row for row in self.rows if row["is_lower_bound"] == "True"]
+        exact = [row for row in self.rows if row["is_lower_bound"].lower() == "false"]
+        lower = [row for row in self.rows if row["is_lower_bound"].lower() == "true"]
         self.assertEqual(len(exact), 16)
         self.assertEqual(len(lower), 4)
         self.assertTrue(all(row["printed_page"] == "207" for row in self.rows))
