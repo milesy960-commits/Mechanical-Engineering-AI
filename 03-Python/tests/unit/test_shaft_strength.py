@@ -13,6 +13,7 @@ from mechcalc.machine_elements.shaft_sections import (
     calculate_hollow_circular_section_moduli,
     calculate_keyway_shaft_section_moduli,
     calculate_solid_circular_section_moduli,
+    calculate_spline_shaft_section_moduli,
     calculate_transverse_hole_shaft_section_moduli,
 )
 
@@ -276,6 +277,28 @@ class TestSolidShaftNominalStress(unittest.TestCase):
             )
         with self.assertRaises(ValueError):
             calculate_transverse_hole_shaft_section_moduli(0.05, 0.05)
+
+    def test_table_15_4_spline_section_moduli(self):
+        d, D, z, b = 0.03, 0.034, 8, 0.004
+        result = calculate_spline_shaft_section_moduli(d, D, z, b)
+        numerator = (
+            math.pi*d**4 + (D-d)*(D+d)**2*z*b
+        )
+        self.assertAlmostEqual(result.bending_section_modulus_m3,
+                               numerator/(32.0*D))
+        self.assertAlmostEqual(result.torsional_section_modulus_m3,
+                               numerator/(16.0*D))
+        self.assertEqual(result.section_type, "spline_shaft")
+        self.assertAlmostEqual(result.outer_diameter_m, D)
+        self.assertAlmostEqual(result.inner_diameter_m, d)
+
+    def test_rejects_invalid_spline_geometry(self):
+        with self.assertRaises(ValueError):
+            calculate_spline_shaft_section_moduli(0.034, 0.03, 8, 0.004)
+        with self.assertRaises(ValueError):
+            calculate_spline_shaft_section_moduli(0.03, 0.034, 0, 0.004)
+        with self.assertRaises(ValueError):
+            calculate_spline_shaft_section_moduli(0.03, 0.034, 8, 0.0)
 
     def test_rejects_non_positive_diameter_and_negative_magnitudes(self):
         with self.assertRaises(ValueError):
