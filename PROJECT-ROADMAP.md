@@ -122,7 +122,7 @@ Each capability is tracked from M0 to M5 as defined in ENGINEERING-DOMAIN-MAP.md
 A phase is not complete merely because files or prompts exist. Completion requires evidence at the appropriate maturity level.
 
 ## Immediate next execution sequence
-1. Verify the transverse contact-ratio geometry equation against the original textbook page; the code now derives εα and feeds the same value into Yε/Zε. Then validate standard and shifted external spur-gear cases against a worked example.
+1. Verify the transverse contact-ratio geometry equation against the original textbook page; geometry now feeds Yε/Zε and a pair-stress pipeline computes σF/σH from explicit KF/KH/ZE. Validate standard and shifted external spur-gear cases against a worked example.
 2. Normalize and verify Table 10-3 KHα/KFα selection conditions; do not infer values from incomplete summary rows.
 3. Extract and verify KV and Table 10-4 KHβ/KFβ source data; retain exact precision, width, support and hardness applicability conditions.
 4. Build source-backed allowable contact/bending fatigue stress selection; do not treat Table 10-1 tensile/yield strength as allowable fatigue stress.
