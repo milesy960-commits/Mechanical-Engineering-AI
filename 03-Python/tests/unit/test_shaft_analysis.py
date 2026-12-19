@@ -1,0 +1,80 @@
+import math
+import unittest
+
+from mechcalc.machine_elements.shaft_analysis import analyze_solid_shaft_section
+from mechcalc.machine_elements.shaft_statics import (
+    TransversePointLoad,
+    calculate_simply_supported_shaft,
+)
+from mechcalc.machine_elements.shaft_torsion import (
+    AppliedShaftTorque,
+    calculate_shaft_torque_distribution,
+)
+
+
+class TestCombinedShaftSectionAnalysis(unittest.TestCase):
+    def setUp(self):
+        self.statics = calculate_simply_supported_shaft(
+            2.0, loads=[TransversePointLoad(1.0, force_y_n=-1000.0)]
+        )
+        self.torsion = calculate_shaft_torque_distribution(
+            2.0,
+            [AppliedShaftTorque(0.0, 200.0), AppliedShaftTorque(2.0, -200.0)],
+        )
+
+    def test_combines_bending_torsion_and_diameter(self):
+        result = analyze_solid_shaft_section(
+            self.statics, self.torsion, 1.0, 0.05
+        )
+        self.assertAlmostEqual(result.resultant_bending_moment_nm, 500.0)
+        self.assertAlmostEqual(result.internal_torque_nm, -200.0)
+        self.assertAlmostEqual(
+            result.nominal_stress.bending_stress_pa,
+            32.0 * 500.0 / (math.pi * 0.05**3)
+        )
+        self.assertAlmostEqual(
+            result.nominal_stress.torsional_shear_stress_pa,
+            16.0 * 200.0 / (math.pi * 0.05**3)
+        )
+
+    def test_axial_force_is_forwarded_to_stress_calculation(self):
+        result = analyze_solid_shaft_section(
+            self.statics, self.torsion, 1.0, 0.05, axial_force_n=1000.0
+        )
+        self.assertGreater(result.nominal_stress.axial_stress_pa, 0.0)
+
+    def test_torque_jump_side_is_respected(self):
+        torsion = calculate_shaft_torque_distribution(
+            2.0,
+            [
+                AppliedShaftTorque(0.0, 200.0),
+                AppliedShaftTorque(1.0, -80.0),
+                AppliedShaftTorque(2.0, -120.0),
+            ],
+        )
+        left = analyze_solid_shaft_section(
+            self.statics, torsion, 1.0, 0.05, side="left"
+        )
+        right = analyze_solid_shaft_section(
+            self.statics, torsion, 1.0, 0.05, side="right"
+        )
+        self.assertAlmostEqual(left.internal_torque_nm, -200.0)
+        self.assertAlmostEqual(right.internal_torque_nm, -120.0)
+        self.assertGreater(
+            left.nominal_stress.torsional_shear_stress_pa,
+            right.nominal_stress.torsional_shear_stress_pa
+        )
+
+    def test_rejects_invalid_diameter_and_side(self):
+        with self.assertRaises(ValueError):
+            analyze_solid_shaft_section(
+                self.statics, self.torsion, 1.0, 0.0
+            )
+        with self.assertRaises(ValueError):
+            analyze_solid_shaft_section(
+                self.statics, self.torsion, 1.0, 0.05, side="middle"
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()
