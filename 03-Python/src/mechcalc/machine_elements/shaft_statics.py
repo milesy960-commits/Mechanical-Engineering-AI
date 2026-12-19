@@ -232,9 +232,9 @@ def calculate_simply_supported_shaft(
     sum_y = point_sum_y + dist_sum_y
     sum_z = point_sum_z + dist_sum_z
 
-    reaction_b_y = -moment_y_about_a / span_m
+    reaction_b_y = -moment_z_about_a / span_m
     reaction_a_y = -sum_y - reaction_b_y
-    reaction_b_z = -moment_z_about_a / span_m
+    reaction_b_z = -moment_y_about_a / span_m
     reaction_a_z = -sum_z - reaction_b_z
 
     reactions = SupportReactions(
