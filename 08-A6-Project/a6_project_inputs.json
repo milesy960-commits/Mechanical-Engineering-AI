@@ -44,6 +44,19 @@
       "1440": 8.851095824026897,
       "2900": 17.825123534498612
     },
-    "status": "kinematic comparison only; no motor selected and no A9-group efficiencies imported"
+    "status": "kinematic comparison only; no motor selected and no A9-group efficiencies imported",
+    "ratio_split_example": {
+      "motor_speed_rpm": 1440,
+      "belt_ratio": 2,
+      "first_gear_stage_ratio": 2.1,
+      "second_gear_stage_ratio": 2.1,
+      "total_ratio": 8.82,
+      "actual_working_speed_rpm": 163.26530612244898,
+      "target_working_speed_rpm": 162.69171960504855,
+      "speed_deviation_percent": 0.35256036311674077,
+      "speed_tolerance_percent": 5,
+      "speed_tolerance_passes": true,
+      "status": "kinematic candidate only; motor catalogue, belt ratio recommendations, gear-stage ratio recommendations and integer gear tooth counts are not yet verified; not a selected design"
+    }
   }
 }
