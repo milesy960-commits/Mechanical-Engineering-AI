@@ -1,0 +1,88 @@
+import math
+import unittest
+
+from mechcalc.machine_elements.vbelts import (
+    calculate_vbelt_actual_center_distance,
+    calculate_vbelt_center_distance_adjustment_range,
+    calculate_vbelt_corrected_power_per_belt,
+    calculate_vbelt_count,
+    calculate_vbelt_design_power,
+    calculate_vbelt_driven_speed,
+    calculate_vbelt_initial_tension,
+    calculate_vbelt_preliminary_center_distance_range,
+    calculate_vbelt_shaft_load,
+    calculate_vbelt_small_pulley_wrap_angle,
+    calculate_vbelt_speed,
+    calculate_vbelt_theoretical_length,
+    select_standard_vbelt_pulley_diameter,
+    select_vbelt_linear_mass,
+    select_vbelt_minimum_diameter,
+    select_vbelt_service_factor,
+    select_vbelt_wrap_angle_factor,
+)
+
+
+class TestVBeltDesign(unittest.TestCase):
+    def test_table8_8_service_factor_for_small_load_variation(self):
+        self.assertEqual(select_vbelt_service_factor("small", "light", 16), 1.2)
+        self.assertEqual(select_vbelt_service_factor("small", "heavy", 16), 1.3)
+
+    def test_table8_7_minimum_and_table8_9_standard_pulley_diameter(self):
+        self.assertEqual(select_vbelt_minimum_diameter("A"), 75.0)
+        self.assertEqual(select_standard_vbelt_pulley_diameter("A", 137.0), 140.0)
+        self.assertEqual(select_standard_vbelt_pulley_diameter("B", 125.0), 125.0)
+
+    def test_table8_3_linear_mass(self):
+        self.assertEqual(select_vbelt_linear_mass("A"), 0.105)
+        self.assertEqual(select_vbelt_linear_mass("B"), 0.170)
+
+    def test_table8_6_wrap_angle_factor_interpolation(self):
+        self.assertEqual(select_vbelt_wrap_angle_factor(180.0), 1.0)
+        self.assertEqual(select_vbelt_wrap_angle_factor(169.0), 0.97)
+        self.assertAlmostEqual(select_vbelt_wrap_angle_factor(166.0), 0.965)
+
+    def test_design_power_speed_and_driven_speed(self):
+        self.assertAlmostEqual(calculate_vbelt_design_power(3.28, 1.1), 3.608)
+        self.assertAlmostEqual(calculate_vbelt_speed(90.0, 720.0), 3.3929, places=4)
+        self.assertAlmostEqual(calculate_vbelt_driven_speed(1440.0, 140.0, 280.0, 0.01), 712.8)
+
+    def test_center_distance_range_and_length_geometry(self):
+        amin, amax = calculate_vbelt_preliminary_center_distance_range(90.0, 180.0)
+        self.assertEqual((amin, amax), (189.0, 540.0))
+        ld0 = calculate_vbelt_theoretical_length(400.0, 90.0, 180.0)
+        self.assertAlmostEqual(ld0, 1229.1775, places=3)
+        actual = calculate_vbelt_actual_center_distance(400.0, 1250.0, ld0)
+        self.assertAlmostEqual(actual, 410.4112, places=3)
+        adj = calculate_vbelt_center_distance_adjustment_range(actual, 1250.0)
+        self.assertAlmostEqual(adj[0], actual - 18.75)
+        self.assertAlmostEqual(adj[1], actual + 37.5)
+
+    def test_wrap_angle_and_corrected_power_per_belt(self):
+        angle = calculate_vbelt_small_pulley_wrap_angle(90.0, 180.0, 410.0)
+        self.assertAlmostEqual(angle, 167.4256, places=3)
+        self.assertAlmostEqual(
+            calculate_vbelt_corrected_power_per_belt(0.62, 0.092, 0.97, 0.93),
+            0.642
+        )
+
+    def test_belt_count_initial_tension_and_shaft_load(self):
+        z = calculate_vbelt_count(3.61, 0.642)
+        self.assertEqual(z, 6)
+        f0 = calculate_vbelt_initial_tension(3.61, 0.97, z, 3.39, 0.105)
+        self.assertAlmostEqual(f0, 141.18, places=2)
+        fp = calculate_vbelt_shaft_load(z, f0, 167.42)
+        self.assertAlmostEqual(fp, 1683.96, places=1)
+
+    def test_rejects_invalid_table_values_and_geometry(self):
+        with self.assertRaises(ValueError):
+            select_vbelt_service_factor("unknown", "light", 16)
+        with self.assertRaises(ValueError):
+            select_standard_vbelt_pulley_diameter("A", 900.0)
+        with self.assertRaises(ValueError):
+            select_vbelt_wrap_angle_factor(80.0)
+        with self.assertRaises(ValueError):
+            calculate_vbelt_initial_tension(3.0, 0.97, 0, 3.0, 0.1)
+
+
+if __name__ == "__main__":
+    unittest.main()
