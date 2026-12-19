@@ -1,0 +1,7 @@
+section_type,geometry_description,bending_section_modulus_W,polar_section_modulus_WT,variables,source_id,table_id,printed_page,pdf_page,interpretation_status,notes
+solid_circular,实心圆轴,pi*d^3/32,pi*d^3/16,"d=直径",BK-MD11-1to4,表15-4,390,393,image_checked,可用近似W≈0.1d^3且WT≈0.2d^3
+hollow_circular,空心圆轴,pi*d^3/32*(1-beta^4),pi*d^3/16*(1-beta^4),"d=外径; d1=内径; beta=d1/d",BK-MD11-1to4,表15-4,390,393,image_checked,可用近似W≈0.1d^3*(1-beta^4)且WT≈0.2d^3*(1-beta^4)
+section_with_keyway_A,带键槽截面A,pi*d^3/32-b*t*(d-t)^2/d,pi*d^3/16-b*t*(d-t)^2/d,"d=轴径; b=键槽宽; t=键槽深",BK-MD11-1to4,表15-4,390,393,image_checked_geometry_label_pending,截面示意图已核对；具体键槽配置名称待结合相邻正文核实
+section_with_hole,带孔截面,pi*d^3/32*(1-1.54*d1/d),pi*d^3/16*(1-d1/d),"d=轴径; d1=孔径",BK-MD11-1to4,表15-4,390,393,image_checked_geometry_label_pending,截面示意图已核对；孔的方向与适用条件需核实
+section_with_keyway_B,带键槽截面B,pi*d^3/32-b*t*(d-t)^2/(2*d),pi*d^3/16-b*t*(d-t)^2/(2*d),"d=轴径; b=键槽宽; t=键槽深",BK-MD11-1to4,表15-4,390,393,image_checked_geometry_label_pending,截面示意图已核对；具体键槽配置名称待结合相邻正文核实
+spline_shaft,花键轴,[pi*d^4+(D-d)*(D+d)^2*z*b]/(32*D),[pi*d^4+(D-d)*(D+d)^2*z*b]/(16*D),"d/D=花键小径/大径; z=花键齿数; b=齿宽",BK-MD11-1to4,表15-4,390,393,image_checked,近似计算时教材允许按平均直径圆截面处理
