@@ -1,8 +1,16 @@
 """Fatigue safety-factor equations for shaft bending and torsion.
 
-Implements the textbook shaft relations (15-6) to (15-8) with all material
-limits, stress amplitudes/means and concentration factors supplied explicitly.
-This module does not infer factors from geometry or material tables.
+Implements textbook shaft relations (15-6) to (15-8).
+
+IMPORTANT: bending_effective_stress_concentration and
+torsion_effective_stress_concentration arguments are the uppercase combined
+fatigue influence factors K_sigma and K_tau from Chapter 3 Eqs. (3-12)/(3-16),
+NOT lowercase local effective notch factors k_sigma/k_tau from Eqs. (3-3)/(3-4),
+and NOT theoretical alpha values. Use shaft_fatigue_factors.py to construct
+K_sigma/K_tau from k, epsilon, beta and beta_q before calling.
+
+All material limits, stress amplitudes/means and mean-stress material
+coefficients are supplied explicitly; no missing factor is silently inferred.
 """
 from dataclasses import dataclass
 from math import isfinite, sqrt
