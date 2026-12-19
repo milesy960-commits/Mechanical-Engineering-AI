@@ -1,7 +1,8 @@
 import math
 import unittest
 
-from mechcalc.machine_elements.shaft_analysis import analyze_solid_shaft_section\nfrom mechcalc.machine_elements.shaft_strength import TorqueLoadCase
+from mechcalc.machine_elements.shaft_analysis import analyze_solid_shaft_section
+from mechcalc.machine_elements.shaft_strength import TorqueLoadCase
 from mechcalc.machine_elements.shaft_statics import (
     TransversePointLoad,
     calculate_simply_supported_shaft,
