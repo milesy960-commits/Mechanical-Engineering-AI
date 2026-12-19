@@ -17,12 +17,12 @@ Build reusable, unit-aware, testable engineering calculation modules. Calculator
 ## Implemented in v0.1
 - Work-machine useful power, drum speed and torque from tangential force, linear speed and drum diameter.
 - Shaft torque from power and rotational speed.
-- Single-stage power/speed/torque transfer using stage ratio and efficiency.
+- Single-stage and multi-stage power/speed/torque transfer using per-stage ratio and efficiency; returns every shaft state and cumulative ratio/efficiency.
 - Two-stage expanded cylindrical reducer ratio split using the course-design textbook reference relation i1=sqrt(k*i), i2=i/i1, with k constrained to 1.3–1.4.
-- Five unit tests for nominal calculations, ratio closure, torque consistency and invalid inputs.
+- Seven unit tests for nominal calculations, ratio closure, multi-stage shaft states, torque consistency and invalid inputs.
 
 ## Verification result
-The five tests in tests/unit/test_powertrain.py were executed against the same module/test source in an isolated Python runtime: **5 passed**. This is a module-level test result, not yet a textbook benchmark or project validation. The user's Windows Python environment has not yet been tested.
+The seven tests in tests/unit/test_powertrain.py were executed against the current module/test logic in an isolated Python runtime: **7 passed, 0 failed**. This is a module-level test result, not yet a textbook benchmark or project validation. The Windows Python environment has not yet been tested. The user's Windows Python environment has not yet been tested.
 
 ## Engineering caveats
 - Function names encode units; this first prototype does not yet use a dimensional-units library.
