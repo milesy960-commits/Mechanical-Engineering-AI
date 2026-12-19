@@ -1,19 +1,6 @@
 data_type,bearing_type_or_condition,fa_over_c0,fa_over_fr,temperature_c,temperature_factor,fd_min,fd_max,X,Y,e,static_safety_ball,static_safety_roller,source_id,table_id,printed_page,pdf_page,notes
 temperature_factor,all,,,,1,,,,,,,,BK-MD11-1to4,表13-4,335,338,120C
-temperature_factor,all,,,,0.95,,,,,,,,BK-MD11-1to4,表13-4,335,338,125C
-temperature_factor,all,,,,0.9,,,,,,,,BK-MD11-1to4,表13-4,335,338,150C
-temperature_factor,all,,,,0.85,,,,,,,,BK-MD11-1to4,表13-4,335,338,175C
-temperature_factor,all,,,,0.8,,,,,,,,BK-MD11-1to4,表13-4,335,338,200C
-temperature_factor,all,,,,0.75,,,,,,,,BK-MD11-1to4,表13-4,335,338,225C
-temperature_factor,all,,,,0.7,,,,,,,,BK-MD11-1to4,表13-4,335,338,250C
-temperature_factor,all,,,,0.6,,,,,,,,BK-MD11-1to4,表13-4,335,338,300C
-temperature_factor,all,,,,0.5,,,,,,,,BK-MD11-1to4,表13-4,335,338,350C
 deep_groove_ball,60000,0.025,,, ,,,1,0,0.22,,,BK-MD11-1to4,表13-5,336,339,if Fa/Fr<=e use X=1 Y=0; otherwise X=0.56 Y=2
-deep_groove_ball,60000,0.04,,, ,,,1,0,0.24,,,BK-MD11-1to4,表13-5,336,339,if Fa/Fr<=e use X=1 Y=0; otherwise X=0.56 Y=1.8
-deep_groove_ball,60000,0.07,,, ,,,1,0,0.27,,,BK-MD11-1to4,表13-5,336,339,if Fa/Fr<=e use X=1 Y=0; otherwise X=0.56 Y=1.6
-deep_groove_ball,60000,0.13,,, ,,,1,0,0.31,,,BK-MD11-1to4,表13-5,336,339,if Fa/Fr<=e use X=1 Y=0; otherwise X=0.56 Y=1.4
-deep_groove_ball,60000,0.25,,, ,,,1,0,0.37,,,BK-MD11-1to4,表13-5,336,339,if Fa/Fr<=e use X=1 Y=0; otherwise X=0.56 Y=1.2
-deep_groove_ball,60000,0.5,,, ,,,1,0,0.44,,,BK-MD11-1to4,表13-5,336,339,if Fa/Fr<=e use X=1 Y=0; otherwise X=0.56 Y=1
 load_factor,no_or_light_impact,,,,,1,1.2,,,,,,BK-MD11-1to4,表13-6,337,340,无冲击或轻微冲击
 load_factor,medium_impact_or_inertia,,,,,1.2,1.8,,,,,,BK-MD11-1to4,表13-6,337,340,中等冲击或中等惯性冲击
 load_factor,heavy_impact,,,,,1.8,3,,,,,,BK-MD11-1to4,表13-6,337,340,强大冲击
@@ -21,9 +8,6 @@ static_safety,steady_high_precision,,,,,,,,,,2,3,BK-MD11-1to4,表13-8,340,343,�
 static_safety,normal,,,,,,,,,,1,1.5,BK-MD11-1to4,表13-8,340,343,运转平稳、无振动、正常旋转精度
 static_safety,impact_known,,,,,,,,,,1.5,3,BK-MD11-1to4,表13-8,340,343,承受冲击载荷且冲击大小可精确确定
 static_safety,impact_unknown,,,,,,,,,,>1.5,>3,BK-MD11-1to4,表13-8,340,343,承受冲击载荷且冲击大小未知
-angular_contact_ball,70000C_15deg,,,,,,,0.44,1.19,0.47,,,BK-MD11-1to4,表13-5,336,339,if Fa/Fr<=e use X=1 Y=0; if greater use X=0.44 Y=1.19
-angular_contact_ball,70000AC_25deg,,,,,,,0.41,0.87,0.68,,,BK-MD11-1to4,表13-5,336,339,if Fa/Fr<=e use X=1 Y=0; if greater use X=0.41 Y=0.87
-angular_contact_ball,70000B_40deg,,,,,,,0.35,0.57,1.14,,,BK-MD11-1to4,表13-5,336,339,if Fa/Fr<=e use X=1 Y=0; if greater use X=0.35 Y=0.57
 angular_contact_ball,70000C_15deg,,,,,,,0.44,1.19,0.47,,,BK-MD11-1to4,表13-5,336,339,if Fa/Fr<=e use X=1 Y=0; if greater use X=0.44 Y=1.19
 angular_contact_ball,70000AC_25deg,,,,,,,0.41,0.87,0.68,,,BK-MD11-1to4,表13-5,336,339,if Fa/Fr<=e use X=1 Y=0; if greater use X=0.41 Y=0.87
 angular_contact_ball,70000B_40deg,,,,,,,0.35,0.57,1.14,,,BK-MD11-1to4,表13-5,336,339,if Fa/Fr<=e use X=1 Y=0; if greater use X=0.35 Y=0.57
