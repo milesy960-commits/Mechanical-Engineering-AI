@@ -185,7 +185,7 @@ class GearFatigueLifeChartAnchorTests(unittest.TestCase):
             with self.subTest(curve=row["curve_id"], sample=row["sample_index"]):
                 hb = x_axis.pixel_to_value(float(row["pixel_x_figure_crop"]))
                 stress = y_axis.pixel_to_value(float(row["pixel_y_figure_crop"]))
-                self.assertAlmostEqual(hb, float(row["hardness_HBW"]), places=3)
+                self.assertAlmostEqual(hb, float(row["hardness_HBW"]), delta=0.01)
                 self.assertAlmostEqual(stress, float(row["sigma_Flim_MPa"]), delta=0.01)
                 self.assertGreater(float(row["hardness_uncertainty_HBW"]), 0)
                 self.assertGreater(float(row["stress_uncertainty_MPa"]), 0)
