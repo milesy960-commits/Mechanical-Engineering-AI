@@ -63,6 +63,39 @@ class ShaftStaticsResult:
     loads: tuple[TransversePointLoad, ...]
     reactions: SupportReactions
 
+    def shear_at(self, x_m: float, side: str = "right") -> ShaftShear:
+        """Return signed internal shear; side selects the value at a load jump."""
+        if not isfinite(x_m) or not (0.0 <= x_m <= self.span_m):
+            raise ValueError("x_m must be finite and lie within the support span")
+        if side not in ("left", "right"):
+            raise ValueError("side must be 'left' or 'right'")
+        shear_y = self.reactions.reaction_a_y_n
+        shear_z = self.reactions.reaction_a_z_n
+        for load in self.loads:
+            include = load.x_m < x_m or (side == "right" and load.x_m == x_m)
+            if include:
+                shear_y += load.force_y_n
+                shear_z += load.force_z_n
+        return ShaftShear(x_m, shear_y, shear_z)
+
+    def diagram_points(self) -> tuple[ShaftDiagramPoint, ...]:
+        """Return left/right stations at each internal point-load discontinuity."""
+        positions = sorted(set(load.x_m for load in self.loads if 0.0 < load.x_m < self.span_m))
+        stations = [(0.0, "right")]
+        for position in positions:
+            stations.extend(((position, "left"), (position, "right")))
+        stations.append((self.span_m, "left"))
+        points = []
+        for x_m, side in stations:
+            shear = self.shear_at(x_m, side)
+            moment = self.moment_at(x_m)
+            points.append(ShaftDiagramPoint(
+                x_m, side, shear.shear_y_n, shear.shear_z_n,
+                moment.moment_y_nm, moment.moment_z_nm,
+                moment.resultant_moment_nm
+            ))
+        return tuple(points)
+
     def moment_at(self, x_m: float) -> ShaftMoment:
         """Return signed bending moments at section x_m."""
         if not isfinite(x_m) or not (0.0 <= x_m <= self.span_m):
