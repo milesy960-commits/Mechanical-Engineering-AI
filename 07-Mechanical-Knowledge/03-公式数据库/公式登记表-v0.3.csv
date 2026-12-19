@@ -24,3 +24,6 @@ BK-MD11-15-5,BK-MD11-1to4,第15章15.4,389,392,"σca=sqrt((M/W)^2+4(αT/(2W))^2)
 BK-MD11-15-6,BK-MD11-1to4,第15章15.4,389,392,"Sca=Sσ·Sτ/sqrt(Sσ^2+Sτ^2)≥S","Sσ弯曲疲劳安全系数; Sτ扭转疲劳安全系数; S设计安全系数","无量纲","轴弯扭组合疲劳安全系数","image_checked"
 BK-MD11-15-7,BK-MD11-1to4,第15章15.4,389,392,"Sσ=σ-1/(Kσ·σa+φσ·σm)","σ-1弯曲疲劳极限; Kσ弯曲有效应力集中系数; σa弯曲应力幅; φσ弯曲平均应力敏感系数; σm弯曲平均应力","MPa; 无量纲; MPa; 无量纲; MPa","弯曲疲劳安全系数","image_checked"
 BK-MD11-15-8,BK-MD11-1to4,第15章15.4,389,392,"Sτ=τ-1/(Kτ·τa+φτ·τm)","τ-1剪切疲劳极限; Kτ扭转有效应力集中系数; τa扭转切应力幅; φτ扭转平均应力敏感系数; τm扭转切应力平均值","MPa; 无量纲; MPa; 无量纲; MPa","扭转疲劳安全系数","image_checked"
+BK-MD11-15-4A,BK-MD11-1to4,第15章15.4,390,393,"W=πd^3/32-bt(d-t)^2/(2d); WT=πd^3/16-bt(d-t)^2/(2d)","d轴径; b单键槽宽; t键槽深","mm; mm; mm; mm^3","单键槽轴截面抗弯/抗扭系数","image_checked_formula_implemented_tested"
+BK-MD11-15-4B,BK-MD11-1to4,第15章15.4,390,393,"W=πd^3/32-bt(d-t)^2/d; WT=πd^3/16-bt(d-t)^2/d","d轴径; b相对双键槽宽; t键槽深","mm; mm; mm; mm^3","相对布置双键槽轴截面抗弯/抗扭系数","image_checked_formula_implemented_tested"
+BK-MD11-15-4C,BK-MD11-1to4,第15章15.4,390,393,"W=(πd^3/32)(1-1.54d1/d); WT=(πd^3/16)(1-d1/d)","d轴径; d1横向通孔直径","mm; mm; mm^3","横向通孔轴截面抗弯/抗扭系数","image_checked_formula_implemented_tested"
