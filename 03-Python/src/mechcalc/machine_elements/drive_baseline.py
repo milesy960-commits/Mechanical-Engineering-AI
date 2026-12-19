@@ -4,6 +4,18 @@ from math import isfinite, pi
 
 
 @dataclass(frozen=True)
+class DriveEfficiencyBreakdown:
+    belt_efficiency: float
+    gear_efficiency_per_stage: float
+    gear_stage_count: int
+    bearing_efficiency_per_pair: float
+    bearing_pair_count: int
+    coupling_efficiency: float
+    coupling_count: int
+    transmission_efficiency: float
+
+
+@dataclass(frozen=True)
 class BeltConveyorOperatingPoint:
     useful_power_kw: float
     drum_speed_rpm: float
@@ -82,3 +94,43 @@ def calculate_total_transmission_ratio(
     if not isfinite(working_shaft_speed_rpm) or working_shaft_speed_rpm <= 0:
         raise ValueError("working_shaft_speed_rpm must be finite and > 0")
     return motor_speed_rpm / working_shaft_speed_rpm
+
+
+def calculate_transmission_efficiency(
+    belt_efficiency: float,
+    gear_efficiency_per_stage: float,
+    gear_stage_count: int,
+    bearing_efficiency_per_pair: float,
+    bearing_pair_count: int,
+    coupling_efficiency: float,
+    coupling_count: int,
+) -> DriveEfficiencyBreakdown:
+    """Multiply component efficiencies without including work-machine efficiency."""
+    efficiencies = {
+        "belt_efficiency": belt_efficiency,
+        "gear_efficiency_per_stage": gear_efficiency_per_stage,
+        "bearing_efficiency_per_pair": bearing_efficiency_per_pair,
+        "coupling_efficiency": coupling_efficiency,
+    }
+    for name, value in efficiencies.items():
+        if not isfinite(value) or value <= 0 or value > 1:
+            raise ValueError(f"{name} must be finite and within (0, 1]")
+    counts = {
+        "gear_stage_count": gear_stage_count,
+        "bearing_pair_count": bearing_pair_count,
+        "coupling_count": coupling_count,
+    }
+    for name, value in counts.items():
+        if not isinstance(value, int) or isinstance(value, bool) or value < 0:
+            raise ValueError(f"{name} must be a non-negative integer")
+    total = (
+        belt_efficiency
+        * gear_efficiency_per_stage ** gear_stage_count
+        * bearing_efficiency_per_pair ** bearing_pair_count
+        * coupling_efficiency ** coupling_count
+    )
+    return DriveEfficiencyBreakdown(
+        belt_efficiency, gear_efficiency_per_stage, gear_stage_count,
+        bearing_efficiency_per_pair, bearing_pair_count,
+        coupling_efficiency, coupling_count, total
+    )
