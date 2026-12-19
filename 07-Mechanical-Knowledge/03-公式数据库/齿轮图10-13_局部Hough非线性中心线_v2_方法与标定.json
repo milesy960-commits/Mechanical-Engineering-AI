@@ -19,8 +19,9 @@
     ],
     "width_px": 1800,
     "height_px": 2100,
-    "sha256": "b30e4170083c854afabc8029f900f75e17140b212f29685cdee34a31a98032b3",
-    "coordinate_origin": "crop top-left"
+    "sha256": "40baf7b97291833e934d40287141fcbfcab9c45b7b6840168f5054a530f5cb6b",
+    "coordinate_origin": "crop top-left",
+    "hash_method": "SHA-256 of the 1800x2100 RGB PNG crop generated from the exact 600-dpi page raster using rectangle [1300,900,3100,3000]."
   },
   "axis_calibration": {
     "x": {
@@ -182,12 +183,84 @@
       225,
       265
     ],
-    "visual_review": "Curve order and sampled points were checked against the 600-dpi original source crop; no straight-line extrapolation is used for the curved high-KFbeta region."
+    "visual_review": "Curve order and sampled points were checked against the 600-dpi original source crop; no straight-line extrapolation is used for the curved high-KFbeta region.",
+    "source_overlay_visual_review": "passed_all_five_curve_groups_all_53_samples",
+    "pixel_overlay_diagnostic": {
+      "grayscale_threshold": 165,
+      "grid_removal": "morphological opening with 80x1 and 1x80 kernels; subtract horizontal and vertical grid",
+      "nearest_pixel_search_radius_px": 6,
+      "points_with_nearest_residual_pixel": 50,
+      "manually_seeded_axis_intersections": 3,
+      "manually_seeded_points": [
+        {
+          "b_over_h": "inf",
+          "KFbeta": 1.03,
+          "pixel": [
+            102,
+            105
+          ]
+        },
+        {
+          "b_over_h": "4",
+          "KFbeta": 1.03,
+          "pixel": [
+            102,
+            225
+          ]
+        },
+        {
+          "b_over_h": "3",
+          "KFbeta": 1.03,
+          "pixel": [
+            102,
+            265
+          ]
+        }
+      ],
+      "nearest_residual_distance_px": {
+        "mean": 0.4809,
+        "max": 3.6056,
+        "by_curve": {
+          "3": {
+            "points": 10,
+            "pixel_matched": 9,
+            "mean": 0.5377,
+            "max": 2.0396
+          },
+          "4": {
+            "points": 10,
+            "pixel_matched": 9,
+            "mean": 0.4011,
+            "max": 2.01
+          },
+          "6": {
+            "points": 11,
+            "pixel_matched": 11,
+            "mean": 0.6294,
+            "max": 3.6056
+          },
+          "12": {
+            "points": 11,
+            "pixel_matched": 11,
+            "mean": 0.5248,
+            "max": 2.8284
+          },
+          "inf": {
+            "points": 11,
+            "pixel_matched": 10,
+            "mean": 0.29,
+            "max": 1
+          }
+        }
+      },
+      "caveat": "The three left-boundary seed points lie on the vertical chart boundary/axis and are manually seeded; they are excluded from the nearest-residual metric. The metric is a raster-overlay diagnostic, not a statistical confidence interval or final engineering tolerance."
+    }
   },
   "limits": [
     "All values remain estimate-only and not-design-release pending independent engineering review.",
     "The manual seed at KFbeta=1.03 and Hough segment clustering are image-reading operations; residual curve identity/centerline uncertainty remains.",
     "The earlier first-order global line-fit CSV is a rejected-method diagnostic and must not be used as the source curve.",
-    "The source PDF hash, page-raster hash and crop hash provide reproducible source provenance."
+    "The source PDF hash, page-raster hash and crop hash provide reproducible source provenance.",
+    "A 600-dpi source-overlay audit found 50/53 points within a 6-pixel residual search of grid-suppressed source curve pixels (mean nearest distance 0.481 px, max 3.606 px); the remaining three are the manually seeded left-axis intersections. This supports visual trace alignment but does not authorize design release."
   ]
 }
