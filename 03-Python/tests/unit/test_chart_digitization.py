@@ -58,5 +58,22 @@ class AxisCalibrationTests(unittest.TestCase):
             axis.pixel_to_value(math.inf)
 
 
+    def test_extrapolation_is_rejected_unless_explicitly_enabled(self):
+        axis = AxisCalibration(0, 100, 1e2, 1e6, "log10")
+        with self.assertRaisesRegex(ValueError, "extrapolation is disabled"):
+            axis.pixel_to_value(101)
+        with self.assertRaisesRegex(ValueError, "extrapolation is disabled"):
+            axis.value_to_pixel(1e7)
+        self.assertAlmostEqual(axis.pixel_to_value(101, allow_extrapolation=True), 10 ** 6.04)
+        self.assertAlmostEqual(axis.value_to_pixel(1e7, allow_extrapolation=True), 125)
+
+    def test_pixel_uncertainty_cannot_extend_outside_calibrated_axis(self):
+        axis = AxisCalibration(0, 100, 0, 10)
+        with self.assertRaisesRegex(ValueError, "exceeds calibrated axis"):
+            axis.value_uncertainty_from_pixels(0.5, 1)
+        with self.assertRaisesRegex(ValueError, "exceeds calibrated axis"):
+            axis.value_uncertainty_from_pixels(99.5, 1)
+
+
 if __name__ == "__main__":
     unittest.main()
