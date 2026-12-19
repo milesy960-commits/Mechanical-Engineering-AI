@@ -46,7 +46,7 @@ class Figure1020PanelCTraceTests(unittest.TestCase):
         )
         self.assertEqual(
             {row["quality_grade_label"] for row in self.rows},
-            {"ME_upper", "MQ", "ME_mid", "ML=MQ", "ML"},
+            {"ME", "MQ", "ML=MQ", "ML"},
         )
         self.assertEqual(
             {row["material_family_mapping_status"] for row in self.rows},
