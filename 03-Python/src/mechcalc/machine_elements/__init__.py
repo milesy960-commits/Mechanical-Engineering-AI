@@ -74,6 +74,9 @@ from .rolling_bearings import (
     select_bearing_static_safety_requirement,
     select_bearing_temperature_factor,
     select_deep_groove_ball_dynamic_factors,
+    select_angular_contact_ball_dynamic_factors,
+    select_tapered_roller_dynamic_factors,
+    select_self_aligning_bearing_dynamic_factors,
 )
 from .shaft_sections import (
     ShaftSectionModuli,
@@ -165,7 +168,7 @@ __all__ = [
     "select_bearing_load_factor_range",
     "select_bearing_static_safety_requirement",
     "select_bearing_temperature_factor",
-    "select_deep_groove_ball_dynamic_factors",
+    "select_deep_groove_ball_dynamic_factors",\n    "select_angular_contact_ball_dynamic_factors",\n    "select_tapered_roller_dynamic_factors",\n    "select_self_aligning_bearing_dynamic_factors",
     "evaluate_shaft_fatigue_from_table15_1",
     "calculate_shaft_torque_distribution",
     "calculate_simply_supported_shaft",
