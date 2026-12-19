@@ -1,0 +1,71 @@
+import csv
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[3]
+DATA = ROOT / "07-Mechanical-Knowledge" / "03-公式数据库"
+
+
+class Chapter10FatiguePanelConditionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with (DATA / "第10章图10-20_10-21材料面板适用条件复核.csv").open(
+            encoding="utf-8-sig", newline=""
+        ) as stream:
+            cls.rows = list(csv.DictReader(stream))
+
+    def test_all_ten_material_panels_are_present_once(self):
+        keys = [(row["figure_id"], row["panel"]) for row in self.rows]
+        self.assertEqual(len(keys), 10)
+        self.assertEqual(len(set(keys)), 10)
+        self.assertEqual(
+            set(keys),
+            {(f"图10-{figure}", panel) for figure in (20, 21) for panel in "abcde"},
+        )
+
+    def test_source_pages_and_axes_are_consistent(self):
+        for row in self.rows:
+            expected_page = {
+                ("图10-20", "a"): (219, 222),
+                ("图10-20", "b"): (219, 222),
+                ("图10-20", "c"): (220, 223),
+                ("图10-20", "d"): (220, 223),
+                ("图10-20", "e"): (220, 223),
+                ("图10-21", "a"): (221, 224),
+                ("图10-21", "b"): (221, 224),
+                ("图10-21", "c"): (221, 224),
+                ("图10-21", "d"): (221, 224),
+                ("图10-21", "e"): (222, 225),
+            }[(row["figure_id"], row["panel"])]
+            self.assertEqual(int(row["source_printed_page"]), expected_page[0])
+            self.assertEqual(int(row["source_pdf_page"]), expected_page[1])
+            self.assertIn(row["axis_y"], ("σFlim_MPa", "σHlim_MPa"))
+            self.assertIn("ME/MQ/ML", row["quality_grade_rule"])
+
+    def test_dual_hardness_scale_panels_keep_treatment_conditions(self):
+        dual = [
+            row for row in self.rows
+            if row["axis_x"] == "HRC_and_HV"
+        ]
+        self.assertEqual(len(dual), 4)
+        for row in dual:
+            self.assertIn("HRC/HV", row["design_gate"])
+            self.assertIn("不得混用", row["design_gate"])
+        fig20d = next(row for row in dual if row["figure_id"] == "图10-20" and row["panel"] == "d")
+        self.assertIn("J=12 mm", fig20d["source_condition_or_legend"])
+        self.assertIn("心部硬度", fig20d["source_condition_or_legend"])
+
+    def test_numeric_estimates_remain_non_release(self):
+        estimate_rows = [
+            row for row in self.rows
+            if row["verification_status"] == "provisional_estimates_not_design_release"
+        ]
+        self.assertEqual(len(estimate_rows), 2)
+        self.assertEqual({row["panel"] for row in estimate_rows}, {"b"})
+        for row in estimate_rows:
+            self.assertIn("不得当作独立曲线数字化", row["design_gate"])
+
+
+if __name__ == "__main__":
+    unittest.main()
