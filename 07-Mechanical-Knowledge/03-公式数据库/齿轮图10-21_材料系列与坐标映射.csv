@@ -1,15 +1,6 @@
 figure_id,panel,material_family,series_or_legend_text,hardness_axis,stress_axis,quality_grade_labels,source_printed_pages,source_pdf_pages,additional_conditions,verification_status
-图10-21,a,铸铁,球墨铸铁,HBW,σ_Hlim_MPa,ME|MQ|ML,221,224,接触疲劳极限,legend_transcribed_no_numeric_curve_data
-图10-21,a,铸铁,灰铸铁,HBW,σ_Hlim_MPa,ME|MQ|ML,221,224,接触疲劳极限,legend_transcribed_no_numeric_curve_data
-图10-21,a,铸铁,可锻铸铁,HBW,σ_Hlim_MPa,ME|MQ|ML,221,224,接触疲劳极限,legend_transcribed_no_numeric_curve_data
-图10-21,b,正火处理钢,正火处理钢,HBW,σ_Hlim_MPa,ME|MQ|ML,221,224,与铸钢曲线分别读取,legend_transcribed_no_numeric_curve_data
-图10-21,b,铸钢,铸钢,HBW,σ_Hlim_MPa,ME|MQ|ML,221,224,与正火处理钢曲线分别读取,legend_transcribed_no_numeric_curve_data
-图10-21,c,调质钢,调质合金钢,HBW,σ_Hlim_MPa,ME|MQ|ML,221,224,与调质合金铸钢、调质碳钢、调质碳素铸钢分别读取,legend_transcribed_no_numeric_curve_data
-图10-21,c,调质钢,调质合金铸钢,HBW,σ_Hlim_MPa,ME|MQ|ML,221,224,与调质合金钢分别读取,legend_transcribed_no_numeric_curve_data
-图10-21,c,调质钢,调质碳钢,HBW,σ_Hlim_MPa,ME|MQ|ML,221,224,与调质碳素铸钢分别读取,legend_transcribed_no_numeric_curve_data
-图10-21,c,调质钢,调质碳素铸钢,HBW,σ_Hlim_MPa,ME|MQ|ML,221,224,与调质碳钢分别读取,legend_transcribed_no_numeric_curve_data
-图10-21,d,渗碳及表面硬化钢,渗碳钢,HRC|HV,σ_Hlim_MPa,ME|MQ|ML,221,224,保证适当的有效层深；图中标注心部硬度及J=12 mm有效层深条件,legend_transcribed_no_numeric_curve_data
-图10-21,d,表面硬化钢,火焰或感应淬火钢,HRC|HV,σ_Hlim_MPa,ME|MQ|ML,221,224,保证适当的有效层深；图中标注心部硬度条件,legend_transcribed_no_numeric_curve_data
-图10-21,d,铸钢,表面硬化铸钢,HRC|HV,σ_Hlim_MPa,ME|MQ|ML,221,224,保证适当的有效层深,legend_transcribed_no_numeric_curve_data
-图10-21,e,渗氮及碳氮共渗钢,调质后气体渗氮的渗氮钢（不含铝）,HRC|HV,σ_Hlim_MPa,ME|MQ|ML,222,225,渗氮钢与碳氮共渗钢分别按图例区分,legend_transcribed_no_numeric_curve_data
-图10-21,e,渗氮及碳氮共渗钢,调质或正火的碳氮共渗钢,HRC|HV,σ_Hlim_MPa,ME|MQ|ML,222,225,渗氮钢与碳氮共渗钢分别按图例区分,legend_transcribed_no_numeric_curve_data
+图10-21,a,铸铁,球墨铸铁；灰铸铁；可锻铸铁,HBW,σ_Hlim_MPa,ME|MQ|ML,221,224,接触疲劳极限,legend_transcribed_no_numeric_curve_data
+图10-21,b,正火处理钢及铸钢,正火处理钢；铸钢,HBW,σ_Hlim_MPa,ME|MQ|ML,221,224,两种材料分别按图中线型读取,legend_transcribed_no_numeric_curve_data
+图10-21,c,调质钢,调质合金钢；调质合金铸钢；调质碳钢；调质碳素铸钢,HBW,σ_Hlim_MPa,ME|MQ|ML,221,224,不同材料线型分别读取,legend_transcribed_no_numeric_curve_data
+图10-21,d,渗碳钢及表面硬化钢,渗碳钢；表面硬化（火焰或感应淬火）钢；铸钢,HRC|HV,σ_Hlim_MPa,ME|MQ|ML,221,224,图中标注心部硬度及J=12 mm有效层深条件；须满足适当有效层深,legend_transcribed_no_numeric_curve_data
+图10-21,e,渗氮及碳氮共渗钢,调质后气体渗氮的渗氮钢（不含铝）；调质后气体渗氮的调质钢；碳氮共渗钢,HRC|HV,σ_Hlim_MPa,ME|MQ|ML,222,225,硬度分段和材料线型需分别保留,legend_transcribed_no_numeric_curve_data
