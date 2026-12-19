@@ -8,6 +8,18 @@ from math import ceil, isfinite, pi, sin
 
 
 @dataclass(frozen=True)
+class VbeltLengthFactor:
+    belt_type: str
+    standard_length_mm: float
+    length_factor: float
+    source_id: str
+    table_id: str
+    printed_page: int
+    pdf_page: int
+    warning: str | None = None
+
+
+@dataclass(frozen=True)
 class VbeltGeometry:
     belt_speed_m_s: float
     driven_speed_rpm: float
@@ -52,6 +64,17 @@ _KA_TABLE = {
     "moderate": {"light": (1.2, 1.3, 1.4), "heavy": (1.4, 1.5, 1.6)},
     "large": {"light": (1.3, 1.4, 1.5), "heavy": (1.5, 1.6, 1.8)},
 }
+
+_LENGTH_FACTORS = {
+    "Y": {200: 0.81, 224: 0.82, 250: 0.84, 280: 0.87, 315: 0.89, 355: 0.92, 400: 0.96, 450: 1.00, 500: 1.02},
+    "Z": {405: 0.87, 475: 0.90, 530: 0.93, 625: 0.96, 700: 0.99, 780: 1.00, 920: 1.04, 1080: 1.07, 1330: 1.13, 1420: 1.14, 1540: 1.54},
+    "A": {630: 0.81, 700: 0.83, 790: 0.85, 890: 0.87, 990: 0.89, 1100: 0.91, 1250: 0.93, 1430: 0.96, 1550: 0.98, 1640: 0.99, 1750: 1.00, 1940: 1.02, 2050: 1.04, 2200: 1.06, 2300: 1.07, 2480: 1.09, 2700: 1.10},
+    "B": {930: 0.83, 1000: 0.84, 1100: 0.86, 1210: 0.87, 1370: 0.90, 1560: 0.92, 1760: 0.94, 1950: 0.97, 2180: 0.99, 2300: 1.01, 2500: 1.03, 2700: 1.04, 2870: 1.05, 3200: 1.07, 3600: 1.09, 4060: 1.13, 4430: 1.15, 4820: 1.17, 5370: 1.20, 6070: 1.24},
+    "C": {1565: 0.82, 1760: 0.85, 1950: 0.87, 2195: 0.90, 2420: 0.92, 2715: 0.94, 2880: 0.95, 3080: 0.97, 3520: 0.99, 4060: 1.02, 4600: 1.05, 5380: 1.08, 6100: 1.11, 6815: 1.14, 7600: 1.17, 9100: 1.21, 10700: 1.24},
+    "D": {2740: 0.82, 3100: 0.86, 3330: 0.87, 3730: 0.90, 4080: 0.91, 4620: 0.94, 5400: 0.97, 6100: 0.99, 6840: 1.02, 7620: 1.05, 9140: 1.08, 10700: 1.13, 12200: 1.16, 13700: 1.19, 15200: 1.21},
+    "E": {4660: 0.91, 5040: 0.92, 5420: 0.94, 6100: 0.96, 6850: 0.99, 7650: 1.01, 9150: 1.05, 12230: 1.11, 13750: 1.15, 15280: 1.17, 16800: 1.19},
+}
+
 _K_ALPHA = (
     (83, 0.65), (91, 0.70), (99, 0.73), (106, 0.77),
     (113, 0.80), (120, 0.82), (127, 0.85), (133, 0.87),
@@ -319,3 +342,40 @@ def calculate_vbelt_shaft_load(
         raise ValueError("small_pulley_wrap_angle_deg must be within (0,180]")
     from math import radians
     return 2.0 * belt_count * initial_tension_per_belt_n * sin(radians(small_pulley_wrap_angle_deg / 2.0))
+
+
+def select_vbelt_length_factor(
+    belt_type: str,
+    standard_belt_length_mm: float,
+) -> VbeltLengthFactor:
+    """Exact lookup of Table 8-2 standard length factor KL."""
+    if belt_type not in _LENGTH_FACTORS:
+        raise ValueError("unsupported ordinary V-belt type")
+    _positive("standard_belt_length_mm", standard_belt_length_mm)
+    length = int(standard_belt_length_mm)
+    if length != standard_belt_length_mm or length not in _LENGTH_FACTORS[belt_type]:
+        raise ValueError("length is not an exact Table 8-2 standard value for this belt type")
+    warning = None
+    if belt_type == "Z" and length == 1540:
+        warning = (
+            "The printed Table 8-2/GB/T 13575.1-2022 value is KL=1.54; "
+            "this is unusually high and should be independently checked before design release."
+        )
+    return VbeltLengthFactor(
+        belt_type, float(length), _LENGTH_FACTORS[belt_type][length],
+        "BK-MD11-1to4", "表8-2", 157, 160, warning
+    )
+
+
+def select_standard_vbelt_length(
+    belt_type: str,
+    minimum_required_length_mm: float,
+) -> VbeltLengthFactor:
+    """Choose the first listed standard belt length >= the calculated requirement."""
+    if belt_type not in _LENGTH_FACTORS:
+        raise ValueError("unsupported ordinary V-belt type")
+    _positive("minimum_required_length_mm", minimum_required_length_mm)
+    for length in sorted(_LENGTH_FACTORS[belt_type]):
+        if length >= minimum_required_length_mm:
+            return select_vbelt_length_factor(belt_type, length)
+    raise ValueError("required length exceeds the Table 8-2 standard series")
