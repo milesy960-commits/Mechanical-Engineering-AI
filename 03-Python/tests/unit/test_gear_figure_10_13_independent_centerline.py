@@ -60,7 +60,7 @@ class Figure1013IndependentCenterlineTests(unittest.TestCase):
             self.assertEqual(row["source_pdf_page"], "213")
             self.assertEqual(
                 row["verification_status"],
-                "independent_pixel_centerline_trace_estimate_not_design_release",
+                "linear_fit_diagnostic_not_curve_trace_not_design_release",
             )
 
     def test_centerline_coordinates_reproduce_declared_axis_values(self):
