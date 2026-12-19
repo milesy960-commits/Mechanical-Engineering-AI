@@ -7,7 +7,7 @@ manufacturing details, fits, materials, chamfers, keyways, or stress approval.
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
-from math import isfinite
+from math import isfinite, pi
 from typing import Any
 
 from .shaft_geometry import SteppedShaftGeometry
@@ -30,6 +30,8 @@ class ShaftCadParameterPayload:
     axis: str
     origin: str
     total_length_mm: float
+    max_diameter_mm: float
+    analytic_volume_mm3: float
     segments: tuple[ShaftCadSegment, ...]
     revolve_profile_points_mm: tuple[tuple[float, float], ...]
     geometry_status: str
@@ -56,6 +58,8 @@ def build_shaft_cad_parameter_payload(
     profile.append((0.0, first.diameter_m * 500.0))
 
     previous_end_mm = 0.0
+    analytic_volume_mm3 = 0.0
+    max_diameter_mm = 0.0
     for index, segment in enumerate(geometry.segments, start=1):
         start_mm = segment.start_x_m * 1000.0
         end_mm = segment.end_x_m * 1000.0
@@ -67,6 +71,8 @@ def build_shaft_cad_parameter_payload(
         if end_mm <= start_mm or diameter_mm <= 0:
             raise ValueError("CAD segment length and diameter must be positive")
 
+        analytic_volume_mm3 += (pi / 4.0) * diameter_mm ** 2 * (end_mm - start_mm)
+        max_diameter_mm = max(max_diameter_mm, diameter_mm)
         segments.append(
             ShaftCadSegment(
                 index=index,
@@ -92,6 +98,8 @@ def build_shaft_cad_parameter_payload(
         axis="X",
         origin="left_end_face_center",
         total_length_mm=total_length_mm,
+        max_diameter_mm=round(max_diameter_mm, 9),
+        analytic_volume_mm3=round(analytic_volume_mm3, 6),
         segments=tuple(segments),
         revolve_profile_points_mm=tuple(profile),
         geometry_status="validated_contiguous_solid_round_steps",
