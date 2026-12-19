@@ -1,5 +1,5 @@
 figure_id,panel,material_family,series_or_legend_text,hardness_axis,stress_axis,quality_grade_labels,source_printed_pages,source_pdf_pages,additional_conditions,verification_status
-图10-20,a,铸铁,可锻铸铁；灰铸铁；球墨铸铁,HBW,σ_Flim_MPa,ME|MQ|ML,219,222,脉动循环齿根弯曲疲劳极限；已追踪五条可见曲线，材料线型交叉映射待复核,partial_hough_trace_estimate_not_design_release
+图10-20,a,铸铁,可锻铸铁；灰铸铁；球墨铸铁,HBW,σ_Flim_MPa,ME|MQ|ML,219,222,脉动循环齿根弯曲疲劳极限；五条可见曲线30点已追踪，材料线型已按原图图例映射,partial_hough_trace_5_visible_curves_legend_crosswalk_reviewed_not_design_release
 图10-20,b,正火处理钢及铸钢,正火低碳钢；铸钢,HBW,σ_Flim_MPa,ME|MQ|ML,219,222,两种材料分别按图中线型读取；四条曲线共28个600-dpi局部Hough中心线样本，材料图例映射已确认，数值仍为估读,source_raster_hough_trace_28_points_overlay_reviewed_not_design_release
 图10-20,c,调质钢,调质合金钢；调质合金铸钢；调质碳钢；调质碳素铸钢,HBW,σ_Flim_MPa,ME|MQ|ML,220,223,不同材料线型分别读取；五条右侧标注分支已有30点，材料线型映射及左侧片段待核验,partial_hough_trace_5_right_hand_branches_30_points_material_crosswalk_pending_not_design_release
 图10-20,d,渗碳钢及表面硬化钢,渗碳钢；表面硬化（火焰或感应淬火）钢；铸钢,HRC|HV,σ_Flim_MPa,ME|MQ|ML,220,223,图中标注心部硬度与J=12 mm有效层深边界；须满足适当有效层深,legend_transcribed_no_numeric_curve_data
