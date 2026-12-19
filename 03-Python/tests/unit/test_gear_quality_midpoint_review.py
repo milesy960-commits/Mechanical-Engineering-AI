@@ -70,6 +70,28 @@ class SpurGearQualityMidpointReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "engineering_rationale"):
             build_spur_gear_mq_ml_midpoint_review_record(mq, ml, engineering_rationale=" ")
 
+    def test_midpoint_requires_complete_fatigue_limit_provenance(self):
+        mq = self.datum(grade="MQ", value=420.0)
+        ml = self.datum(grade="ML", value=360.0)
+        with self.assertRaisesRegex(ValueError, "only to fatigue-limit figures"):
+            build_spur_gear_mq_ml_midpoint_review_record(
+                self.datum(grade="MQ", value=420.0, figure_id="图10-18"),
+                self.datum(grade="ML", value=360.0, figure_id="图10-18"),
+                engineering_rationale="test",
+            )
+        for override, message in (
+            ({"material_condition_key": ""}, "material_condition_key"),
+            ({"curve_id": ""}, "curve_id"),
+            ({"chart_abscissa_value": None}, "chart_abscissa_value"),
+            ({"chart_abscissa_quantity": ""}, "chart_abscissa_quantity"),
+        ):
+            with self.subTest(override=override):
+                with self.assertRaisesRegex(ValueError, message):
+                    build_spur_gear_mq_ml_midpoint_review_record(
+                        mq, self.datum(grade="ML", value=360.0, **override),
+                        engineering_rationale="test",
+                    )
+
     def test_midpoint_rejects_material_hardness_source_and_extrapolation_mismatch(self):
         mq = self.datum(grade="MQ", value=420.0)
         mismatches = (
