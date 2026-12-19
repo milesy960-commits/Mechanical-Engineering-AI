@@ -26,6 +26,7 @@ class SpurGearQualityMidpointReviewTests(unittest.TestCase):
             "chart_abscissa_value": 280.0,
             "chart_abscissa_quantity": "HBW",
             "material_condition_key": "tempered_qualified",
+            "curve_id": f"{grade}_curve",
         }
         values.update(overrides)
         return SpurGearFatigueChartDatum(**values)
