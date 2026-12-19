@@ -1,0 +1,341 @@
+{
+  "figure_id": "图10-20",
+  "panel": "b",
+  "textbook": "濮良贵等《机械设计》第十一版（第一至四篇）",
+  "source_id": "BK-MD11-1to4",
+  "source_printed_page": 219,
+  "source_pdf_page": 222,
+  "source_pdf_sha256": "961199b5931f3f4c09fe6387b295ab814ad7a5a26489eafdc4e54343f686dd00",
+  "page_raster": {
+    "render_command": "pdftoppm -f 222 -l 222 -r 600 -png -singlefile",
+    "width_px": 4225,
+    "height_px": 6141,
+    "sha256": "4dfbb4b35001031ca4e5dcc9140dd19d8d44860a83cd9dd4322943b4bab7c45e"
+  },
+  "crop": {
+    "rectangle_page_px": [
+      2500,
+      3500,
+      4050,
+      5150
+    ],
+    "width_px": 1550,
+    "height_px": 1650,
+    "coordinate_origin": "crop top-left",
+    "sha256": "219318662ab6062dc02d4b0273786ecefd32dda2f9bfd9c1d436fdb2d76e8007",
+    "pixel_array_sha256": "1d7e20083e9f61f3170269525273208ce57f845528f52f2153042a349dae3283"
+  },
+  "axes": {
+    "x": {
+      "quantity": "hardness_HBW",
+      "scale": "linear",
+      "anchors_crop_px": [
+        [
+          100,
+          19
+        ],
+        [
+          150,
+          398
+        ],
+        [
+          200,
+          780
+        ],
+        [
+          250,
+          1161
+        ]
+      ]
+    },
+    "y": {
+      "quantity": "sigma_Flim_MPa",
+      "scale": "linear",
+      "anchors_crop_px": [
+        [
+          600,
+          42
+        ],
+        [
+          500,
+          257
+        ],
+        [
+          400,
+          471
+        ],
+        [
+          300,
+          688
+        ],
+        [
+          200,
+          907
+        ],
+        [
+          100,
+          1124
+        ],
+        [
+          0,
+          1343
+        ]
+      ]
+    }
+  },
+  "curves": [
+    {
+      "curve_id": "normalizing_low_carbon_steel_ME",
+      "material": "正火低碳钢",
+      "quality_grade": "ME",
+      "line_style": "thick_solid",
+      "fit_method": "probabilistic_Hough_segments_plus_local_pixel_centerline_median",
+      "observed_pixel_domain": [
+        103,
+        851
+      ],
+      "sample_count": 7,
+      "sample_coordinates_crop_px": [
+        [
+          103,
+          522
+        ],
+        [
+          227.67,
+          493
+        ],
+        [
+          352.33,
+          464
+        ],
+        [
+          477,
+          434
+        ],
+        [
+          601.67,
+          405
+        ],
+        [
+          726.33,
+          376
+        ],
+        [
+          851,
+          345
+        ]
+      ]
+    },
+    {
+      "curve_id": "cast_steel_ME",
+      "material": "铸钢",
+      "quality_grade": "ME",
+      "line_style": "thin_solid",
+      "fit_method": "probabilistic_Hough_segments_plus_local_pixel_centerline_median",
+      "observed_pixel_domain": [
+        332,
+        838
+      ],
+      "sample_count": 7,
+      "sample_coordinates_crop_px": [
+        [
+          332,
+          583
+        ],
+        [
+          416.33,
+          573.5
+        ],
+        [
+          500.67,
+          561
+        ],
+        [
+          585,
+          551
+        ],
+        [
+          669.33,
+          540
+        ],
+        [
+          753.67,
+          529
+        ],
+        [
+          838,
+          518
+        ]
+      ]
+    },
+    {
+      "curve_id": "normalizing_low_carbon_steel_ML_MQ",
+      "material": "正火低碳钢",
+      "quality_grade": "ML=MQ",
+      "line_style": "thick_solid",
+      "fit_method": "probabilistic_Hough_segments_plus_local_pixel_centerline_median",
+      "observed_pixel_domain": [
+        118,
+        871
+      ],
+      "sample_count": 7,
+      "sample_coordinates_crop_px": [
+        [
+          118,
+          816
+        ],
+        [
+          243.5,
+          785
+        ],
+        [
+          369,
+          751
+        ],
+        [
+          494.5,
+          719
+        ],
+        [
+          620,
+          685
+        ],
+        [
+          745.5,
+          653
+        ],
+        [
+          871,
+          619
+        ]
+      ]
+    },
+    {
+      "curve_id": "cast_steel_ML_MQ",
+      "material": "铸钢",
+      "quality_grade": "ML=MQ",
+      "line_style": "thin_solid",
+      "fit_method": "probabilistic_Hough_segments_plus_local_pixel_centerline_median",
+      "observed_pixel_domain": [
+        338,
+        877
+      ],
+      "sample_count": 7,
+      "sample_coordinates_crop_px": [
+        [
+          338,
+          885
+        ],
+        [
+          427.83,
+          866
+        ],
+        [
+          517.67,
+          847.5
+        ],
+        [
+          607.5,
+          829
+        ],
+        [
+          697.33,
+          809
+        ],
+        [
+          787.17,
+          791
+        ],
+        [
+          877,
+          772
+        ]
+      ]
+    }
+  ],
+  "legend_crosswalk": {
+    "printed_legend": {
+      "thick_solid": "正火低碳钢",
+      "thin_solid": "铸钢"
+    },
+    "status": "source_legend_transcribed_and_stroke_width_checked",
+    "note": "The two thicker solid branches are assigned to normalized low-carbon steel; the two thinner solid branches are assigned to cast steel. ME and ML=MQ labels remain distinct; ML=MQ is one shared curve."
+  },
+  "extraction": {
+    "software": "OpenCV 4.13.0",
+    "source_raster_dpi": 600,
+    "grayscale_threshold": 165,
+    "grid_removal": "morphological opening with 100x1 and 1x100 kernels; subtract horizontal and vertical grid lines",
+    "canny_thresholds": [
+      50,
+      150
+    ],
+    "hough_lines_p": {
+      "rho_px": 1,
+      "theta_degrees": 1,
+      "threshold": 80,
+      "min_line_length_px": 100,
+      "max_line_gap_px": 25
+    },
+    "accepted_slope_range_image_coordinates": [
+      -0.31,
+      -0.08
+    ],
+    "centerline_method": "Group Hough line segments by line slope/intercept and curve label/domain; at each sample x, use the median y-coordinate of grid-suppressed source foreground pixels within +/-4 px horizontally and +/-6 px around the Hough-predicted centerline.",
+    "sample_count": 28,
+    "pixel_uncertainty_components": {
+      "x": {
+        "coordinate_role": "hardness-axis sample x coordinate",
+        "pick_half_width_px": 1.5,
+        "axis_calibration_allowance_px": 1,
+        "combined_rss_px": 1.8027756377319946
+      },
+      "y": {
+        "coordinate_role": "curve centerline y coordinate",
+        "pick_half_width_px": 1.5,
+        "axis_calibration_allowance_px": 1,
+        "combined_rss_px": 1.8027756377319946
+      },
+      "propagation": "Multiply combined pixel uncertainty by local piecewise-linear axis sensitivity; values rounded to 0.001."
+    }
+  },
+  "source_overlay_review": {
+    "status": "passed_all_four_curve_groups_all_28_samples",
+    "overlay_render_sha256": "ab80cac4051c9d8a9ae3de2f8802d62ca643954cf479e7057734b351892cf99b",
+    "sample_count": 28,
+    "samples_with_nearest_curve_pixel_within_2px": 28,
+    "nearest_residual_distance_px": {
+      "mean": 0.0357,
+      "max": 1,
+      "by_curve": {
+        "normalizing_low_carbon_steel_ME": {
+          "points": 7,
+          "mean": 0,
+          "max": 0
+        },
+        "cast_steel_ME": {
+          "points": 7,
+          "mean": 0.1429,
+          "max": 1
+        },
+        "normalizing_low_carbon_steel_ML_MQ": {
+          "points": 7,
+          "mean": 0,
+          "max": 0
+        },
+        "cast_steel_ML_MQ": {
+          "points": 7,
+          "mean": 0,
+          "max": 0
+        }
+      }
+    },
+    "caveat": "Raster nearest-pixel residual is a source-overlay alignment diagnostic, not a statistical confidence interval or engineering tolerance. All values remain estimate-only and require independent engineering review."
+  },
+  "limits": [
+    "All four traces are extracted from the 600-dpi source raster; the previous endpoint-interpolated CSV is retained only as a legacy provisional comparison and is not the preferred trace.",
+    "The line-style mapping is transcribed from the source legend and checked against thick/thin solid line profiles.",
+    "All 28 values remain estimate-only / not-design-release; source overlay does not authorize material selection or design release.",
+    "ML=MQ is a shared source curve label, not two separate ML and MQ datasets."
+  ]
+}
