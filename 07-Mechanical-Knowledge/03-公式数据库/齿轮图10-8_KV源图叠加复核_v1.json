@@ -1,0 +1,135 @@
+{
+  "figure_id": "图10-8",
+  "title": "齿轮动载系数KV曲线源图叠加复核",
+  "textbook": "濮良贵等《机械设计》第十一版（第一至四篇）",
+  "source_id": "BK-MD11-1to4",
+  "source_printed_page": 207,
+  "source_pdf_page": 210,
+  "source_pdf_sha256": "961199b5931f3f4c09fe6387b295ab814ad7a5a26489eafdc4e54343f686dd00",
+  "page_raster": {
+    "render_command": "pdftoppm -f 210 -l 210 -r 250 -png -singlefile",
+    "width_px": 1763,
+    "height_px": 2545,
+    "sha256": "08830eb6d5c4c8a15b4e3f2dbb75b2cda8cde3cc362fc1de33b9f40daa32c4c9"
+  },
+  "crop": {
+    "rectangle_page_px": [
+      500,
+      180,
+      1300,
+      700
+    ],
+    "width_px": 800,
+    "height_px": 520,
+    "review_raster_scale": 2,
+    "review_raster_width_px": 1600,
+    "review_raster_height_px": 1040,
+    "review_raster_sha256": "0c6cc15b9787cb05501455e7eaa3acabdea22e278684165d9aff2c747d1515bc"
+  },
+  "axis_calibration": {
+    "x": {
+      "quantity": "pitch_line_velocity_m_s",
+      "scale": "piecewise_linear",
+      "anchors_crop_px": [
+        [
+          0,
+          34
+        ],
+        [
+          10,
+          172
+        ],
+        [
+          20,
+          317
+        ],
+        [
+          30,
+          458
+        ],
+        [
+          40,
+          599
+        ],
+        [
+          50,
+          744
+        ]
+      ]
+    },
+    "y": {
+      "quantity": "dynamic_factor_KV",
+      "scale": "piecewise_linear",
+      "anchors_crop_px": [
+        [
+          1,
+          462
+        ],
+        [
+          1.1,
+          410
+        ],
+        [
+          1.2,
+          356
+        ],
+        [
+          1.3,
+          304
+        ],
+        [
+          1.4,
+          251
+        ],
+        [
+          1.5,
+          197
+        ],
+        [
+          1.6,
+          145
+        ],
+        [
+          1.7,
+          92
+        ],
+        [
+          1.8,
+          39
+        ]
+      ]
+    }
+  },
+  "overlay_review": {
+    "source_data_file": "齿轮图10-8_KV第二轮目视复核.csv",
+    "curves": [
+      "C=6",
+      "C=7",
+      "C=8",
+      "C=9",
+      "C=10",
+      "C=11",
+      "C=12"
+    ],
+    "total_points": 49,
+    "points_per_curve": {
+      "C=6": 11,
+      "C=7": 9,
+      "C=8": 8,
+      "C=9": 7,
+      "C=10": 6,
+      "C=11": 5,
+      "C=12": 3
+    },
+    "review_status": "visual_overlay_passed_all_7_curve_groups",
+    "method": "All 49 second-pass estimates were projected onto the fixed source crop using piecewise axis anchors; every point group was visually inspected against its corresponding source curve.",
+    "residual_note": "A grid-suppressed pixel nearest-neighbour distance was explored but not accepted as a formal residual because curve/grid intersections and printed labels remove or contaminate local pixels. No statistical error bound is claimed."
+  },
+  "limits": [
+    "All 49 values remain high-resolution visual estimates, not exact tabulated values.",
+    "The crop overlay review confirms visual alignment only; line width, scanning, axis-anchor and manual trace uncertainty are not yet fully quantified.",
+    "The hatched high-precision gear region is a separate source condition and is not a deterministic KV curve.",
+    "Do not use the KV estimates for automatic design release until an independent engineering review approves the selected precision grade and interpolation."
+  ],
+  "overall_status": "source_overlay_visual_review_passed_estimate_only_not_design_release"
+}
