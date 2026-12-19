@@ -24,7 +24,12 @@ Python 包 `mechcalc.machine_elements.shaft_cad_parameters` 提供：
 - `unresolved_manufacturing_details`：未指定的工艺/制造信息；
 - `release_status`：固定为 `geometry_only_not_for_manufacturing_release`。
 
-## 3. 验收边界
+## 3. 机器可校验的契约与样例
+- JSON Schema：`schemas/shaft-cad-parameters-1.0.0.schema.json`。
+- 五段阶梯轴样例：`examples/stepped-shaft-5-step.json`。
+- 样例理论体积为141764.368493 mm³，适用于不含倒角/圆角的基础阶梯圆柱几何。
+
+## 4. 验收边界
 
 第一阶段只验收：
 1. 计算几何到 CAD 参数的单位转换正确；
@@ -41,7 +46,7 @@ Python 包 `mechcalc.machine_elements.shaft_cad_parameters` 提供：
 - 自动生成工程图后检查视图、尺寸、标题栏；
 - 记录 SolidWorks 版本、模板、宏版本和运行日志。
 
-## 4. 当前不支持
+## 5. 当前不支持
 
 尚未自动生成：倒角、圆角、退刀槽、键槽、螺纹、中心孔、配合、公差、粗糙度和材料属性。不得将未指定特征自动补成“看起来合理”的尺寸。
 
