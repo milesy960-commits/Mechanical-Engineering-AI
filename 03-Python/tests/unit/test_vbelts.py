@@ -41,11 +41,16 @@ class TestVBeltDesign(unittest.TestCase):
         self.assertEqual(select_vbelt_basic_power_per_belt("B", 125.0, 1450.0), 2.94)
         self.assertEqual(select_vbelt_basic_power_per_belt("D", 800.0, 1200.0), 42.77)
 
+    def test_table8_4_speed_interpolation_matches_textbook_example_8_3(self):
+        self.assertAlmostEqual(
+            select_vbelt_basic_power_per_belt("A", 90.0, 1440.0), 1.462, places=9
+        )
+
     def test_table8_4_rejects_missing_cells_and_non_grid_inputs(self):
         with self.assertRaises(ValueError):
             select_vbelt_basic_power_per_belt("D", 800.0, 1450.0)
         with self.assertRaises(ValueError):
-            select_vbelt_basic_power_per_belt("A", 90.0, 1500.0)
+            select_vbelt_basic_power_per_belt("A", 90.0, 300.0)
         with self.assertRaises(ValueError):
             select_vbelt_basic_power_per_belt("A", 95.0, 1450.0)
         with self.assertRaises(ValueError):
@@ -58,6 +63,11 @@ class TestVBeltDesign(unittest.TestCase):
         self.assertEqual(select_vbelt_power_increment("C", 2.0, 2800), 2.51)
         self.assertEqual(select_vbelt_power_increment("Z", 1.50, 1450), 0.02)
 
+    def test_table8_5_speed_interpolation_matches_textbook_example_8_3(self):
+        self.assertAlmostEqual(
+            select_vbelt_power_increment("A", 3.4, 1440.0), 0.1788, places=9
+        )
+
     def test_table8_5_rejects_blank_cells_and_non_grid_inputs(self):
         with self.assertRaises(ValueError):
             select_vbelt_power_increment("D", 2.0, 2000)
@@ -66,7 +76,7 @@ class TestVBeltDesign(unittest.TestCase):
         with self.assertRaises(ValueError):
             select_vbelt_power_increment("Z", 1.505, 1450)
         with self.assertRaises(ValueError):
-            select_vbelt_power_increment("Z", 1.05, 960)
+            select_vbelt_power_increment("Z", 1.05, 300)
         with self.assertRaises(ValueError):
             select_vbelt_power_increment("E", 1.05, 1450)
 
