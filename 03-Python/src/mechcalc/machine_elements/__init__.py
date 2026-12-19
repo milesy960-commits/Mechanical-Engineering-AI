@@ -59,7 +59,7 @@ from .shaft_size_surface_factors import (
     lookup_shaft_torsional_size_factor,
     lookup_steel_surface_quality_factor,
 )
-from .rolling_bearings import (
+from .parallel_keys import (\n    KeyAllowablePressureRange,\n    ParallelKeySize,\n    ParallelKeyStrengthCheck,\n    calculate_parallel_key_strength_check,\n    calculate_parallel_key_working_length,\n    select_key_allowable_pressure_range,\n    select_parallel_key_size,\n    select_standard_parallel_key_length,\n)\nfrom .rolling_bearings import (
     BearingDynamicFactors,
     BearingLifeResult,
     BearingLoadFactorRange,
@@ -122,7 +122,7 @@ __all__ = [
     "ShaftFatigueSafetyCheck",
     "ShaftFatigueInfluenceFactors",
     "ShaftFatiguePipelineResult",
-    "BearingDynamicFactors",
+    "BearingDynamicFactors",\n    "KeyAllowablePressureRange",\n    "ParallelKeySize",\n    "ParallelKeyStrengthCheck",
     "BearingLifeResult",
     "BearingLoadFactorRange",
     "BearingStaticCheck",
@@ -168,7 +168,7 @@ __all__ = [
     "select_bearing_load_factor_range",
     "select_bearing_static_safety_requirement",
     "select_bearing_temperature_factor",
-    "select_deep_groove_ball_dynamic_factors",
+    "select_deep_groove_ball_dynamic_factors",\n    "calculate_parallel_key_strength_check",\n    "calculate_parallel_key_working_length",\n    "select_key_allowable_pressure_range",\n    "select_parallel_key_size",\n    "select_standard_parallel_key_length",
     "select_angular_contact_ball_dynamic_factors",
     "select_tapered_roller_dynamic_factors",
     "select_self_aligning_bearing_dynamic_factors",
