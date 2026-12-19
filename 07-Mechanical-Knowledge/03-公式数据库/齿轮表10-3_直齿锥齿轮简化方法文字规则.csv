@@ -1,0 +1,2 @@
+rule_id,source_id,printed_page,pdf_page,gear_type,method,KHalpha,KFalpha,source_text,verification_status,notes
+table_10_3_text_rule_straight_bevel,BK-MD11-1to4,207,210,straight_bevel,simplified_method,1.0,1.0,"若为直齿锥齿轮传动，取K_Hα=K_Fα=1。",source_text_transcribed,"This rule is for straight bevel gears, not straight cylindrical spur gears. Do not apply it to spur cylindrical gears."
