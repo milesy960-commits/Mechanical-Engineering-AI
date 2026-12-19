@@ -58,5 +58,46 @@
       "speed_tolerance_passes": true,
       "status": "kinematic candidate only; motor catalogue, belt ratio recommendations, gear-stage ratio recommendations and integer gear tooth counts are not yet verified; not a selected design"
     }
+  },
+  "provisional_efficiencies": {
+    "source_status": "candidate only from A9 report citing Design Course Book 6e Table 12-4; must verify against the designated reference book before final A6 calculations",
+    "v_belt": 0.96,
+    "spur_gear_each_stage": 0.98,
+    "rolling_ball_bearing_each_pair": 0.99,
+    "elastic_coupling": 0.99,
+    "gear_stage_count": 2,
+    "bearing_pair_count": 3,
+    "coupling_count": 1,
+    "transmission_efficiency_excluding_work_machine": 0.88565415168384,
+    "total_efficiency_including_work_machine": 0.8502279856164864
+  },
+  "provisional_motor_sizing": {
+    "required_motor_power_kW": 4.057735170289016,
+    "next_standard_power_candidate_kW": 5.5,
+    "selected_candidate": {
+      "motor_model": "Y132S-4",
+      "rated_power_kW": 5.5,
+      "full_load_speed_rpm": 1440,
+      "source_status": "candidate only; A9 report cites course-design motor table; verify independently for A6"
+    },
+    "ratio_candidate": {
+      "v_belt_ratio": 2,
+      "first_gear_teeth": {
+        "pinion": 20,
+        "gear": 42
+      },
+      "second_gear_teeth": {
+        "pinion": 20,
+        "gear": 42
+      },
+      "gear_stage_ratios": [
+        2.1,
+        2.1
+      ],
+      "total_ratio": 8.82,
+      "predicted_drum_speed_rpm": 163.26530612244898,
+      "speed_deviation_percent": 0.35256036311674077,
+      "status": "preliminary candidate; verify belt slip, pulley standard diameters, gear strength, center distance, housing layout and motor catalogue"
+    }
   }
 }
