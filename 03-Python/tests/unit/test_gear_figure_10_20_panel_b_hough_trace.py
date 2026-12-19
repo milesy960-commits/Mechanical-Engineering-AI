@@ -87,7 +87,7 @@ class Figure1020PanelBHoughTraceTests(unittest.TestCase):
     def test_line_style_legend_and_shared_grade_semantics_are_explicit(self):
         legend = self.meta["legend_crosswalk"]["printed_legend"]
         self.assertEqual(legend, {"thick_solid": "正火低碳钢", "thin_solid": "铸钢"})
-        self.assertIn("shared curve", " ".join(self.meta["limits"]))
+        self.assertIn("shared source curve label", " ".join(self.meta["limits"]))
 
 
 if __name__ == "__main__":
