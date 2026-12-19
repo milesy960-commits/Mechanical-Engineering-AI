@@ -9,7 +9,7 @@ from mechcalc.machine_elements.spur_gear_strength import (
     calculate_spur_gear_contact_load_factor,
     calculate_spur_gear_contact_stress,
     calculate_spur_gear_elastic_coefficient,
-    calculate_spur_gear_force_components,
+    calculate_spur_gear_force_components,\n    calculate_spur_gear_transverse_contact_ratio,
     calculate_spur_gear_load_factor,
     calculate_spur_gear_zone_factor,
     design_spur_gear_module_from_bending,
@@ -61,6 +61,35 @@ class TestStraightSpurGearStrength(unittest.TestCase):
             select_spur_gear_application_factor(
                 "uniform_steady", "electric_motor_or_uniform_turbine", "unknown"
             )
+
+    def test_geometry_derived_transverse_contact_ratio(self):
+        result = calculate_spur_gear_transverse_contact_ratio(
+            module_mm=3.0, pinion_tooth_count=20, gear_tooth_count=60
+        )
+        self.assertGreater(result.transverse_contact_ratio, 1.0)
+        self.assertLess(result.transverse_contact_ratio, 2.0)
+        self.assertAlmostEqual(result.working_pressure_angle_deg, 20.0)
+        self.assertAlmostEqual(
+            result.transverse_contact_ratio,
+            result.path_of_contact_mm / result.base_pitch_mm,
+        )
+        self.assertEqual(result.verification_status, "formula page cross-check pending")
+
+    def test_contact_ratio_with_profile_shift_and_center_distance(self):
+        result = calculate_spur_gear_transverse_contact_ratio(
+            3.0, 20, 60,
+            pinion_profile_shift_coefficient=0.15,
+            gear_profile_shift_coefficient=-0.15,
+            working_center_distance_mm=120.0,
+        )
+        self.assertGreater(result.transverse_contact_ratio, 0.0)
+        self.assertAlmostEqual(result.working_pressure_angle_deg, 20.0)
+
+    def test_contact_ratio_rejects_impossible_geometry(self):
+        with self.assertRaises(ValueError):
+            calculate_spur_gear_transverse_contact_ratio(3.0, 20, 60, working_center_distance_mm=100.0)
+        with self.assertRaises(ValueError):
+            calculate_spur_gear_transverse_contact_ratio(3.0, 20, 60, addendum_coefficient=0.0)
 
     def test_spur_gear_force_components(self):
         result = calculate_spur_gear_force_components(200000.0, 100.0, 20.0)
