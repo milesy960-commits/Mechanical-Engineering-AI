@@ -53,3 +53,6 @@ BK-MD11-CH13-13-16,BK-MD11-1to4,第13章13.1,340,343,"P0=X0*Fr+Y0*Fa","X0/Y0静�
 BK-MD11-CH13-13-17,BK-MD11-1to4,第13章13.1,340,343,"C0>=S0*P0","C0基本额定静载荷; S0静安全系数; P0当量静载荷","N; 无量纲; N","轴承静强度校核","image_checked_formula_implemented_tested"
 BK-MD11-CH6-6-1,BK-MD11-1to4,第6章6.2,115,119,"sigma_bs=2000*T/(k*l*d)=4000*T/(h*l*d)","T传递转矩(N·m); k键工作面接触高度约0.5h; l键工作长度; d轴径; h键高","N·m; mm; mm; mm; mm","普通平键静连接工作面挤压强度校核；T使用N·m时公式系数为2000/4000","image_checked_formula_implemented_tested"
 BK-MD11-CH6-6-2,BK-MD11-1to4,第6章6.2,115,119,"p=2000*T/(k*l*d)=4000*T/(h*l*d)","T传递转矩(N·m); k键工作面接触高度; l键工作长度; d轴径; h键高","N·m; mm; mm; mm; mm","导向平键连接和滑键连接的工作面压强校核；当前程序未开放该类键连接","image_checked_formula_registered"
+BK-MD11-CH14-14-1,BK-MD11-1to4,第14章14.2,367,370,"Tca=KA*T","T理论传递转矩; KA工作情况系数; Tca联轴器计算转矩","N·m; 无量纲; N·m","按表14-1工作机类别和原动机类型计算联轴器设计转矩","image_checked_formula_implemented_tested"
+BK-MD11-CH14-14-2,BK-MD11-1to4,第14章14.2,368,371,"Tca<=Tn","Tca联轴器计算转矩; Tn联轴器公称转矩","N·m; N·m","联轴器额定转矩选型校核","image_checked_formula_registered_tested"
+BK-MD11-CH14-14-3,BK-MD11-1to4,第14章14.2,368,371,"n<=[n]","n被连接轴工作转速; [n]联轴器许用转速","r/min; r/min","联轴器许用转速校核","image_checked_formula_registered_tested"
