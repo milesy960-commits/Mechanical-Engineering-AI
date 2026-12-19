@@ -126,6 +126,7 @@ Dim swAxis As SldWorks.SketchSegment
 Dim swSeg As SldWorks.SketchSegment
 Dim swSketch As SldWorks.Feature
 Dim vFeat As SldWorks.Feature
+Dim vBodies As Variant
 Dim i As Long
 Dim x(1 To {count}) As Double
 Dim y(1 To {count}) As Double
@@ -185,16 +186,17 @@ Sub main()
     Next i
 
     swSketchMgr.InsertSketch True
-    Set swSketch = swModel.GetActiveSketch2
+    ' Locate the newly created sketch profile in the feature tree.
+    Set swFeat = swModel.FirstFeature
+    Do While Not swFeat Is Nothing
+        If swFeat.GetTypeName2 = "ProfileFeature" Then
+            Set swSketch = swFeat
+        End If
+        Set swFeat = swFeat.GetNextFeature
+    Loop
     If swSketch Is Nothing Then
-        ' Feature tree fallback: the newly created sketch is the latest profile.
-        Set swFeat = swModel.FirstFeature
-        Do While Not swFeat Is Nothing
-            If swFeat.GetTypeName2 = "ProfileFeature" Then
-                Set swSketch = swFeat
-            End If
-            Set swFeat = swFeat.GetNextFeature
-        Loop
+        Err.Raise vbObjectError + 111, "MechAI", _
+            "Could not locate the shaft profile sketch in the feature tree."
     End If
 
     swModel.ClearSelection2 True
@@ -217,7 +219,8 @@ Sub main()
 
     swModel.ClearSelection2 True
     swModel.EditRebuild3
-    If swModel.GetBodies2(swSolidBody, False) Is Nothing Then
+    vBodies = swModel.GetBodies2(swSolidBody, False)
+    If IsEmpty(vBodies) Then
         Err.Raise vbObjectError + 109, "MechAI", "No solid body was created."
     End If
     If Not swModel.SaveAs3(outputPath, 0, 1) Then
