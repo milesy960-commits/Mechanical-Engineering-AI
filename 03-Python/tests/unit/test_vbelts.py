@@ -18,6 +18,7 @@ from mechcalc.machine_elements.vbelts import (
     select_vbelt_basic_power_per_belt,
     select_vbelt_linear_mass,
     select_vbelt_minimum_diameter,
+    select_vbelt_power_increment,
     select_vbelt_service_factor,
     select_vbelt_wrap_angle_factor,
     select_vbelt_length_factor,
@@ -49,6 +50,25 @@ class TestVBeltDesign(unittest.TestCase):
             select_vbelt_basic_power_per_belt("A", 95.0, 1450.0)
         with self.assertRaises(ValueError):
             select_vbelt_basic_power_per_belt("E", 500.0, 1450.0)
+
+    def test_table8_5_power_increment_exact_grid(self):
+        self.assertEqual(select_vbelt_power_increment("Z", 1.05, 1450), 0.01)
+        self.assertEqual(select_vbelt_power_increment("A", 1.35, 1450), 0.14)
+        self.assertEqual(select_vbelt_power_increment("B", 1.52, 1450), 0.42)
+        self.assertEqual(select_vbelt_power_increment("C", 2.0, 2800), 2.51)
+        self.assertEqual(select_vbelt_power_increment("Z", 1.50, 1450), 0.02)
+
+    def test_table8_5_rejects_blank_cells_and_non_grid_inputs(self):
+        with self.assertRaises(ValueError):
+            select_vbelt_power_increment("D", 2.0, 2000)
+        with self.assertRaises(ValueError):
+            select_vbelt_power_increment("C", 1.03, 2000)
+        with self.assertRaises(ValueError):
+            select_vbelt_power_increment("Z", 1.505, 1450)
+        with self.assertRaises(ValueError):
+            select_vbelt_power_increment("Z", 1.05, 960)
+        with self.assertRaises(ValueError):
+            select_vbelt_power_increment("E", 1.05, 1450)
 
     def test_table8_3_linear_mass(self):
         self.assertEqual(select_vbelt_linear_mass("A"), 0.105)
