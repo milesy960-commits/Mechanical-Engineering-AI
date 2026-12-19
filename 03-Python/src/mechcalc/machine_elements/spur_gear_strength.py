@@ -837,6 +837,86 @@ def calculate_spur_gear_stress_cycles(
     return 60.0 * gear_speed_rpm * engagements_per_revolution * operating_life_hours
 
 
+@dataclass(frozen=True)
+class SpurGearPostNcReviewRecord:
+    """Explicit human-review record for the empirical hatched region N > Nc."""
+
+    datum: SpurGearFatigueChartDatum
+    cycles_N: float
+    cycles_Nc: float
+    material_group: int
+    engineering_rationale: str
+
+
+def build_spur_gear_post_nc_review_record(
+    life_factor_KN: float,
+    cycles_N: float,
+    cycles_Nc: float,
+    *,
+    figure_id: str,
+    material_group: int,
+    material_key: str,
+    hardness_value: float,
+    hardness_scale: str,
+    quality_grade: str,
+    engineering_rationale: str,
+) -> SpurGearPostNcReviewRecord:
+    """Record a caller-selected KN in the textbook's empirical N > Nc zone.
+
+    The textbook labels this hatched region as an experience-based selection
+    area, not a unique numerical curve. This function therefore requires an
+    explicit KN and rationale, and deliberately returns a non-approved
+    datum. It cannot pass the Eq. (10-14) design-release gate until a separate
+    engineering review supplies an approval reference and promotes the datum.
+    """
+    _positive("life_factor_KN", life_factor_KN)
+    _positive("cycles_N", cycles_N)
+    _positive("cycles_Nc", cycles_Nc)
+    _positive("hardness_value", hardness_value)
+    if cycles_N <= cycles_Nc:
+        raise ValueError("post-Nc empirical selection requires cycles_N > cycles_Nc")
+    if figure_id not in ("图10-18", "图10-19"):
+        raise ValueError("figure_id must be 图10-18 or 图10-19")
+    if (
+        not isinstance(material_group, int)
+        or isinstance(material_group, bool)
+        or material_group not in (1, 2, 3, 4)
+    ):
+        raise ValueError("material_group must be 1, 2, 3 or 4")
+    if not material_key.strip():
+        raise ValueError("material_key is required")
+    if hardness_scale not in ("HBW", "HRC", "HV"):
+        raise ValueError("hardness_scale must be HBW, HRC or HV")
+    if quality_grade not in ("ME", "MQ", "ML", "ML=MQ"):
+        raise ValueError("quality_grade must be ME, MQ, ML or ML=MQ")
+    if not engineering_rationale.strip():
+        raise ValueError("engineering_rationale is required for empirical N > Nc selection")
+    printed_page, pdf_page = (
+        (218, 221) if figure_id == "图10-18" else (219, 222)
+    )
+    datum = SpurGearFatigueChartDatum(
+        value=life_factor_KN,
+        figure_id=figure_id,
+        material_key=material_key,
+        hardness_value=hardness_value,
+        hardness_scale=hardness_scale,
+        quality_grade=quality_grade,
+        source_id="BK-MD11-1to4",
+        printed_page=printed_page,
+        pdf_page=pdf_page,
+        verification_status="manual_review_required_post_Nc",
+        approval_reference="",
+        is_extrapolated=False,
+    )
+    return SpurGearPostNcReviewRecord(
+        datum=datum,
+        cycles_N=cycles_N,
+        cycles_Nc=cycles_Nc,
+        material_group=material_group,
+        engineering_rationale=engineering_rationale,
+    )
+
+
 def calculate_spur_gear_allowable_fatigue_stress(
     fatigue_limit_mpa: float,
     life_factor_KN: float,
