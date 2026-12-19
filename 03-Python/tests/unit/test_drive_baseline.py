@@ -15,7 +15,7 @@ class TestDriveBaseline(unittest.TestCase):
             1500.0, 2.3, 270.0, 0.96
         )
         self.assertAlmostEqual(result.useful_power_kw, 3.45)
-        self.assertAlmostEqual(result.drum_speed_rpm, 162.75, places=2)
+        self.assertAlmostEqual(result.drum_speed_rpm, 60.0 * 2.3 / (math.pi * 0.270), places=10)
         self.assertAlmostEqual(result.useful_drum_torque_nm, 202.5)
         self.assertAlmostEqual(result.required_drum_input_power_kw, 3.59375)
         self.assertAlmostEqual(result.required_drum_input_torque_nm, 210.9375)
