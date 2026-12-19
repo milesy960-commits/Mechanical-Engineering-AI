@@ -1,6 +1,10 @@
 """Machine-element calculations and statics models."""
 
 from .gear_shaft_loads import GearShaftLoad, map_spur_gear_forces_to_shaft
+from .gear_figure_10_8_kv import (
+    SpurGearDynamicFactorEstimate,
+    select_spur_gear_dynamic_factor_estimate,
+)
 from .shaft_cad_parameters import (
     ShaftCadParameterPayload,
     build_shaft_cad_parameter_payload,
@@ -210,6 +214,8 @@ from .shaft_statics import (
 
 __all__ = [
     "select_spur_gear_tooth_form_factors",
+    "SpurGearDynamicFactorEstimate",
+    "select_spur_gear_dynamic_factor_estimate",
     "select_spur_gear_face_load_distribution_factor",
     "SpurGearFaceLoadDistributionFactor",
     "evaluate_spur_gear_strength",
