@@ -58,8 +58,12 @@ class TestGearShaftLoadMapping(unittest.TestCase):
         self.assertAlmostEqual(
             shaft.reactions.reaction_b_z_n, -mapped.force_z_n / 2.0
         )
+        expected_midspan_moment = math.hypot(
+            mapped.force_y_n, mapped.force_z_n
+        ) / 2.0
         self.assertAlmostEqual(
-            shaft.moment_at(1.0).resultant_moment_nm,\n            math.hypot(mapped.force_y_n, mapped.force_z_n) / 2.0
+            shaft.moment_at(1.0).resultant_moment_nm,
+            expected_midspan_moment
         )
 
     def test_requires_explicit_direction_signs(self):
