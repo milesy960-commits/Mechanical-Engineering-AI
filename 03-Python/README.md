@@ -66,4 +66,4 @@ python -m pip install -e .
 python -m unittest discover -s tests/unit -v
 ```
 
-The A6 work-machine prototype remains under 07-Mechanical-Knowledge/06-计算工具 until its interface and regression expectations are migrated and reviewed.
+A6 work-machine baseline is now captured in 08-A6-Project/a6_project_inputs.json and calculated through calculate_belt_conveyor_operating_point; its drum speed uses the exact F/v/D formula (162.6917196 r/min for D=270 mm). Transmission efficiencies, motor rating/model and ratios remain unresolved until verified directly against the designated course-design textbook. No A9-group numerical parameters are imported into A6.
