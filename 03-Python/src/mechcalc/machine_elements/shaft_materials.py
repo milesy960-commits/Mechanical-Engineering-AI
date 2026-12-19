@@ -1,9 +1,8 @@
-"""Source-backed shaft material allowable bending stress data.
+"""Source-backed shaft allowable bending stress data from Table 15-1.
 
-Transcribed from Table 15-1 of 《机械设计》第十一版, printed pages 378-379
-(PDF pages 381-382). No interpolation or automatic heat-treatment inference
-is performed. Materials with a blank allowable-stress cell are not selectable
-for the textbook bending-strength acceptance check.
+Table diameter ranges are blank diameters (毛坯直径), not finished shaft
+diameters. Printed pages 378-379; PDF pages 381-382. No interpolation or
+automatic heat-treatment inference is performed.
 """
 from dataclasses import dataclass
 from math import isfinite
@@ -63,10 +62,10 @@ def select_shaft_allowable_bending_stress(
     heat_treatment: str,
     blank_diameter_mm: float,
 ) -> ShaftAllowableStress:
-    """Select [sigma_-1] from Table 15-1 using exact material/treatment/blank-diameter range.
+    """Select [sigma_-1] by exact material, heat treatment and blank diameter.
 
-    Canonical heat-treatment keys are explicit, for example 'normalizing',
-    'quenching_and_tempering', or 'carburizing_quenching_and_tempering'.
+    Canonical heat-treatment keys include 'normalizing',
+    'quenching_and_tempering', and 'carburizing_quenching_and_tempering'.
     The function does not infer heat treatment from material grade.
     """
     if not material_grade or not material_grade.strip():
@@ -74,7 +73,7 @@ def select_shaft_allowable_bending_stress(
     if not heat_treatment or not heat_treatment.strip():
         raise ValueError("heat_treatment is required")
     if not isfinite(blank_diameter_mm) or blank_diameter_mm <= 0:
-        raise ValueError("shaft_diameter_mm must be finite and > 0")
+        raise ValueError("blank_diameter_mm must be finite and > 0")
 
     matches = []
     for row in _ROWS:
@@ -83,14 +82,14 @@ def select_shaft_allowable_bending_stress(
         if row.heat_treatment != heat_treatment.strip():
             continue
         lower_ok = (
-            shaft_diameter_mm >= row.min_blank_diameter_mm
+            blank_diameter_mm >= row.min_blank_diameter_mm
             if row.min_inclusive
-            else shaft_diameter_mm > row.min_diameter_mm
+            else blank_diameter_mm > row.min_blank_diameter_mm
         )
         upper_ok = (
-            shaft_diameter_mm <= row.max_blank_diameter_mm
+            blank_diameter_mm <= row.max_blank_diameter_mm
             if row.max_inclusive
-            else shaft_diameter_mm < row.max_diameter_mm
+            else blank_diameter_mm < row.max_blank_diameter_mm
         )
         if lower_ok and upper_ok:
             matches.append(row)
@@ -109,6 +108,6 @@ def select_shaft_allowable_bending_stress(
             f"{material_grade}; independent material data is required"
         )
     return ShaftAllowableStress(
-        material_grade, heat_treatment, shaft_diameter_mm, row.allowable_mpa,
+        material_grade, heat_treatment, blank_diameter_mm, row.allowable_mpa,
         "BK-MD11-1to4", "表15-1", row.printed_page, row.pdf_page, row.notes
     )
