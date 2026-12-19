@@ -105,6 +105,10 @@ class SpurGearQualityMidpointReviewTests(unittest.TestCase):
             source_id="BK-MD11-1to4", printed_page=218, pdf_page=221,
             verification_status="approved_design_release",
             approval_reference="ENG-LIFE-001",
+            material_condition_key="tempered_qualified",
+            chart_abscissa_value=1_000_000.0,
+            chart_abscissa_quantity="N_cycles",
+            curve_id="life_MQ_ML_midpoint",
         )
         with self.assertRaisesRegex(ValueError, "not approved for design release"):
             calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
@@ -122,6 +126,10 @@ class SpurGearQualityMidpointReviewTests(unittest.TestCase):
             pdf_page=record.midpoint_datum.pdf_page,
             verification_status="approved_design_release",
             approval_reference="ENG-MIDPOINT-001",
+            material_condition_key=record.midpoint_datum.material_condition_key,
+            chart_abscissa_value=record.midpoint_datum.chart_abscissa_value,
+            chart_abscissa_quantity=record.midpoint_datum.chart_abscissa_quantity,
+            curve_id=record.midpoint_datum.curve_id,
         )
         result = calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
             approved, life, 1.5,
