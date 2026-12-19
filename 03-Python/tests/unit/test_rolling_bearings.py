@@ -10,6 +10,9 @@ from mechcalc.machine_elements.rolling_bearings import (
     select_bearing_static_safety_requirement,
     select_bearing_temperature_factor,
     select_deep_groove_ball_dynamic_factors,
+    select_angular_contact_ball_dynamic_factors,
+    select_tapered_roller_dynamic_factors,
+    select_self_aligning_bearing_dynamic_factors,
 )
 
 
@@ -88,6 +91,45 @@ class TestRollingBearings(unittest.TestCase):
         check = check_bearing_static_capacity(3000.0, 1000.0, requirement)
         self.assertTrue(requirement.strictly_greater)
         self.assertFalse(check.passes)
+
+    def test_angular_contact_ball_variants_use_table13_5_factors(self):
+        below = select_angular_contact_ball_dynamic_factors(
+            "70000C_15deg", 1000.0, 400.0
+        )
+        above = select_angular_contact_ball_dynamic_factors(
+            "70000C_15deg", 1000.0, 600.0
+        )
+        self.assertEqual((below.X, below.Y), (1.0, 0.0))
+        self.assertEqual((above.X, above.Y), (0.44, 1.19))
+        self.assertEqual(above.e_limit, 0.47)
+
+    def test_tapered_roller_factors_require_catalogue_e_and_Y(self):
+        below = select_tapered_roller_dynamic_factors(
+            1000.0, 300.0, e_limit_from_catalog=0.4, Y_factor_from_catalog=1.6
+        )
+        above = select_tapered_roller_dynamic_factors(
+            1000.0, 600.0, e_limit_from_catalog=0.4, Y_factor_from_catalog=1.6
+        )
+        self.assertEqual((below.X, below.Y), (1.0, 0.0))
+        self.assertEqual((above.X, above.Y), (0.4, 1.6))
+
+    def test_self_aligning_ball_and_spherical_roller_use_manual_values(self):
+        ball = select_self_aligning_bearing_dynamic_factors(
+            "self_aligning_ball_10000", 1000.0, 600.0,
+            e_limit_from_catalog=0.5, Y1_from_catalog=0.8, Y2_from_catalog=1.2
+        )
+        roller = select_self_aligning_bearing_dynamic_factors(
+            "spherical_roller_20000", 1000.0, 600.0,
+            e_limit_from_catalog=0.5, Y1_from_catalog=0.9, Y2_from_catalog=1.4
+        )
+        self.assertEqual((ball.X, ball.Y), (0.65, 1.2))
+        self.assertEqual((roller.X, roller.Y), (0.67, 1.4))
+
+    def test_angular_contact_ball_rejects_unknown_variant(self):
+        with self.assertRaises(ValueError):
+            select_angular_contact_ball_dynamic_factors(
+                "unknown", 1000.0, 100.0
+            )
 
     def test_rejects_out_of_table_ratio_and_invalid_loads(self):
         with self.assertRaises(ValueError):
