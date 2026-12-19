@@ -170,6 +170,18 @@ Sub main()
             "Active document must be a part, not an assembly or drawing."
     End If
 
+    vBodies = swModel.GetBodies2(swSolidBody, False)
+    If Not IsEmpty(vBodies) Then
+        If Not IsArray(vBodies) Then
+            Err.Raise vbObjectError + 113, "MechAI", _
+                "SolidWorks returned an invalid pre-existing body collection."
+        End If
+        If UBound(vBodies) >= LBound(vBodies) Then
+            Err.Raise vbObjectError + 114, "MechAI", _
+                "Active part must be blank; existing solid bodies were found."
+        End If
+    End If
+
     outputPath = "{path_literal}"
 {point_assignments}
 
@@ -250,6 +262,9 @@ Sub main()
         Err.Raise vbObjectError + 112, "MechAI", "SolidWorks returned an invalid body collection."
     ElseIf UBound(vBodies) < LBound(vBodies) Then
         Err.Raise vbObjectError + 109, "MechAI", "No solid body was created."
+    ElseIf (UBound(vBodies) - LBound(vBodies) + 1) <> 1 Then
+        Err.Raise vbObjectError + 115, "MechAI", _
+            "Expected exactly one solid body; multiple bodies were created."
     End If
     If Not swModel.SaveAs3(outputPath, 0, 1) Then
         Err.Raise vbObjectError + 110, "MechAI", _
