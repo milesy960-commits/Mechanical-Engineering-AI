@@ -285,3 +285,91 @@ def check_bearing_static_capacity(
         requirement.minimum_static_safety_factor, requirement.strictly_greater,
         passes
     )
+
+
+def select_angular_contact_ball_dynamic_factors(
+    bearing_variant: str,
+    radial_load_n: float,
+    axial_load_n: float,
+) -> BearingDynamicFactors:
+    """Select Table 13-5 factors for 70000C/70000AC/70000B angular-contact bearings."""
+    variants = {
+        "70000C_15deg": (0.44, 1.19, 0.47),
+        "70000AC_25deg": (0.41, 0.87, 0.68),
+        "70000B_40deg": (0.35, 0.57, 1.14),
+    }
+    if bearing_variant not in variants:
+        raise ValueError("bearing_variant must be 70000C_15deg, 70000AC_25deg or 70000B_40deg")
+    _validate_nonnegative("radial_load_n", radial_load_n)
+    _validate_nonnegative("axial_load_n", axial_load_n)
+    if radial_load_n <= 0:
+        raise ValueError("angular-contact ball bearing model requires radial_load_n > 0")
+    x_above, y_above, e = variants[bearing_variant]
+    ratio = axial_load_n / radial_load_n
+    if ratio <= e:
+        x_factor, y_factor = 1.0, 0.0
+    else:
+        x_factor, y_factor = x_above, y_above
+    return BearingDynamicFactors(
+        bearing_variant, ratio, 0.0, e, x_factor, y_factor,
+        "BK-MD11-1to4", "表13-5", 336, 339
+    )
+
+
+def select_tapered_roller_dynamic_factors(
+    radial_load_n: float,
+    axial_load_n: float,
+    *,
+    e_limit_from_catalog: float,
+    Y_factor_from_catalog: float,
+) -> BearingDynamicFactors:
+    """Select Table 13-5 tapered-roller structure; e and Y are catalogue inputs."""
+    _validate_nonnegative("radial_load_n", radial_load_n)
+    _validate_nonnegative("axial_load_n", axial_load_n)
+    _validate_positive("e_limit_from_catalog", e_limit_from_catalog)
+    _validate_positive("Y_factor_from_catalog", Y_factor_from_catalog)
+    if radial_load_n <= 0:
+        raise ValueError("tapered-roller model requires radial_load_n > 0")
+    ratio = axial_load_n / radial_load_n
+    if ratio <= e_limit_from_catalog:
+        x_factor, y_factor = 1.0, 0.0
+    else:
+        x_factor, y_factor = 0.40, Y_factor_from_catalog
+    return BearingDynamicFactors(
+        "tapered_roller_30000", ratio, 0.0, e_limit_from_catalog,
+        x_factor, y_factor, "BK-MD11-1to4", "表13-5", 336, 339
+    )
+
+
+def select_self_aligning_bearing_dynamic_factors(
+    bearing_type: str,
+    radial_load_n: float,
+    axial_load_n: float,
+    *,
+    e_limit_from_catalog: float,
+    Y1_from_catalog: float,
+    Y2_from_catalog: float,
+) -> BearingDynamicFactors:
+    """Select Table 13-5 self-aligning bearing form; Y1/Y2/e from bearing manual."""
+    x_above = {
+        "self_aligning_ball_10000": 0.65,
+        "spherical_roller_20000": 0.67,
+    }
+    if bearing_type not in x_above:
+        raise ValueError("unsupported self-aligning bearing type")
+    _validate_nonnegative("radial_load_n", radial_load_n)
+    _validate_nonnegative("axial_load_n", axial_load_n)
+    _validate_positive("e_limit_from_catalog", e_limit_from_catalog)
+    _validate_nonnegative("Y1_from_catalog", Y1_from_catalog)
+    _validate_nonnegative("Y2_from_catalog", Y2_from_catalog)
+    if radial_load_n <= 0:
+        raise ValueError("self-aligning bearing model requires radial_load_n > 0")
+    ratio = axial_load_n / radial_load_n
+    if ratio <= e_limit_from_catalog:
+        x_factor, y_factor = 1.0, Y1_from_catalog
+    else:
+        x_factor, y_factor = x_above[bearing_type], Y2_from_catalog
+    return BearingDynamicFactors(
+        bearing_type, ratio, 0.0, e_limit_from_catalog,
+        x_factor, y_factor, "BK-MD11-1to4", "表13-5", 336, 339
+    )
