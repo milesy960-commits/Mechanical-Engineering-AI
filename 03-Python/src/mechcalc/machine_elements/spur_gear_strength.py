@@ -1027,12 +1027,27 @@ def build_spur_gear_mq_ml_midpoint_review_record(
     _positive("ML chart datum hardness_value", ml_datum.hardness_value)
     if mq_datum.quality_grade != "MQ" or ml_datum.quality_grade != "ML":
         raise ValueError("midpoint requires one MQ datum and one ML datum")
+    if mq_datum.figure_id not in ("图10-20", "图10-21") or ml_datum.figure_id not in ("图10-20", "图10-21"):
+        raise ValueError("MQ/ML midpoint applies only to fatigue-limit figures 图10-20 or 图10-21")
     if mq_datum.verification_status != "approved_design_release":
         raise ValueError("MQ datum must be approved for design release")
     if ml_datum.verification_status != "approved_design_release":
         raise ValueError("ML datum must be approved for design release")
     if not mq_datum.approval_reference.strip() or not ml_datum.approval_reference.strip():
         raise ValueError("MQ and ML approval references are required")
+    for label, datum in (("MQ", mq_datum), ("ML", ml_datum)):
+        if not datum.material_condition_key.strip():
+            raise ValueError(f"{label} material_condition_key is required")
+        if not datum.curve_id.strip():
+            raise ValueError(f"{label} curve_id is required")
+        if datum.chart_abscissa_value is None or not isfinite(datum.chart_abscissa_value) or datum.chart_abscissa_value <= 0:
+            raise ValueError(f"{label} chart_abscissa_value must be finite and > 0")
+        if not datum.chart_abscissa_quantity.strip():
+            raise ValueError(f"{label} chart_abscissa_quantity is required")
+        if datum.chart_abscissa_quantity != datum.hardness_scale:
+            raise ValueError(f"{label} chart_abscissa_quantity must match hardness_scale")
+        if abs(datum.chart_abscissa_value - datum.hardness_value) > 1e-9:
+            raise ValueError(f"{label} chart_abscissa_value must match hardness_value")
     matching_fields = (
         "figure_id", "material_key", "hardness_value", "hardness_scale",
         "source_id", "printed_page", "pdf_page", "material_condition_key",
