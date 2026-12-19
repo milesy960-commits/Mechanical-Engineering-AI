@@ -1,0 +1,5 @@
+material_group,material_examples,allowable_torsional_shear_min_mpa,allowable_torsional_shear_max_mpa,A0_max_at_min_stress,A0_min_at_max_stress,source_id,table_id,printed_page,pdf_page,selection_note
+Q235A_20,"Q235A、20钢",15,25,149,126,BK-MD11-1to4,表15-3,386,389,"按工况在许用扭转切应力范围内选值；轻载稳定等条件可取较大值"
+Q275_35,"Q275、35钢",20,35,135,112,BK-MD11-1to4,表15-3,386,389,"按工况在许用扭转切应力范围内选值；轻载稳定等条件可取较大值"
+45,"45钢",25,45,126,103,BK-MD11-1to4,表15-3,386,389,"按工况在许用扭转切应力范围内选值；轻载稳定等条件可取较大值"
+40Cr_35SiMn_38SiMnMo_30Cr13,"40Cr、35SiMn、38SiMnMo、30Cr13",35,55,112,97,BK-MD11-1to4,表15-3,386,389,"按工况在许用扭转切应力范围内选值；轻载稳定等条件可取较大值"
