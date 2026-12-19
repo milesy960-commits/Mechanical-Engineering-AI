@@ -73,7 +73,7 @@ def select_shaft_allowable_bending_stress(
         raise ValueError("material_grade is required")
     if not heat_treatment or not heat_treatment.strip():
         raise ValueError("heat_treatment is required")
-    if not isfinite(blank_diameter_mm) or shaft_diameter_mm <= 0:
+    if not isfinite(blank_diameter_mm) or blank_diameter_mm <= 0:
         raise ValueError("shaft_diameter_mm must be finite and > 0")
 
     matches = []
@@ -83,12 +83,12 @@ def select_shaft_allowable_bending_stress(
         if row.heat_treatment != heat_treatment.strip():
             continue
         lower_ok = (
-            shaft_diameter_mm >= row.min_diameter_mm
+            shaft_diameter_mm >= row.min_blank_diameter_mm
             if row.min_inclusive
             else shaft_diameter_mm > row.min_diameter_mm
         )
         upper_ok = (
-            shaft_diameter_mm <= row.max_diameter_mm
+            shaft_diameter_mm <= row.max_blank_diameter_mm
             if row.max_inclusive
             else shaft_diameter_mm < row.max_diameter_mm
         )
