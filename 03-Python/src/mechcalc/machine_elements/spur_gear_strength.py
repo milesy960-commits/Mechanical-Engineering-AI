@@ -924,6 +924,8 @@ def build_spur_gear_post_nc_review_record(
     hardness_value: float,
     hardness_scale: str,
     quality_grade: str,
+    material_condition_key: str,
+    curve_id: str,
     engineering_rationale: str,
 ) -> SpurGearPostNcReviewRecord:
     """Record a caller-selected KN in the textbook's empirical N > Nc zone.
@@ -950,6 +952,10 @@ def build_spur_gear_post_nc_review_record(
         raise ValueError("material_group must be 1, 2, 3 or 4")
     if not material_key.strip():
         raise ValueError("material_key is required")
+    if not material_condition_key.strip():
+        raise ValueError("material_condition_key is required")
+    if not curve_id.strip():
+        raise ValueError("curve_id is required")
     if hardness_scale not in ("HBW", "HRC", "HV"):
         raise ValueError("hardness_scale must be HBW, HRC or HV")
     if quality_grade not in ("ME", "MQ", "ML", "ML=MQ"):
@@ -972,6 +978,10 @@ def build_spur_gear_post_nc_review_record(
         verification_status="manual_review_required_post_Nc",
         approval_reference="",
         is_extrapolated=False,
+        material_condition_key=material_condition_key,
+        curve_id=curve_id,
+        chart_abscissa_value=cycles_N,
+        chart_abscissa_quantity="N_cycles",
     )
     return SpurGearPostNcReviewRecord(
         datum=datum,
