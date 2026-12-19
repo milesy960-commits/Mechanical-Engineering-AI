@@ -16,7 +16,7 @@ META_PATH = DATA / "齿轮图10-20_a_曲线追踪方法与标定_v1.json"
 
 def pixel_to_value(pixel, anchors):
     for (value0, pixel0), (value1, pixel1) in zip(anchors, anchors[1:]):
-        if pixel0 <= pixel <= pixel1:
+        if min(pixel0, pixel1) <= pixel <= max(pixel0, pixel1):
             return value0 + (pixel - pixel0) * (value1 - value0) / (pixel1 - pixel0)
     raise ValueError("pixel outside calibrated axis")
 
