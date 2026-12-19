@@ -55,14 +55,14 @@ class TestPreliminaryGearChartDigitization(unittest.TestCase):
     def test_figure_10_13_has_expected_curve_grid_and_unverified_status(self):
         rows = read_csv(FIG_10_13)
         self.assertEqual(len(rows), 53)
-        pairs = {(float(row["KHbeta"]), row["b_over_h"]) for row in rows}
+        pairs = {(float(row["KFbeta_sample"]), row["b_over_h"]) for row in rows}
         self.assertEqual(len(pairs), len(rows))
-        kh_values = [float(row["KHbeta"]) for row in rows]
-        kf_values = [float(row["KFbeta_estimate"]) for row in rows]
-        self.assertGreaterEqual(min(kh_values), 1.03)
-        self.assertLessEqual(max(kh_values), 4.0)
+        kf_values = [float(row["KFbeta_sample"]) for row in rows]
+        kh_values = [float(row["KHbeta_estimate"]) for row in rows]
         self.assertGreaterEqual(min(kf_values), 1.03)
-        self.assertLessEqual(max(kf_values), 6.0)
+        self.assertLessEqual(max(kf_values), 4.0)
+        self.assertGreaterEqual(min(kf_values), 1.03)
+        self.assertLessEqual(max(kh_values), 6.0)
         self.assertEqual(
             {row["b_over_h"] for row in rows},
             {"3", "4", "6", "12", "inf"},
@@ -70,7 +70,7 @@ class TestPreliminaryGearChartDigitization(unittest.TestCase):
         self.assertTrue(
             all(
                 row["verification_status"]
-                == "approximate_digitization_manual_review_required"
+                == "corrected_axis_semantics_manual_chart_estimate_not_design_release"
                 for row in rows
             )
         )
@@ -80,7 +80,7 @@ class TestPreliminaryGearChartDigitization(unittest.TestCase):
         by_curve = {}
         for row in rows:
             by_curve.setdefault(row["b_over_h"], []).append(
-                (float(row["KHbeta"]), float(row["KFbeta_estimate"]))
+                (float(row["KFbeta_sample"]), float(row["KHbeta_estimate"]))
             )
         for curve, points in by_curve.items():
             points.sort()
@@ -143,8 +143,8 @@ class TestPreliminaryGearChartDigitization(unittest.TestCase):
             )
         )
         for first, second in zip(first_pass, second_pass):
-            with self.subTest(curve=first["b_over_h"], KHbeta=first["KHbeta"]):
-                self.assertEqual(first["KHbeta"], second["KHbeta"])
+            with self.subTest(curve=first["b_over_h"], KFbeta=first["KFbeta_sample"]):
+                self.assertEqual(first["KFbeta_sample"], second["KFbeta_sample"])
                 self.assertEqual(first["b_over_h"], second["b_over_h"])
                 self.assertEqual(
                     first["KFbeta_estimate"],
