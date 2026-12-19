@@ -51,7 +51,11 @@ from .shaft_strength import (
     evaluate_textbook_shaft_bending_strength,
     evaluate_textbook_shaft_strength_from_section_moduli,
 )
-from .shaft_surface_factors import (\n    ShaftStrengtheningFactorRange,\n    lookup_shaft_surface_strengthening_factor_range,\n)\nfrom .shaft_theoretical_stress_concentration import (
+from .shaft_surface_factors import (
+    ShaftStrengtheningFactorRange,
+    lookup_shaft_surface_strengthening_factor_range,
+)
+from .shaft_theoretical_stress_concentration import (
     TheoreticalStressConcentration,
     select_shaft_shoulder_theoretical_stress_concentration,
     select_transverse_hole_theoretical_stress_concentration,
@@ -76,7 +80,8 @@ __all__ = [
     "ShaftGeometrySegment",
     "ShaftSectionAnalysis",
     "ShaftSectionModuli",
-    "ShaftTorsionSizingResult",\n    "ShaftStrengtheningFactorRange",
+    "ShaftTorsionSizingResult",
+    "ShaftStrengtheningFactorRange",
     "TheoreticalStressConcentration",
     "SolidShaftNominalStress",
     "SteppedShaftGeometry",
@@ -103,7 +108,8 @@ __all__ = [
     "create_stepped_shaft_geometry",
     "evaluate_textbook_shaft_bending_strength",
     "evaluate_textbook_shaft_strength_from_section_moduli",
-    "map_spur_gear_forces_to_shaft",\n    "lookup_shaft_surface_strengthening_factor_range",
+    "map_spur_gear_forces_to_shaft",
+    "lookup_shaft_surface_strengthening_factor_range",
     "select_shaft_allowable_bending_stress",
     "select_shaft_fatigue_limits",
     "select_external_spline_effective_stress_concentration",
