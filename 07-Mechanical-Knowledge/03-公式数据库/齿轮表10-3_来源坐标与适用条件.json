@@ -1,0 +1,67 @@
+{
+  "table_id": "表10-3",
+  "title": "齿间载荷分配系数 K_Hα、K_Fα",
+  "textbook": "濮良贵等《机械设计》第十一版（第一至四篇）",
+  "source_id": "BK-MD11-1to4",
+  "source_printed_page": 207,
+  "source_pdf_page": 210,
+  "source_pdf_sha256": "961199b5931f3f4c09fe6387b295ab814ad7a5a26489eafdc4e54343f686dd00",
+  "page_raster": {
+    "render_command": "pdftoppm -f 210 -l 210 -r 250 -png -singlefile",
+    "width_px": 1763,
+    "height_px": 2545,
+    "sha256": "08830eb6d5c4c8a15b4e3f2dbb75b2cda8cde3cc362fc1de33b9f40daa32c4c9"
+  },
+  "crop": {
+    "rectangle_page_px": [
+      130,
+      1320,
+      1580,
+      2280
+    ],
+    "source_width_px": 1450,
+    "source_height_px": 960,
+    "review_raster_scale": 2,
+    "review_raster_width_px": 2900,
+    "review_raster_height_px": 1920,
+    "review_raster_sha256": "30879d4b9eee62347f29b19dcff925c174940d2d8fc349a38f6ca2e55791f477"
+  },
+  "table_schema": {
+    "input": "K_A * F_t / b, N/mm",
+    "precision_grades": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "low_load_header": "<100 N/mm; 5级或更低",
+    "hardness_classes": [
+      "hard_tooth_surface",
+      "non_hard_tooth_surface"
+    ],
+    "gear_types": [
+      "straight_cylindrical_spur",
+      "helical_cylindrical"
+    ],
+    "outputs": [
+      "K_Hα",
+      "K_Fα"
+    ],
+    "note": "K_Hα and K_Fα share the same printed value in each table cell."
+  },
+  "source_notes": [
+    "注①：大、小齿轮精度等级不同时，按精度等级较低者取值。解释为取精度较低（数值等级较大）的一方。",
+    "注②：K_Hα用于齿面接触疲劳强度计算；K_Fα用于齿根弯曲疲劳强度计算。",
+    "注③：也可用于灰铸铁和球墨铸铁齿轮的计算。",
+    "低载荷列的“5级或更低”按低精度方向解释为精度等级数字≥5；该列数值是下限（≥1.2或≥1.4），不是精确值。",
+    "表前文字的“若为直齿锥齿轮传动，取K_Hα=K_Fα=1”是直齿锥齿轮规则，不是直齿圆柱齿轮规则；已单独登记，防止误套。"
+  ],
+  "interpretation_gates": [
+    "K_A must be included in K_A*F_t/b; do not substitute F_t/b alone.",
+    "If the two mating gears have different accuracy grades, use the lower-precision grade (larger grade number).",
+    "For K_A*F_t/b <100 N/mm, return values are lower bounds only and cannot be treated as exact design-release factors.",
+    "The table provides no <100 N/mm row for precision grade numbers <5; reject rather than extrapolate.",
+    "Straight bevel gear simplified rule is separately documented and must not be applied to cylindrical spur gears."
+  ],
+  "extracted_rows": 20
+}
