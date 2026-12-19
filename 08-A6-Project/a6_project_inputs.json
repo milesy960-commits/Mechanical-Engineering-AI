@@ -30,5 +30,32 @@
     "shift hours",
     "catalogue bearing and coupling data",
     "confirm effective drum diameter"
-  ]
+  ],
+  "provisional_efficiencies": {
+    "source_status": "candidate_only_from_A9_report_citing_DesignCourseBook_6e_Table_12_4; must verify against the designated reference book before final A6 calculations",
+    "v_belt": 0.96,
+    "spur_gear_each_stage": 0.98,
+    "rolling_ball_bearing_each_pair": 0.99,
+    "elastic_coupling": 0.99,
+    "gear_stage_count": 2,
+    "bearing_pair_count": 3,
+    "coupling_count": 1,
+    "transmission_efficiency_excluding_work_machine": 0.88565415168384,
+    "total_efficiency_including_work_machine": 0.8502279856164864
+  },
+  "provisional_motor_sizing": {
+    "required_motor_power_kW": 4.057735170289016,
+    "next_standard_power_candidate_kW": 5.5,
+    "motor_speed_candidates_rpm": [
+      960,
+      1440,
+      2900
+    ],
+    "total_ratio_candidates": {
+      "960": 5.8986175115207375,
+      "1440": 8.847926267281107,
+      "2900": 17.81874039938556
+    },
+    "status": "provisional; motor catalogue and ratio recommendations must be verified"
+  }
 }
