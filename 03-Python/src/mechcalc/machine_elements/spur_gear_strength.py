@@ -918,7 +918,6 @@ def build_spur_gear_post_nc_review_record(
 
 
 @dataclass(frozen=True)
-@dataclass(frozen=True)
 class SpurGearQualityMidpointReviewRecord:
     """Human-review record for the textbook's usual MQ/ML midpoint practice."""
 
