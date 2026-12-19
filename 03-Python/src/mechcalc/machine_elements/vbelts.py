@@ -20,6 +20,25 @@ class VbeltLengthFactor:
 
 
 @dataclass(frozen=True)
+class VbeltRatedPower:
+    belt_type: str
+    small_pulley_diameter_mm: float
+    driver_speed_rpm: float
+    transmission_ratio: float
+    small_pulley_wrap_angle_deg: float
+    standard_belt_length_mm: float
+    basic_power_P0_kw: float
+    additional_power_deltaP0_kw: float
+    wrap_angle_factor_Kalpha: float
+    length_factor_KL: float
+    rated_power_per_belt_kw: float
+    source_id: str
+    table_ids: tuple[str, ...]
+    printed_pages: tuple[int, ...]
+    pdf_pages: tuple[int, ...]
+
+
+@dataclass(frozen=True)
 class VbeltGeometry:
     belt_speed_m_s: float
     driven_speed_rpm: float
@@ -440,6 +459,42 @@ def select_vbelt_length_factor(
     return VbeltLengthFactor(
         belt_type, float(length), _LENGTH_FACTORS[belt_type][length],
         "BK-MD11-1to4", "表8-2", 157, 160, warning
+    )
+
+
+
+def calculate_vbelt_rated_power_from_tables(
+    belt_type: str,
+    small_pulley_diameter_mm: float,
+    driver_speed_rpm: float,
+    transmission_ratio: float,
+    small_pulley_wrap_angle_deg: float,
+    standard_belt_length_mm: float,
+) -> VbeltRatedPower:
+    """Resolve P0, ΔP0, Kα and KL from Chapter 8 tables and calculate Pr.
+
+    Speed values are linearly interpolated between adjacent tabulated speed
+    columns, matching textbook Example 8-3. Diameter, ratio-band and standard
+    belt length selection remain constrained to their applicable table rows.
+    """
+    p0 = select_vbelt_basic_power_per_belt(
+        belt_type, small_pulley_diameter_mm, driver_speed_rpm
+    )
+    delta_p0 = select_vbelt_power_increment(
+        belt_type, transmission_ratio, driver_speed_rpm
+    )
+    k_alpha = select_vbelt_wrap_angle_factor(small_pulley_wrap_angle_deg)
+    length_entry = select_vbelt_length_factor(belt_type, standard_belt_length_mm)
+    rated = calculate_vbelt_corrected_power_per_belt(
+        p0, delta_p0, k_alpha, length_entry.length_factor
+    )
+    return VbeltRatedPower(
+        belt_type, small_pulley_diameter_mm, driver_speed_rpm,
+        transmission_ratio, small_pulley_wrap_angle_deg,
+        standard_belt_length_mm, p0, delta_p0, k_alpha,
+        length_entry.length_factor, rated, "BK-MD11-1to4",
+        ("表8-2", "表8-4", "表8-5", "表8-6"),
+        (157, 163, 165, 166), (160, 166, 168, 169)
     )
 
 
