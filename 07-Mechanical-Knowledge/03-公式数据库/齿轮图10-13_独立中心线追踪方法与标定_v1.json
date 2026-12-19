@@ -1,0 +1,184 @@
+{
+  "figure": "10-13",
+  "textbook": "濮良贵等《机械设计》第十一版（第一至四篇）",
+  "source_printed_page": 210,
+  "source_pdf_page": 213,
+  "source_pdf_sha256": "961199b5931f3f4c09fe6387b295ab814ad7a5a26489eafdc4e54343f686dd00",
+  "page_raster": {
+    "render_command": "pdftoppm -f 213 -l 213 -r 300 -png",
+    "width_px": 1761,
+    "height_px": 2531,
+    "sha256": "9ba9731c45b80a1ac6f56bec07ba4182595e89e06631d289d3edcee22b5f1689"
+  },
+  "crop": {
+    "rectangle_page_px": [
+      700,
+      480,
+      1550,
+      1500
+    ],
+    "width_px": 850,
+    "height_px": 1020,
+    "sha256": "99bfa1e1296915d01f340df69a4113a32a0a61113fb67335528b721c235923f5",
+    "coordinate_origin": "crop top-left"
+  },
+  "axis_calibration": {
+    "x": {
+      "quantity": "KFbeta",
+      "scale": "piecewise_linear_on_manually_read_nonlinear_axis",
+      "anchors_page_px": [
+        [
+          1.03,
+          732
+        ],
+        [
+          1.04,
+          797
+        ],
+        [
+          1.06,
+          883
+        ],
+        [
+          1.08,
+          944
+        ],
+        [
+          1.1,
+          989
+        ],
+        [
+          1.2,
+          1124
+        ],
+        [
+          1.3,
+          1198
+        ],
+        [
+          1.5,
+          1281
+        ],
+        [
+          2,
+          1366.5
+        ],
+        [
+          3,
+          1463.5
+        ],
+        [
+          4,
+          1527.5
+        ]
+      ]
+    },
+    "y": {
+      "quantity": "KHbeta",
+      "scale": "piecewise_linear_on_manually_read_nonlinear_axis",
+      "anchors_page_px": [
+        [
+          1.03,
+          501.5
+        ],
+        [
+          1.04,
+          531.5
+        ],
+        [
+          1.06,
+          596.5
+        ],
+        [
+          1.08,
+          685.5
+        ],
+        [
+          1.1,
+          744.5
+        ],
+        [
+          1.2,
+          941
+        ],
+        [
+          1.3,
+          1009
+        ],
+        [
+          1.5,
+          1098
+        ],
+        [
+          2,
+          1192.5
+        ],
+        [
+          3,
+          1287
+        ],
+        [
+          4,
+          1356.5
+        ],
+        [
+          5,
+          1407.5
+        ],
+        [
+          6,
+          1449
+        ]
+      ]
+    }
+  },
+  "extraction": {
+    "grayscale_threshold": 165,
+    "grid_removal": "morphological opening with 1x80 and 80x1 kernels, subtract horizontal/vertical grid",
+    "model": "five independent straight centerline least-squares fits in fixed crop coordinates, iterative residual clipping at 2.7 px",
+    "residual_rms_px": {
+      "3": 1.305,
+      "4": 1.3522,
+      "6": 1.3162,
+      "12": 1.3985,
+      "inf": 1.3502
+    },
+    "fit_coefficients": {
+      "3": {
+        "slope": 1.02983512,
+        "intercept_crop": 115.91684768
+      },
+      "4": {
+        "slope": 1.02998215,
+        "intercept_crop": 89.22400362
+      },
+      "6": {
+        "slope": 1.03299948,
+        "intercept_crop": 64.85611868
+      },
+      "12": {
+        "slope": 1.03766591,
+        "intercept_crop": 41.82200199
+      },
+      "inf": {
+        "slope": 1.03695532,
+        "intercept_crop": 17.90147446
+      }
+    },
+    "b_over_h_mapping": {
+      "3": "lowermost curve",
+      "4": "fourth curve",
+      "6": "middle curve",
+      "12": "second curve",
+      "inf": "uppermost curve"
+    },
+    "samples": 53,
+    "uncertainty": "KH uncertainty propagates sqrt(RMS^2 + 1.5px half-width^2 + 1.0px calibration allowance^2) through local y-axis slope; KF uncertainty propagates 1.5px through local x-axis slope."
+  },
+  "limits": [
+    "Values are independent pixel-centerline estimates from the fixed source-page raster, not exact tabulated values.",
+    "Axis anchors are manually read and piecewise linear; the axis is nonlinear and local interpolation error remains.",
+    "The crop PNG is not committed as a binary asset; source PDF SHA-256 and crop/page hashes are recorded for reproducibility.",
+    "All values remain estimate-only / not-design-release pending independent second-person review and explicit engineering approval."
+  ]
+}
