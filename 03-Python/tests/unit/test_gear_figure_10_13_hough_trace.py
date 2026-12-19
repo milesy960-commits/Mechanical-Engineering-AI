@@ -90,6 +90,44 @@ class Figure1013HoughTraceTests(unittest.TestCase):
             ]
             self.assertTrue(all(a < b for a, b in zip(values, values[1:])))
 
+    def test_axis_specific_pixel_uncertainty_model_reproduces_all_53_csv_bounds(self):
+        components = self.meta["extraction"]["pixel_uncertainty_components"]
+        self.assertAlmostEqual(components["x"]["combined_rss_px"], (1.5 ** 2 + 1.0 ** 2) ** 0.5)
+        self.assertAlmostEqual(components["y"]["combined_rss_px"], (2.0 ** 2 + 1.0 ** 2) ** 0.5)
+
+        def local_sensitivity(pixel, anchors):
+            for (value0, pixel0), (value1, pixel1) in zip(anchors, anchors[1:]):
+                if pixel0 <= pixel <= pixel1:
+                    return abs((value1 - value0) / (pixel1 - pixel0))
+            raise ValueError("pixel outside calibrated source axis")
+
+        x_anchors = self.meta["axis_calibration"]["x"]["anchors_crop_px"]
+        y_anchors = self.meta["axis_calibration"]["y"]["anchors_crop_px"]
+        for row in self.rows:
+            expected_x = round(
+                local_sensitivity(float(row["pixel_x_600dpi_crop"]), x_anchors)
+                * components["x"]["combined_rss_px"], 5
+            )
+            expected_y = round(
+                local_sensitivity(float(row["pixel_y_600dpi_crop"]), y_anchors)
+                * components["y"]["combined_rss_px"], 5
+            )
+            self.assertEqual(float(row["KFbeta_uncertainty"]), expected_x)
+            self.assertEqual(float(row["KHbeta_uncertainty"]), expected_y)
+
+    def test_crop_pixel_hash_and_overlay_reproduction_metadata_are_explicit(self):
+        crop = self.meta["crop"]
+        self.assertEqual(crop["pixel_array_sha256"],
+                         "a86a25862667b7b32636713cb3aba90ce4b9b3f547618a86f4428e298c2d85c8")
+        check = crop["reproduction_check"]
+        self.assertEqual(check["source_page_crop_pixel_difference_max"], 0)
+        self.assertEqual(check["changed_channel_count"], 0)
+        self.assertIn("identical decoded RGB pixels", check["alternate_encoding_note"])
+        self.assertEqual(
+            self.meta["review"]["pixel_overlay_diagnostic"]["reproduction_status"],
+            "reproduced_from_600dpi_source_crop_and_csv_on_2026-12-20",
+        )
+
     def test_pixel_uncertainties_are_positive_and_bounded(self):
         for row in self.rows:
             self.assertGreater(float(row["KFbeta_uncertainty"]), 0)
