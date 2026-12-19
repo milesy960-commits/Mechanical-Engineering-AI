@@ -20,6 +20,8 @@ from mechcalc.machine_elements.vbelts import (
     select_vbelt_minimum_diameter,
     select_vbelt_service_factor,
     select_vbelt_wrap_angle_factor,
+    select_vbelt_length_factor,
+    select_standard_vbelt_length,
 )
 
 
@@ -88,6 +90,28 @@ class TestVBeltDesign(unittest.TestCase):
         self.assertAlmostEqual(f0, 141.18, places=2)
         fp = calculate_vbelt_shaft_load(z, f0, 167.42)
         self.assertAlmostEqual(fp, 1683.96, places=1)
+
+    def test_table8_2_standard_length_factors(self):
+        self.assertEqual(select_vbelt_length_factor("A", 1640).length_factor, 0.99)
+        self.assertEqual(select_vbelt_length_factor("B", 3600).length_factor, 1.09)
+        self.assertEqual(select_vbelt_length_factor("C", 6100).length_factor, 1.11)
+        self.assertEqual(select_vbelt_length_factor("D", 15200).length_factor, 1.21)
+        self.assertEqual(select_vbelt_length_factor("E", 16800).length_factor, 1.19)
+
+    def test_select_standard_length_and_flag_anomalous_printed_value(self):
+        a_length = select_standard_vbelt_length("A", 1500)
+        self.assertEqual(a_length.standard_length_mm, 1550.0)
+        self.assertEqual(a_length.length_factor, 0.98)
+        z_length = select_standard_vbelt_length("Z", 1500)
+        self.assertEqual(z_length.standard_length_mm, 1540.0)
+        self.assertEqual(z_length.length_factor, 1.54)
+        self.assertIsNotNone(z_length.warning)
+
+    def test_rejects_nonstandard_belt_length(self):
+        with self.assertRaises(ValueError):
+            select_vbelt_length_factor("A", 1501)
+        with self.assertRaises(ValueError):
+            select_standard_vbelt_length("E", 20000)
 
     def test_rejects_invalid_table_values_and_geometry(self):
         with self.assertRaises(ValueError):
