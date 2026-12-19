@@ -26,7 +26,7 @@ class SpurGearChartTraceBridgeTests(unittest.TestCase):
             chart_abscissa_quantity="HBW",
             figure_id="图10-20",
             material_key="normalizing_low_carbon_steel",
-            hardness_value=280.0,
+            hardness_value=200.0,
             hardness_scale="HBW",
             quality_grade="ME",
             source_id="BK-MD11-1to4",
@@ -56,7 +56,7 @@ class SpurGearChartTraceBridgeTests(unittest.TestCase):
             value=0.95,
             figure_id="图10-18",
             material_key="normalizing_low_carbon_steel",
-            hardness_value=280.0,
+            hardness_value=200.0,
             hardness_scale="HBW",
             quality_grade="ME",
             source_id="BK-MD11-1to4",
@@ -65,6 +65,9 @@ class SpurGearChartTraceBridgeTests(unittest.TestCase):
             verification_status="approved_design_release",
             approval_reference="ENG-LIFE-REVIEW-001",
             material_condition_key="normalizing_steel_core_hardness_qualified",
+            chart_abscissa_value=1_000_000.0,
+            chart_abscissa_quantity="N_cycles",
+            curve_id="normalizing_steel_ME",
         )
         with self.assertRaisesRegex(ValueError, "not approved for design release"):
             calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
@@ -106,6 +109,9 @@ class SpurGearChartTraceBridgeTests(unittest.TestCase):
             verification_status="approved_design_release",
             approval_reference="ENG-LIFE-REVIEW-002",
             material_condition_key="cast_steel_different_heat_treatment",
+            chart_abscissa_value=1_000_000.0,
+            chart_abscissa_quantity="N_cycles",
+            curve_id="cast_steel_ME",
         )
         with self.assertRaisesRegex(ValueError, "material_condition_key"):
             calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
