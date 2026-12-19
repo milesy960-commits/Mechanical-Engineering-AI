@@ -12,13 +12,19 @@ from .shaft_geometry import (
     create_stepped_shaft_geometry,
 )
 from .shaft_materials import ShaftAllowableStress, select_shaft_allowable_bending_stress
+from .shaft_sections import (
+    ShaftSectionModuli,
+    calculate_hollow_circular_section_moduli,
+    calculate_solid_circular_section_moduli,
+)
 from .shaft_strength import (
     SolidShaftNominalStress,
-    TextbookShaftStrengthCheck,
     TextbookShaftEquivalentStress,
+    TextbookShaftStrengthCheck,
     TorqueLoadCase,
     calculate_solid_circular_shaft_nominal_stress,
     calculate_textbook_shaft_equivalent_stress,
+    calculate_textbook_shaft_equivalent_stress_from_section_moduli,
     evaluate_textbook_shaft_bending_strength,
 )
 from .shaft_torsion import AppliedShaftTorque, calculate_shaft_torque_distribution
@@ -33,9 +39,10 @@ __all__ = [
     "AppliedBendingCouple",
     "AppliedShaftTorque",
     "GearShaftLoad",
+    "ShaftAllowableStress",
     "ShaftGeometrySegment",
     "ShaftSectionAnalysis",
-    "ShaftAllowableStress",
+    "ShaftSectionModuli",
     "SolidShaftNominalStress",
     "SteppedShaftGeometry",
     "TextbookShaftEquivalentStress",
@@ -45,12 +52,15 @@ __all__ = [
     "UniformDistributedLoad",
     "analyze_solid_shaft_section",
     "analyze_stepped_shaft_section",
+    "calculate_hollow_circular_section_moduli",
     "calculate_shaft_torque_distribution",
     "calculate_simply_supported_shaft",
+    "calculate_solid_circular_section_moduli",
     "calculate_solid_circular_shaft_nominal_stress",
     "calculate_textbook_shaft_equivalent_stress",
+    "calculate_textbook_shaft_equivalent_stress_from_section_moduli",
     "create_stepped_shaft_geometry",
     "evaluate_textbook_shaft_bending_strength",
-    "select_shaft_allowable_bending_stress",
     "map_spur_gear_forces_to_shaft",
+    "select_shaft_allowable_bending_stress",
 ]
