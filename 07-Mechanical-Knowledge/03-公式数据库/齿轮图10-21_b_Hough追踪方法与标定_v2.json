@@ -157,7 +157,7 @@
       "note": "Local review render contains the four source-raster curve traces with red sample markers."
     },
     "pixel_overlay_diagnostic": {
-      "source_crop_sha256": "440e3f69f5b6bc13aa2404a3e2b41ef7",
+      "source_crop_sha256": "440e3f69f5b6bc13aa2403abff19adf61af20d7a9929f82144ae50a3e2b41ef7",
       "threshold": "grayscale < 165",
       "grid_removal": "OpenCV morphological opening with 70x1 and 1x70 kernels; subtract horizontal and vertical grid lines from threshold mask",
       "metric": "Euclidean nearest-pixel distance from each stored Hough sample coordinate to the grid-suppressed curve/ink foreground",
