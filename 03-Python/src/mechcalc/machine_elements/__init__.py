@@ -6,6 +6,7 @@ from .shaft_analysis import (
     analyze_solid_shaft_section,
     analyze_stepped_shaft_section,
 )
+from .shaft_fatigue import ShaftFatigueSafetyCheck, calculate_shaft_fatigue_safety_factors
 from .shaft_geometry import (
     ShaftGeometrySegment,
     SteppedShaftGeometry,
@@ -41,6 +42,7 @@ __all__ = [
     "AppliedShaftTorque",
     "GearShaftLoad",
     "ShaftAllowableStress",
+    "ShaftFatigueSafetyCheck",
     "ShaftGeometrySegment",
     "ShaftSectionAnalysis",
     "ShaftSectionModuli",
@@ -54,6 +56,7 @@ __all__ = [
     "analyze_solid_shaft_section",
     "analyze_stepped_shaft_section",
     "calculate_hollow_circular_section_moduli",
+    "calculate_shaft_fatigue_safety_factors",
     "calculate_shaft_torque_distribution",
     "calculate_simply_supported_shaft",
     "calculate_solid_circular_section_moduli",
