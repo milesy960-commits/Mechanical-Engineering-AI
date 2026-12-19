@@ -917,7 +917,185 @@ def build_spur_gear_post_nc_review_record(
     )
 
 
-def calculate_spur_gear_allowable_fatigue_stress(
+@dataclass(frozen=True)
+class SpurGearQualityMidpointReviewRecord:
+    """Human-review record for the textbook's usual MQ/ML midpoint practice."""
+
+    mq_datum: SpurGearFatigueChartDatum
+    ml_datum: SpurGearFatigueChartDatum
+    midpoint_datum: SpurGearFatigueChartDatum
+    engineering_rationale: str
+
+
+def build_spur_gear_mq_ml_midpoint_review_record(
+    mq_datum: SpurGearFatigueChartDatum,
+    ml_datum: SpurGearFatigueChartDatum,
+    *,
+    engineering_rationale: str,
+) -> SpurGearQualityMidpointReviewRecord:
+    """Build a non-approved midpoint datum from matching approved MQ and ML data.
+
+    The textbook says that values are generally taken between MQ and ML. This
+    helper makes that choice explicit and auditable; it does not silently
+    choose the midpoint for a design. Both source data must already be
+    approved, match in figure/material/hardness/source/page, and be
+    non-extrapolated. The returned midpoint remains blocked until a separate
+    engineering review approves it.
+    """
+    if not isinstance(mq_datum, SpurGearFatigueChartDatum):
+        raise TypeError("mq_datum must be SpurGearFatigueChartDatum")
+    if not isinstance(ml_datum, SpurGearFatigueChartDatum):
+        raise TypeError("ml_datum must be SpurGearFatigueChartDatum")
+    _positive("MQ chart datum value", mq_datum.value)
+    _positive("ML chart datum value", ml_datum.value)
+    _positive("MQ chart datum hardness_value", mq_datum.hardness_value)
+    _positive("ML chart datum hardness_value", ml_datum.hardness_value)
+    if mq_datum.quality_grade != "MQ" or ml_datum.quality_grade != "ML":
+        raise ValueError("midpoint requires one MQ datum and one ML datum")
+    if mq_datum.verification_status != "approved_design_release":
+        raise ValueError("MQ datum must be approved for design release")
+    if ml_datum.verification_status != "approved_design_release":
+        raise ValueError("ML datum must be approved for design release")
+    if not mq_datum.approval_reference.strip() or not ml_datum.approval_reference.strip():
+        raise ValueError("MQ and ML approval references are required")
+    matching_fields = (
+        "figure_id", "material_key", "hardness_value", "hardness_scale",
+        "source_id", "printed_page", "pdf_page",
+    )
+    for field_name in matching_fields:
+        if getattr(mq_datum, field_name) != getattr(ml_datum, field_name):
+            raise ValueError(f"MQ and ML {field_name} values must match")
+    if mq_datum.is_extrapolated or ml_datum.is_extrapolated:
+        raise ValueError("MQ/ML midpoint does not accept extrapolated source data")
+    if not engineering_rationale.strip():
+        raise ValueError("engineering_rationale is required for MQ/ML midpoint review")
+    midpoint = SpurGearFatigueChartDatum(
+        value=(mq_datum.value + ml_datum.value) / 2.0,
+        figure_id=mq_datum.figure_id,
+        material_key=mq_datum.material_key,
+        hardness_value=mq_datum.hardness_value,
+        hardness_scale=mq_datum.hardness_scale,
+        quality_grade="MQ_ML_MIDPOINT",
+        source_id=mq_datum.source_id,
+        printed_page=mq_datum.printed_page,
+        pdf_page=mq_datum.pdf_page,
+        verification_status="manual_review_required_quality_midpoint",
+        approval_reference="",
+        is_extrapolated=False,
+    )
+    return SpurGearQualityMidpointReviewRecord(
+        mq_datum=mq_datum,
+        ml_datum=ml_datum,
+        midpoint_datum=midpoint,
+        engineering_rationale=engineering_rationale,
+    )
+
+
+    fatigue_limit_mpa: float,
+    life_factor_KN: float,
+    safety_factor: float,
+    *,
+    stress_mode: str,
+) -> SpurGearAllowableFatigueStress:
+    """Calculate [σ]=KN*σlim/S from textbook Eq. (10-14).
+
+    KN and σlim must be selected from the applicable original textbook
+    figures/material conditions by the caller. For straight spur gears,
+    the textbook requires SF >= 1.5 for tooth-root bending; contact fatigue
+    may use SH=1.0. The function deliberately does not infer either input.
+    """
+    _positive("fatigue_limit_mpa", fatigue_limit_mpa)
+    _positive("life_factor_KN", life_factor_KN)
+    _positive("safety_factor", safety_factor)
+    if stress_mode not in ("bending", "contact"):
+        raise ValueError("stress_mode must be 'bending' or 'contact'")
+    if stress_mode == "bending" and safety_factor < 1.5:
+        raise ValueError("straight spur-gear bending safety factor must be >= 1.5 per textbook")
+    if stress_mode == "contact" and safety_factor < 1.0:
+        raise ValueError("contact fatigue safety factor must be >= 1.0 per textbook")
+    return SpurGearAllowableFatigueStress(
+        allowable_stress_mpa=life_factor_KN * fatigue_limit_mpa / safety_factor,
+        fatigue_limit_mpa=fatigue_limit_mpa,
+        life_factor_KN=life_factor_KN,
+        safety_factor=safety_factor,
+        stress_mode=stress_mode,
+    )
+
+
+
+def calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
+    fatigue_limit_datum: SpurGearFatigueChartDatum,
+    life_factor_datum: SpurGearFatigueChartDatum,
+    safety_factor: float,
+    *,
+    stress_mode: str,
+    quality_grade: str,
+    allow_extrapolation: bool = False,
+) -> SpurGearFatigueChartSelection:
+    """Apply Eq. (10-14) only to approved, provenance-complete chart data.
+
+    Bending requires σ_Flim from Fig.10-20 and K_FN from Fig.10-18.
+    Contact requires σ_Hlim from Fig.10-21 and K_HN from Fig.10-19.
+    This gate does not replace engineering review of material suitability.
+    """
+    if quality_grade not in ("ME", "MQ", "ML"):
+        raise ValueError("requested quality_grade must be ME, MQ or ML")
+    if stress_mode == "bending":
+        expected_limit_figure, expected_life_figure = "图10-20", "图10-18"
+    elif stress_mode == "contact":
+        expected_limit_figure, expected_life_figure = "图10-21", "图10-19"
+    else:
+        raise ValueError("stress_mode must be 'bending' or 'contact'")
+
+    def validate(datum: SpurGearFatigueChartDatum, expected_figure: str) -> None:
+        _positive("chart datum value", datum.value)
+        _positive("chart datum hardness_value", datum.hardness_value)
+        if datum.figure_id != expected_figure:
+            raise ValueError(f"{expected_figure} is required for {stress_mode} chart selection")
+        if datum.verification_status != "approved_design_release":
+            raise ValueError("chart datum is not approved for design release")
+        if not datum.approval_reference.strip():
+            raise ValueError("chart datum approval_reference is required")
+        if not datum.source_id.strip() or not datum.material_key.strip():
+            raise ValueError("chart datum source_id and material_key are required")
+        if datum.hardness_scale not in ("HBW", "HRC", "HV"):
+            raise ValueError("hardness_scale must be HBW, HRC or HV")
+        if datum.quality_grade not in ("ME", "MQ", "ML", "ML=MQ"):
+            raise ValueError("chart datum quality_grade must be ME, MQ, ML or ML=MQ")
+        if datum.quality_grade != quality_grade and not (
+            datum.quality_grade == "ML=MQ" and quality_grade in ("ML", "MQ")
+        ):
+            raise ValueError("chart datum quality grade does not cover requested quality_grade")
+        if datum.printed_page <= 0 or datum.pdf_page <= 0:
+            raise ValueError("chart datum printed_page and pdf_page must be positive")
+        if datum.is_extrapolated and not allow_extrapolation:
+            raise ValueError("extrapolated chart datum requires explicit allow_extrapolation=True")
+
+    validate(fatigue_limit_datum, expected_limit_figure)
+    validate(life_factor_datum, expected_life_figure)
+    if fatigue_limit_datum.material_key != life_factor_datum.material_key:
+        raise ValueError("fatigue-limit and life-factor material_key values must match")
+    if fatigue_limit_datum.hardness_scale != life_factor_datum.hardness_scale:
+        raise ValueError("fatigue-limit and life-factor hardness scales must match")
+    if abs(fatigue_limit_datum.hardness_value - life_factor_datum.hardness_value) > 1e-9:
+        raise ValueError("fatigue-limit and life-factor hardness values must match")
+    for datum in (fatigue_limit_datum, life_factor_datum):
+        if datum.quality_grade != quality_grade and not (
+            datum.quality_grade == "ML=MQ" and quality_grade in ("ML", "MQ")
+        ):
+            raise ValueError("fatigue chart quality grade does not cover requested quality_grade")
+
+    result = calculate_spur_gear_allowable_fatigue_stress(
+        fatigue_limit_datum.value,
+        life_factor_datum.value,
+        safety_factor,
+        stress_mode=stress_mode,
+    )
+    return SpurGearFatigueChartSelection(
+        allowable_stress=result,
+        fatigue_limit_datum=fatigue_limit_datum,
+        life_factor_datum=life_factor_datum,
+    )
     fatigue_limit_mpa: float,
     life_factor_KN: float,
     safety_factor: float,
