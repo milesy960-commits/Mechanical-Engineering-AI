@@ -1,0 +1,109 @@
+{
+  "figure_id": "图10-20",
+  "panel": "c",
+  "textbook": "濮良贵等《机械设计》第十一版（第一至四篇）",
+  "source_id": "BK-MD11-1to4",
+  "source_printed_page": 220,
+  "source_pdf_page": 223,
+  "source_pdf_sha256": "961199b5931f3f4c09fe6387b295ab814ad7a5a26489eafdc4e54343f686dd00",
+  "page_raster": {
+    "render_command": "pdftoppm -f 223 -l 223 -r 300 -png -singlefile",
+    "width_px": 2109,
+    "height_px": 3033,
+    "sha256": "68590780802c726391333fc8f440c4256db2b5a067187a14cdc4c1754ef704ad"
+  },
+  "crop": {
+    "rectangle_page_px": [
+      740,
+      330,
+      1680,
+      930
+    ],
+    "width_px": 940,
+    "height_px": 600,
+    "sha256": "48fe0700d96216e20df0d2c2c0197f089448b3dcc0e9ac1f3eef075a1fef4808",
+    "coordinate_origin": "crop top-left"
+  },
+  "axis_calibration": {
+    "x": {
+      "quantity": "hardness_HBW",
+      "scale": "piecewise_linear",
+      "anchors_crop_px": [
+        [
+          100,
+          32
+        ],
+        [
+          200,
+          299
+        ],
+        [
+          300,
+          558
+        ],
+        [
+          400,
+          829
+        ]
+      ]
+    },
+    "y": {
+      "quantity": "sigma_Flim_MPa",
+      "scale": "piecewise_linear",
+      "anchors_crop_px": [
+        [
+          800,
+          26
+        ],
+        [
+          600,
+          177
+        ],
+        [
+          400,
+          330
+        ],
+        [
+          200,
+          484
+        ]
+      ]
+    }
+  },
+  "extraction": {
+    "software": "OpenCV 4.13.0",
+    "threshold_grayscale": 185,
+    "grid_removal": "morphological opening with 50x1 and 1x50 kernels; subtract detected horizontal and vertical grid lines",
+    "candidate_detection": "HoughLinesP on grid-suppressed binary chart crop",
+    "centerline_pick": "five right-hand labelled curve corridors were manually seeded from the source labels; at each selected x coordinate the median residual foreground pixel y within a 9-pixel-wide column and +/-5-pixel corridor was used as the centerline pick",
+    "x_samples_crop_px": [
+      350,
+      430,
+      510,
+      590,
+      670,
+      750
+    ],
+    "curve_count": 5,
+    "samples_per_curve": 6,
+    "total_samples": 30,
+    "line_width_half_assumption_px": 1.5,
+    "axis_calibration_allowance_px": 1,
+    "uncertainty": "Hardness and stress uncertainties are propagated from RSS(sqrt(1.5^2+1.0^2) px) through local piecewise axis sensitivity.",
+    "quality_grade_labels": [
+      "ME",
+      "MQ",
+      "ME",
+      "ML=MQ",
+      "ML"
+    ],
+    "material_mapping": "Pending independent legend line-style crosswalk. These are only the five right-hand labelled curve branches; the lower-left partial branches and all material-to-line-style assignments are not yet complete."
+  },
+  "limits": [
+    "The five traces are partial branches only; this does not digitize every material curve or all visible lower-left segments in panel c.",
+    "Material-family mapping to tempered alloy steel, alloy cast steel, carbon steel and carbon cast steel remains unresolved; do not select material from these rows.",
+    "All values are estimate-only and not design-release. The source curve labels ME/MQ/ML=MQ/ML are preserved literally.",
+    "The 1.5 px half-width and 1.0 px calibration allowance are provisional image-reading bounds, not statistical confidence intervals.",
+    "The crop image is not committed as a binary asset; source PDF, page raster and crop hashes are recorded for reproducibility."
+  ]
+}
