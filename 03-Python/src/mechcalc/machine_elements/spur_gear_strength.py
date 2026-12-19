@@ -6,7 +6,7 @@ source-backed lookup is provided. The module never guesses a factor.
 Units: torque N·mm, lengths mm, forces N, stresses MPa (N/mm²).
 """
 from dataclasses import dataclass
-from math import cos, isfinite, pi, radians, sin, sqrt, tan
+from math import acos, cos, isfinite, pi, radians, sin, sqrt, tan
 
 
 @dataclass(frozen=True)
@@ -438,4 +438,103 @@ def evaluate_spur_gear_strength(
         stress_mpa <= allowable_stress_mpa,
         "BK-MD11-1to4", formula_id,
         printed_page, pdf_page
+    )
+
+
+
+@dataclass(frozen=True)
+class SpurGearContactRatio:
+    """Geometry-derived transverse contact ratio for an external spur-gear pair."""
+
+    transverse_contact_ratio: float
+    working_pressure_angle_deg: float
+    path_of_contact_mm: float
+    base_pitch_mm: float
+    source_id: str = "BK-MD11-1to4"
+    formula_id: str = "渐开线外啮合直齿轮端面重合度几何关系"
+    verification_status: str = "formula page cross-check pending"
+
+
+def calculate_spur_gear_transverse_contact_ratio(
+    module_mm: float,
+    pinion_tooth_count: int,
+    gear_tooth_count: int,
+    pressure_angle_deg: float = 20.0,
+    *,
+    addendum_coefficient: float = 1.0,
+    pinion_profile_shift_coefficient: float = 0.0,
+    gear_profile_shift_coefficient: float = 0.0,
+    working_center_distance_mm: float | None = None,
+) -> SpurGearContactRatio:
+    """Calculate epsilon_alpha from involute geometry for external spur gears.
+
+    The path of contact is:
+      sqrt(ra1²-rb1²) + sqrt(ra2²-rb2²) - aw*sin(alpha_w)
+    and epsilon_alpha is path_of_contact / (pi*m*cos(alpha)).
+
+    Addendum radii include the supplied profile-shift coefficients. If no
+    working center distance is supplied, the reference center distance is used.
+    The equation is a geometry relation; its exact printed-page citation is
+    intentionally marked pending until the source scan is page-checked.
+    """
+    _positive("module_mm", module_mm)
+    _positive("addendum_coefficient", addendum_coefficient)
+    for name, value in (
+        ("pinion_profile_shift_coefficient", pinion_profile_shift_coefficient),
+        ("gear_profile_shift_coefficient", gear_profile_shift_coefficient),
+    ):
+        if not isfinite(value):
+            raise ValueError(f"{name} must be finite")
+    for name, value in (
+        ("pinion_tooth_count", pinion_tooth_count),
+        ("gear_tooth_count", gear_tooth_count),
+    ):
+        if not isinstance(value, int) or isinstance(value, bool) or value < 1:
+            raise ValueError(f"{name} must be a positive integer")
+    if not isfinite(pressure_angle_deg) or not 0.0 < pressure_angle_deg < 45.0:
+        raise ValueError("pressure_angle_deg must be between 0 and 45 degrees")
+
+    alpha = radians(pressure_angle_deg)
+    reference_center_distance = (
+        module_mm * (pinion_tooth_count + gear_tooth_count) / 2.0
+    )
+    aw = (
+        reference_center_distance
+        if working_center_distance_mm is None
+        else working_center_distance_mm
+    )
+    _positive("working_center_distance_mm", aw)
+
+    cos_alpha_w = reference_center_distance * cos(alpha) / aw
+    if cos_alpha_w > 1.0 + 1e-12:
+        raise ValueError(
+            "working center distance is too small for a real involute working pressure angle"
+        )
+    alpha_w = acos(min(1.0, cos_alpha_w))
+
+    r1 = module_mm * pinion_tooth_count / 2.0
+    r2 = module_mm * gear_tooth_count / 2.0
+    rb1, rb2 = r1 * cos(alpha), r2 * cos(alpha)
+    ra1 = module_mm * (
+        pinion_tooth_count / 2.0 + addendum_coefficient
+        + pinion_profile_shift_coefficient
+    )
+    ra2 = module_mm * (
+        gear_tooth_count / 2.0 + addendum_coefficient
+        + gear_profile_shift_coefficient
+    )
+    if ra1 <= rb1 or ra2 <= rb2:
+        raise ValueError("both addendum radii must exceed their base-circle radii")
+
+    path = (
+        sqrt(ra1**2 - rb1**2)
+        + sqrt(ra2**2 - rb2**2)
+        - aw * sin(alpha_w)
+    )
+    base_pitch = pi * module_mm * cos(alpha)
+    if path <= 0.0:
+        raise ValueError("gear geometry produces a non-positive path of contact")
+    ratio = path / base_pitch
+    return SpurGearContactRatio(
+        ratio, alpha_w * 180.0 / pi, path, base_pitch
     )
