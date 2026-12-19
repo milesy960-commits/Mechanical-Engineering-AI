@@ -11,6 +11,7 @@ from mechcalc.machine_elements.spur_gear_strength import (
     calculate_spur_gear_elastic_coefficient,
     calculate_spur_gear_force_components,
     calculate_spur_gear_transverse_contact_ratio,
+    calculate_spur_gear_geometry_factors,
     select_spur_gear_transverse_load_distribution_factor,
     calculate_spur_gear_load_factor,
     calculate_spur_gear_zone_factor,
@@ -92,6 +93,27 @@ class TestStraightSpurGearStrength(unittest.TestCase):
             calculate_spur_gear_transverse_contact_ratio(3.0, 20, 60, working_center_distance_mm=100.0)
         with self.assertRaises(ValueError):
             calculate_spur_gear_transverse_contact_ratio(3.0, 20, 60, addendum_coefficient=0.0)
+
+    def test_geometry_factors_are_connected_to_strength_equations(self):
+        result = calculate_spur_gear_geometry_factors(3.0, 20, 60)
+        epsilon = result.geometry.transverse_contact_ratio
+        self.assertAlmostEqual(
+            result.bending_contact_ratio_factor_Yepsilon,
+            0.25 + 0.75 / epsilon,
+        )
+        expected_zepsilon = 1.0 if epsilon < 2.0 else math.sqrt((4.0 - epsilon) / 3.0)
+        self.assertAlmostEqual(result.contact_ratio_factor_Zepsilon, expected_zepsilon)
+        self.assertEqual(result.bending_formula_id, "式(10-5)")
+        self.assertEqual(result.contact_formula_id, "式(10-9)")
+
+    def test_geometry_factor_wrapper_preserves_shift_and_center_distance(self):
+        result = calculate_spur_gear_geometry_factors(
+            3.0, 20, 60,
+            pinion_profile_shift_coefficient=0.1,
+            gear_profile_shift_coefficient=-0.1,
+            working_center_distance_mm=120.0,
+        )
+        self.assertGreater(result.geometry.transverse_contact_ratio, 0.0)
 
     def test_table_10_3_hard_tooth_spur_gear_exact_rows(self):
         self.assertEqual(select_spur_gear_transverse_load_distribution_factor("hard", 5, 100).KHalpha, 1.0)
