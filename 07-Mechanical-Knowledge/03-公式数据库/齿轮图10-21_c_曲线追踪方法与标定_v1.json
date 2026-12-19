@@ -1,0 +1,170 @@
+{
+  "figure_id": "图10-21",
+  "panel": "c",
+  "textbook": "濮良贵等《机械设计》第十一版（第一至四篇）",
+  "source_id": "BK-MD11-1to4",
+  "source_printed_page": 221,
+  "source_pdf_page": 224,
+  "source_pdf_sha256": "961199b5931f3f4c09fe6387b295ab814ad7a5a26489eafdc4e54343f686dd00",
+  "page_raster": {
+    "render_command": "pdftoppm -f 224 -l 224 -r 300 -png -singlefile",
+    "width_px": 2113,
+    "height_px": 3069,
+    "sha256": "68bb27fb3906b5e6e7b63c00e477287d6748fd466b1ebfea071a08f7185cbce4"
+  },
+  "crop": {
+    "rectangle_page_px": [
+      240,
+      1300,
+      920,
+      2520
+    ],
+    "width_px": 680,
+    "height_px": 1220,
+    "sha256": "eb9f93f285ad3a4f0daf17dfe4ef06fde986e370ec5281f1d8c503f69a0a45f0",
+    "coordinate_origin": "crop top-left"
+  },
+  "axis_calibration": {
+    "x": {
+      "quantity": "hardness_HBW",
+      "scale": "piecewise_linear",
+      "anchors_crop_px": [
+        [
+          100,
+          32
+        ],
+        [
+          200,
+          240
+        ],
+        [
+          300,
+          450
+        ],
+        [
+          400,
+          660
+        ]
+      ]
+    },
+    "y": {
+      "quantity": "sigma_Hlim_MPa",
+      "scale": "piecewise_linear",
+      "anchors_crop_px": [
+        [
+          1100,
+          80
+        ],
+        [
+          1000,
+          195
+        ],
+        [
+          900,
+          300
+        ],
+        [
+          800,
+          410
+        ],
+        [
+          700,
+          520
+        ],
+        [
+          600,
+          630
+        ],
+        [
+          500,
+          740
+        ],
+        [
+          400,
+          850
+        ],
+        [
+          300,
+          960
+        ],
+        [
+          250,
+          1070
+        ]
+      ]
+    }
+  },
+  "extraction": {
+    "software": "OpenCV 4.13.0",
+    "threshold_grayscale": 185,
+    "grid_removal": "morphological opening with 50x1 and 1x50 kernels; subtract horizontal and vertical grid lines",
+    "candidate_detection": "HoughLinesP on grid-suppressed source chart crop",
+    "centerline_pick": "five right-hand labelled branches were manually seeded by the printed ME/MQ/ML=MQ/ML labels; at each selected x coordinate, median residual foreground pixel y in a 7-pixel-wide column and +/-5-pixel seed corridor was selected",
+    "x_samples_crop_px": {
+      "ME_upper": [
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600
+      ],
+      "ME_mid": [
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550
+      ],
+      "MQ_mid": [
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550
+      ],
+      "ML_EQ_MQ": [
+        350,
+        400,
+        450,
+        500,
+        550
+      ],
+      "ML_lower": [
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550
+      ]
+    },
+    "curve_count": 5,
+    "total_samples": 34,
+    "line_width_half_assumption_px": 1.5,
+    "axis_calibration_allowance_px": 1,
+    "uncertainty": "HBW and stress uncertainty propagated from RSS(sqrt(1.5^2+1.0^2) px) through local piecewise axis calibration.",
+    "quality_grade_labels": [
+      "ME",
+      "ME",
+      "MQ",
+      "ML=MQ",
+      "ML"
+    ],
+    "material_mapping": "Pending independent legend line-style crosswalk; the current data represent only five right-hand labelled branches, not all visible curve fragments."
+  },
+  "limits": [
+    "The five traces are partial right-hand branches only; left-hand branches and all material family line-style assignments remain incomplete.",
+    "Material mapping to tempered alloy steel, alloy cast steel, tempered carbon steel and tempered carbon cast steel remains unresolved; do not select material from these rows.",
+    "All values are estimate-only and not design-release; ME/MQ/ML=MQ/ML labels are preserved literally.",
+    "The 1.5 px half-width and 1.0 px calibration allowance are provisional image-reading bounds, not statistical confidence intervals.",
+    "Crop image is not committed as a binary asset; source PDF, page raster and crop hashes are recorded for reproducibility."
+  ]
+}
