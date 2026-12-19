@@ -205,12 +205,12 @@ def calculate_vbelt_center_distance_adjustment_range(
     actual_center_distance_mm: float,
     standard_belt_length_mm: float,
 ) -> tuple[float, float]:
-    """Return installation adjustment range a-0.015Ld to a+0.03Ld."""
+    """Return installation adjustment range a-0.015Ld to a+0.02Ld."""
     _positive("actual_center_distance_mm", actual_center_distance_mm)
     _positive("standard_belt_length_mm", standard_belt_length_mm)
     return (
         actual_center_distance_mm - 0.015 * standard_belt_length_mm,
-        actual_center_distance_mm + 0.03 * standard_belt_length_mm,
+        actual_center_distance_mm + 0.02 * standard_belt_length_mm,
     )
 
 
