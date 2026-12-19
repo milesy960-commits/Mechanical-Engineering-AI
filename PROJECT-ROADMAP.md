@@ -38,6 +38,7 @@
 - [x] Add exact Table 15-1 allowable bending stress lookup using material, heat treatment and blank diameter; add Eq. (15-5) allowable-stress comparison without interpolation.
 - [x] Structure Table 15-1 bending/shear fatigue limits and expose provenance-backed material lookup for fatigue calculations.
 - [x] Implement textbook shaft fatigue safety-factor equations (15-6)–(15-8) with explicit stress cycles and concentration/sensitivity inputs.
+- [x] Structure Table 15-3 allowable torsional shear-stress ranges and implement preliminary solid/hollow shaft sizing per Eqs. (15-1)–(15-3), including explicit keyway diameter allowances.
 - [x] Add a chapter 15 Figure 15-26 worked-example regression benchmark for combined bending/torsion stress and fatigue safety factors.
 - [x] Add stepped-shaft geometry segments, local diameter lookup and left/right shoulder boundary handling; connect to section analysis.
 - [x] Map spur-gear radial/tangential force magnitudes into shaft y-z coordinates using explicit designer-supplied orientation and direction signs.
