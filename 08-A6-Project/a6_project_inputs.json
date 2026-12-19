@@ -17,7 +17,7 @@
   },
   "derived": {
     "useful_power_kW": 3.45,
-    "drum_speed_rpm": 162.75,
+    "drum_speed_rpm": 162.69171960504855,
     "useful_torque_Nm": 202.5,
     "drum_input_power_kW": 3.59375,
     "drum_input_torque_Nm": 210.9375
