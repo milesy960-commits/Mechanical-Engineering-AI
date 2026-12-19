@@ -12,6 +12,7 @@ from mechcalc.machine_elements.spur_gear_strength import (
     calculate_spur_gear_force_components,
     calculate_spur_gear_transverse_contact_ratio,
     calculate_spur_gear_geometry_factors,
+    calculate_spur_gear_pair_stresses_from_geometry,
     select_spur_gear_transverse_load_distribution_factor,
     calculate_spur_gear_load_factor,
     calculate_spur_gear_zone_factor,
@@ -114,6 +115,38 @@ class TestStraightSpurGearStrength(unittest.TestCase):
             working_center_distance_mm=120.0,
         )
         self.assertGreater(result.geometry.transverse_contact_ratio, 0.0)
+
+    def test_geometry_connected_pair_stress_pipeline(self):
+        result = calculate_spur_gear_pair_stresses_from_geometry(
+            torque_nmm=200000.0,
+            module_mm=3.0,
+            pinion_tooth_count=20,
+            gear_tooth_count=60,
+            face_width_mm=60.0,
+            bending_load_factor_KF=1.5,
+            contact_load_factor_KH=1.6,
+            elastic_coefficient_ZE_mpa_sqrt=189.8,
+        )
+        self.assertAlmostEqual(result.pinion_pitch_diameter_mm, 60.0)
+        self.assertAlmostEqual(result.gear_ratio, 3.0)
+        self.assertGreater(result.bending_stress_mpa, 0.0)
+        self.assertGreater(result.contact_stress_mpa, 0.0)
+        self.assertEqual(result.geometry_factors.geometry.transverse_contact_ratio,
+                         result.geometry_factors.geometry.path_of_contact_mm /
+                         result.geometry_factors.geometry.base_pitch_mm)
+        self.assertEqual(result.bending_formula_id, "式(10-4)")
+        self.assertEqual(result.contact_formula_id, "式(10-10)")
+        self.assertIn("explicit inputs", result.verification_status)
+
+    def test_geometry_connected_pair_pipeline_rejects_noninteger_or_undersized_teeth(self):
+        with self.assertRaises(ValueError):
+            calculate_spur_gear_pair_stresses_from_geometry(
+                200000.0, 3.0, 16, 60, 60.0, 1.5, 1.6, 189.8
+            )
+        with self.assertRaises(ValueError):
+            calculate_spur_gear_pair_stresses_from_geometry(
+                200000.0, 3.0, 20, 60.5, 60.0, 1.5, 1.6, 189.8
+            )
 
     def test_table_10_3_hard_tooth_spur_gear_exact_rows(self):
         self.assertEqual(select_spur_gear_transverse_load_distribution_factor("hard", 5, 100).KHalpha, 1.0)
