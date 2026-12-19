@@ -723,6 +723,13 @@ def calculate_spur_gear_pair_stresses_from_geometry(
         if not isinstance(value, int) or isinstance(value, bool) or value < 17:
             raise ValueError(f"{name} must be an integer >= 17 for this Table 10-5 external-gear workflow")
 
+    if not isfinite(pressure_angle_deg) or abs(pressure_angle_deg - 20.0) > 1e-9:
+        raise ValueError("Table 10-5 tooth-form factors are currently verified only for 20-degree standard spur gears")
+    if abs(pinion_profile_shift_coefficient) > 1e-12 or abs(gear_profile_shift_coefficient) > 1e-12:
+        raise ValueError("profile-shifted tooth-form factors are not yet source-verified; use standard unshifted gears")
+    if gear_tooth_count <= pinion_tooth_count:
+        raise ValueError("gear_tooth_count must exceed pinion_tooth_count for this pinion-driven reducer workflow")
+
     geometry_factors = calculate_spur_gear_geometry_factors(
         module_mm,
         pinion_tooth_count,
