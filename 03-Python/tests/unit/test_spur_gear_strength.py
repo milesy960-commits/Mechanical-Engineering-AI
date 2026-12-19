@@ -182,17 +182,28 @@ class TestStraightSpurGearStrength(unittest.TestCase):
         self.assertEqual(select_spur_gear_transverse_load_distribution_factor("hard", 6, 150).KFalpha, 1.0)
         self.assertEqual(select_spur_gear_transverse_load_distribution_factor("hard", 7, 150).KHalpha, 1.1)
         self.assertEqual(select_spur_gear_transverse_load_distribution_factor("hard", 8, 150).KHalpha, 1.2)
+        self.assertEqual(select_spur_gear_transverse_load_distribution_factor("hard", 7, 150, gear_type="helical").KHalpha, 1.2)
+        self.assertEqual(select_spur_gear_transverse_load_distribution_factor("hard", 8, 150, gear_type="helical").KFalpha, 1.4)
 
     def test_table_10_3_nonhard_spur_gear_exact_rows(self):
         self.assertEqual(select_spur_gear_transverse_load_distribution_factor("soft", 5, 100).KHalpha, 1.0)
         self.assertEqual(select_spur_gear_transverse_load_distribution_factor("soft", 7, 120).KFalpha, 1.0)
         self.assertEqual(select_spur_gear_transverse_load_distribution_factor("soft", 8, 120).KHalpha, 1.1)
+        self.assertEqual(select_spur_gear_transverse_load_distribution_factor("soft", 6, 120, gear_type="helical").KHalpha, 1.1)
+        self.assertEqual(select_spur_gear_transverse_load_distribution_factor("soft", 8, 120, gear_type="helical").KFalpha, 1.4)
 
     def test_table_10_3_low_load_is_explicit_lower_bound(self):
         result = select_spur_gear_transverse_load_distribution_factor("hard", 5, 99.9)
         self.assertEqual(result.KHalpha, 1.2)
         self.assertTrue(result.is_lower_bound)
         self.assertIn("lower bound", result.notes)
+        soft = select_spur_gear_transverse_load_distribution_factor("soft", 8, 99.9)
+        self.assertEqual(soft.KFalpha, 1.2)
+        helical = select_spur_gear_transverse_load_distribution_factor("hard", 6, 99.9, gear_type="helical")
+        self.assertEqual(helical.KHalpha, 1.4)
+        self.assertTrue(helical.is_lower_bound)
+        with self.assertRaisesRegex(ValueError, "grade 5 or lower precision"):
+            select_spur_gear_transverse_load_distribution_factor("soft", 4, 99.9)
 
     def test_table_10_3_rejects_unsupported_or_incomplete_conditions(self):
         with self.assertRaises(ValueError):
@@ -200,7 +211,7 @@ class TestStraightSpurGearStrength(unittest.TestCase):
         with self.assertRaises(ValueError):
             select_spur_gear_transverse_load_distribution_factor("hard", 6, 99)
         with self.assertRaises(ValueError):
-            select_spur_gear_transverse_load_distribution_factor("helical", 7, 120)
+            select_spur_gear_transverse_load_distribution_factor("hard", 7, 120, gear_type="invalid")
         with self.assertRaises(ValueError):
             select_spur_gear_transverse_load_distribution_factor("soft", 7, 0)
 
