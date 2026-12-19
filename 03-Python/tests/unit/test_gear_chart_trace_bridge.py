@@ -1,5 +1,7 @@
+import csv
 import unittest
 from dataclasses import replace
+from pathlib import Path
 
 from mechcalc.core.chart_digitization import MonotoneCurveTrace
 from mechcalc.machine_elements.spur_gear_strength import (
@@ -110,6 +112,45 @@ class SpurGearChartTraceBridgeTests(unittest.TestCase):
                 approved_limit, mismatched_life, 1.5,
                 stress_mode="bending", quality_grade="ME",
             )
+
+    def test_source_csv_to_trace_to_calculation_datum_pipeline(self):
+        root = Path(__file__).resolve().parents[3]
+        csv_path = (
+            root / "07-Mechanical-Knowledge" / "03-公式数据库"
+            / "齿轮图10-21_b_正火处理钢铸钢_Hough源图复核_v2.csv"
+        )
+        with csv_path.open(encoding="utf-8-sig", newline="") as stream:
+            rows = [
+                row for row in csv.DictReader(stream)
+                if row["curve_id"] == "normalizing_steel_ME"
+            ]
+        trace = MonotoneCurveTrace.from_mappings(
+            rows,
+            x_field="hardness_HBW",
+            y_field="sigma_Hlim_MPa",
+            uncertainty_field="stress_uncertainty_MPa",
+        )
+        datum = build_spur_gear_fatigue_chart_datum_from_trace(
+            trace,
+            chart_abscissa_value=150.0,
+            chart_abscissa_quantity="HBW",
+            figure_id="图10-21",
+            material_key="normalizing_low_carbon_steel",
+            hardness_value=150.0,
+            hardness_scale="HBW",
+            quality_grade="ME",
+            source_id="BK-MD11-1to4",
+            printed_page=221,
+            pdf_page=224,
+            material_condition_key="normalizing_steel_core_hardness_qualified",
+            curve_id="normalizing_steel_ME",
+        )
+        self.assertGreater(datum.value, 0)
+        self.assertGreater(datum.value_uncertainty, 0)
+        self.assertEqual(datum.chart_abscissa_quantity, "HBW")
+        self.assertEqual(datum.verification_status, "estimate_only")
+        self.assertEqual(datum.approval_reference, "")
+        self.assertEqual(datum.curve_id, "normalizing_steel_ME")
 
     def test_required_chart_metadata_and_trace_type_are_enforced(self):
         with self.assertRaisesRegex(TypeError, "MonotoneCurveTrace"):
