@@ -15,11 +15,53 @@ from mechcalc.machine_elements.spur_gear_strength import (
     design_spur_gear_module_from_bending,
     design_spur_gear_pitch_diameter_from_contact,
     evaluate_spur_gear_strength,
+    select_spur_gear_application_factor,
     select_spur_gear_tooth_form_factors,
 )
 
 
 class TestStraightSpurGearStrength(unittest.TestCase):
+    def test_table_10_2_application_factor_lookup(self):
+        uniform = select_spur_gear_application_factor(
+            "uniform_steady", "electric_motor_or_uniform_turbine", "reducer"
+        )
+        slight = select_spur_gear_application_factor(
+            "slight_impact", "electric_motor_or_uniform_turbine", "reducer"
+        )
+        medium = select_spur_gear_application_factor(
+            "medium_impact", "multi_cylinder_ic_engine", "reducer"
+        )
+        self.assertEqual(uniform.application_factor_KA, 1.00)
+        self.assertEqual(slight.application_factor_KA, 1.25)
+        self.assertEqual(medium.application_factor_KA, 1.75)
+        self.assertEqual(uniform.table_id, "表10-2")
+
+    def test_table_10_2_speed_increaser_multiplier_and_lower_bound(self):
+        result = select_spur_gear_application_factor(
+            "slight_impact", "electric_motor_or_uniform_turbine", "speed_increasing"
+        )
+        self.assertAlmostEqual(result.application_factor_KA, 1.375)
+        severe = select_spur_gear_application_factor(
+            "severe_impact", "single_cylinder_ic_engine", "reducer"
+        )
+        self.assertEqual(severe.application_factor_KA, 2.25)
+        self.assertTrue(severe.is_lower_bound)
+        self.assertIn("or greater", severe.notes)
+
+    def test_table_10_2_rejects_unknown_conditions(self):
+        with self.assertRaises(ValueError):
+            select_spur_gear_application_factor(
+                "unknown", "electric_motor_or_uniform_turbine", "reducer"
+            )
+        with self.assertRaises(ValueError):
+            select_spur_gear_application_factor(
+                "uniform_steady", "unknown", "reducer"
+            )
+        with self.assertRaises(ValueError):
+            select_spur_gear_application_factor(
+                "uniform_steady", "electric_motor_or_uniform_turbine", "unknown"
+            )
+
     def test_spur_gear_force_components(self):
         result = calculate_spur_gear_force_components(200000.0, 100.0, 20.0)
         self.assertAlmostEqual(result.tangential_force_n, 4000.0)
