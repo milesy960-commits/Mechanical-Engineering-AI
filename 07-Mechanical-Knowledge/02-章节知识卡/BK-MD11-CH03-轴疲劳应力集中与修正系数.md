@@ -149,7 +149,7 @@ S_ca = S_sigma * S_tau / sqrt(S_sigma^2 + S_tau^2) >= S
 - phi_tau = (2*tau_-1 - tau_0) / tau_0
 - 教材说明phi_tau可近似取0.5*phi_sigma。
 
-sigma_0、tau_0必须使用与教材极限应力图定义一致的材料参数，不能未经核对就把抗拉强度、屈服强度或其他强度指标代入。程序接口：
+印刷页26（PDF物理页30）图3-3及正文明确：sigma_0是脉动循环弯曲疲劳极限；tau_0按扭转对应定义为脉动循环扭转疲劳极限。它们不是抗拉强度，也不是屈服强度。若没有对应材料试验值，不得用抗拉强度/屈服强度代替，应显式采用教材phi_tau约等于0.5phi_sigma近似或标记输入不足。程序接口：
 - calculate_bending_mean_stress_sensitivity_phi
 - calculate_torsional_mean_stress_sensitivity_phi
 - approximate_torsional_phi_from_bending（必须显式同意教材近似）
