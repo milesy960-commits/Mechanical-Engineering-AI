@@ -97,6 +97,19 @@ class Figure1013HoughTraceTests(unittest.TestCase):
             self.assertLess(float(row["KFbeta_uncertainty"]), 0.03)
             self.assertLess(float(row["KHbeta_uncertainty"]), 0.05)
 
+    def test_source_overlay_review_matches_all_five_curves(self):
+        review = self.meta["review"]
+        self.assertEqual(
+            review["source_overlay_visual_review"],
+            "passed_all_five_curve_groups_all_53_samples",
+        )
+        diagnostic = review["pixel_overlay_diagnostic"]
+        self.assertEqual(diagnostic["points_with_nearest_residual_pixel"], 50)
+        self.assertEqual(diagnostic["manually_seeded_axis_intersections"], 3)
+        self.assertLess(diagnostic["nearest_residual_distance_px"]["mean"], 0.6)
+        self.assertLess(diagnostic["nearest_residual_distance_px"]["max"], 4.0)
+        self.assertIn("not a statistical confidence interval", diagnostic["caveat"])
+
     def test_metadata_records_local_hough_trace_not_global_line_fit(self):
         extraction = self.meta["extraction"]
         self.assertEqual(extraction["software"], "OpenCV 4.13.0")
