@@ -100,7 +100,7 @@ class SpurGearChartTraceBridgeTests(unittest.TestCase):
             value=0.95,
             figure_id="图10-18",
             material_key="normalizing_low_carbon_steel",
-            hardness_value=x,
+            hardness_value=200.0,
             hardness_scale="HBW",
             quality_grade="ME",
             source_id="BK-MD11-1to4",
