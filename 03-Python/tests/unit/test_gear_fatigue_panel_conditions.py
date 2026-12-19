@@ -109,6 +109,7 @@ class Chapter10FatiguePanelConditionTests(unittest.TestCase):
             self.assertIn("不得混用", row["design_gate"])
         fig20d = next(row for row in self.registry if row["figure_id"] == "图10-20" and row["panel"] == "d")
         self.assertIn("J=12 mm", fig20d["hardness_condition"])
+        self.assertEqual(fig20d["effective_layer_depth_required"], "是")
         self.assertIn("有效层深", fig20d["design_gate"])
         self.assertNotIn("approved_design_release", ";".join(row["curve_data_status"] for row in self.registry))
 
