@@ -34,6 +34,7 @@ The five tests in tests/unit/test_powertrain.py were executed against the same m
 ## Run tests
 From this directory, with Python 3.10+:
 ```bash
+python -m pip install -e .
 python -m unittest discover -s tests/unit -v
 ```
 
