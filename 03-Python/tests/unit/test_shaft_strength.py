@@ -57,6 +57,42 @@ class TestSolidShaftNominalStress(unittest.TestCase):
             result.torsional_shear_stress_pa
         )
 
+    def test_textbook_equivalent_stress_matches_equation_15_5(self):
+        result = calculate_textbook_shaft_equivalent_stress(
+            0.02, 100.0, 50.0, TorqueLoadCase.STEADY
+        )
+        section_modulus = math.pi * 0.02**3 / 32.0
+        expected = math.sqrt(100.0**2 + (0.3 * 50.0)**2) / section_modulus
+        self.assertAlmostEqual(result.alpha, 0.3)
+        self.assertAlmostEqual(result.section_modulus_m3, section_modulus)
+        self.assertAlmostEqual(result.equivalent_stress_pa, expected)
+
+    def test_textbook_torque_load_case_factors(self):
+        expected_alpha = {
+            TorqueLoadCase.STEADY: 0.3,
+            TorqueLoadCase.PULSATING: 0.6,
+            TorqueLoadCase.ALTERNATING: 1.0,
+        }
+        for load_case, alpha in expected_alpha.items():
+            with self.subTest(load_case=load_case):
+                result = calculate_textbook_shaft_equivalent_stress(
+                    0.02, 100.0, 50.0, load_case
+                )
+                self.assertAlmostEqual(result.alpha, alpha)
+
+    def test_textbook_equivalent_stress_with_zero_torque(self):
+        result = calculate_textbook_shaft_equivalent_stress(
+            0.02, 100.0, 0.0, TorqueLoadCase.ALTERNATING
+        )
+        expected = 100.0 / (math.pi * 0.02**3 / 32.0)
+        self.assertAlmostEqual(result.equivalent_stress_pa, expected)
+
+    def test_textbook_equivalent_stress_rejects_unknown_load_case(self):
+        with self.assertRaises(ValueError):
+            calculate_textbook_shaft_equivalent_stress(
+                0.02, 100.0, 50.0, "unknown"
+            )
+
     def test_rejects_non_positive_diameter_and_negative_magnitudes(self):
         with self.assertRaises(ValueError):
             calculate_solid_circular_shaft_nominal_stress(0.0, 1.0, 1.0)
