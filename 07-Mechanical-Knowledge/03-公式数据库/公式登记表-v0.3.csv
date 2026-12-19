@@ -65,4 +65,4 @@ BK-MD11-CH8-8-24,BK-MD11-1to4,第8章8.4,167,170,"a_min=a-0.015*Ld; a_max=a+0.03
 BK-MD11-CH8-8-25,BK-MD11-1to4,第8章8.4,168,171,"alpha1=180-57.3*(d2-d1)/a","alpha1小带轮包角; d1/d2带轮基准直径; a实际中心距","deg; mm; mm; mm","计算小带轮包角并查Kalpha","image_checked_formula_implemented_tested"
 BK-MD11-CH8-8-26,BK-MD11-1to4,第8章8.4,168,171,"z=ceil(Pca/Pr)","PcaV带计算功率; Pr单根V带修正额定功率","kW; kW","计算普通V带根数","image_checked_formula_implemented_tested"
 BK-MD11-CH8-8-27,BK-MD11-1to4,第8章8.4,168,171,"F0=500*(2.5-Kalpha)*Pca/(Kalpha*z*v)+q*v^2","Kalpha包角系数; Pca计算功率; z带根数; v带速; q带线质量","无量纲; kW; 无量纲; m/s; kg/m","计算单根V带初拉力","image_checked_formula_implemented_tested"
-BK-MD11-CH8-8-28,BK-MD11-1to4,第8章8.4,168,171,"Fp=2*z*F0*sin(alpha1/2)","z带根数; F0单根带初拉力; alpha1小带轮包角","无量纲; N; deg","计算V带作用在轴上的压轴力","image_checked_formula_implemented_tested"
+BK-MD11-CH8-8-31,BK-MD11-1to4,第8章8.4,170,173,"Fp=2*z*F0*sin(alpha1/2)","z带根数; F0单根带初拉力; alpha1小带轮包角","无量纲; N; deg","计算V带作用在轴上的压轴力","image_checked_formula_implemented_tested"
