@@ -15,7 +15,7 @@ from mechcalc.machine_elements.shaft_strength import (
     calculate_solid_circular_shaft_nominal_stress,
     calculate_textbook_shaft_equivalent_stress,
 )
-from mechcalc.machine_elements.shaft_statics import ShaftStaticsResult
+from mechcalc.machine_elements.shaft_geometry import SteppedShaftGeometry\nfrom mechcalc.machine_elements.shaft_statics import ShaftStaticsResult
 from mechcalc.machine_elements.shaft_torsion import ShaftTorqueDistribution
 
 
@@ -64,4 +64,28 @@ def analyze_solid_shaft_section(
     return ShaftSectionAnalysis(
         x_m, diameter_m, moment.moment_y_nm, moment.moment_z_nm,
         moment.resultant_moment_nm, internal_torque, stress, textbook_stress
+    )
+
+
+
+def analyze_stepped_shaft_section(
+    statics: ShaftStaticsResult,
+    torsion: ShaftTorqueDistribution,
+    geometry: SteppedShaftGeometry,
+    x_m: float,
+    axial_force_n: float = 0.0,
+    side: str = "right",
+    torque_load_case: TorqueLoadCase | None = None,
+) -> ShaftSectionAnalysis:
+    """Analyze a stepped-shaft section using the local diameter on the chosen side.
+
+    This selects the local nominal diameter only. It does not calculate
+    shoulder/keyway stress concentration or fatigue factors.
+    """
+    if abs(geometry.length_m - torsion.length_m) > 1e-9:
+        raise ValueError("shaft geometry length must match torque model length")
+    diameter_m = geometry.diameter_at(x_m, side)
+    return analyze_solid_shaft_section(
+        statics, torsion, x_m, diameter_m, axial_force_n, side,
+        torque_load_case
     )
