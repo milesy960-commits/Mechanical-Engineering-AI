@@ -3,6 +3,8 @@
 phi_sigma = (2*sigma_-1 - sigma_0) / sigma_0
 phi_tau   = (2*tau_-1 - tau_0) / tau_0
 
+sigma_0 is the pulsating-cycle bending fatigue limit; tau_0 is the pulsating-cycle
+torsional fatigue limit, as defined by the textbook limit-stress diagram.
 The book also notes phi_tau may be approximated as 0.5*phi_sigma. The
 approximation is a separate explicit choice, not an automatic fallback.
 """
@@ -26,7 +28,7 @@ def calculate_bending_mean_stress_sensitivity_phi(
     bending_fatigue_limit_mpa: float,
     sigma_0_mpa: float,
 ) -> float:
-    """Calculate material phi_sigma per textbook Eq. (3-6)."""
+    """Calculate phi_sigma per Eq. (3-6); sigma_0 is the pulsating-cycle bending fatigue limit."""
     if not isfinite(bending_fatigue_limit_mpa) or not isfinite(sigma_0_mpa):
         raise ValueError("bending fatigue limit and sigma_0 must be finite")
     if bending_fatigue_limit_mpa <= 0 or sigma_0_mpa <= 0:
@@ -41,7 +43,7 @@ def calculate_torsional_mean_stress_sensitivity_phi(
     torsional_fatigue_limit_mpa: float,
     tau_0_mpa: float,
 ) -> float:
-    """Calculate material phi_tau per textbook Eq. (3-15)."""
+    """Calculate phi_tau per Eq. (3-15); tau_0 is the pulsating-cycle torsional fatigue limit."""
     if not isfinite(torsional_fatigue_limit_mpa) or not isfinite(tau_0_mpa):
         raise ValueError("torsional fatigue limit and tau_0 must be finite")
     if torsional_fatigue_limit_mpa <= 0 or tau_0_mpa <= 0:
