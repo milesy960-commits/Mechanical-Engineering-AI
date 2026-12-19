@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mechanical-engineering-ai.local/schemas/shaft-cad-parameters-1.0.0.schema.json",
+  "title": "Stepped shaft CAD parameter payload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "part_type",
+    "units",
+    "axis",
+    "origin",
+    "total_length_mm",
+    "max_diameter_mm",
+    "analytic_volume_mm3",
+    "segments",
+    "revolve_profile_points_mm",
+    "geometry_status",
+    "unresolved_manufacturing_details",
+    "release_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "part_type": {
+      "const": "stepped_shaft"
+    },
+    "units": {
+      "const": "mm"
+    },
+    "axis": {
+      "const": "X"
+    },
+    "origin": {
+      "const": "left_end_face_center"
+    },
+    "total_length_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "max_diameter_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "analytic_volume_mm3": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "segments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "index",
+          "start_x_mm",
+          "end_x_mm",
+          "length_mm",
+          "diameter_mm"
+        ],
+        "properties": {
+          "index": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "start_x_mm": {
+            "type": "number",
+            "minimum": 0
+          },
+          "end_x_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "length_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "diameter_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      }
+    },
+    "revolve_profile_points_mm": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "number",
+            "minimum": 0
+          },
+          {
+            "type": "number",
+            "minimum": 0
+          }
+        ],
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "geometry_status": {
+      "const": "validated_contiguous_solid_round_steps"
+    },
+    "unresolved_manufacturing_details": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "release_status": {
+      "const": "geometry_only_not_for_manufacturing_release"
+    }
+  }
+}
