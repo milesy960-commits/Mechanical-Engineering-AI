@@ -1,7 +1,7 @@
 """Ordinary V-belt selection and geometry calculations from Chapter 8.
 
 Source: 《机械设计》第十一版, printed pages 157–169 (PDF physical pages 160–172).
-Power-rating table values P0 and deltaP0 are explicit inputs pending full digitization.
+Table 8-4 P0 is now exact-grid lookup; deltaP0 and KL remain explicit inputs pending full digitization.
 """
 from dataclasses import dataclass
 from math import ceil, isfinite, pi, sin
