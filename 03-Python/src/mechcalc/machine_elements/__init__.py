@@ -61,9 +61,11 @@ from .shaft_size_surface_factors import (
 )
 from .drive_baseline import (
     BeltConveyorOperatingPoint,
+    DriveEfficiencyBreakdown,
     calculate_belt_conveyor_operating_point,
     calculate_required_motor_power,
     calculate_total_transmission_ratio,
+    calculate_transmission_efficiency,
 )
 from .couplings import (
     CouplingCatalogEntry,
@@ -148,7 +150,7 @@ __all__ = [
     "ShaftFatiguePipelineResult",
     "BearingDynamicFactors",
     "KeyAllowablePressureRange",
-    "BeltConveyorOperatingPoint",
+    "BeltConveyorOperatingPoint",\n    "DriveEfficiencyBreakdown",
     "CouplingCatalogEntry",
     "CouplingSelectionCheck",
     "CouplingServiceFactor",
@@ -203,7 +205,7 @@ __all__ = [
     "calculate_parallel_key_strength_check",
     "calculate_belt_conveyor_operating_point",
     "calculate_required_motor_power",
-    "calculate_total_transmission_ratio",
+    "calculate_total_transmission_ratio",\n    "calculate_transmission_efficiency",
     "calculate_coupling_design_torque",
     "check_coupling_selection",
     "select_coupling_service_factor",
