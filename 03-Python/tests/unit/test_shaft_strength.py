@@ -11,7 +11,9 @@ from mechcalc.machine_elements.shaft_strength import (
 )
 from mechcalc.machine_elements.shaft_sections import (
     calculate_hollow_circular_section_moduli,
+    calculate_keyway_shaft_section_moduli,
     calculate_solid_circular_section_moduli,
+    calculate_transverse_hole_shaft_section_moduli,
 )
 
 
@@ -234,6 +236,46 @@ class TestSolidShaftNominalStress(unittest.TestCase):
         )
         self.assertEqual(result.allowable_stress.allowable_bending_stress_mpa, 55.0)
         self.assertTrue(result.passes)
+
+    def test_table_15_4_single_keyway_section_moduli(self):
+        d, b, t = 0.05, 0.014, 0.005
+        result = calculate_keyway_shaft_section_moduli(d, b, t)
+        expected_reduction = b * t * (d - t)**2 / (2.0 * d)
+        self.assertAlmostEqual(result.bending_section_modulus_m3,
+                               math.pi*d**3/32.0 - expected_reduction)
+        self.assertAlmostEqual(result.torsional_section_modulus_m3,
+                               math.pi*d**3/16.0 - expected_reduction)
+        self.assertEqual(result.section_type, "single_keyway")
+
+    def test_table_15_4_two_opposed_keyways_section_moduli(self):
+        d, b, t = 0.05, 0.014, 0.005
+        result = calculate_keyway_shaft_section_moduli(
+            d, b, t, keyway_count=2
+        )
+        expected_reduction = b * t * (d - t)**2 / d
+        self.assertAlmostEqual(result.bending_section_modulus_m3,
+                               math.pi*d**3/32.0 - expected_reduction)
+        self.assertAlmostEqual(result.torsional_section_modulus_m3,
+                               math.pi*d**3/16.0 - expected_reduction)
+        self.assertEqual(result.section_type, "two_opposed_keyways")
+
+    def test_table_15_4_transverse_hole_section_moduli(self):
+        d, d1 = 0.05, 0.006
+        result = calculate_transverse_hole_shaft_section_moduli(d, d1)
+        self.assertAlmostEqual(result.bending_section_modulus_m3,
+                               math.pi*d**3/32.0*(1.0-1.54*d1/d))
+        self.assertAlmostEqual(result.torsional_section_modulus_m3,
+                               math.pi*d**3/16.0*(1.0-d1/d))
+
+    def test_rejects_invalid_keyway_and_hole_dimensions(self):
+        with self.assertRaises(ValueError):
+            calculate_keyway_shaft_section_moduli(0.05, 0.0, 0.005)
+        with self.assertRaises(ValueError):
+            calculate_keyway_shaft_section_moduli(
+                0.05, 0.014, 0.005, keyway_count=3
+            )
+        with self.assertRaises(ValueError):
+            calculate_transverse_hole_shaft_section_moduli(0.05, 0.05)
 
     def test_rejects_non_positive_diameter_and_negative_magnitudes(self):
         with self.assertRaises(ValueError):
