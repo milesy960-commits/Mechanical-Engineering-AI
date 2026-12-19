@@ -46,6 +46,7 @@
 - [x] Add preliminary, explicitly approximate digitizations of shaft size/shape factors εσ/ετ (Appendix Figures 3-2/3-3) and surface-quality factor βσ (Appendix Figure 3-4), with no extrapolation and mandatory manual review.
 - [x] Implement combined shaft fatigue influence factors Kσ/Kτ from textbook Eqs. (3-12)/(3-16), preserving the distinction between local k and combined K.
 - [x] Implement material mean-stress constants phi_sigma/phi_tau from Eqs. (3-6)/(3-15), with an explicit opt-in for the textbook phi_tau≈0.5*phi_sigma approximation.
+- [x] Build an end-to-end shaft fatigue pipeline connecting Table 15-1 material limits, K_sigma/K_tau, phi_sigma/phi_tau and Chapter 15 S_sigma/S_tau/S_ca; separate numerical pass from human-reviewed release eligibility.
 - [x] Add a chapter 15 Figure 15-26 worked-example regression benchmark for combined bending/torsion stress and fatigue safety factors.
 - [x] Add stepped-shaft geometry segments, local diameter lookup and left/right shoulder boundary handling; connect to section analysis.
 - [x] Map spur-gear radial/tangential force magnitudes into shaft y-z coordinates using explicit designer-supplied orientation and direction signs.
@@ -102,7 +103,7 @@ Each capability is tracked from M0 to M5 as defined in ENGINEERING-DOMAIN-MAP.md
 A phase is not complete merely because files or prompts exist. Completion requires evidence at the appropriate maturity level.
 
 ## Immediate next execution sequence
-1. Verify the material sigma_0/tau_0 definitions and the phi_sigma/phi_tau inputs against the textbook's limit-stress diagram; then validate the complete K/phi chain against textbook shaft examples and close the end-to-end Chapter 15 fatigue checker.
+1. Validate the complete K/phi chain and end-to-end fatigue pipeline against textbook shaft examples, including every intermediate factor and stress amplitude/mean value.
 2. Structure material allowable-stress, size, surface and stress-concentration factors from the remaining textbook tables; do not infer missing values.
 3. Add shoulder fillet and keyway geometry descriptors with explicit applicability checks before any stress-concentration calculation.
 4. Build source-backed fatigue and safety-factor checks after material, notch and load-spectrum inputs are verified.
