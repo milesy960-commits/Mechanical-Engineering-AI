@@ -28,8 +28,9 @@
 - [工程质量门槛](ENGINEERING-QUALITY-GATES.md)
 - [项目建设路线图](PROJECT-ROADMAP.md)
 - [Python计算引擎](03-Python/README.md)
-- [最新知识库进度 v1.40](07-Mechanical-Knowledge/06-进度/建库进度-v1.40.md)
+- [最新知识库进度 v1.41](07-Mechanical-Knowledge/06-进度/建库进度-v1.41.md)
 - [第10章齿轮传动收尾审计](07-Mechanical-Knowledge/06-进度/第10章齿轮传动收尾审计-2026-12-19.md)
+- [第10章表10-3与表10-4异常值复核](07-Mechanical-Knowledge/06-进度/第10章表10-3与表10-4异常值复核-2026-12-19.md)
 
 ## 4. 初始技术环境
 
