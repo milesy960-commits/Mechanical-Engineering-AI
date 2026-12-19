@@ -26,6 +26,104 @@ class SpurGearApplicationFactor:
 
 
 @dataclass(frozen=True)
+class SpurGearDynamicFactorCurve:
+    precision_grade_C: int
+    trace: MonotoneCurveTrace
+    source_id: str
+    figure_id: str
+    printed_page: int
+    pdf_page: int
+    verification_status: str
+
+
+@dataclass(frozen=True)
+class SpurGearDynamicFactorEstimate:
+    dynamic_factor_KV: float
+    precision_grade_C: int
+    pitch_line_velocity_m_s: float
+    value_uncertainty: float
+    source_id: str
+    figure_id: str
+    curve_id: str
+    printed_page: int
+    pdf_page: int
+    verification_status: str
+    approval_reference: str
+    is_extrapolated: bool
+    notes: str
+
+
+def build_spur_gear_dynamic_factor_curve_from_mappings(
+    rows,
+    *,
+    precision_grade_C: int,
+) -> SpurGearDynamicFactorCurve:
+    """Build one Figure 10-8 KV curve from source-backed rows."""
+    if (
+        not isinstance(precision_grade_C, int)
+        or isinstance(precision_grade_C, bool)
+        or precision_grade_C not in range(6, 13)
+    ):
+        raise ValueError("precision_grade_C must be an integer from 6 through 12")
+    selected = [
+        row for row in rows
+        if int(row["curve_C"]) == precision_grade_C
+    ]
+    if len(selected) < 2:
+        raise ValueError("at least two Figure 10-8 rows are required for the selected grade")
+    for row in selected:
+        if row["figure_id"] != "图10-8" or row["source_id"] != "BK-MD11-1to4":
+            raise ValueError("dynamic-factor rows must match Figure 10-8 source provenance")
+        if row["printed_page"] != "207" or row["pdf_page"] != "210":
+            raise ValueError("dynamic-factor rows must cite printed page 207 / PDF page 210")
+        if "估读" not in row["verification_status"]:
+            raise ValueError("Figure 10-8 curve data must retain estimate-only status")
+    trace = MonotoneCurveTrace.from_mappings(
+        selected,
+        x_field="pitch_line_velocity_m_s",
+        y_field="dynamic_factor_KV",
+        uncertainty_field="provisional_value_uncertainty_KV",
+    )
+    return SpurGearDynamicFactorCurve(
+        precision_grade_C=precision_grade_C,
+        trace=trace,
+        source_id="BK-MD11-1to4",
+        figure_id="图10-8",
+        printed_page=207,
+        pdf_page=210,
+        verification_status="estimate_only",
+    )
+
+
+def estimate_spur_gear_dynamic_factor_from_curve(
+    curve: SpurGearDynamicFactorCurve,
+    pitch_line_velocity_m_s: float,
+) -> SpurGearDynamicFactorEstimate:
+    """Interpolate KV within a traced grade curve; extrapolation is disabled."""
+    if not isinstance(curve, SpurGearDynamicFactorCurve):
+        raise TypeError("curve must be SpurGearDynamicFactorCurve")
+    if not isfinite(pitch_line_velocity_m_s) or pitch_line_velocity_m_s < 0:
+        raise ValueError("pitch_line_velocity_m_s must be finite and >= 0")
+    value = curve.trace.value_at(pitch_line_velocity_m_s)
+    uncertainty = curve.trace.uncertainty_at(pitch_line_velocity_m_s)
+    return SpurGearDynamicFactorEstimate(
+        dynamic_factor_KV=value,
+        precision_grade_C=curve.precision_grade_C,
+        pitch_line_velocity_m_s=pitch_line_velocity_m_s,
+        value_uncertainty=uncertainty,
+        source_id=curve.source_id,
+        figure_id=curve.figure_id,
+        curve_id=f"C={curve.precision_grade_C}",
+        printed_page=curve.printed_page,
+        pdf_page=curve.pdf_page,
+        verification_status="estimate_only",
+        approval_reference="",
+        is_extrapolated=False,
+        notes="Interpolated from Figure 10-8 visual estimates; provisional uncertainty only; not approved for automatic design release.",
+    )
+
+
+@dataclass(frozen=True)
 class SpurGearForceComponents:
     tangential_force_n: float
     radial_force_n: float
