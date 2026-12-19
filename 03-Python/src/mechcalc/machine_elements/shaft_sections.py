@@ -120,3 +120,47 @@ def calculate_transverse_hole_shaft_section_moduli(
         w, wt, "transverse_hole", diameter_m, None,
         "BK-MD11-1to4", "表15-4", 390, 393
     )
+
+
+def calculate_spline_shaft_section_moduli(
+    minor_diameter_m: float,
+    major_diameter_m: float,
+    spline_count: int,
+    tooth_width_m: float,
+) -> ShaftSectionModuli:
+    """Table 15-4 spline-shaft section moduli.
+
+    W  = [pi*d^4 + (D-d)*(D+d)^2*z*b] / (32*D)
+    WT = [pi*d^4 + (D-d)*(D+d)^2*z*b] / (16*D)
+
+    d is the spline minor diameter, D the major diameter, z the spline
+    count, and b the tooth width. This is the tabulated idealized formula;
+    spline-root stress concentration is not included.
+    """
+    for name, value in (
+        ("minor_diameter_m", minor_diameter_m),
+        ("major_diameter_m", major_diameter_m),
+        ("tooth_width_m", tooth_width_m),
+    ):
+        if not isfinite(value) or value <= 0:
+            raise ValueError(f"{name} must be finite and > 0")
+    if major_diameter_m <= minor_diameter_m:
+        raise ValueError("major_diameter_m must be > minor_diameter_m")
+    if not isinstance(spline_count, int) or isinstance(spline_count, bool) or spline_count <= 0:
+        raise ValueError("spline_count must be a positive integer")
+    if tooth_width_m >= major_diameter_m - minor_diameter_m:
+        raise ValueError("tooth_width_m must be less than the spline radial height")
+    numerator = (
+        pi * minor_diameter_m**4
+        + (major_diameter_m - minor_diameter_m)
+        * (major_diameter_m + minor_diameter_m)**2
+        * spline_count * tooth_width_m
+    )
+    w = numerator / (32.0 * major_diameter_m)
+    wt = numerator / (16.0 * major_diameter_m)
+    if w <= 0 or wt <= 0:
+        raise ValueError("spline geometry produces non-positive section modulus")
+    return ShaftSectionModuli(
+        w, wt, "spline_shaft", major_diameter_m, minor_diameter_m,
+        "BK-MD11-1to4", "表15-4", 390, 393
+    )
