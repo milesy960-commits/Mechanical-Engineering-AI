@@ -122,11 +122,11 @@ Each capability is tracked from M0 to M5 as defined in ENGINEERING-DOMAIN-MAP.md
 A phase is not complete merely because files or prompts exist. Completion requires evidence at the appropriate maturity level.
 
 ## Immediate next execution sequence
-1. Validate the complete K/phi chain and end-to-end fatigue pipeline against textbook shaft examples, including every intermediate factor and stress amplitude/mean value.
-2. Structure material allowable-stress, size, surface and stress-concentration factors from the remaining textbook tables; do not infer missing values.
-3. Add shoulder fillet and keyway geometry descriptors with explicit applicability checks before any stress-concentration calculation.
-4. Build source-backed fatigue and safety-factor checks after material, notch and load-spectrum inputs are verified.
-5. Add textbook example benchmarks and independent hand-calculation records for the shaft and gear workflows.
-6. Complete the three-book searchable index and formula/table provenance, prioritizing bearings, keys, V-belts, couplings and lubrication.
+1. Complete Chapter 10 spur-gear geometry automation: verify the transverse contact-ratio equation against the original textbook page, connect εα to Zε/Yε, and test standard and shifted external spur-gear cases.
+2. Normalize and verify Table 10-3 KHα/KFα selection conditions; do not infer values from incomplete summary rows.
+3. Extract and verify KV and Table 10-4 KHβ/KFβ source data; retain exact precision, width, support and hardness applicability conditions.
+4. Build source-backed allowable contact/bending fatigue stress selection; do not treat Table 10-1 tensile/yield strength as allowable fatigue stress.
+5. Add a complete textbook gear worked-example benchmark with all intermediate factors and an independent hand-calculation record.
+6. Complete the remaining shaft fatigue benchmark/factor review and expand the three-book searchable index.
 7. Run the complete test suite in the user's Windows environment.
-8. Integrate the validated calculation engine with SolidWorks 2023/CAXA workflows.
+8. Integrate the validated gear/shaft calculation outputs with SolidWorks 2023/CAXA parameter and drawing workflows.
