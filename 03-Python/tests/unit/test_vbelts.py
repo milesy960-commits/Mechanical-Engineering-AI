@@ -7,6 +7,7 @@ from mechcalc.machine_elements.vbelts import (
     calculate_vbelt_center_distance_adjustment_range,
     calculate_vbelt_corrected_power_per_belt,
     calculate_vbelt_count,
+    calculate_vbelt_design_capacity_from_tables,
     calculate_vbelt_design_power,
     calculate_vbelt_driven_speed,
     calculate_vbelt_initial_tension,
@@ -68,6 +69,25 @@ class TestVBeltDesign(unittest.TestCase):
         self.assertAlmostEqual(
             select_vbelt_power_increment("A", 3.4, 1440.0), 0.1788, places=9
         )
+
+    def test_full_rated_power_chain_matches_textbook_example_8_3(self):
+        result = calculate_vbelt_design_capacity_from_tables(
+            transmitted_power_kw=4.0,
+            service_factor_KA=1.1,
+            belt_type="A",
+            small_pulley_diameter_mm=90.0,
+            small_pulley_speed_rpm=1440.0,
+            transmission_ratio=3.4,
+            wrap_angle_deg=154.0,
+            standard_belt_length_mm=1640.0,
+        )
+        self.assertAlmostEqual(result.design_power_kw, 4.4)
+        self.assertAlmostEqual(result.basic_power_kw, 1.462, places=9)
+        self.assertAlmostEqual(result.increment_power_kw, 0.1788, places=9)
+        self.assertAlmostEqual(result.wrap_angle_factor, 0.935, places=9)
+        self.assertAlmostEqual(result.length_factor, 0.99, places=9)
+        self.assertAlmostEqual(result.corrected_power_per_belt_kw, 1.51880652, places=8)
+        self.assertEqual(result.belt_count, 3)
 
     def test_table8_5_rejects_blank_cells_and_non_grid_inputs(self):
         with self.assertRaises(ValueError):
