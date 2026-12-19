@@ -17,7 +17,7 @@ Build reusable, unit-aware, testable engineering calculation modules. Calculator
 ## Implemented in v0.1
 - Work-machine useful power, drum speed and torque from tangential force, linear speed and drum diameter.
 - Shaft torque from power and rotational speed.
-- Single-stage and multi-stage power/speed/torque transfer using per-stage ratio and efficiency; returns every shaft state and cumulative ratio/efficiency.
+- Single-stage and multi-stage power/speed/torque transfer using per-stage ratio and efficiency; returns every shaft state, cumulative ratio/efficiency and stage/total power losses.
 - Two-stage expanded cylindrical reducer ratio split using the course-design textbook reference relation i1=sqrt(k*i), i2=i/i1, with k constrained to 1.3–1.4.
 - Seven unit tests for nominal calculations, ratio closure, multi-stage shaft states, torque consistency and invalid inputs.
 
