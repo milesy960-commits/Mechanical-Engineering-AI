@@ -44,6 +44,8 @@ class TestPowertrain(unittest.TestCase):
         self.assertAlmostEqual(result.total_efficiency, 0.97 * 0.96, places=10)
         self.assertAlmostEqual(result.shaft_states[-1].speed_rpm, 120.0, places=10)
         self.assertAlmostEqual(result.shaft_states[-1].power_kw, 6.0 * 0.97 * 0.96, places=10)
+        self.assertAlmostEqual(result.stage_results[0].power_loss_kw, 6.0 * (1 - 0.97), places=10)
+        self.assertAlmostEqual(result.total_power_loss_kw, 6.0 - 6.0 * 0.97 * 0.96, places=10)
 
     def test_rejects_empty_transmission_chain(self):
         with self.assertRaises(ValueError):
