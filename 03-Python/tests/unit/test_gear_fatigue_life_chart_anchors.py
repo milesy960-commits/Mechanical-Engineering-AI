@@ -68,11 +68,18 @@ class GearFatigueLifeChartAnchorTests(unittest.TestCase):
                 self.assertTrue(all(row["hardness_axis"] in {"HBW", "HRC|HV"} for row in rows))
                 self.assertTrue(all(row["quality_grade_labels"] == "ME|MQ|ML" for row in rows))
                 for row in rows:
-                    expected_status = (
-                        "provisional_numeric_estimate_not_design_release"
-                        if figure in ("图10-20", "图10-21") and row["panel"] == "b"
-                        else "legend_transcribed_no_numeric_curve_data"
-                    )
+                    expected_status = {
+                        ("图10-20", "a"): "partial_hough_trace_estimate_not_design_release",
+                        ("图10-20", "b"): "provisional_numeric_estimate_not_design_release",
+                        ("图10-20", "c"): "partial_hough_trace_5_right_hand_branches_30_points_material_crosswalk_pending_not_design_release",
+                        ("图10-20", "d"): "legend_transcribed_no_numeric_curve_data",
+                        ("图10-20", "e"): "legend_transcribed_no_numeric_curve_data",
+                        ("图10-21", "a"): "legend_transcribed_no_numeric_curve_data",
+                        ("图10-21", "b"): "hough_trace_estimate_not_design_release",
+                        ("图10-21", "c"): "partial_hough_trace_5_right_hand_branches_34_points_material_crosswalk_pending_not_design_release",
+                        ("图10-21", "d"): "legend_transcribed_no_numeric_curve_data",
+                        ("图10-21", "e"): "legend_transcribed_no_numeric_curve_data",
+                    }[(figure, row["panel"])]
                     self.assertEqual(row["verification_status"], expected_status)
                 self.assertEqual(
                     {row["source_printed_pages"] for row in rows},
