@@ -82,7 +82,7 @@
 - [ ] Maintain unit, boundary, regression and property-based tests.
 
 ## Phase 3 — CAD and drawing automation
-- [x] Define a model-neutral, unit-explicit stepped-shaft calculation-to-CAD payload and a SolidWorks adapter contract; JSON payload and revolve-profile generation are unit-tested, but no SolidWorks model has yet been created by this new bridge.
+- [x] Define a model-neutral, unit-explicit stepped-shaft calculation-to-CAD payload with revolve profile, independent theoretical volume and envelope check values; JSON payload is unit-tested, but no SolidWorks model has yet been created by this bridge.
 - [ ] Verify SolidWorks 2023 API/MCP connection and supported operations.
 - [ ] Build parametric part creation and model inspection workflows.
 - [ ] Build assembly, mate, interference and mass-property checks.
