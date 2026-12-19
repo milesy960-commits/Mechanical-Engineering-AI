@@ -1,0 +1,155 @@
+{
+  "figure_id": "图10-18",
+  "textbook": "濮良贵等《机械设计》第十一版（第一至四篇）",
+  "source_printed_page": 218,
+  "source_pdf_page": 221,
+  "source_pdf_sha256": "961199b5931f3f4c09fe6387b295ab814ad7a5a26489eafdc4e54343f686dd00",
+  "page_raster": {
+    "render_command": "pdftoppm -r 250",
+    "sha256": "e02b0202a9dc724f03ea6c2118c5eef5b4aeabcafb0932d657a704360e0e0b72"
+  },
+  "crop": {
+    "rectangle_page_px": [
+      330,
+      1350,
+      1460,
+      2150
+    ],
+    "width_px": 1130,
+    "height_px": 800,
+    "sha256": "5bd5a16dcfd80a1316dde9db659fb15eb5d564f88e6da65bf9639438cd1addc3",
+    "coordinate_origin": "crop top-left"
+  },
+  "axis_calibration": {
+    "x": {
+      "scale": "log10",
+      "anchors_crop_px": [
+        [
+          100,
+          103.5
+        ],
+        [
+          1000,
+          218.5
+        ],
+        [
+          10000,
+          342.5
+        ],
+        [
+          100000,
+          463.5
+        ],
+        [
+          1000000,
+          587.5
+        ],
+        [
+          10000000,
+          712
+        ],
+        [
+          100000000,
+          836
+        ],
+        [
+          1000000000,
+          961
+        ],
+        [
+          10000000000,
+          1085.4
+        ]
+      ]
+    },
+    "y": {
+      "scale": "linear",
+      "anchors_crop_px": [
+        [
+          3,
+          126
+        ],
+        [
+          2.4,
+          222.5
+        ],
+        [
+          2,
+          314.5
+        ],
+        [
+          1.8,
+          361.5
+        ],
+        [
+          1.6,
+          409.5
+        ],
+        [
+          1.4,
+          470.5
+        ],
+        [
+          1.2,
+          538.5
+        ],
+        [
+          1,
+          624.5
+        ],
+        [
+          0.8,
+          674.5
+        ],
+        [
+          0.7,
+          697
+        ]
+      ]
+    }
+  },
+  "curve_fits": {
+    "1": {
+      "slope_px_per_px": 0.96711803,
+      "intercept_crop_px": -6.22380969,
+      "centerline_fit_RMS_px": 1.2145,
+      "N0_cycles": 1000,
+      "Nc_cycles": 3000000
+    },
+    "2": {
+      "slope_px_per_px": 1.35964956,
+      "intercept_crop_px": -262.16897624,
+      "centerline_fit_RMS_px": 1.2741,
+      "N0_cycles": 10000,
+      "Nc_cycles": 3000000
+    },
+    "3": {
+      "slope_px_per_px": 0.52010972,
+      "intercept_crop_px": 285.81988793,
+      "centerline_fit_RMS_px": 1.0947,
+      "N0_cycles": 1000,
+      "Nc_cycles": 3000000
+    },
+    "4": {
+      "slope_px_per_px": 0.114134677,
+      "intercept_crop_px": 550.626166,
+      "centerline_fit_RMS_px": 0.9819,
+      "N0_cycles": 1000,
+      "Nc_cycles": 3000000
+    }
+  },
+  "extraction": {
+    "grayscale_threshold": 165,
+    "grid_removal": "morphological opening with 1x45 and 45x1 kernels; subtract grid",
+    "fitting": "candidate curve corridor selected from visually identified N0-to-Nc segment, then iterative least squares with 2.5 px residual clipping",
+    "samples_per_curve": 7,
+    "total_samples": 28,
+    "uncertainty": "N uncertainty from 1.5 px x-axis half-width; K uncertainty from sqrt(centerline RMS^2 + 1.5 px line half-width^2 + 1.0 px calibration allowance^2) propagated through local axis calibration."
+  },
+  "limits": [
+    "N0 and Nc endpoints and material-group labels remain manual source-figure reads.",
+    "Fitted centerlines are source-raster pixel estimates; all numerical outputs remain estimate-only and not design-release.",
+    "N>Nc hatched empirical region is not digitized as a deterministic curve and must use explicit engineering review.",
+    "Crop PNG binaries are not committed; source PDF and raster/crop hashes are recorded."
+  ]
+}
