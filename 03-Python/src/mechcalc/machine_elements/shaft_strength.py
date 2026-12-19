@@ -75,35 +75,12 @@ class TorqueLoadCase(str, Enum):
 class TextbookShaftEquivalentStress:
     alpha: float
     section_modulus_m3: float
+    torsional_section_modulus_m3: float
     equivalent_stress_pa: float
     torque_load_case: TorqueLoadCase
 
 
-def calculate_textbook_shaft_equivalent_stress(
-    diameter_m: float,
-    bending_moment_nm: float,
-    torque_nm: float,
-    torque_load_case: TorqueLoadCase,
-) -> TextbookShaftEquivalentStress:
-    """Calculate solid-round shaft equivalent stress per MD11 Eq. (15-5).
-
-    For a solid circular shaft, W = pi*d**3/32 and
-    sigma_ca = sqrt(M**2 + (alpha*T)**2) / W.
-    The textbook sets alpha=0.3 for steady torque, 0.6 for pulsating torque,
-    and 1.0 for symmetric alternating torque. This function does not compare
-    the result with the material allowable stress [sigma_-1].
-    """
-    for name, value in (
-        ("diameter_m", diameter_m),
-        ("bending_moment_nm", bending_moment_nm),
-        ("torque_nm", torque_nm),
-    ):
-        if not isfinite(value):
-            raise ValueError(f"{name} must be finite")
-    if diameter_m <= 0:
-        raise ValueError("diameter_m must be > 0")
-    if bending_moment_nm < 0 or torque_nm < 0:
-        raise ValueError("bending_moment_nm and torque_nm must be magnitudes >= 0")
+def _alpha_for_torque_load_case(torque_load_case: TorqueLoadCase) -> tuple[float, TorqueLoadCase]:
     try:
         load_case = TorqueLoadCase(torque_load_case)
     except ValueError as exc:
@@ -113,14 +90,56 @@ def calculate_textbook_shaft_equivalent_stress(
         TorqueLoadCase.PULSATING: 0.6,
         TorqueLoadCase.ALTERNATING: 1.0,
     }[load_case]
-    section_modulus = pi * diameter_m**3 / 32.0
-    equivalent = sqrt(
-        bending_moment_nm**2 + (alpha * torque_nm)**2
-    ) / section_modulus
+    return alpha, load_case
+
+
+def calculate_textbook_shaft_equivalent_stress_from_section_moduli(
+    bending_moment_nm: float,
+    torque_nm: float,
+    bending_section_modulus_m3: float,
+    torsional_section_modulus_m3: float,
+    torque_load_case: TorqueLoadCase,
+) -> TextbookShaftEquivalentStress:
+    """Calculate MD11 Eq. (15-4) using general bending/torsion section moduli.
+
+    sigma_ca = sqrt((M/W)^2 + 4*(alpha*T/WT)^2).
+    """
+    for name, value in (
+        ("bending_moment_nm", bending_moment_nm),
+        ("torque_nm", torque_nm),
+        ("bending_section_modulus_m3", bending_section_modulus_m3),
+        ("torsional_section_modulus_m3", torsional_section_modulus_m3),
+    ):
+        if not isfinite(value):
+            raise ValueError(f"{name} must be finite")
+    if bending_moment_nm < 0 or torque_nm < 0:
+        raise ValueError("bending_moment_nm and torque_nm must be magnitudes >= 0")
+    if bending_section_modulus_m3 <= 0 or torsional_section_modulus_m3 <= 0:
+        raise ValueError("section moduli must be > 0")
+    alpha, load_case = _alpha_for_torque_load_case(torque_load_case)
+    sigma_b = bending_moment_nm / bending_section_modulus_m3
+    tau_t = torque_nm / torsional_section_modulus_m3
+    equivalent = sqrt(sigma_b**2 + 4.0 * (alpha * tau_t)**2)
     return TextbookShaftEquivalentStress(
-        alpha, section_modulus, equivalent, load_case
+        alpha, bending_section_modulus_m3, torsional_section_modulus_m3,
+        equivalent, load_case
     )
 
+
+def calculate_textbook_shaft_equivalent_stress(
+    diameter_m: float,
+    bending_moment_nm: float,
+    torque_nm: float,
+    torque_load_case: TorqueLoadCase,
+) -> TextbookShaftEquivalentStress:
+    """Calculate solid-round shaft equivalent stress per MD11 Eq. (15-5)."""
+    if not isfinite(diameter_m) or diameter_m <= 0:
+        raise ValueError("diameter_m must be finite and > 0")
+    w = pi * diameter_m**3 / 32.0
+    wt = pi * diameter_m**3 / 16.0
+    return calculate_textbook_shaft_equivalent_stress_from_section_moduli(
+        bending_moment_nm, torque_nm, w, wt, torque_load_case
+    )
 
 
 @dataclass(frozen=True)
