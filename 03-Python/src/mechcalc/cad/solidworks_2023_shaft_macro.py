@@ -75,6 +75,30 @@ def validate_shaft_payload_for_solidworks(payload: Mapping[str, Any]) -> None:
         ):
             raise ValueError("profile points must be finite non-negative [x_mm, radius_mm] pairs")
 
+    # Rebuild the exact expected half-profile from the validated segments.
+    # This prevents a valid segment list from being paired with a different
+    # sketch contour that would silently create the wrong SolidWorks solid.
+    expected_profile = [[0.0, 0.0], [0.0, float(segments[0]["diameter_mm"]) / 2.0]]
+    for index, segment in enumerate(segments):
+        end_x = float(segment["end_x_mm"])
+        radius = float(segment["diameter_mm"]) / 2.0
+        expected_profile.append([end_x, radius])
+        if index + 1 < len(segments):
+            next_radius = float(segments[index + 1]["diameter_mm"]) / 2.0
+            expected_profile.append([end_x, next_radius])
+    expected_profile.extend([[previous_end, 0.0], [0.0, 0.0]])
+
+    if len(points) != len(expected_profile):
+        raise ValueError("revolve profile point count does not match segment geometry")
+    for index, (actual, expected) in enumerate(zip(points, expected_profile), start=1):
+        if not (
+            isclose(float(actual[0]), expected[0], abs_tol=1e-7)
+            and isclose(float(actual[1]), expected[1], abs_tol=1e-7)
+        ):
+            raise ValueError(
+                f"revolve profile point {index} does not match segment geometry"
+            )
+
 
 def _vba_number(value: float) -> str:
     """Use invariant decimal literals and avoid locale-dependent commas."""
