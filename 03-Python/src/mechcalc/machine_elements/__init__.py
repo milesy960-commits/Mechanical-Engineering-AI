@@ -59,7 +59,7 @@ from .shaft_size_surface_factors import (
     lookup_shaft_torsional_size_factor,
     lookup_steel_surface_quality_factor,
 )
-from .couplings import (
+from .drive_baseline import (\n    BeltConveyorOperatingPoint,\n    calculate_belt_conveyor_operating_point,\n    calculate_required_motor_power,\n    calculate_total_transmission_ratio,\n)\nfrom .couplings import (
     CouplingCatalogEntry,
     CouplingSelectionCheck,
     CouplingServiceFactor,
@@ -142,7 +142,7 @@ __all__ = [
     "ShaftFatiguePipelineResult",
     "BearingDynamicFactors",
     "KeyAllowablePressureRange",
-    "CouplingCatalogEntry",
+    "BeltConveyorOperatingPoint",\n    "CouplingCatalogEntry",
     "CouplingSelectionCheck",
     "CouplingServiceFactor",
     "ParallelKeySize",
@@ -194,7 +194,7 @@ __all__ = [
     "select_bearing_temperature_factor",
     "select_deep_groove_ball_dynamic_factors",
     "calculate_parallel_key_strength_check",
-    "calculate_coupling_design_torque",
+    "calculate_belt_conveyor_operating_point",\n    "calculate_required_motor_power",\n    "calculate_total_transmission_ratio",\n    "calculate_coupling_design_torque",
     "check_coupling_selection",
     "select_coupling_service_factor",
     "calculate_parallel_key_working_length",
