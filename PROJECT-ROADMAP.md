@@ -29,7 +29,16 @@
 - [x] Establish initial shared explicit-unit quantity, formula/source provenance and calculation-result envelope types (migration of all calculators remains pending).
 - [ ] Migrate the A6 preliminary script into a reusable package.
 - [ ] Validate current prototypes against textbook examples and independent hand calculations.
-- [x] Add a preliminary standard spur-gear mesh force calculator (Ft, Fr, Fn; Fa=0 under spur-gear assumptions).\n- [x] Map spur-gear radial/tangential force magnitudes into shaft y-z coordinates using explicit designer-supplied orientation and direction signs.\n- [x] Add an integration test proving mapped gear loads can feed the shaft statics solver.\n- [x] Add signed, piecewise-constant shaft torque distribution with equilibrium checks.\n- [x] Add nominal elastic stress calculation for solid circular shaft sections under axial force, bending and torsion (not a design acceptance check).
+- [x] Add a preliminary standard spur-gear mesh force calculator (Ft, Fr, Fn; Fa=0 under spur-gear assumptions).
+- [x] Map spur-gear radial/tangential force magnitudes into shaft y-z coordinates using explicit designer-supplied orientation and direction signs.
+- [x] Add an integration test proving mapped gear loads can feed the shaft statics solver.
+- [x] Add signed, piecewise-constant shaft torque distribution with equilibrium checks.
+- [x] Add nominal elastic stress calculation for solid circular shaft sections under axial force, bending and torsion (not a design acceptance check).
+- [x] Implement textbook 《机械设计》第十一版 Eq. (15-4)/(15-5) shaft bending/torsion equivalent stress with explicit torque-cycle classification.
+- [x] Map spur-gear radial/tangential force magnitudes into shaft y-z coordinates using explicit designer-supplied orientation and direction signs.
+- [x] Add an integration test proving mapped gear loads can feed the shaft statics solver.
+- [x] Add signed, piecewise-constant shaft torque distribution with equilibrium checks.
+- [x] Add nominal elastic stress calculation for solid circular shaft sections under axial force, bending and torsion (not a design acceptance check).
 - [x] Add Markdown report generation for multi-stage transmission shaft states and stage losses.
 - [x] Run complete committed Python unit suite in GitHub Actions (24 passed on Python 3.11/Linux).
 - [ ] Run the complete committed Python test suite in the user's Windows environment.
@@ -80,10 +89,10 @@ Each capability is tracked from M0 to M5 as defined in ENGINEERING-DOMAIN-MAP.md
 A phase is not complete merely because files or prompts exist. Completion requires evidence at the appropriate maturity level.
 
 ## Immediate next execution sequence
-1. Extend shaft statics to distributed loads and applied couples, with boundary-condition tests.
-2. Connect spur-gear force vectors to shaft load cases using explicit gear orientation and coordinate frames.
-3. Add shaft torque distribution and bending/torsion section-resultant reporting.
-4. Build source-backed shaft strength and fatigue checks only after material, notch and load-spectrum data are verified.
-5. Execute and maintain the complete CI suite; add textbook benchmark cases and Windows validation.
-6. Complete the three-book searchable index and formula/table provenance.
+1. Extend the shaft model from solid circular sections to stepped-shaft geometry with local diameter and shoulder/keyway features.
+2. Structure material allowable-stress, size, surface and stress-concentration factors from the textbook tables; do not infer missing values.
+3. Build source-backed fatigue and safety-factor checks after material, notch and load-spectrum inputs are verified.
+4. Add textbook example benchmarks and independent hand-calculation records for the shaft and gear workflows.
+5. Complete the three-book searchable index and formula/table provenance, prioritizing bearings, keys, V-belts, couplings and lubrication.
+6. Run the complete test suite in the user's Windows environment.
 7. Integrate the validated calculation engine with SolidWorks 2023/CAXA workflows.
