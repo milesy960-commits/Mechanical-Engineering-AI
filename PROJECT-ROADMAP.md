@@ -29,7 +29,7 @@
 - [x] Establish initial shared explicit-unit quantity, formula/source provenance and calculation-result envelope types (migration of all calculators remains pending).
 - [x] Implement A6 work-machine baseline calculations in the reusable package using the task-book F/v/D/eta_w inputs, with exact drum-speed arithmetic.
 - [x] Implement ordinary V-belt geometry, corrected power capacity, belt-count, initial-tension and shaft-load calculations from Chapter 8; add textbook Example 8-3 regression.
-- [x] Structure Table 8-2 standard belt lengths and KL, plus Table 8-3, 8-4, 8-6, 8-7, 8-8 and 8-9 V-belt lookup data, including exact-grid Table 8-4 P0 lookup.
+- [x] Structure Table 8-2 standard belt lengths/KL and Tables 8-3 through 8-9 V-belt data; Table 8-4 P0 and Table 8-5 ΔP0 support textbook-example-validated speed interpolation.
 - [x] Implement component-efficiency product calculation with work-machine efficiency kept separate from transmission efficiency.
 - [x] Implement motor/V-belt/two-stage-gear ratio candidate evaluation and working-shaft speed-deviation check against the A6 ±5% requirement.
 - [ ] Complete the A6 design workflow after verifying the designated course-design textbook's efficiency, motor catalogue and ratio recommendations.
@@ -39,6 +39,8 @@
 - [x] Add a preliminary standard spur-gear mesh force calculator (Ft, Fr, Fn; Fa=0 under spur-gear assumptions).
 - [x] Map spur-gear radial/tangential force magnitudes into shaft y-z coordinates using explicit designer-supplied orientation and direction signs.
 - [x] Add an integration test proving mapped gear loads can feed the shaft statics solver.
+- [x] Implement Chapter 10 straight spur-gear bending/contact stress and inverse sizing equations (10-4)/(10-7)/(10-10)/(10-11), plus Table 10-5 YFa/YSa interpolation.
+- [ ] Structure gear material allowable-stress tables and load factors KA/KV/KFα/KFβ/KHα/KHβ with source/applicability checks.
 - [x] Add signed, piecewise-constant shaft torque distribution with equilibrium checks.
 - [x] Add nominal elastic stress calculation for solid circular shaft sections under axial force, bending and torsion (not a design acceptance check).
 - [x] Implement textbook 《机械设计》第十一版 Eq. (15-4)/(15-5) shaft bending/torsion equivalent stress with explicit torque-cycle classification.
@@ -59,7 +61,7 @@
 - [x] Extend Table 13-5 X/Y/e selection to angular-contact ball bearings; add explicit catalogue-input paths for tapered-roller and self-aligning bearing families.
 - [x] Implement Chapter 6 standard parallel-key size/length selection and working-face pressure checks from Tables 6-1/6-2; optional shear check requires separate allowable input.
 - [x] Implement Chapter 14 coupling service factor lookup, design torque and catalogue-based torque/speed/bore/shaft-extension checks.
-- [x] Create an A6-specific project input profile and calculate the belt-conveyor working point, provisional efficiency product and motor-power requirement without importing A9 load/geometry data.
+- [x] Create an A6-specific project input profile and calculate the belt-conveyor working point from task-book data; keep transmission efficiencies and motor power unresolved until the designated course-design book is verified.
 - [x] Add an A6 kinematic motor-speed/V-belt/two-stage gear ratio candidate evaluation and verify predicted working-speed deviation against the taskbook ±5% requirement; no motor model or A9 efficiency values are imported.
 - [x] Implement Chapter 8 ordinary V-belt service-factor lookup, pulley diameter series, geometry, corrected per-belt power, belt count, initial tension and shaft load.
 - [x] Digitize Table 8-2 standard belt lengths/KL and Table 8-4 basic per-belt power P0; exact-grid lookups reject missing cells and out-of-grid inputs.
