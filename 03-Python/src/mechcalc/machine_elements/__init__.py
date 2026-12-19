@@ -1,6 +1,7 @@
 """Machine-element calculations and statics models."""
 
 from .gear_shaft_loads import GearShaftLoad, map_spur_gear_forces_to_shaft
+from .shaft_analysis import ShaftSectionAnalysis, analyze_solid_shaft_section
 from .shaft_strength import (
     SolidShaftNominalStress,
     calculate_solid_circular_shaft_nominal_stress,
@@ -17,9 +18,11 @@ __all__ = [
     "AppliedBendingCouple",
     "AppliedShaftTorque",
     "GearShaftLoad",
+    "ShaftSectionAnalysis",
     "SolidShaftNominalStress",
     "TransversePointLoad",
     "UniformDistributedLoad",
+    "analyze_solid_shaft_section",
     "calculate_shaft_torque_distribution",
     "calculate_simply_supported_shaft",
     "calculate_solid_circular_shaft_nominal_stress",
