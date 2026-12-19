@@ -172,12 +172,21 @@ class PiecewiseAxisCalibration:
         low, high = min(transformed), max(transformed)
         if not allow_extrapolation and not low <= target <= high:
             raise ValueError("axis value is outside calibrated range; extrapolation is disabled")
-        index = len(self.anchors) - 2
-        for candidate in range(len(self.anchors) - 1):
-            left, right = transformed[candidate], transformed[candidate + 1]
-            if min(left, right) <= target <= max(left, right):
-                index = candidate
-                break
+        if target < low or target > high:
+            increasing = transformed[-1] > transformed[0]
+            if (increasing and target < transformed[0]) or (
+                not increasing and target > transformed[0]
+            ):
+                index = 0
+            else:
+                index = len(self.anchors) - 2
+        else:
+            index = len(self.anchors) - 2
+            for candidate in range(len(self.anchors) - 1):
+                left, right = transformed[candidate], transformed[candidate + 1]
+                if min(left, right) <= target <= max(left, right):
+                    index = candidate
+                    break
         p0, v0 = self.anchors[index]
         p1, v1 = self.anchors[index + 1]
         fraction = (target - self._transform(v0)) / (
