@@ -35,6 +35,10 @@ class StageResult:
     ratio: float
     efficiency: float
 
+    @property
+    def power_loss_kw(self) -> float:
+        return self.input_state.power_kw - self.output_state.power_kw
+
 
 @dataclass(frozen=True)
 class TransmissionChainResult:
@@ -43,6 +47,10 @@ class TransmissionChainResult:
     stage_results: tuple[StageResult, ...]
     total_ratio: float
     total_efficiency: float
+
+    @property
+    def total_power_loss_kw(self) -> float:
+        return self.initial_state.power_kw - self.shaft_states[-1].power_kw
 
 
 @dataclass(frozen=True)
