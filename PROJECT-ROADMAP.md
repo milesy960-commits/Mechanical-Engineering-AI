@@ -53,6 +53,7 @@
 - [x] Implement Chapter 6 standard parallel-key size/length selection and working-face pressure checks from Tables 6-1/6-2; optional shear check requires separate allowable input.
 - [x] Implement Chapter 14 coupling service factor lookup, design torque and catalogue-based torque/speed/bore/shaft-extension checks.
 - [x] Create an A6-specific project input profile and calculate the belt-conveyor working point, provisional efficiency product and motor-power requirement without importing A9 load/geometry data.
+- [x] Add an A6 candidate motor/V-belt/two-stage gear ratio evaluation and verify the predicted working-speed deviation against the taskbook ±5% requirement.
 - [x] Add a chapter 15 Figure 15-26 worked-example regression benchmark for combined bending/torsion stress and fatigue safety factors.
 - [x] Add stepped-shaft geometry segments, local diameter lookup and left/right shoulder boundary handling; connect to section analysis.
 - [x] Map spur-gear radial/tangential force magnitudes into shaft y-z coordinates using explicit designer-supplied orientation and direction signs.
