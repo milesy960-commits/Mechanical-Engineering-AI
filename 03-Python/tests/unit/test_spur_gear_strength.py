@@ -131,7 +131,7 @@ class TestStraightSpurGearStrength(unittest.TestCase):
             calculate_spur_gear_force_components(200000, 0, 20)
         with self.assertRaises(ValueError):
             calculate_spur_gear_bending_stress(
-                200000, 3, 20, 60, 1.5, 2.8, 1.55, 0.75
+                200000, 0, 20, 60, 1.5, 2.8, 1.55, 0.75
             )
         with self.assertRaises(ValueError):
             calculate_spur_gear_contact_stress(
