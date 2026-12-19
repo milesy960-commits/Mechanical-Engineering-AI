@@ -1,4 +1,5 @@
 import json
+import math
 import unittest
 
 from mechcalc.machine_elements.shaft_geometry import (
@@ -24,6 +25,9 @@ class TestShaftCadParameterBridge(unittest.TestCase):
         self.assertEqual(payload.units, "mm")
         self.assertEqual(payload.axis, "X")
         self.assertEqual(payload.total_length_mm, 180.0)
+        expected_volume = math.pi / 4.0 * (25**2 * 60 + 30**2 * 70 + 40**2 * 50)
+        self.assertAlmostEqual(payload.analytic_volume_mm3, expected_volume, places=5)
+        self.assertEqual(payload.max_diameter_mm, 40.0)
         self.assertEqual([s.diameter_mm for s in payload.segments],
                          [25.0, 30.0, 40.0, 30.0, 25.0])
         self.assertEqual([s.length_mm for s in payload.segments],
@@ -44,6 +48,7 @@ class TestShaftCadParameterBridge(unittest.TestCase):
         self.assertIn('"units": "mm"', encoded)
         self.assertIn("fits_and_tolerances", data["unresolved_manufacturing_details"])
         self.assertEqual(data["segments"][1]["start_x_mm"], 100.0)
+        self.assertGreater(data["analytic_volume_mm3"], 0.0)
 
     def test_rejects_wrong_geometry_type(self):
         with self.assertRaises(TypeError):
