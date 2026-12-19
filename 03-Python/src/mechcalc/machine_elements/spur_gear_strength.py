@@ -876,6 +876,7 @@ def calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
     safety_factor: float,
     *,
     stress_mode: str,
+    quality_grade: str,
     allow_extrapolation: bool = False,
 ) -> SpurGearFatigueChartSelection:
     """Apply Eq. (10-14) only to approved, provenance-complete chart data.
@@ -884,6 +885,8 @@ def calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
     Contact requires σ_Hlim from Fig.10-21 and K_HN from Fig.10-19.
     This gate does not replace engineering review of material suitability.
     """
+    if quality_grade not in ("ME", "MQ", "ML"):
+        raise ValueError("requested quality_grade must be ME, MQ or ML")
     if stress_mode == "bending":
         expected_limit_figure, expected_life_figure = "图10-20", "图10-18"
     elif stress_mode == "contact":
@@ -904,8 +907,12 @@ def calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
             raise ValueError("chart datum source_id and material_key are required")
         if datum.hardness_scale not in ("HBW", "HRC", "HV"):
             raise ValueError("hardness_scale must be HBW, HRC or HV")
-        if datum.quality_grade not in ("ME", "MQ", "ML"):
-            raise ValueError("quality_grade must be ME, MQ or ML")
+        if datum.quality_grade not in ("ME", "MQ", "ML", "ML=MQ"):
+            raise ValueError("chart datum quality_grade must be ME, MQ, ML or ML=MQ")
+        if datum.quality_grade != quality_grade and not (
+            datum.quality_grade == "ML=MQ" and quality_grade in ("ML", "MQ")
+        ):
+            raise ValueError("chart datum quality grade does not cover requested quality_grade")
         if datum.printed_page <= 0 or datum.pdf_page <= 0:
             raise ValueError("chart datum printed_page and pdf_page must be positive")
         if datum.is_extrapolated and not allow_extrapolation:
@@ -919,8 +926,11 @@ def calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
         raise ValueError("fatigue-limit and life-factor hardness scales must match")
     if abs(fatigue_limit_datum.hardness_value - life_factor_datum.hardness_value) > 1e-9:
         raise ValueError("fatigue-limit and life-factor hardness values must match")
-    if fatigue_limit_datum.quality_grade != life_factor_datum.quality_grade:
-        raise ValueError("fatigue-limit and life-factor quality grades must match")
+    for datum in (fatigue_limit_datum, life_factor_datum):
+        if datum.quality_grade != quality_grade and not (
+            datum.quality_grade == "ML=MQ" and quality_grade in ("ML", "MQ")
+        ):
+            raise ValueError("fatigue chart quality grade does not cover requested quality_grade")
 
     result = calculate_spur_gear_allowable_fatigue_stress(
         fatigue_limit_datum.value,
