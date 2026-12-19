@@ -123,11 +123,12 @@ Each capability is tracked from M0 to M5 as defined in ENGINEERING-DOMAIN-MAP.md
 A phase is not complete merely because files or prompts exist. Completion requires evidence at the appropriate maturity level.
 
 ## Immediate next execution sequence
-1. Verify the transverse contact-ratio geometry equation against the original textbook page; geometry now feeds Yε/Zε and a pair-stress pipeline computes σF/σH from explicit KF/KH/ZE. Table 10-5 scope guards now reject unverified pressure angles and profile shifts. Validate standard external spur gears against a worked example; add shifted gears only after sourcing their matching factors.
-2. Finish validation of Table 10-3 KHα/KFα selection conditions; Table 10-4 KHβ now has 30×15 source-transcribed cells and an exact-grid lookup with three source anomalies blocked by default.
-3. Digitize Fig.10-8 KV and finish manual verification of the preliminary Fig.10-13 KFβ curve points from the now-readable original PDF; preserve precision, speed, b/h, width, support and hardness applicability conditions.
-4. Build source-backed allowable contact/bending fatigue stress selection; do not treat Table 10-1 tensile/yield strength as allowable fatigue stress.
-5. Add a complete textbook gear worked-example benchmark with all intermediate factors and an independent hand-calculation record.
-6. Complete the remaining shaft fatigue benchmark/factor review and expand the three-book searchable index.
-7. Rerun the latest 254-test suite in the user's Windows environment; the previously shown 234-test Windows run predates the latest additions.
-8. Continue the stepped-shaft vertical slice: generate the payload, implement a SolidWorks 2023 adapter, create/reopen one SLDPRT, compare measured dimensions/volume, then produce a drawing and inspect it. Keep the adapter unverified until tested in the user's actual SolidWorks installation.
+
+1. Close Chapter 10 gear-data gaps with strict evidence gates: second-pass verification of the first-pass Fig.10-8 KV digitization (printed p.207/PDF p.210; C is gear-transmission precision coefficient; straight spur gears use the medium-level precision curve and pitch-line speed at the face-width midpoint), then bounded interpolation and tests. Do not use approximate chart samples for automatic release.
+2. Manually verify all 53 preliminary Fig.10-13 KFβ points (printed p.210/PDF p.213), including the nonlinear axis scales, b/h curve labels (3, 4, 6, 12, ∞), and source applicability. KFβ must not be copied from KHβ.
+3. Audit every Table 10-3 KHα/KFα row against hardness, tooth type, precision grade and KA·Ft/b condition; keep lower-bound results flagged. Review the three Table 10-4 KHβ printed anomalies against an erratum or independent reliable edition; if unresolved, retain default blocking.
+4. Complete source-backed allowable contact/bending fatigue stress selection from the Chapter 10 material/life-factor figures and tables (including life-cycle and safety-factor conditions). Table 10-1 tensile/yield values are not allowable fatigue stresses.
+5. Add a full textbook gear worked-example benchmark with all intermediate factors and independent hand calculation. Then run the complete Python suite and GitHub Actions; the latest known CI baseline is 254 tests, while the user's Windows screenshot only verified 234.
+6. Once the Chapter 10 closeout gate is met, immediately continue the already-defined stepped-shaft vertical slice: use the existing model-neutral payload, implement a SolidWorks 2023 adapter, create/save/reopen one SLDPRT, compare measured dimensions and volume, then generate and inspect a drawing. Do not let unresolved gear chart data block this independent CAD bridge.
+7. Continue CAXA and AutoCAD 2D drawing automation after the SolidWorks model/drawing consistency gate is proven.
+
