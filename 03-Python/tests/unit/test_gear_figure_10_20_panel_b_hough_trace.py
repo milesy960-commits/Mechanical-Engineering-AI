@@ -84,6 +84,18 @@ class Figure1020PanelBHoughTraceTests(unittest.TestCase):
         self.assertLessEqual(review["nearest_residual_distance_px"]["max"], 1.0)
         self.assertIn("not a statistical confidence interval", review["caveat"])
 
+    def test_legacy_endpoint_estimates_are_separate_from_new_hough_trace(self):
+        legacy = DATA / "齿轮图10-20_b_正火低碳钢铸钢_σFlim估读.csv"
+        with legacy.open(encoding="utf-8-sig", newline="") as stream:
+            old_rows = list(csv.DictReader(stream))
+        self.assertEqual(len(old_rows), 28)
+        self.assertTrue(all(r["method"] == "straight_segment_between_manual_endpoints" for r in old_rows))
+        self.assertTrue(all(r["method"] == "local_hough_segment_centerline" for r in self.rows))
+        self.assertNotEqual(
+            [(r["pixel_x_figure_crop"], r["pixel_y_figure_crop"]) for r in old_rows],
+            [(r["pixel_x_600dpi_crop"], r["pixel_y_600dpi_crop"]) for r in self.rows],
+        )
+
     def test_line_style_legend_and_shared_grade_semantics_are_explicit(self):
         legend = self.meta["legend_crosswalk"]["printed_legend"]
         self.assertEqual(legend, {"thick_solid": "正火低碳钢", "thin_solid": "铸钢"})
