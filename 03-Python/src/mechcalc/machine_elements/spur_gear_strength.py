@@ -1,0 +1,345 @@
+"""Straight spur-gear strength equations from 《机械设计》第十一版, Chapter 10.
+
+All table-derived factors (KA, KV, K_Fα/K_Fβ, K_Hα/K_Hβ, YFa, YSa,
+ZE, ZH, Zε, Yε and allowable stresses) are explicit inputs unless a
+source-backed lookup is provided. The module never guesses a factor.
+Units: torque N·mm, lengths mm, forces N, stresses MPa (N/mm²).
+"""
+from dataclasses import dataclass
+from math import cos, isfinite, pi, radians, sin, sqrt, tan
+
+
+@dataclass(frozen=True)
+class SpurGearForceComponents:
+    tangential_force_n: float
+    radial_force_n: float
+    normal_force_n: float
+    axial_force_n: float
+    source_id: str = "BK-MD11-1to4"
+    formula_id: str = "齿轮受力分解"
+    printed_page: int = 202
+    pdf_page: int = 205
+
+
+@dataclass(frozen=True)
+class SpurGearToothFormFactors:
+    tooth_count: float
+    tooth_form_factor_YFa: float
+    stress_correction_factor_YSa: float
+    source_id: str
+    table_id: str
+    printed_page: int
+    pdf_page: int
+    interpolation: str
+
+
+@dataclass(frozen=True)
+class SpurGearStrengthResult:
+    stress_mpa: float
+    allowable_stress_mpa: float
+    safety_ratio: float
+    passes: bool
+    source_id: str
+    formula_id: str
+    printed_page: int
+    pdf_page: int
+
+
+@dataclass(frozen=True)
+class SpurGearSizingResult:
+    minimum_value_mm: float
+    selected_value_mm: float
+    sizing_mode: str
+    source_id: str
+    formula_id: str
+    printed_page: int
+    pdf_page: int
+
+
+_TOOTH_FORM_Z = (
+    17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29,
+    30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 150, 200,
+)
+_TOOTH_FORM_YFA = (
+    2.97, 2.91, 2.85, 2.80, 2.76, 2.72, 2.69, 2.65, 2.62, 2.60,
+    2.57, 2.55, 2.53, 2.52, 2.45, 2.40, 2.35, 2.32, 2.28, 2.24,
+    2.22, 2.20, 2.18, 2.14, 2.12,
+)
+_TOOTH_FORM_YSA = (
+    1.52, 1.53, 1.54, 1.55, 1.56, 1.57, 1.575, 1.58, 1.59, 1.595,
+    1.60, 1.61, 1.62, 1.625, 1.65, 1.67, 1.68, 1.70, 1.73, 1.75,
+    1.77, 1.78, 1.79, 1.83, 1.865,
+)
+
+
+def _positive(name: str, value: float) -> None:
+    if not isfinite(value) or value <= 0:
+        raise ValueError(f"{name} must be finite and > 0")
+
+
+def calculate_spur_gear_force_components(
+    torque_nmm: float,
+    pitch_diameter_mm: float,
+    pressure_angle_deg: float = 20.0,
+) -> SpurGearForceComponents:
+    """Resolve Ft, Fr and Fn for an external straight spur gear."""
+    _positive("torque_nmm", torque_nmm)
+    _positive("pitch_diameter_mm", pitch_diameter_mm)
+    if not isfinite(pressure_angle_deg) or not 0 < pressure_angle_deg < 45:
+        raise ValueError("pressure_angle_deg must be between 0 and 45 degrees")
+    alpha = radians(pressure_angle_deg)
+    ft = 2.0 * torque_nmm / pitch_diameter_mm
+    fr = ft * tan(alpha)
+    fn = ft / cos(alpha)
+    return SpurGearForceComponents(ft, fr, fn, 0.0)
+
+
+def calculate_spur_gear_load_factor(
+    application_factor_KA: float,
+    dynamic_factor_KV: float,
+    transverse_load_distribution_factor_Kalpha: float,
+    face_load_distribution_factor_Kbeta: float,
+) -> float:
+    """Calculate K=KA*KV*Kα*Kβ, textbook Eq. (10-2)."""
+    values = {
+        "application_factor_KA": application_factor_KA,
+        "dynamic_factor_KV": dynamic_factor_KV,
+        "transverse_load_distribution_factor_Kalpha": transverse_load_distribution_factor_Kalpha,
+        "face_load_distribution_factor_Kbeta": face_load_distribution_factor_Kbeta,
+    }
+    for name, value in values.items():
+        _positive(name, value)
+    return (
+        application_factor_KA * dynamic_factor_KV
+        * transverse_load_distribution_factor_Kalpha
+        * face_load_distribution_factor_Kbeta
+    )
+
+
+def select_spur_gear_tooth_form_factors(
+    tooth_count: float,
+) -> SpurGearToothFormFactors:
+    """Interpolate Table 10-5 for external standard 20° spur gears.
+
+    Interpolation is linear between the printed integer/reference tooth-count
+    rows. No extrapolation below z=17 or above the last finite row z=200.
+    """
+    _positive("tooth_count", tooth_count)
+    if tooth_count < _TOOTH_FORM_Z[0] or tooth_count > _TOOTH_FORM_Z[-1]:
+        raise ValueError("tooth_count must be within Table 10-5 range 17–200")
+    for index, z in enumerate(_TOOTH_FORM_Z):
+        if tooth_count == z:
+            return SpurGearToothFormFactors(
+                tooth_count, _TOOTH_FORM_YFA[index], _TOOTH_FORM_YSA[index],
+                "BK-MD11-1to4", "表10-5", 212, 215, "exact_table_row"
+            )
+        if tooth_count < z:
+            z0, z1 = _TOOTH_FORM_Z[index - 1], z
+            t = (tooth_count - z0) / (z1 - z0)
+            yfa = _TOOTH_FORM_YFA[index - 1] + t * (
+                _TOOTH_FORM_YFA[index] - _TOOTH_FORM_YFA[index - 1]
+            )
+            ysa = _TOOTH_FORM_YSA[index - 1] + t * (
+                _TOOTH_FORM_YSA[index] - _TOOTH_FORM_YSA[index - 1]
+            )
+            return SpurGearToothFormFactors(
+                tooth_count, yfa, ysa, "BK-MD11-1to4",
+                "表10-5", 212, 215, "linear_interpolation_between_table_rows"
+            )
+    raise ValueError("no Table 10-5 factor for this tooth count")
+
+
+def calculate_spur_gear_zone_factor(
+    pressure_angle_deg: float = 20.0,
+) -> float:
+    """Calculate ZH=sqrt(2/(cos(alpha)*sin(alpha))) for standard spur gears."""
+    if not isfinite(pressure_angle_deg) or not 0 < pressure_angle_deg < 45:
+        raise ValueError("pressure_angle_deg must be between 0 and 45 degrees")
+    alpha = radians(pressure_angle_deg)
+    return sqrt(2.0 / (cos(alpha) * sin(alpha)))
+
+
+def calculate_spur_gear_elastic_coefficient(
+    elastic_modulus_1_mpa: float,
+    poisson_ratio_1: float,
+    elastic_modulus_2_mpa: float,
+    poisson_ratio_2: float,
+) -> float:
+    """Calculate ZE from Eq. (10-8)/(10-9) material elasticity relation."""
+    _positive("elastic_modulus_1_mpa", elastic_modulus_1_mpa)
+    _positive("elastic_modulus_2_mpa", elastic_modulus_2_mpa)
+    for name, value in (
+        ("poisson_ratio_1", poisson_ratio_1),
+        ("poisson_ratio_2", poisson_ratio_2),
+    ):
+        if not isfinite(value) or not 0 <= value < 0.5:
+            raise ValueError(f"{name} must satisfy 0 <= value < 0.5")
+    denominator = pi * (
+        (1.0 - poisson_ratio_1**2) / elastic_modulus_1_mpa
+        + (1.0 - poisson_ratio_2**2) / elastic_modulus_2_mpa
+    )
+    return sqrt(1.0 / denominator)
+
+
+def calculate_spur_gear_contact_ratio_factor(
+    transverse_contact_ratio: float,
+) -> float:
+    """Calculate Zε from Eq. (10-9); for εα<2, textbook sets Zε=1."""
+    _positive("transverse_contact_ratio", transverse_contact_ratio)
+    if transverse_contact_ratio < 2.0:
+        return 1.0
+    if transverse_contact_ratio > 4.0:
+        raise ValueError("transverse_contact_ratio must not exceed 4 for Eq. (10-9)")
+    return sqrt((4.0 - transverse_contact_ratio) / 3.0)
+
+
+def calculate_spur_gear_bending_contact_ratio_factor(
+    transverse_contact_ratio: float,
+) -> float:
+    """Calculate Yε=0.25+0.75/εα from Eq. (10-5)."""
+    _positive("transverse_contact_ratio", transverse_contact_ratio)
+    return 0.25 + 0.75 / transverse_contact_ratio
+
+
+def calculate_spur_gear_bending_stress(
+    torque_nmm: float,
+    module_mm: float,
+    pinion_tooth_count: int,
+    face_width_mm: float,
+    bending_load_factor_KF: float,
+    tooth_form_factor_YFa: float,
+    stress_correction_factor_YSa: float,
+    bending_contact_ratio_factor_Yepsilon: float,
+) -> float:
+    """Calculate root bending stress using textbook Eq. (10-4)."""
+    _positive("torque_nmm", torque_nmm)
+    _positive("module_mm", module_mm)
+    _positive("face_width_mm", face_width_mm)
+    for name, value in (
+        ("bending_load_factor_KF", bending_load_factor_KF),
+        ("tooth_form_factor_YFa", tooth_form_factor_YFa),
+        ("stress_correction_factor_YSa", stress_correction_factor_YSa),
+        ("bending_contact_ratio_factor_Yepsilon", bending_contact_ratio_factor_Yepsilon),
+    ):
+        _positive(name, value)
+    if not isinstance(pinion_tooth_count, int) or isinstance(pinion_tooth_count, bool) or pinion_tooth_count < 17:
+        raise ValueError("pinion_tooth_count must be an integer >= 17")
+    d1 = module_mm * pinion_tooth_count
+    ft = 2.0 * torque_nmm / d1
+    return (
+        bending_load_factor_KF * ft * tooth_form_factor_YFa
+        * stress_correction_factor_YSa * bending_contact_ratio_factor_Yepsilon
+        / (face_width_mm * module_mm)
+    )
+
+
+def calculate_spur_gear_contact_stress(
+    torque_nmm: float,
+    pinion_pitch_diameter_mm: float,
+    gear_ratio: float,
+    face_width_mm: float,
+    contact_load_factor_KH: float,
+    zone_factor_ZH: float,
+    elastic_coefficient_ZE: float,
+    contact_ratio_factor_Zepsilon: float,
+) -> float:
+    """Calculate Hertz contact stress using textbook Eq. (10-10)."""
+    _positive("torque_nmm", torque_nmm)
+    _positive("pinion_pitch_diameter_mm", pinion_pitch_diameter_mm)
+    _positive("gear_ratio", gear_ratio)
+    _positive("face_width_mm", face_width_mm)
+    for name, value in (
+        ("contact_load_factor_KH", contact_load_factor_KH),
+        ("zone_factor_ZH", zone_factor_ZH),
+        ("elastic_coefficient_ZE", elastic_coefficient_ZE),
+        ("contact_ratio_factor_Zepsilon", contact_ratio_factor_Zepsilon),
+    ):
+        _positive(name, value)
+    phi_d = face_width_mm / pinion_pitch_diameter_mm
+    sigma_h = sqrt(
+        2.0 * contact_load_factor_KH * torque_nmm
+        * (gear_ratio + 1.0) / (phi_d * pinion_pitch_diameter_mm**3 * gear_ratio)
+    ) * zone_factor_ZH * elastic_coefficient_ZE * contact_ratio_factor_Zepsilon
+    return sigma_h
+
+
+def design_spur_gear_module_from_bending(
+    torque_nmm: float,
+    pinion_tooth_count: int,
+    face_width_coefficient_phi_d: float,
+    bending_load_factor_KF: float,
+    tooth_form_factor_YFa: float,
+    stress_correction_factor_YSa: float,
+    bending_contact_ratio_factor_Yepsilon: float,
+    allowable_bending_stress_mpa: float,
+) -> float:
+    """Minimum module from textbook Eq. (10-7), external spur gear."""
+    _positive("torque_nmm", torque_nmm)
+    _positive("face_width_coefficient_phi_d", face_width_coefficient_phi_d)
+    _positive("bending_load_factor_KF", bending_load_factor_KF)
+    _positive("tooth_form_factor_YFa", tooth_form_factor_YFa)
+    _positive("stress_correction_factor_YSa", stress_correction_factor_YSa)
+    _positive("bending_contact_ratio_factor_Yepsilon", bending_contact_ratio_factor_Yepsilon)
+    _positive("allowable_bending_stress_mpa", allowable_bending_stress_mpa)
+    if not isinstance(pinion_tooth_count, int) or isinstance(pinion_tooth_count, bool) or pinion_tooth_count < 17:
+        raise ValueError("pinion_tooth_count must be an integer >= 17")
+    inside = (
+        2.0 * bending_load_factor_KF * torque_nmm
+        * bending_contact_ratio_factor_Yepsilon
+        / (face_width_coefficient_phi_d * pinion_tooth_count**2)
+        * (tooth_form_factor_YFa * stress_correction_factor_YSa
+           / allowable_bending_stress_mpa)
+    )
+    return inside ** (1.0 / 3.0)
+
+
+def design_spur_gear_pitch_diameter_from_contact(
+    torque_nmm: float,
+    gear_ratio: float,
+    face_width_coefficient_phi_d: float,
+    contact_load_factor_KH: float,
+    zone_factor_ZH: float,
+    elastic_coefficient_ZE: float,
+    contact_ratio_factor_Zepsilon: float,
+    allowable_contact_stress_mpa: float,
+) -> float:
+    """Minimum pinion pitch diameter from textbook Eq. (10-11)."""
+    _positive("torque_nmm", torque_nmm)
+    _positive("gear_ratio", gear_ratio)
+    _positive("face_width_coefficient_phi_d", face_width_coefficient_phi_d)
+    _positive("contact_load_factor_KH", contact_load_factor_KH)
+    _positive("zone_factor_ZH", zone_factor_ZH)
+    _positive("elastic_coefficient_ZE", elastic_coefficient_ZE)
+    _positive("contact_ratio_factor_Zepsilon", contact_ratio_factor_Zepsilon)
+    _positive("allowable_contact_stress_mpa", allowable_contact_stress_mpa)
+    inside = (
+        2.0 * contact_load_factor_KH * torque_nmm
+        * (gear_ratio + 1.0)
+        / (face_width_coefficient_phi_d * gear_ratio)
+        * (zone_factor_ZH * elastic_coefficient_ZE * contact_ratio_factor_Zepsilon
+           / allowable_contact_stress_mpa) ** 2
+    )
+    return inside ** (1.0 / 3.0)
+
+
+def evaluate_spur_gear_strength(
+    stress_mpa: float,
+    allowable_stress_mpa: float,
+    *,
+    stress_mode: str,
+    formula_id: str,
+    printed_page: int,
+    pdf_page: int,
+) -> SpurGearStrengthResult:
+    """Compare a computed stress with its matching allowable stress."""
+    _positive("stress_mpa", stress_mpa)
+    _positive("allowable_stress_mpa", allowable_stress_mpa)
+    if stress_mode not in ("bending", "contact"):
+        raise ValueError("stress_mode must be 'bending' or 'contact'")
+    return SpurGearStrengthResult(
+        stress_mpa, allowable_stress_mpa,
+        allowable_stress_mpa / stress_mpa,
+        stress_mpa <= allowable_stress_mpa,
+        "BK-MD11-1to4", formula_id,
+        printed_page, pdf_page
+    )
