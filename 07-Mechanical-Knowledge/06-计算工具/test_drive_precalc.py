@@ -7,7 +7,7 @@ class TestDrivePrecalc(unittest.TestCase):
     def test_a6_nominal_inputs(self):
         r = calculate_work_machine(1.5, 2.3, 270.0)
         self.assertAlmostEqual(r.useful_power_kw, 3.45, places=9)
-        self.assertAlmostEqual(r.drum_speed_rpm, 162.697, places=2)
+        self.assertAlmostEqual(r.drum_speed_rpm, 162.692, places=2)
         self.assertAlmostEqual(r.useful_drum_torque_nm, 202.5, places=9)
         self.assertIsNone(r.required_shaft_power_kw)
         self.assertIsNone(r.required_shaft_torque_nm)
