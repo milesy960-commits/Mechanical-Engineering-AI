@@ -65,11 +65,11 @@ class AxisCalibration:
     ) -> float:
         if not isfinite(value):
             raise ValueError("axis value must be finite")
+        if self.scale == "log10" and value <= 0:
+            raise ValueError("log10 axis values must be positive")
         if not allow_extrapolation and not min(self.value_start, self.value_end) <= value <= max(self.value_start, self.value_end):
             raise ValueError("axis value is outside calibrated range; extrapolation is disabled")
         if self.scale == "log10":
-            if value <= 0:
-                raise ValueError("log10 axis values must be positive")
             value_position = log10(value)
             start_position = log10(self.value_start)
             end_position = log10(self.value_end)
