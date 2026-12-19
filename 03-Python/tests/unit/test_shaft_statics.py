@@ -131,10 +131,10 @@ class TestShaftStatics(unittest.TestCase):
             2.0,
             distributed_loads=[UniformDistributedLoad(0.5, 1.5, force_y_n_per_m=-200.0)],
         )
-        self.assertAlmostEqual(result.reactions.reaction_a_y_n, 50.0)
-        self.assertAlmostEqual(result.reactions.reaction_b_y_n, 150.0)
-        self.assertAlmostEqual(result.shear_at(1.0).shear_y_n, -50.0)
-        self.assertAlmostEqual(result.moment_at(1.0).moment_z_nm, 25.0)
+        self.assertAlmostEqual(result.reactions.reaction_a_y_n, 100.0)
+        self.assertAlmostEqual(result.reactions.reaction_b_y_n, 100.0)
+        self.assertAlmostEqual(result.shear_at(1.0).shear_y_n, 0.0)
+        self.assertAlmostEqual(result.moment_at(1.0).moment_z_nm, 75.0)
 
     def test_applied_couple_reactions_and_moment_jump(self):
         result = calculate_simply_supported_shaft(
