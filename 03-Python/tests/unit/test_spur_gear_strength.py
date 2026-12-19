@@ -11,6 +11,7 @@ from mechcalc.machine_elements.spur_gear_strength import (
     calculate_spur_gear_elastic_coefficient,
     calculate_spur_gear_force_components,
     calculate_spur_gear_transverse_contact_ratio,
+    select_spur_gear_transverse_load_distribution_factor,
     calculate_spur_gear_load_factor,
     calculate_spur_gear_zone_factor,
     design_spur_gear_module_from_bending,
@@ -91,6 +92,33 @@ class TestStraightSpurGearStrength(unittest.TestCase):
             calculate_spur_gear_transverse_contact_ratio(3.0, 20, 60, working_center_distance_mm=100.0)
         with self.assertRaises(ValueError):
             calculate_spur_gear_transverse_contact_ratio(3.0, 20, 60, addendum_coefficient=0.0)
+
+    def test_table_10_3_hard_tooth_spur_gear_exact_rows(self):
+        self.assertEqual(select_spur_gear_transverse_load_distribution_factor("hard", 5, 100).KHalpha, 1.0)
+        self.assertEqual(select_spur_gear_transverse_load_distribution_factor("hard", 6, 150).KFalpha, 1.0)
+        self.assertEqual(select_spur_gear_transverse_load_distribution_factor("hard", 7, 150).KHalpha, 1.1)
+        self.assertEqual(select_spur_gear_transverse_load_distribution_factor("hard", 8, 150).KHalpha, 1.2)
+
+    def test_table_10_3_nonhard_spur_gear_exact_rows(self):
+        self.assertEqual(select_spur_gear_transverse_load_distribution_factor("soft", 5, 100).KHalpha, 1.0)
+        self.assertEqual(select_spur_gear_transverse_load_distribution_factor("soft", 7, 120).KFalpha, 1.0)
+        self.assertEqual(select_spur_gear_transverse_load_distribution_factor("soft", 8, 120).KHalpha, 1.1)
+
+    def test_table_10_3_low_load_is_explicit_lower_bound(self):
+        result = select_spur_gear_transverse_load_distribution_factor("hard", 5, 99.9)
+        self.assertEqual(result.KHalpha, 1.2)
+        self.assertTrue(result.is_lower_bound)
+        self.assertIn("lower bound", result.notes)
+
+    def test_table_10_3_rejects_unsupported_or_incomplete_conditions(self):
+        with self.assertRaises(ValueError):
+            select_spur_gear_transverse_load_distribution_factor("hard", 9, 120)
+        with self.assertRaises(ValueError):
+            select_spur_gear_transverse_load_distribution_factor("hard", 6, 99)
+        with self.assertRaises(ValueError):
+            select_spur_gear_transverse_load_distribution_factor("helical", 7, 120)
+        with self.assertRaises(ValueError):
+            select_spur_gear_transverse_load_distribution_factor("soft", 7, 0)
 
     def test_spur_gear_force_components(self):
         result = calculate_spur_gear_force_components(200000.0, 100.0, 20.0)
