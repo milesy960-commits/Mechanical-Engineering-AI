@@ -1,0 +1,10 @@
+figure_id,panel,axis_name,pixel_coordinate,axis_value,axis_scale,unit,source_printed_page,source_pdf_page,source_image,verification_status
+图10-21,b,x,969.17,100,linear,HBW,221,224,page_224_3x.png,manual_axis_tick_anchor
+图10-21,b,x,1073.33,150,linear,HBW,221,224,page_224_3x.png,manual_axis_tick_anchor
+图10-21,b,x,1178.33,200,linear,HBW,221,224,page_224_3x.png,manual_axis_tick_anchor
+图10-21,b,x,1283.33,250,linear,HBW,221,224,page_224_3x.png,manual_axis_tick_anchor
+图10-21,b,y,241.67,600,linear,MPa,221,224,page_224_3x.png,manual_axis_tick_anchor
+图10-21,b,y,364.17,500,linear,MPa,221,224,page_224_3x.png,manual_axis_tick_anchor
+图10-21,b,y,487.50,400,linear,MPa,221,224,page_224_3x.png,manual_axis_tick_anchor
+图10-21,b,y,609.17,300,linear,MPa,221,224,page_224_3x.png,manual_axis_tick_anchor
+图10-21,b,y,731.67,200,linear,MPa,221,224,page_224_3x.png,manual_axis_tick_anchor
