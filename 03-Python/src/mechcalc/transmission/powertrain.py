@@ -11,7 +11,7 @@ The conventional relation T[N·m] = 9550*P[kW]/n[r/min] is used.
 This is a calculation aid, not a substitute for source review or design approval.
 """
 from dataclasses import dataclass
-from math import pi, sqrt
+from math import isfinite, pi, sqrt
 
 
 @dataclass(frozen=True)
@@ -62,8 +62,8 @@ class TwoStageRatio:
 
 
 def _positive(name: str, value: float) -> None:
-    if value <= 0:
-        raise ValueError(f"{name} must be > 0")
+    if not isfinite(value) or value <= 0:
+        raise ValueError(f"{name} must be finite and > 0")
 
 
 def calculate_work_machine(
@@ -103,8 +103,8 @@ def transmit_through_stage(
     of this stage only. Bearing losses must not be counted twice.
     """
     _positive("ratio", ratio)
-    if not (0.0 < efficiency <= 1.0):
-        raise ValueError("efficiency must satisfy 0 < efficiency <= 1")
+    if not isfinite(efficiency) or not (0.0 < efficiency <= 1.0):
+        raise ValueError("efficiency must be finite and satisfy 0 < efficiency <= 1")
     _positive("input_state.power_kw", input_state.power_kw)
     _positive("input_state.speed_rpm", input_state.speed_rpm)
     output_power = input_state.power_kw * efficiency
@@ -164,7 +164,7 @@ def split_two_stage_expanded_ratio(
     gear diameters, immersion/lubrication and strength must be reviewed.
     """
     _positive("total_ratio", total_ratio)
-    if not (1.3 <= high_stage_factor <= 1.4):
+    if not isfinite(high_stage_factor) or not (1.3 <= high_stage_factor <= 1.4):
         raise ValueError("high_stage_factor must be within the cited 1.3–1.4 interval")
     high_ratio = sqrt(high_stage_factor * total_ratio)
     low_ratio = total_ratio / high_ratio
