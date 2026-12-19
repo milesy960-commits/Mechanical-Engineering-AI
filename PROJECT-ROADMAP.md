@@ -124,7 +124,7 @@ A phase is not complete merely because files or prompts exist. Completion requir
 ## Immediate next execution sequence
 1. Verify the transverse contact-ratio geometry equation against the original textbook page; geometry now feeds Yε/Zε and a pair-stress pipeline computes σF/σH from explicit KF/KH/ZE. Table 10-5 scope guards now reject unverified pressure angles and profile shifts. Validate standard external spur gears against a worked example; add shifted gears only after sourcing their matching factors.
 2. Finish validation of Table 10-3 KHα/KFα selection conditions; Table 10-4 KHβ now has 30×15 source-transcribed cells and an exact-grid lookup with three source anomalies blocked by default.
-3. Digitize Fig.10-8 KV and Fig.10-13 KFβ from the now-readable original PDF; preserve precision, speed, b/h, width, support and hardness applicability conditions.
+3. Digitize Fig.10-8 KV and finish manual verification of the preliminary Fig.10-13 KFβ curve points from the now-readable original PDF; preserve precision, speed, b/h, width, support and hardness applicability conditions.
 4. Build source-backed allowable contact/bending fatigue stress selection; do not treat Table 10-1 tensile/yield strength as allowable fatigue stress.
 5. Add a complete textbook gear worked-example benchmark with all intermediate factors and an independent hand-calculation record.
 6. Complete the remaining shaft fatigue benchmark/factor review and expand the three-book searchable index.
