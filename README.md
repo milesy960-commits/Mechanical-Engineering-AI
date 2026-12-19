@@ -28,7 +28,7 @@
 - [工程质量门槛](ENGINEERING-QUALITY-GATES.md)
 - [项目建设路线图](PROJECT-ROADMAP.md)
 - [Python计算引擎](03-Python/README.md)
-- [最新知识库进度 v1.51](07-Mechanical-Knowledge/06-进度/建库进度-v1.51.md)
+- [最新知识库进度 v1.52](07-Mechanical-Knowledge/06-进度/建库进度-v1.52.md)
 - [第10章齿轮传动收尾审计](07-Mechanical-Knowledge/06-进度/第10章齿轮传动收尾审计-2026-12-19.md)
 - [第10章表10-3与表10-4异常值复核](07-Mechanical-Knowledge/06-进度/第10章表10-3与表10-4异常值复核-2026-12-19.md)
 - [第10章图10-13坐标轴复核纠错](07-Mechanical-Knowledge/06-进度/第10章图10-13坐标轴复核纠错-2026-12-19.md)
@@ -39,6 +39,8 @@
 - [第10章图10-18 KFN分段估读](07-Mechanical-Knowledge/03-公式数据库/齿轮图10-18_KFN曲线分段采样估读.csv)
 - [第10章图10-19 KHN分段估读](07-Mechanical-Knowledge/03-公式数据库/齿轮图10-19_KHN曲线分段采样估读.csv)
 - [第10章图10-20材料系列映射](07-Mechanical-Knowledge/03-公式数据库/齿轮图10-20_材料系列与坐标映射.csv)
+- [第10章图10-20(b)坐标轴锚点](07-Mechanical-Knowledge/03-公式数据库/齿轮图10-20_b_坐标轴刻度锚点.csv)
+- [第10章图10-20(b)σFlim估读数据](07-Mechanical-Knowledge/03-公式数据库/齿轮图10-20_b_正火低碳钢铸钢_σFlim估读.csv)
 - [第10章图10-21材料系列映射](07-Mechanical-Knowledge/03-公式数据库/齿轮图10-21_材料系列与坐标映射.csv)
 - [第10章图10-19接触寿命曲线端点估读数据](07-Mechanical-Knowledge/03-公式数据库/齿轮图10-19_KHN曲线锚点估读.csv)
 
