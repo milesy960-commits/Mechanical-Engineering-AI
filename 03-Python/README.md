@@ -21,17 +21,17 @@ Build reusable, unit-aware, testable engineering calculation modules. Calculator
 - Two-stage expanded cylindrical reducer ratio split using the course-design textbook reference relation i1=sqrt(k*i), i2=i/i1, with k constrained to 1.3–1.4.
 - Standard external spur-gear mesh force magnitudes: tangential, radial, normal and zero axial force under the stated spur-gear assumptions.
 - Markdown transmission report generation with shaft-state and per-stage power-loss tables.
-- Preliminary shaft statics for a simply supported shaft with transverse point loads: signed support reactions in two perpendicular planes and bending-moment/resultant-moment evaluation at a selected section.
+- Shaft statics for two ideal supports with transverse point loads (including overhangs), uniform distributed loads over finite intervals, and applied bending couples; calculates signed reactions, two-plane shear, bending moments, resultant moments and left/right discontinuity stations.
 - Nine unit tests for nominal calculations, ratio closure, multi-stage shaft states, torque consistency and invalid inputs.
 
 ## Verification result
-The repository currently contains 24 test methods: nine powertrain tests, two spur-gear force tests, one report-rendering test and twelve shaft-statics tests. Independent arithmetic spot-checks were run for the 20-degree spur-gear force equations and a two-stage power/efficiency example; the expected values matched. GitHub Actions run #8 executed the complete suite on Python 3.11/Linux: **24 tests passed**. The user's Windows Python environment has not yet been tested, and this is not a textbook benchmark or project validation. This is not a textbook benchmark or project validation.
+The repository currently contains 29 test methods: nine powertrain tests, two spur-gear force tests, one report-rendering test and seventeen shaft-statics tests. Independent arithmetic spot-checks were run for the 20-degree spur-gear force equations and a two-stage power/efficiency example; the expected values matched. GitHub Actions run #8 executed the prior complete suite on Python 3.11/Linux: **24 tests passed**. The latest 29-test suite is awaiting its new CI run. The user's Windows Python environment has not yet been tested, and this is not a textbook benchmark or project validation. This is not a textbook benchmark or project validation.
 
 ## Engineering caveats
 - Function names encode units; this first prototype does not yet use a dimensional-units library.
 - The 9550 conversion factor is the conventional engineering approximation for kW, r/min and N·m.
 - Stage efficiency must be defined per stage and bearing losses must not be double-counted.
-- Shaft statics currently assumes two ideal supports at x=0 and x=L and transverse point loads, including overhung loads outside the supports. It does not handle distributed loads, applied couples, deflection or stress.
+- Shaft statics currently assumes two ideal supports at x=0 and x=L and transverse point loads, including overhung loads outside the supports. It does not handle non-uniform distributed loads, axial loads, torsion distribution, deflection or stress.
 - Spur-gear force functions return magnitudes only; load directions, gear-side sign conventions, shaft reactions and bearing loads must be established in the assembly free-body diagram. They do not apply to helical or bevel gears.
 - The textbook ratio split is a preliminary reference only. Gear diameter, immersion depth, lubrication, housing layout and strength may require adjustment.
 - A passing unit test proves only the tested cases; independent textbook benchmark and project review remain required.
