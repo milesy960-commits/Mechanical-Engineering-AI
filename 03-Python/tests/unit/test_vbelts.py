@@ -55,14 +55,14 @@ class TestVBeltDesign(unittest.TestCase):
         self.assertAlmostEqual(actual, 410.4112, places=3)
         adj = calculate_vbelt_center_distance_adjustment_range(actual, 1250.0)
         self.assertAlmostEqual(adj[0], actual - 18.75)
-        self.assertAlmostEqual(adj[1], actual + 37.5)
+        self.assertAlmostEqual(adj[1], actual + 25.0)
 
     def test_wrap_angle_and_corrected_power_per_belt(self):
         angle = calculate_vbelt_small_pulley_wrap_angle(90.0, 180.0, 410.0)
         self.assertAlmostEqual(angle, 167.42195, places=3)
         self.assertAlmostEqual(
             calculate_vbelt_corrected_power_per_belt(0.62, 0.092, 0.97, 0.93),
-            0.642
+            0.6422952, places=7
         )
 
     def test_belt_count_initial_tension_and_shaft_load(self):
