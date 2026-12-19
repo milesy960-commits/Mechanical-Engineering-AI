@@ -1,6 +1,11 @@
 import math
 import unittest
 
+from mechcalc.machine_elements.gear_table_10_4 import (
+    select_spur_gear_face_load_distribution_factor,
+)
+from mechcalc.machine_elements.gear_table_10_4_data import TABLE_10_4_KHBETA
+
 from mechcalc.machine_elements.spur_gear_strength import (
     calculate_spur_gear_bending_contact_ratio_factor,
     calculate_spur_gear_bending_load_factor,
@@ -323,6 +328,68 @@ class TestStraightSpurGearStrength(unittest.TestCase):
             calculate_spur_gear_contact_stress(
                 200000, 100, 3, 0, 1.5, 2.5, 189.8, 1.0
             )
+
+
+    def test_table_10_4_exact_grid_lookup_and_source_provenance(self):
+        result = select_spur_gear_face_load_distribution_factor(
+            face_width_coefficient_phi_d=0.2,
+            face_width_mm=40,
+            hardness_class="soft",
+            pinion_support_arrangement="symmetric",
+            precision_grade=6,
+        )
+        self.assertEqual(result.KHbeta, 1.052)
+        self.assertEqual(result.table_id, "表10-4")
+        self.assertEqual(result.printed_page, 209)
+        self.assertEqual(result.pdf_page, 212)
+        self.assertEqual(result.interpolation, "exact_grid_only")
+        self.assertFalse(result.is_source_anomaly)
+        self.assertEqual(len(TABLE_10_4_KHBETA), 30)
+        self.assertTrue(all(len(values) == 15 for values in TABLE_10_4_KHBETA.values()))
+
+    def test_table_10_4_support_hardness_and_grade_column_mapping(self):
+        soft_cantilever = select_spur_gear_face_load_distribution_factor(
+            0.8, 40, "soft", "cantilever", 8
+        )
+        hard_cantilever = select_spur_gear_face_load_distribution_factor(
+            1.2, 200, "hard", "cantilever", 6
+        )
+        hard_asymmetric = select_spur_gear_face_load_distribution_factor(
+            0.4, 120, "hard", "asymmetric", 5
+        )
+        self.assertEqual(soft_cantilever.KHbeta, 1.644)
+        self.assertEqual(hard_cantilever.KHbeta, 5.791)
+        self.assertEqual(hard_asymmetric.KHbeta, 1.108)
+
+    def test_table_10_4_rejects_out_of_grid_and_inapplicable_inputs(self):
+        invalid = [
+            (0.3, 40, "soft", "symmetric", 6),
+            (0.2, 100, "soft", "symmetric", 6),
+            (0.2, 40, "unknown", "symmetric", 6),
+            (0.2, 40, "soft", "unknown", 6),
+            (0.2, 40, "soft", "symmetric", 5),
+        ]
+        for args in invalid:
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                select_spur_gear_face_load_distribution_factor(*args)
+
+    def test_table_10_4_source_anomalies_are_blocked_by_default(self):
+        anomalies = [
+            (0.6, 160, "hard", "symmetric", 6, 1.690),
+            (0.8, 200, "soft", "cantilever", 8, 1.639),
+            (1.0, 80, "hard", "asymmetric", 5, 1.469),
+        ]
+        for phi, width, hardness, support, grade, printed_value in anomalies:
+            with self.subTest(phi=phi, width=width, support=support), self.assertRaisesRegex(ValueError, "source anomaly"):
+                select_spur_gear_face_load_distribution_factor(
+                    phi, width, hardness, support, grade
+                )
+            result = select_spur_gear_face_load_distribution_factor(
+                phi, width, hardness, support, grade, allow_source_anomaly=True
+            )
+            self.assertEqual(result.KHbeta, printed_value)
+            self.assertTrue(result.is_source_anomaly)
+
 
 
 if __name__ == "__main__":
