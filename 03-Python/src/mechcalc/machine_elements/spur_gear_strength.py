@@ -611,3 +611,55 @@ def select_spur_gear_transverse_load_distribution_factor(
         value, value, lower_bound,
         "BK-MD11-1to4", "表10-3", 207, 210, note
     )
+
+
+@dataclass(frozen=True)
+class SpurGearGeometryFactors:
+    """Bending/contact factors derived from one consistent spur-gear geometry."""
+
+    geometry: SpurGearContactRatio
+    bending_contact_ratio_factor_Yepsilon: float
+    contact_ratio_factor_Zepsilon: float
+    source_id: str = "BK-MD11-1to4"
+    bending_formula_id: str = "式(10-5)"
+    contact_formula_id: str = "式(10-9)"
+    verification_status: str = "equations image-checked; geometry equation page cross-check pending"
+
+
+def calculate_spur_gear_geometry_factors(
+    module_mm: float,
+    pinion_tooth_count: int,
+    gear_tooth_count: int,
+    pressure_angle_deg: float = 20.0,
+    *,
+    addendum_coefficient: float = 1.0,
+    pinion_profile_shift_coefficient: float = 0.0,
+    gear_profile_shift_coefficient: float = 0.0,
+    working_center_distance_mm: float | None = None,
+) -> SpurGearGeometryFactors:
+    """Calculate εα once, then derive the textbook Yε and Zε factors.
+
+    This convenience function connects geometry-derived transverse contact
+    ratio directly to the bending and contact strength equations. It does not
+    infer allowable stresses or load factors.
+    """
+    geometry = calculate_spur_gear_transverse_contact_ratio(
+        module_mm,
+        pinion_tooth_count,
+        gear_tooth_count,
+        pressure_angle_deg,
+        addendum_coefficient=addendum_coefficient,
+        pinion_profile_shift_coefficient=pinion_profile_shift_coefficient,
+        gear_profile_shift_coefficient=gear_profile_shift_coefficient,
+        working_center_distance_mm=working_center_distance_mm,
+    )
+    epsilon = geometry.transverse_contact_ratio
+    return SpurGearGeometryFactors(
+        geometry=geometry,
+        bending_contact_ratio_factor_Yepsilon=(
+            calculate_spur_gear_bending_contact_ratio_factor(epsilon)
+        ),
+        contact_ratio_factor_Zepsilon=(
+            calculate_spur_gear_contact_ratio_factor(epsilon)
+        ),
+    )
