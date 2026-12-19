@@ -6,6 +6,7 @@ from mechcalc.machine_elements.drive_baseline import (
     calculate_required_motor_power,
     calculate_total_transmission_ratio,
     calculate_transmission_efficiency,
+    evaluate_drive_ratio_candidate,
 )
 
 
@@ -51,6 +52,26 @@ class TestDriveBaseline(unittest.TestCase):
             calculate_transmission_efficiency(0.96, 0.98, -1, 0.99, 3, 0.99, 1)
         with self.assertRaises(ValueError):
             calculate_transmission_efficiency(1.1, 0.98, 2, 0.99, 3, 0.99, 1)
+
+    def test_A6_candidate_motor_belt_and_two_stage_gear_ratio_meets_speed_tolerance(self):
+        result = evaluate_drive_ratio_candidate(
+            motor_speed_rpm=1440.0,
+            target_working_speed_rpm=60.0 * 2.3 / (math.pi * 0.270),
+            belt_ratio=2.0,
+            first_gear_ratio=2.1,
+            second_gear_ratio=2.1,
+            allowable_speed_deviation_percent=5.0,
+        )
+        self.assertAlmostEqual(result.total_ratio, 8.82)
+        self.assertAlmostEqual(result.actual_working_speed_rpm, 163.2653061224, places=6)
+        self.assertAlmostEqual(result.speed_deviation_percent, 0.3526, places=3)
+        self.assertTrue(result.speed_tolerance_passes)
+
+    def test_drive_ratio_candidate_fails_when_speed_error_exceeds_limit(self):
+        result = evaluate_drive_ratio_candidate(
+            1440.0, 162.691719605, 2.5, 2.2, 2.2, 5.0
+        )
+        self.assertFalse(result.speed_tolerance_passes)
 
     def test_rejects_invalid_force_speed_diameter_and_efficiency(self):
         with self.assertRaises(ValueError):
