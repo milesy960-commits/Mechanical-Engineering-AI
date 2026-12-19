@@ -9,7 +9,11 @@ import unittest
 from pathlib import Path
 
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
+REPO_ROOT = next(
+    parent
+    for parent in Path(__file__).resolve().parents
+    if (parent / "07-Mechanical-Knowledge").is_dir()
+)
 FIG_10_13 = (
     REPO_ROOT
     / "07-Mechanical-Knowledge"
