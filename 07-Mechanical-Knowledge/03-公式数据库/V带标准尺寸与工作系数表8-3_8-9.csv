@@ -1,0 +1,218 @@
+data_type,category_or_type,parameter_1,parameter_2,parameter_3,parameter_4,source_id,table_id,printed_page,pdf_page,notes
+minimum_small_pulley_diameter,Y,20,,,,BK-MD11-1to4,表8-7,167,170,Minimum reference diameter
+belt_linear_mass,Y,0.023,,,,BK-MD11-1to4,表8-3,159,162,Linear mass q kg/m
+standard_pulley_diameter,Y,20,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Y,22.4,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Y,25,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Y,28,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Y,31.5,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Y,35.5,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Y,40,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Y,45,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Y,50,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Y,56,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Y,63,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Y,71,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Y,80,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Y,90,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Y,100,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Y,112,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Y,125,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+minimum_small_pulley_diameter,Z,50,,,,BK-MD11-1to4,表8-7,167,170,Minimum reference diameter
+belt_linear_mass,Z,0.06,,,,BK-MD11-1to4,表8-3,159,162,Linear mass q kg/m
+standard_pulley_diameter,Z,50,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Z,56,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Z,63,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Z,71,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Z,75,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Z,80,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Z,90,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Z,100,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Z,112,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Z,125,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Z,132,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Z,140,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Z,150,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Z,160,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Z,180,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Z,200,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Z,224,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Z,250,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Z,280,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Z,315,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Z,355,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Z,400,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Z,500,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,Z,630,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+minimum_small_pulley_diameter,A,75,,,,BK-MD11-1to4,表8-7,167,170,Minimum reference diameter
+belt_linear_mass,A,0.105,,,,BK-MD11-1to4,表8-3,159,162,Linear mass q kg/m
+standard_pulley_diameter,A,75,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,A,80,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,A,85,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,A,90,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,A,95,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,A,100,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,A,106,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,A,112,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,A,118,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,A,125,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,A,132,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,A,140,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,A,150,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,A,160,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,A,180,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,A,200,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,A,224,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,A,250,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,A,280,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,A,315,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,A,355,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,A,400,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,A,450,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,A,500,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,A,560,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,A,630,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,A,710,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,A,800,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+minimum_small_pulley_diameter,B,125,,,,BK-MD11-1to4,表8-7,167,170,Minimum reference diameter
+belt_linear_mass,B,0.17,,,,BK-MD11-1to4,表8-3,159,162,Linear mass q kg/m
+standard_pulley_diameter,B,125,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,B,132,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,B,140,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,B,150,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,B,160,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,B,170,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,B,180,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,B,200,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,B,224,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,B,250,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,B,280,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,B,315,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,B,355,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,B,400,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,B,450,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,B,500,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,B,560,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,B,600,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,B,630,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,B,710,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,B,750,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,B,800,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,B,900,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,B,1000,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,B,1120,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+minimum_small_pulley_diameter,C,200,,,,BK-MD11-1to4,表8-7,167,170,Minimum reference diameter
+belt_linear_mass,C,0.3,,,,BK-MD11-1to4,表8-3,159,162,Linear mass q kg/m
+standard_pulley_diameter,C,200,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,C,212,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,C,224,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,C,236,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,C,250,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,C,265,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,C,280,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,C,300,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,C,315,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,C,335,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,C,355,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,C,400,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,C,450,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,C,500,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,C,560,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,C,600,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,C,630,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,C,710,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,C,750,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,C,800,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,C,900,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,C,1000,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,C,1120,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,C,1250,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,C,1400,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,C,1600,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,C,2000,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+minimum_small_pulley_diameter,D,355,,,,BK-MD11-1to4,表8-7,167,170,Minimum reference diameter
+belt_linear_mass,D,0.63,,,,BK-MD11-1to4,表8-3,159,162,Linear mass q kg/m
+standard_pulley_diameter,D,355,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,D,375,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,D,400,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,D,425,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,D,450,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,D,475,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,D,500,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,D,560,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,D,600,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,D,630,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,D,710,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,D,750,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,D,800,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,D,900,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,D,1000,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,D,1060,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,D,1120,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,D,1250,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,D,1400,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,D,1500,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,D,1600,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,D,1800,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,D,2000,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+minimum_small_pulley_diameter,E,500,,,,BK-MD11-1to4,表8-7,167,170,Minimum reference diameter
+belt_linear_mass,E,0.97,,,,BK-MD11-1to4,表8-3,159,162,Linear mass q kg/m
+standard_pulley_diameter,E,500,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,E,530,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,E,560,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,E,600,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,E,630,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,E,670,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,E,710,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,E,800,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,E,900,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,E,1000,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,E,1120,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,E,1250,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,E,1400,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,E,1500,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,E,1600,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,E,1800,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,E,2000,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,E,2240,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+standard_pulley_diameter,E,2500,,,,BK-MD11-1to4,表8-9,169,172,GB/T standard series
+service_factor,very_small,light,<10,1,,BK-MD11-1to4,表8-8,168,171,V-belt service factor KA
+service_factor,very_small,light,10-16,1.1,,BK-MD11-1to4,表8-8,168,171,V-belt service factor KA
+service_factor,very_small,light,>16,1.2,,BK-MD11-1to4,表8-8,168,171,V-belt service factor KA
+service_factor,very_small,heavy,<10,1.1,,BK-MD11-1to4,表8-8,168,171,V-belt service factor KA
+service_factor,very_small,heavy,10-16,1.2,,BK-MD11-1to4,表8-8,168,171,V-belt service factor KA
+service_factor,very_small,heavy,>16,1.3,,BK-MD11-1to4,表8-8,168,171,V-belt service factor KA
+service_factor,small,light,<10,1.1,,BK-MD11-1to4,表8-8,168,171,V-belt service factor KA
+service_factor,small,light,10-16,1.2,,BK-MD11-1to4,表8-8,168,171,V-belt service factor KA
+service_factor,small,light,>16,1.3,,BK-MD11-1to4,表8-8,168,171,V-belt service factor KA
+service_factor,small,heavy,<10,1.2,,BK-MD11-1to4,表8-8,168,171,V-belt service factor KA
+service_factor,small,heavy,10-16,1.3,,BK-MD11-1to4,表8-8,168,171,V-belt service factor KA
+service_factor,small,heavy,>16,1.4,,BK-MD11-1to4,表8-8,168,171,V-belt service factor KA
+service_factor,moderate,light,<10,1.2,,BK-MD11-1to4,表8-8,168,171,V-belt service factor KA
+service_factor,moderate,light,10-16,1.3,,BK-MD11-1to4,表8-8,168,171,V-belt service factor KA
+service_factor,moderate,light,>16,1.4,,BK-MD11-1to4,表8-8,168,171,V-belt service factor KA
+service_factor,moderate,heavy,<10,1.4,,BK-MD11-1to4,表8-8,168,171,V-belt service factor KA
+service_factor,moderate,heavy,10-16,1.5,,BK-MD11-1to4,表8-8,168,171,V-belt service factor KA
+service_factor,moderate,heavy,>16,1.6,,BK-MD11-1to4,表8-8,168,171,V-belt service factor KA
+service_factor,large,light,<10,1.3,,BK-MD11-1to4,表8-8,168,171,V-belt service factor KA
+service_factor,large,light,10-16,1.4,,BK-MD11-1to4,表8-8,168,171,V-belt service factor KA
+service_factor,large,light,>16,1.5,,BK-MD11-1to4,表8-8,168,171,V-belt service factor KA
+service_factor,large,heavy,<10,1.5,,BK-MD11-1to4,表8-8,168,171,V-belt service factor KA
+service_factor,large,heavy,10-16,1.6,,BK-MD11-1to4,表8-8,168,171,V-belt service factor KA
+service_factor,large,heavy,>16,1.8,,BK-MD11-1to4,表8-8,168,171,V-belt service factor KA
+wrap_angle_factor,180,1,,,,BK-MD11-1to4,表8-6,165,168,K_alpha
+wrap_angle_factor,174,0.99,,,,BK-MD11-1to4,表8-6,165,168,K_alpha
+wrap_angle_factor,169,0.97,,,,BK-MD11-1to4,表8-6,165,168,K_alpha
+wrap_angle_factor,163,0.96,,,,BK-MD11-1to4,表8-6,165,168,K_alpha
+wrap_angle_factor,157,0.94,,,,BK-MD11-1to4,表8-6,165,168,K_alpha
+wrap_angle_factor,151,0.93,,,,BK-MD11-1to4,表8-6,165,168,K_alpha
+wrap_angle_factor,145,0.91,,,,BK-MD11-1to4,表8-6,165,168,K_alpha
+wrap_angle_factor,139,0.89,,,,BK-MD11-1to4,表8-6,165,168,K_alpha
+wrap_angle_factor,133,0.87,,,,BK-MD11-1to4,表8-6,165,168,K_alpha
+wrap_angle_factor,127,0.85,,,,BK-MD11-1to4,表8-6,165,168,K_alpha
+wrap_angle_factor,120,0.82,,,,BK-MD11-1to4,表8-6,165,168,K_alpha
+wrap_angle_factor,113,0.8,,,,BK-MD11-1to4,表8-6,165,168,K_alpha
+wrap_angle_factor,106,0.77,,,,BK-MD11-1to4,表8-6,165,168,K_alpha
+wrap_angle_factor,99,0.73,,,,BK-MD11-1to4,表8-6,165,168,K_alpha
+wrap_angle_factor,91,0.7,,,,BK-MD11-1to4,表8-6,165,168,K_alpha
+wrap_angle_factor,83,0.65,,,,BK-MD11-1to4,表8-6,165,168,K_alpha
