@@ -1,7 +1,7 @@
 """Ordinary V-belt selection and geometry calculations from Chapter 8.
 
 Source: 《机械设计》第十一版, printed pages 157–169 (PDF physical pages 160–172).
-Table 8-4 P0 is now exact-grid lookup; deltaP0 and KL remain explicit inputs pending full digitization.
+Tables 8-2/8-4/8-5/8-6/8-8 provide exact or interpolated lookups for KL, P0, deltaP0, Kalpha and KA.
 """
 from dataclasses import dataclass
 from math import ceil, isfinite, pi, sin
@@ -29,6 +29,17 @@ class VbeltGeometry:
     center_distance_max_mm: float
     small_pulley_wrap_angle_deg: float
     transmission_ratio: float
+
+
+@dataclass(frozen=True)
+class VbeltDesignCapacity:
+    design_power_kw: float
+    basic_power_kw: float
+    increment_power_kw: float
+    wrap_angle_factor: float
+    length_factor: float
+    corrected_power_per_belt_kw: float
+    belt_count: int
 
 
 @dataclass(frozen=True)
@@ -444,3 +455,36 @@ def select_standard_vbelt_length(
         if length >= minimum_required_length_mm:
             return select_vbelt_length_factor(belt_type, length)
     raise ValueError("required length exceeds the Table 8-2 standard series")
+
+
+def calculate_vbelt_design_capacity_from_tables(
+    transmitted_power_kw: float,
+    service_factor_KA: float,
+    belt_type: str,
+    small_pulley_diameter_mm: float,
+    small_pulley_speed_rpm: float,
+    transmission_ratio: float,
+    wrap_angle_deg: float,
+    standard_belt_length_mm: float,
+) -> VbeltDesignCapacity:
+    """Close the Table 8-2/8-4/8-5/8-6/8-8 single-belt capacity chain."""
+    design_power = calculate_vbelt_design_power(
+        transmitted_power_kw, service_factor_KA
+    )
+    p0 = select_vbelt_basic_power_per_belt(
+        belt_type, small_pulley_diameter_mm, small_pulley_speed_rpm
+    )
+    delta_p0 = select_vbelt_power_increment(
+        belt_type, transmission_ratio, small_pulley_speed_rpm
+    )
+    k_alpha = select_vbelt_wrap_angle_factor(wrap_angle_deg)
+    k_length = select_vbelt_length_factor(
+        belt_type, standard_belt_length_mm
+    ).length_factor
+    corrected = calculate_vbelt_corrected_power_per_belt(
+        p0, delta_p0, k_alpha, k_length
+    )
+    count = calculate_vbelt_count(design_power, corrected)
+    return VbeltDesignCapacity(
+        design_power, p0, delta_p0, k_alpha, k_length, corrected, count
+    )
