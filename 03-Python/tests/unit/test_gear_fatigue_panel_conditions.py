@@ -133,6 +133,21 @@ class Chapter10FatiguePanelConditionTests(unittest.TestCase):
         self.assertIn("不得用于材料选型", row["design_gate"])
         self.assertNotIn("approved_design_release", row["curve_data_status"])
 
+    def test_material_series_maps_reflect_partial_hough_trace_status(self):
+        for filename, figure, panel in (
+            ("齿轮图10-20_材料系列与坐标映射.csv", "图10-20", "c"),
+            ("齿轮图10-21_材料系列与坐标映射.csv", "图10-21", "c"),
+        ):
+            with (DATA / filename).open(encoding="utf-8-sig", newline="") as stream:
+                rows = list(csv.DictReader(stream))
+            row = next(
+                item for item in rows
+                if item["figure_id"] == figure and item["panel"] == panel
+            )
+            self.assertIn("partial_hough_trace", row["verification_status"])
+            self.assertIn("material_crosswalk_pending", row["verification_status"])
+            self.assertIn("not_design_release", row["verification_status"])
+
     def test_numeric_estimates_remain_non_release(self):
         estimate_rows = [
             row for row in self.rows
