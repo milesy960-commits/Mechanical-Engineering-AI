@@ -37,7 +37,7 @@ class GearTable103SourceTests(unittest.TestCase):
 
     def test_every_exact_table_cell_matches_the_calculation_lookup(self):
         for row in self.rows:
-            if row["is_lower_bound"] == "True":
+            if row["is_lower_bound"].lower() == "true":
                 continue
             result = select_spur_gear_transverse_load_distribution_factor(
                 row["tooth_surface_class"],
