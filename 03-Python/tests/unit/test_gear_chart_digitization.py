@@ -61,7 +61,7 @@ class TestPreliminaryGearChartDigitization(unittest.TestCase):
         kh_values = [float(row["KHbeta_estimate"]) for row in rows]
         self.assertGreaterEqual(min(kf_values), 1.03)
         self.assertLessEqual(max(kf_values), 4.0)
-        self.assertGreaterEqual(min(kf_values), 1.03)
+        self.assertGreaterEqual(min(kh_values), 1.03)
         self.assertLessEqual(max(kh_values), 6.0)
         self.assertEqual(
             {row["b_over_h"] for row in rows},
@@ -138,7 +138,7 @@ class TestPreliminaryGearChartDigitization(unittest.TestCase):
         self.assertTrue(
             all(
                 row["verification_status"]
-                == "second_pass_overlay_visual_review_approximate"
+                == "corrected_axis_semantics_manual_chart_estimate_not_design_release"
                 for row in second_pass
             )
         )
@@ -147,8 +147,8 @@ class TestPreliminaryGearChartDigitization(unittest.TestCase):
                 self.assertEqual(first["KFbeta_sample"], second["KFbeta_sample"])
                 self.assertEqual(first["b_over_h"], second["b_over_h"])
                 self.assertEqual(
-                    first["KFbeta_estimate"],
-                    second["KFbeta_estimate"],
+                    first["KHbeta_estimate"],
+                    second["KHbeta_estimate"],
                 )
 
 
