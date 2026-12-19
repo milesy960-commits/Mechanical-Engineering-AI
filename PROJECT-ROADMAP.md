@@ -107,9 +107,9 @@
 - [ ] Ensure agents cannot silently promote unverified results to released engineering data.
 
 ## Phase 6 — Project portfolio and lifecycle
-- [x] Register A6 reducer as the first validation project.
-- [ ] Complete A6 project through calculation, CAD, drawings, assembly and report.
-- [ ] Add independent projects for shafts, mechanisms, fixtures, automation equipment and other real engineering tasks.
+- [x] Retain the A6 coursework project as a historical calculation regression sample only; it is not the long-term system target.
+- [ ] Complete a first non-reducer engineering project through requirements, calculations, CAD, drawings, assembly and report.
+- [ ] Build independent projects for shafts, mechanisms, fixtures, automation equipment and other real engineering tasks; reuse common capabilities across domains.
 - [ ] Reuse common knowledge/calculation/CAD workflows across projects.
 - [ ] Capture field feedback, defects, revisions and lessons learned.
 
