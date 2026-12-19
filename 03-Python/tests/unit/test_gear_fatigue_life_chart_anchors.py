@@ -67,7 +67,13 @@ class GearFatigueLifeChartAnchorTests(unittest.TestCase):
                 self.assertTrue(all(row["stress_axis"] == stress_axis for row in rows))
                 self.assertTrue(all(row["hardness_axis"] in {"HBW", "HRC|HV"} for row in rows))
                 self.assertTrue(all(row["quality_grade_labels"] == "ME|MQ|ML" for row in rows))
-                self.assertTrue(all(row["verification_status"] == "legend_transcribed_no_numeric_curve_data" for row in rows))
+                for row in rows:
+                    expected_status = (
+                        "provisional_numeric_estimate_not_design_release"
+                        if figure == "图10-20" and row["panel"] == "b"
+                        else "legend_transcribed_no_numeric_curve_data"
+                    )
+                    self.assertEqual(row["verification_status"], expected_status)
                 self.assertEqual(
                     {row["source_printed_pages"] for row in rows},
                     set(printed_pages.split(",")),
