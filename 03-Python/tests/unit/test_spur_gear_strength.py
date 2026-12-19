@@ -8,6 +8,8 @@ from mechcalc.machine_elements.gear_table_10_4_data import TABLE_10_4_KHBETA
 
 from mechcalc.machine_elements.spur_gear_strength import (
     calculate_spur_gear_bending_contact_ratio_factor,
+    calculate_spur_gear_stress_cycles,
+    calculate_spur_gear_allowable_fatigue_stress,
     calculate_spur_gear_bending_load_factor,
     calculate_spur_gear_bending_stress,
     calculate_spur_gear_contact_ratio_factor,
@@ -389,6 +391,48 @@ class TestStraightSpurGearStrength(unittest.TestCase):
             )
             self.assertEqual(result.KHbeta, printed_value)
             self.assertTrue(result.is_source_anomaly)
+
+
+
+    def test_gear_stress_cycles_textbook_equation_10_15(self):
+        cycles = calculate_spur_gear_stress_cycles(1500.0, 1.0, 12000.0)
+        self.assertEqual(cycles, 1_080_000_000.0)
+        self.assertAlmostEqual(
+            calculate_spur_gear_stress_cycles(750.0, 2.0, 1000.0),
+            90_000_000.0,
+        )
+
+    def test_allowable_gear_fatigue_stress_textbook_equation_10_14(self):
+        bending = calculate_spur_gear_allowable_fatigue_stress(
+            300.0, 0.9, 1.5, stress_mode="bending"
+        )
+        contact = calculate_spur_gear_allowable_fatigue_stress(
+            1000.0, 0.95, 1.0, stress_mode="contact"
+        )
+        self.assertAlmostEqual(bending.allowable_stress_mpa, 180.0)
+        self.assertAlmostEqual(contact.allowable_stress_mpa, 950.0)
+        self.assertEqual(bending.formula_id, "式(10-14)")
+        self.assertEqual(bending.printed_page, 218)
+        self.assertEqual(bending.pdf_page, 221)
+
+    def test_allowable_gear_fatigue_stress_rejects_low_safety_factor(self):
+        with self.assertRaisesRegex(ValueError, ">= 1.5"):
+            calculate_spur_gear_allowable_fatigue_stress(
+                300.0, 0.9, 1.49, stress_mode="bending"
+            )
+        with self.assertRaisesRegex(ValueError, ">= 1.0"):
+            calculate_spur_gear_allowable_fatigue_stress(
+                1000.0, 0.95, 0.99, stress_mode="contact"
+            )
+        with self.assertRaises(ValueError):
+            calculate_spur_gear_allowable_fatigue_stress(
+                300.0, 0.9, 1.5, stress_mode="unknown"
+            )
+
+    def test_gear_stress_cycles_reject_invalid_inputs(self):
+        for args in ((0, 1, 100), (1000, 0, 100), (1000, 1, -1)):
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                calculate_spur_gear_stress_cycles(*args)
 
 
 
