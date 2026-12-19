@@ -95,6 +95,31 @@ class TestSolidShaftNominalStress(unittest.TestCase):
                 0.02, 100.0, 50.0, "unknown"
             )
 
+    def test_textbook_strength_check_uses_table_15_1_and_passes(self):
+        result = evaluate_textbook_shaft_bending_strength(
+            0.05, 100.0, 0.0, TorqueLoadCase.STEADY,
+            "45", "normalizing"
+        )
+        self.assertTrue(result.passes)
+        self.assertEqual(result.allowable_stress.allowable_bending_stress_mpa, 55.0)
+        self.assertLess(result.utilization_ratio, 1.0)
+
+    def test_textbook_strength_check_rejects_over_allowable_stress(self):
+        result = evaluate_textbook_shaft_bending_strength(
+            0.05, 1000.0, 0.0, TorqueLoadCase.STEADY,
+            "45", "normalizing"
+        )
+        self.assertFalse(result.passes)
+        self.assertGreater(result.utilization_ratio, 1.0)
+        self.assertLess(result.stress_margin_mpa, 0.0)
+
+    def test_textbook_strength_check_requires_table_match(self):
+        with self.assertRaises(ValueError):
+            evaluate_textbook_shaft_bending_strength(
+                0.05, 100.0, 0.0, TorqueLoadCase.STEADY,
+                "45", "unknown_treatment"
+            )
+
     def test_rejects_non_positive_diameter_and_negative_magnitudes(self):
         with self.assertRaises(ValueError):
             calculate_solid_circular_shaft_nominal_stress(0.0, 1.0, 1.0)
