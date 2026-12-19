@@ -285,7 +285,7 @@ def calculate_vbelt_shaft_load(
     initial_tension_per_belt_n: float,
     small_pulley_wrap_angle_deg: float,
 ) -> float:
-    """Calculate shaft radial load Fp=2*z*F0*sin(alpha1/2)."""
+    """Calculate shaft pressure force Fp=2*z*F0*sin(alpha1/2), Eq. (8-31)."""
     if not isinstance(belt_count, int) or isinstance(belt_count, bool) or belt_count <= 0:
         raise ValueError("belt_count must be a positive integer")
     _positive("initial_tension_per_belt_n", initial_tension_per_belt_n)
