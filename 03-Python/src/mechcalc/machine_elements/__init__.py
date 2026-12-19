@@ -1,6 +1,11 @@
 """Machine-element calculations and statics models."""
 
 from .gear_shaft_loads import GearShaftLoad, map_spur_gear_forces_to_shaft
+from .shaft_cad_parameters import (
+    ShaftCadParameterPayload,
+    build_shaft_cad_parameter_payload,
+    shaft_cad_payload_to_dict,
+)
 from .gear_table_10_4 import (
     SpurGearFaceLoadDistributionFactor,
     select_spur_gear_face_load_distribution_factor,
@@ -351,6 +356,9 @@ __all__ = [
     "evaluate_textbook_shaft_bending_strength",
     "evaluate_textbook_shaft_strength_from_section_moduli",
     "map_spur_gear_forces_to_shaft",
+    "ShaftCadParameterPayload",
+    "build_shaft_cad_parameter_payload",
+    "shaft_cad_payload_to_dict",
     "lookup_shaft_surface_strengthening_factor_range",
     "lookup_steel_notch_sensitivity_q",
     "lookup_shaft_bending_size_factor",
