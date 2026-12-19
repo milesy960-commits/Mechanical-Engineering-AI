@@ -32,6 +32,12 @@ FIG_10_8_SECOND_PASS = (
     / "03-公式数据库"
     / "齿轮图10-8_KV第二轮目视复核.csv"
 )
+FIG_10_13_SECOND_PASS = (
+    REPO_ROOT
+    / "07-Mechanical-Knowledge"
+    / "03-公式数据库"
+    / "齿轮图10-13_KFbeta第二轮叠加目视复核.csv"
+)
 
 
 def read_csv(path):
@@ -114,6 +120,29 @@ class TestPreliminaryGearChartDigitization(unittest.TestCase):
                 self.assertEqual(
                     first["dynamic_factor_KV"],
                     second["dynamic_factor_KV"],
+                )
+
+
+
+    def test_figure_10_13_second_pass_overlay_preserves_estimates(self):
+        first_pass = read_csv(FIG_10_13)
+        second_pass = read_csv(FIG_10_13_SECOND_PASS)
+        self.assertEqual(len(first_pass), 53)
+        self.assertEqual(len(first_pass), len(second_pass))
+        self.assertTrue(
+            all(
+                row["verification_status"]
+                == "second_pass_overlay_visual_review_approximate"
+                for row in second_pass
+            )
+        )
+        for first, second in zip(first_pass, second_pass):
+            with self.subTest(curve=first["b_over_h"], KHbeta=first["KHbeta"]):
+                self.assertEqual(first["KHbeta"], second["KHbeta"])
+                self.assertEqual(first["b_over_h"], second["b_over_h"])
+                self.assertEqual(
+                    first["KFbeta_estimate"],
+                    second["KFbeta_estimate"],
                 )
 
 
