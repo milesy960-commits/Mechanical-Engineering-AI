@@ -144,5 +144,52 @@
     "Line-style-to-material mapping follows the printed legend: thick solid=normalizing low-carbon steel; thin solid=cast steel. This mapping is transcribed from the source figure and should remain reviewable.",
     "ML=MQ is the shared source curve label, not separate ML and MQ numerical curves.",
     "All values remain estimate-only and not-design-release pending independent material/curve review."
-  ]
+  ],
+  "review": {
+    "source_overlay_visual_review": "passed_all_four_curve_groups_all_28_samples",
+    "source_overlay_image": {
+      "file": "fig1021b_overlay.png",
+      "dimensions_px": [
+        800,
+        1150
+      ],
+      "sha256": "d6d78466293c83a54b5b4eac9eec36f99d499146b669f8254a36b655220a990e",
+      "note": "Local review render contains the four source-raster curve traces with red sample markers."
+    },
+    "pixel_overlay_diagnostic": {
+      "source_crop_sha256": "440e3f69f5b6bc13aa2404a3e2b41ef7",
+      "threshold": "grayscale < 165",
+      "grid_removal": "OpenCV morphological opening with 70x1 and 1x70 kernels; subtract horizontal and vertical grid lines from threshold mask",
+      "metric": "Euclidean nearest-pixel distance from each stored Hough sample coordinate to the grid-suppressed curve/ink foreground",
+      "sample_count": 28,
+      "samples_with_curve_pixel_within_4px": 28,
+      "nearest_residual_distance_px": {
+        "mean": 0.7143,
+        "max": 3,
+        "by_curve": {
+          "normalizing_steel_ME": {
+            "points": 7,
+            "mean": 0.2857,
+            "max": 1
+          },
+          "cast_steel_ME": {
+            "points": 7,
+            "mean": 1,
+            "max": 2
+          },
+          "normalizing_steel_ML_MQ": {
+            "points": 7,
+            "mean": 0.8571,
+            "max": 3
+          },
+          "cast_steel_ML_MQ": {
+            "points": 7,
+            "mean": 0.7143,
+            "max": 1
+          }
+        }
+      },
+      "caveat": "This is a raster-overlay alignment diagnostic, not a statistical confidence interval or engineering tolerance. It cannot resolve the printed line-style legend beyond the source transcription, nor approve estimated material fatigue limits for design release."
+    }
+  }
 }
