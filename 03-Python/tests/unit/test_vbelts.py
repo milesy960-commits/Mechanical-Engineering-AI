@@ -3,6 +3,7 @@ import unittest
 
 from mechcalc.machine_elements.vbelts import (
     calculate_vbelt_actual_center_distance,
+    calculate_vbelt_design_capacity_from_tables,
     calculate_vbelt_center_distance_adjustment_range,
     calculate_vbelt_corrected_power_per_belt,
     calculate_vbelt_count,
@@ -120,6 +121,25 @@ class TestVBeltDesign(unittest.TestCase):
         self.assertAlmostEqual(f0, 141.18, places=2)
         fp = calculate_vbelt_shaft_load(z, f0, 167.42)
         self.assertAlmostEqual(fp, 1683.96, places=1)
+
+    def test_table8_2_4_5_6_8_complete_capacity_chain(self):
+        result = calculate_vbelt_design_capacity_from_tables(
+            transmitted_power_kw=4.0,
+            service_factor_KA=1.2,
+            belt_type="A",
+            small_pulley_diameter_mm=140.0,
+            small_pulley_speed_rpm=1450.0,
+            transmission_ratio=2.0,
+            wrap_angle_deg=169.0,
+            standard_belt_length_mm=1640.0,
+        )
+        self.assertAlmostEqual(result.design_power_kw, 4.8)
+        self.assertAlmostEqual(result.basic_power_kw, 2.99)
+        self.assertAlmostEqual(result.increment_power_kw, 0.18)
+        self.assertAlmostEqual(result.wrap_angle_factor, 0.97)
+        self.assertAlmostEqual(result.length_factor, 0.99)
+        self.assertAlmostEqual(result.corrected_power_per_belt_kw, 3.044151)
+        self.assertEqual(result.belt_count, 2)
 
     def test_table8_2_standard_length_factors(self):
         self.assertEqual(select_vbelt_length_factor("A", 1640).length_factor, 0.99)
