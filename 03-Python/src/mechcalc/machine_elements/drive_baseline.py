@@ -4,6 +4,16 @@ from math import isfinite, pi
 
 
 @dataclass(frozen=True)
+class DriveRatioCandidate:
+    total_ratio: float
+    actual_working_speed_rpm: float
+    target_working_speed_rpm: float
+    speed_deviation_percent: float
+    allowable_deviation_percent: float
+    speed_tolerance_passes: bool
+
+
+@dataclass(frozen=True)
 class DriveEfficiencyBreakdown:
     belt_efficiency: float
     gear_efficiency_per_stage: float
@@ -133,4 +143,34 @@ def calculate_transmission_efficiency(
         belt_efficiency, gear_efficiency_per_stage, gear_stage_count,
         bearing_efficiency_per_pair, bearing_pair_count,
         coupling_efficiency, coupling_count, total
+    )
+
+
+def evaluate_drive_ratio_candidate(
+    motor_speed_rpm: float,
+    target_working_speed_rpm: float,
+    belt_ratio: float,
+    first_gear_ratio: float,
+    second_gear_ratio: float,
+    allowable_speed_deviation_percent: float,
+) -> DriveRatioCandidate:
+    """Evaluate motor/belt/two-stage gear ratios against target working speed."""
+    values = {
+        "motor_speed_rpm": motor_speed_rpm,
+        "target_working_speed_rpm": target_working_speed_rpm,
+        "belt_ratio": belt_ratio,
+        "first_gear_ratio": first_gear_ratio,
+        "second_gear_ratio": second_gear_ratio,
+        "allowable_speed_deviation_percent": allowable_speed_deviation_percent,
+    }
+    for name, value in values.items():
+        if not isfinite(value) or value <= 0:
+            raise ValueError(f"{name} must be finite and > 0")
+    total_ratio = belt_ratio * first_gear_ratio * second_gear_ratio
+    actual_speed = motor_speed_rpm / total_ratio
+    deviation = (actual_speed - target_working_speed_rpm) / target_working_speed_rpm * 100.0
+    passes = abs(deviation) <= allowable_speed_deviation_percent
+    return DriveRatioCandidate(
+        total_ratio, actual_speed, target_working_speed_rpm,
+        deviation, allowable_speed_deviation_percent, passes
     )
