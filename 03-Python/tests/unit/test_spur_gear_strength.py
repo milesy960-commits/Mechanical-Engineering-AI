@@ -1,0 +1,143 @@
+import math
+import unittest
+
+from mechcalc.machine_elements.spur_gear_strength import (
+    calculate_spur_gear_bending_contact_ratio_factor,
+    calculate_spur_gear_bending_stress,
+    calculate_spur_gear_contact_ratio_factor,
+    calculate_spur_gear_contact_stress,
+    calculate_spur_gear_elastic_coefficient,
+    calculate_spur_gear_force_components,
+    calculate_spur_gear_load_factor,
+    calculate_spur_gear_zone_factor,
+    design_spur_gear_module_from_bending,
+    design_spur_gear_pitch_diameter_from_contact,
+    evaluate_spur_gear_strength,
+    select_spur_gear_tooth_form_factors,
+)
+
+
+class TestStraightSpurGearStrength(unittest.TestCase):
+    def test_spur_gear_force_components(self):
+        result = calculate_spur_gear_force_components(200000.0, 100.0, 20.0)
+        self.assertAlmostEqual(result.tangential_force_n, 4000.0)
+        self.assertAlmostEqual(result.radial_force_n, 4000.0 * math.tan(math.radians(20)))
+        self.assertAlmostEqual(result.normal_force_n, 4000.0 / math.cos(math.radians(20)))
+        self.assertEqual(result.axial_force_n, 0.0)
+
+    def test_gear_load_factor_product(self):
+        result = calculate_spur_gear_load_factor(1.25, 1.10, 1.05, 1.15)
+        self.assertAlmostEqual(result, 1.25 * 1.10 * 1.05 * 1.15)
+
+    def test_table_10_5_tooth_form_factors_exact_rows(self):
+        result = select_spur_gear_tooth_form_factors(20)
+        self.assertEqual(result.tooth_form_factor_YFa, 2.80)
+        self.assertEqual(result.stress_correction_factor_YSa, 1.55)
+        self.assertEqual(result.table_id, "表10-5")
+
+    def test_table_10_5_interpolation_between_rows(self):
+        result = select_spur_gear_tooth_form_factors(32.5)
+        self.assertAlmostEqual(result.tooth_form_factor_YFa, 2.485)
+        self.assertAlmostEqual(result.stress_correction_factor_YSa, 1.6375)
+        self.assertEqual(result.interpolation, "linear_interpolation_between_table_rows")
+
+    def test_table_10_5_rejects_out_of_range_tooth_count(self):
+        with self.assertRaises(ValueError):
+            select_spur_gear_tooth_form_factors(16)
+        with self.assertRaises(ValueError):
+            select_spur_gear_tooth_form_factors(201)
+
+    def test_zone_factor_and_elastic_coefficient(self):
+        expected_zh = math.sqrt(
+            2.0 / (math.cos(math.radians(20)) * math.sin(math.radians(20)))
+        )
+        self.assertAlmostEqual(calculate_spur_gear_zone_factor(20), expected_zh)
+        ze = calculate_spur_gear_elastic_coefficient(206000, 0.3, 206000, 0.3)
+        self.assertAlmostEqual(ze, 189.8, delta=0.1)
+
+    def test_contact_and_bending_ratio_factors(self):
+        self.assertEqual(calculate_spur_gear_contact_ratio_factor(1.8), 1.0)
+        self.assertAlmostEqual(
+            calculate_spur_gear_contact_ratio_factor(2.5),
+            math.sqrt((4.0 - 2.5) / 3.0),
+        )
+        self.assertAlmostEqual(
+            calculate_spur_gear_bending_contact_ratio_factor(1.5), 0.75
+        )
+        with self.assertRaises(ValueError):
+            calculate_spur_gear_contact_ratio_factor(4.1)
+
+    def test_bending_module_design_equation_inverts_stress_equation(self):
+        m = design_spur_gear_module_from_bending(
+            torque_nmm=200000.0,
+            pinion_tooth_count=20,
+            face_width_coefficient_phi_d=1.0,
+            bending_load_factor_KF=1.5,
+            tooth_form_factor_YFa=2.8,
+            stress_correction_factor_YSa=1.55,
+            bending_contact_ratio_factor_Yepsilon=0.75,
+            allowable_bending_stress_mpa=180.0,
+        )
+        stress = calculate_spur_gear_bending_stress(
+            torque_nmm=200000.0,
+            module_mm=m,
+            pinion_tooth_count=20,
+            face_width_mm=m * 20,
+            bending_load_factor_KF=1.5,
+            tooth_form_factor_YFa=2.8,
+            stress_correction_factor_YSa=1.55,
+            bending_contact_ratio_factor_Yepsilon=0.75,
+        )
+        self.assertAlmostEqual(stress, 180.0, places=8)
+
+    def test_contact_diameter_design_equation_inverts_stress_equation(self):
+        d1 = design_spur_gear_pitch_diameter_from_contact(
+            torque_nmm=200000.0,
+            gear_ratio=3.0,
+            face_width_coefficient_phi_d=1.0,
+            contact_load_factor_KH=1.5,
+            zone_factor_ZH=2.5,
+            elastic_coefficient_ZE=189.8,
+            contact_ratio_factor_Zepsilon=1.0,
+            allowable_contact_stress_mpa=550.0,
+        )
+        stress = calculate_spur_gear_contact_stress(
+            torque_nmm=200000.0,
+            pinion_pitch_diameter_mm=d1,
+            gear_ratio=3.0,
+            face_width_mm=d1,
+            contact_load_factor_KH=1.5,
+            zone_factor_ZH=2.5,
+            elastic_coefficient_ZE=189.8,
+            contact_ratio_factor_Zepsilon=1.0,
+        )
+        self.assertAlmostEqual(stress, 550.0, places=8)
+
+    def test_strength_evaluation(self):
+        result = evaluate_spur_gear_strength(
+            160.0, 180.0, stress_mode="bending",
+            formula_id="式(10-4)", printed_page=212, pdf_page=215
+        )
+        self.assertTrue(result.passes)
+        self.assertAlmostEqual(result.safety_ratio, 1.125)
+        failed = evaluate_spur_gear_strength(
+            600.0, 550.0, stress_mode="contact",
+            formula_id="式(10-10)", printed_page=214, pdf_page=217
+        )
+        self.assertFalse(failed.passes)
+
+    def test_rejects_invalid_geometry_and_coefficients(self):
+        with self.assertRaises(ValueError):
+            calculate_spur_gear_force_components(200000, 0, 20)
+        with self.assertRaises(ValueError):
+            calculate_spur_gear_bending_stress(
+                200000, 3, 20, 60, 1.5, 2.8, 1.55, 0.75
+            )
+        with self.assertRaises(ValueError):
+            calculate_spur_gear_contact_stress(
+                200000, 100, 3, 0, 1.5, 2.5, 189.8, 1.0
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()
