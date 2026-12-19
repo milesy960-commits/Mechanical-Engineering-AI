@@ -5,6 +5,7 @@ from pathlib import Path
 
 from mechcalc.machine_elements.spur_gear_strength import (
     select_spur_gear_transverse_load_distribution_factor,
+    select_straight_bevel_gear_transverse_load_distribution_factor,
 )
 
 ROOT = next(parent for parent in Path(__file__).resolve().parents
@@ -76,6 +77,12 @@ class GearTable103SourceTests(unittest.TestCase):
         self.assertEqual(row["KHalpha"], "1.0")
         self.assertEqual(row["KFalpha"], "1.0")
         self.assertIn("not straight cylindrical spur gears", row["notes"])
+        result = select_straight_bevel_gear_transverse_load_distribution_factor()
+        self.assertEqual(result.KHalpha, 1.0)
+        self.assertEqual(result.KFalpha, 1.0)
+        self.assertEqual(result.printed_page, 207)
+        self.assertEqual(result.pdf_page, 210)
+        self.assertIn("not a rule for straight cylindrical spur gears", result.notes)
 
 
 if __name__ == "__main__":
