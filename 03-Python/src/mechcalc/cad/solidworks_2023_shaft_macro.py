@@ -246,6 +246,10 @@ Sub main()
     vBodies = swModel.GetBodies2(swSolidBody, False)
     If IsEmpty(vBodies) Then
         Err.Raise vbObjectError + 109, "MechAI", "No solid body was created."
+    ElseIf Not IsArray(vBodies) Then
+        Err.Raise vbObjectError + 112, "MechAI", "SolidWorks returned an invalid body collection."
+    ElseIf UBound(vBodies) < LBound(vBodies) Then
+        Err.Raise vbObjectError + 109, "MechAI", "No solid body was created."
     End If
     If Not swModel.SaveAs3(outputPath, 0, 1) Then
         Err.Raise vbObjectError + 110, "MechAI", _
