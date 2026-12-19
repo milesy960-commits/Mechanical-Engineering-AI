@@ -227,8 +227,8 @@ def calculate_simply_supported_shaft(
                         for load in normalized_distributed)
     couple_sum_y = sum(c.moment_y_nm for c in normalized_couples)
     couple_sum_z = sum(c.moment_z_nm for c in normalized_couples)
-    moment_y_about_a = point_moment_y + dist_moment_y + couple_sum_z
-    moment_z_about_a = point_moment_z + dist_moment_z + couple_sum_y
+    moment_y_about_a = point_moment_z + dist_moment_z + couple_sum_y
+    moment_z_about_a = point_moment_y + dist_moment_y + couple_sum_z
     sum_y = point_sum_y + dist_sum_y
     sum_z = point_sum_z + dist_sum_z
 
