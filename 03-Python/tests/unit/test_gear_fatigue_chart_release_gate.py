@@ -1,4 +1,5 @@
 import unittest
+from dataclasses import replace
 
 from mechcalc.machine_elements.spur_gear_strength import (
     SpurGearFatigueChartDatum,
@@ -30,6 +31,10 @@ def datum(
         verification_status=status,
         approval_reference="DATA-REVIEW-APPROVAL-001" if status == "approved_design_release" else "",
         is_extrapolated=extrapolated,
+        material_condition_key="40Cr_qt_core_hardness_qualified",
+        curve_id=f"{figure_id}_{quality_grade}_group1",
+        chart_abscissa_value=hardness_value if figure_id in ("图10-20", "图10-21") else 1_000_000.0,
+        chart_abscissa_quantity=hardness_scale if figure_id in ("图10-20", "图10-21") else "N_cycles",
     )
 
 
@@ -100,6 +105,30 @@ class SpurGearFatigueChartReleaseGateTests(unittest.TestCase):
         )
         self.assertAlmostEqual(result.allowable_stress.allowable_stress_mpa, 300.0)
 
+
+    def test_release_gate_requires_condition_curve_and_axis_provenance(self):
+        limit = datum(500.0, "图10-20")
+        life = datum(0.9, "图10-18")
+        with self.assertRaisesRegex(ValueError, "material_condition_key is required"):
+            calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
+                replace(limit, material_condition_key=""), life, 1.5,
+                stress_mode="bending", quality_grade="MQ",
+            )
+        with self.assertRaisesRegex(ValueError, "curve_id is required"):
+            calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
+                replace(limit, curve_id=""), life, 1.5,
+                stress_mode="bending", quality_grade="MQ",
+            )
+        with self.assertRaisesRegex(ValueError, "fatigue-limit chart abscissa value"):
+            calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
+                replace(limit, chart_abscissa_value=250.0), life, 1.5,
+                stress_mode="bending", quality_grade="MQ",
+            )
+        with self.assertRaisesRegex(ValueError, "fatigue-life chart abscissa quantity"):
+            calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
+                limit, replace(life, chart_abscissa_quantity="HBW"), 1.5,
+                stress_mode="bending", quality_grade="MQ",
+            )
 
     def test_shared_ml_equals_mq_curve_supports_explicit_ml_or_mq_request(self):
         limit = datum(500.0, "图10-20", quality_grade="ML=MQ")
