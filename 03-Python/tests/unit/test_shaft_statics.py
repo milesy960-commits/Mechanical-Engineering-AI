@@ -83,6 +83,35 @@ class TestShaftStatics(unittest.TestCase):
         with self.assertRaises(ValueError):
             result.shear_at(0.5, "middle")
 
+    def test_right_overhung_load_reactions_and_support_moment(self):
+        result = calculate_simply_supported_shaft(
+            2.0, [TransversePointLoad(2.5, force_y_n=-1000.0)]
+        )
+        self.assertAlmostEqual(result.reactions.reaction_a_y_n, -250.0)
+        self.assertAlmostEqual(result.reactions.reaction_b_y_n, 1250.0)
+        self.assertAlmostEqual(result.moment_at(2.0).moment_z_nm, -500.0)
+        self.assertAlmostEqual(result.moment_at(2.5).moment_z_nm, 0.0)
+
+    def test_left_overhung_load_reactions_and_moment(self):
+        result = calculate_simply_supported_shaft(
+            2.0, [TransversePointLoad(-0.5, force_y_n=-800.0)]
+        )
+        self.assertAlmostEqual(result.reactions.reaction_a_y_n, 1000.0)
+        self.assertAlmostEqual(result.reactions.reaction_b_y_n, -200.0)
+        self.assertAlmostEqual(result.moment_at(0.0).moment_z_nm, -400.0)
+        self.assertAlmostEqual(result.moment_at(-0.5).moment_z_nm, 0.0)
+
+    def test_diagram_extent_includes_overhang(self):
+        result = calculate_simply_supported_shaft(
+            2.0,
+            [TransversePointLoad(-0.5, -100.0), TransversePointLoad(2.5, -100.0)]
+        )
+        points = result.diagram_points()
+        self.assertEqual(points[0].x_m, -0.5)
+        self.assertEqual(points[-1].x_m, 2.5)
+        self.assertAlmostEqual(result.shear_at(-0.5, "left").shear_y_n, 0.0)
+        self.assertAlmostEqual(result.shear_at(-0.5, "right").shear_y_n, -100.0)
+
     def test_rejects_non_finite_input(self):
         with self.assertRaises(ValueError):
             calculate_simply_supported_shaft(
