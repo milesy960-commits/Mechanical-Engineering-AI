@@ -5,6 +5,7 @@ from mechcalc.machine_elements.drive_baseline import (
     calculate_belt_conveyor_operating_point,
     calculate_required_motor_power,
     calculate_total_transmission_ratio,
+    calculate_transmission_efficiency,
 )
 
 
@@ -28,6 +29,28 @@ class TestDriveBaseline(unittest.TestCase):
     def test_total_transmission_ratio(self):
         ratio = calculate_total_transmission_ratio(1440.0, 162.75)
         self.assertAlmostEqual(ratio, 1440.0 / 162.75)
+
+    def test_A6_provisional_component_efficiency_product(self):
+        result = calculate_transmission_efficiency(
+            belt_efficiency=0.96,
+            gear_efficiency_per_stage=0.98,
+            gear_stage_count=2,
+            bearing_efficiency_per_pair=0.99,
+            bearing_pair_count=3,
+            coupling_efficiency=0.99,
+            coupling_count=1,
+        )
+        self.assertAlmostEqual(result.transmission_efficiency, 0.88565415168384)
+        motor_power = calculate_required_motor_power(
+            3.45, 0.96, result.transmission_efficiency
+        )
+        self.assertAlmostEqual(motor_power, 4.05773517, places=6)
+
+    def test_transmission_efficiency_rejects_invalid_counts_and_efficiencies(self):
+        with self.assertRaises(ValueError):
+            calculate_transmission_efficiency(0.96, 0.98, -1, 0.99, 3, 0.99, 1)
+        with self.assertRaises(ValueError):
+            calculate_transmission_efficiency(1.1, 0.98, 2, 0.99, 3, 0.99, 1)
 
     def test_rejects_invalid_force_speed_diameter_and_efficiency(self):
         with self.assertRaises(ValueError):
