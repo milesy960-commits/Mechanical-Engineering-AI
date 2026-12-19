@@ -1,0 +1,155 @@
+{
+  "figure_id": "图10-20",
+  "panel": "a",
+  "textbook": "濮良贵等《机械设计》第十一版（第一至四篇）",
+  "source_printed_page": 219,
+  "source_pdf_page": 222,
+  "source_pdf_sha256": "961199b5931f3f4c09fe6387b295ab814ad7a5a26489eafdc4e54343f686dd00",
+  "page_raster": {
+    "render_command": "pdftoppm -f 222 -l 222 -r 300 -png",
+    "sha256": "cbe9dfa9b9bb98c7fbbd05dcb317c93e970b603e44205c0f88b1d07ad592eebe"
+  },
+  "crop": {
+    "rectangle_page_px": [
+      250,
+      1750,
+      1150,
+      2600
+    ],
+    "width_px": 900,
+    "height_px": 850,
+    "sha256": "11470884ab0b9243489dbca85744e815b4e8f3e83267b8233797b0ea1454cd0a",
+    "coordinate_origin": "crop top-left"
+  },
+  "axes": {
+    "x": {
+      "quantity": "HBW",
+      "scale": "linear",
+      "anchors_panel_px": [
+        [
+          100,
+          80
+        ],
+        [
+          200,
+          375
+        ],
+        [
+          300,
+          668
+        ],
+        [
+          350,
+          815
+        ]
+      ]
+    },
+    "y": {
+      "quantity": "sigma_Flim_MPa",
+      "scale": "linear",
+      "anchors_panel_px": [
+        [
+          0,
+          680
+        ],
+        [
+          200,
+          515
+        ],
+        [
+          400,
+          352
+        ],
+        [
+          600,
+          190
+        ],
+        [
+          700,
+          110
+        ]
+      ]
+    }
+  },
+  "curves": [
+    {
+      "curve_id": "a_curve_01",
+      "quality_grade_label": "ME",
+      "local_line_fit": {
+        "slope": -0.2077922077922078,
+        "intercept": 406.93506493506493
+      },
+      "pixel_domain": [
+        274,
+        659
+      ]
+    },
+    {
+      "curve_id": "a_curve_02",
+      "quality_grade_label": "ML=MQ",
+      "local_line_fit": {
+        "slope": -0.22564102564102564,
+        "intercept": 455.05128205128204
+      },
+      "pixel_domain": [
+        275,
+        665
+      ]
+    },
+    {
+      "curve_id": "a_curve_03",
+      "quality_grade_label": "ML=MQ",
+      "local_line_fit": {
+        "slope": -0.2328767123287671,
+        "intercept": 528.8493150684932
+      },
+      "pixel_domain": [
+        184,
+        403
+      ]
+    },
+    {
+      "curve_id": "a_curve_04",
+      "quality_grade_label": "ME",
+      "local_line_fit": {
+        "slope": -0.15428571428571428,
+        "intercept": 591.6742857142857
+      },
+      "pixel_domain": [
+        309,
+        484
+      ]
+    },
+    {
+      "curve_id": "a_curve_05",
+      "quality_grade_label": "ML=MQ",
+      "local_line_fit": {
+        "slope": -0.1735159817351598,
+        "intercept": 645.4109589041096
+      },
+      "pixel_domain": [
+        279,
+        498
+      ]
+    }
+  ],
+  "extraction": {
+    "method": "Canny + probabilistic Hough line segments; local segment centerlines consolidated into five visually identified straight trend segments; six points sampled per segment.",
+    "hough_settings": {
+      "canny_thresholds": [
+        60,
+        150
+      ],
+      "threshold": 35,
+      "min_line_length_px": 70,
+      "max_line_gap_px": 10
+    },
+    "sample_count": 30,
+    "uncertainty": "1.5 px centerline half-width plus 1.0 px axis calibration allowance combined by root-sum-square and propagated through local linear axis scale."
+  },
+  "limits": [
+    "Five visible trend segments are traced, but the exact material-to-line-style crosswalk must be independently resolved from the legend before engineering use.",
+    "Quality labels are transcribed as printed (ME or ML=MQ); ML=MQ is a shared source curve, not two separate datasets.",
+    "All values remain estimate-only and not-design-release; no material selection is authorized by this panel dataset."
+  ]
+}
