@@ -47,6 +47,8 @@ class TestSolidWorks2023ShaftMacroGenerator(unittest.TestCase):
         self.assertIn("geometry only", macro.lower())
         self.assertIn("If Not IsArray(vBodies) Then", macro)
         self.assertIn("UBound(vBodies) < LBound(vBodies)", macro)
+        self.assertIn("Active part must be blank", macro)
+        self.assertIn("Expected exactly one solid body", macro)
 
     def test_rejects_profile_that_disagrees_with_valid_segments(self):
         payload = json.loads(json.dumps(self.payload))
