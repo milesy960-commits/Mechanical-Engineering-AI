@@ -22,6 +22,10 @@ class SpurGearQualityMidpointReviewTests(unittest.TestCase):
             "verification_status": "approved_design_release",
             "approval_reference": "ENG-REVIEW-" + grade,
             "is_extrapolated": False,
+            "value_uncertainty": 4.0,
+            "chart_abscissa_value": 280.0,
+            "chart_abscissa_quantity": "HBW",
+            "material_condition_key": "tempered_qualified",
         }
         values.update(overrides)
         return SpurGearFatigueChartDatum(**values)
@@ -39,6 +43,11 @@ class SpurGearQualityMidpointReviewTests(unittest.TestCase):
             "manual_review_required_quality_midpoint",
         )
         self.assertEqual(record.midpoint_datum.approval_reference, "")
+        self.assertEqual(record.midpoint_datum.material_condition_key, "tempered_qualified")
+        self.assertEqual(record.midpoint_datum.chart_abscissa_quantity, "HBW")
+        self.assertEqual(record.midpoint_datum.chart_abscissa_value, 280.0)
+        self.assertEqual(record.midpoint_datum.value_uncertainty, 4.0)
+        self.assertEqual(record.midpoint_datum.curve_id, "derived_MQ_ML_midpoint")
 
     def test_midpoint_requires_approved_mq_and_ml_and_rationale(self):
         mq = self.datum(grade="MQ", value=420.0)
@@ -70,6 +79,9 @@ class SpurGearQualityMidpointReviewTests(unittest.TestCase):
             {"source_id": "OTHER"},
             {"printed_page": 221},
             {"pdf_page": 224},
+            {"material_condition_key": "carburized_not_tempered"},
+            {"chart_abscissa_value": 300.0},
+            {"chart_abscissa_quantity": "HRC"},
             {"is_extrapolated": True},
         )
         for override in mismatches:
