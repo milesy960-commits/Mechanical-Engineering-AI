@@ -180,7 +180,6 @@
     "Axis anchors are manually read and piecewise linear; the axis is nonlinear and local interpolation error remains.",
     "The crop PNG is not committed as a binary asset; source PDF SHA-256 and crop/page hashes are recorded for reproducibility.",
     "All values remain estimate-only / not-design-release pending independent second-person review and explicit engineering approval.",
-    "Comparison against the prior 53 manual estimates shows high-KFbeta divergence up to about 1.175 for b/h=3 at KFbeta=3.0; source curves bend downward at the high end. Do not use this straight-line diagnostic CSV as a replacement for the nonlinear curve. A spline/pixel-path trace is still required.",
-    "Comparison against the prior 53 manual estimates shows high-KFbeta divergence up to about 1.175 for b/h=3 at KFbeta=3.0; source curves bend downward at the high end. Do not use this straight-line diagnostic CSV as a replacement for the nonlinear curve. A spline/pixel-path trace is still required."
+    "The first-order global straight-line fit was rejected after source-image review; its divergence from the legacy manual estimates is a method-comparison diagnostic only, not a measurement of the true curve. The corrected 600-dpi local Hough trace is stored in 齿轮图10-13_KFbeta_KHbeta局部Hough非线性中心线_v2.csv."
   ]
 }
