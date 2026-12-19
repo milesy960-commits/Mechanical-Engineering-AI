@@ -137,7 +137,7 @@ F_p=2zF_0sinrac{alpha_1}{2}
 - 表8-2：Y、Z、A、B、C、D、E型标准基准长度Ld及KL；精确查表，并可按理论长度向上选标准长度。
 - 表8-3：各带型单位长度质量q。
 - 表8-4：Z、A、B、C、D五种带型共380个直径/转速单元格的基本额定功率P0；精确网格查询，空白值不补。
-- 表8-5：Z、A、B、C、D五种带型共500个速比/转速单元格的功率增量ΔP0；精确网格查询，原表空白单元格保留。
+- 表8-5：Z、A、B、C、D五种带型共500个速比/转速单元格的功率增量ΔP0；传动比按原表区间精确匹配，转速在相邻列之间线性插值，空白单元格不补。
 - 表8-6：包角系数Kalpha，表格范围内线性插值。
 - 表8-7：小带轮最小基准直径。
 - 表8-8：工作情况系数KA，按载荷变动、启动方式和每日工作小时数查表。
@@ -148,14 +148,14 @@ F_p=2zF_0sinrac{alpha_1}{2}
 ### 已实现的主要程序接口
 - select_vbelt_service_factor：查KA；
 - select_vbelt_minimum_diameter / select_standard_vbelt_pulley_diameter：查最小及标准带轮直径；
-- select_vbelt_basic_power_per_belt：查P0；
-- select_vbelt_power_increment：查ΔP0；
+- select_vbelt_basic_power_per_belt：按精确带轮直径行查询P0，并按相邻转速列线性插值；
+- select_vbelt_power_increment：按原表传动比区间查询ΔP0，并按相邻转速列线性插值；
 - select_vbelt_length_factor / select_standard_vbelt_length：查KL及标准带长；
 - select_vbelt_wrap_angle_factor：查Kalpha；
 - calculate_vbelt_design_capacity_from_tables：串联P0、ΔP0、Kalpha、KL，计算单根带修正功率和带根数；
 - calculate_vbelt_initial_tension / calculate_vbelt_shaft_load：计算初拉力和压轴力。
 
-P0和ΔP0均采用原表精确网格，不对空白单元格插值或外推。表8-4、表8-5、表8-2、表8-6等数据均保留来源表号和页码。
+P0和ΔP0的带轮直径/速比区间必须匹配原表；转速允许在相邻有效列之间线性插值（教材例题8-3即以1440 r/min在1200与1450 r/min之间插值）。不允许超出表格转速范围外推，也不跨越原表空白单元格插值。表8-4、表8-5、表8-2、表8-6等数据均保留来源表号和页码。
 
 ## 9. 尚未实现与A6项目边界
 
