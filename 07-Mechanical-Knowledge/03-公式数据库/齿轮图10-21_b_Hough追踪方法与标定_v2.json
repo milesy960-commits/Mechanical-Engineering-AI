@@ -1,0 +1,148 @@
+{
+  "figure_id": "图10-21",
+  "panel": "b",
+  "textbook": "濮良贵等《机械设计》第十一版（第一至四篇）",
+  "source_printed_page": 221,
+  "source_pdf_page": 224,
+  "source_pdf_sha256": "961199b5931f3f4c09fe6387b295ab814ad7a5a26489eafdc4e54343f686dd00",
+  "page_raster": {
+    "render_command": "pdftoppm -f 224 -l 224 -r 300 -png",
+    "sha256": "68bb27fb3906b5e6e7b63c00e477287d6748fd466b1ebfea071a08f7185cbce4"
+  },
+  "crop": {
+    "rectangle_page_px": [
+      1150,
+      100,
+      1950,
+      1250
+    ],
+    "width_px": 800,
+    "height_px": 1150,
+    "sha256": "440e3f69f5b6bc13aa2403abff19adf61af20d7a9929f82144ae50a3e2b41ef7",
+    "coordinate_origin": "crop top-left"
+  },
+  "axes": {
+    "x": {
+      "quantity": "HBW",
+      "scale": "linear",
+      "anchors_panel_px": [
+        [
+          100,
+          195
+        ],
+        [
+          150,
+          342
+        ],
+        [
+          200,
+          487
+        ],
+        [
+          250,
+          633
+        ]
+      ]
+    },
+    "y": {
+      "quantity": "sigma_Hlim_MPa",
+      "scale": "piecewise_linear",
+      "anchors_panel_px": [
+        [
+          200,
+          920
+        ],
+        [
+          300,
+          745
+        ],
+        [
+          400,
+          577
+        ],
+        [
+          500,
+          406
+        ],
+        [
+          600,
+          236
+        ]
+      ]
+    }
+  },
+  "curves": [
+    {
+      "curve_id": "normalizing_steel_ME",
+      "material": "正火低碳钢",
+      "quality_grade": "ME",
+      "pixel_fit": {
+        "slope": -0.8650793650793651,
+        "intercept": 737.6428571428571
+      },
+      "pixel_domain": [
+        225,
+        508
+      ]
+    },
+    {
+      "curve_id": "cast_steel_ME",
+      "material": "铸钢",
+      "quality_grade": "ME",
+      "pixel_fit": {
+        "slope": -0.6782178217821783,
+        "intercept": 789.8217821782179
+      },
+      "pixel_domain": [
+        302,
+        504
+      ]
+    },
+    {
+      "curve_id": "normalizing_steel_ML_MQ",
+      "material": "正火低碳钢",
+      "quality_grade": "ML=MQ",
+      "pixel_fit": {
+        "slope": -0.5936395759717314,
+        "intercept": 878.8162544169611
+      },
+      "pixel_domain": [
+        249,
+        532
+      ]
+    },
+    {
+      "curve_id": "cast_steel_ML_MQ",
+      "material": "铸钢",
+      "quality_grade": "ML=MQ",
+      "pixel_fit": {
+        "slope": -0.42081447963800905,
+        "intercept": 937.8190045248869
+      },
+      "pixel_domain": [
+        318,
+        539
+      ]
+    }
+  ],
+  "extraction": {
+    "software": "OpenCV 4.13.0",
+    "method": "Canny plus probabilistic Hough line-segment detection; four visually distinct straight centerline families were fit from source-raster segments. Seven points per line were sampled within the observed segment domain.",
+    "canny_thresholds": [
+      60,
+      150
+    ],
+    "hough_lines_p": {
+      "threshold": 35,
+      "min_line_length_px": 70,
+      "max_line_gap_px": 10
+    },
+    "sample_count": 28,
+    "uncertainty": "1.5 px centerline half-width plus 1.0 px axis calibration allowance combined by root-sum-square and propagated through the piecewise axis scale."
+  },
+  "limits": [
+    "Line-style-to-material mapping follows the printed legend: thick solid=normalizing low-carbon steel; thin solid=cast steel. This mapping is transcribed from the source figure and should remain reviewable.",
+    "ML=MQ is the shared source curve label, not separate ML and MQ numerical curves.",
+    "All values remain estimate-only and not-design-release pending independent material/curve review."
+  ]
+}
