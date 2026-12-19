@@ -1,0 +1,105 @@
+import unittest
+
+from mechcalc.machine_elements.spur_gear_strength import (
+    SpurGearFatigueChartDatum,
+    calculate_spur_gear_allowable_fatigue_stress_from_chart_data,
+)
+
+
+def datum(
+    value,
+    figure_id,
+    *,
+    material_key="40Cr_qt",
+    hardness_value=280.0,
+    hardness_scale="HBW",
+    quality_grade="MQ",
+    status="approved_design_release",
+    extrapolated=False,
+):
+    return SpurGearFatigueChartDatum(
+        value=value,
+        figure_id=figure_id,
+        material_key=material_key,
+        hardness_value=hardness_value,
+        hardness_scale=hardness_scale,
+        quality_grade=quality_grade,
+        source_id="BK-MD11-1to4",
+        printed_page={"图10-18": 218, "图10-19": 219, "图10-20": 220, "图10-21": 221}[figure_id],
+        pdf_page={"图10-18": 221, "图10-19": 222, "图10-20": 223, "图10-21": 224}[figure_id],
+        verification_status=status,
+        approval_reference="DATA-REVIEW-APPROVAL-001" if status == "approved_design_release" else "",
+        is_extrapolated=extrapolated,
+    )
+
+
+class SpurGearFatigueChartReleaseGateTests(unittest.TestCase):
+    def test_bending_requires_figures_10_20_and_10_18_and_preserves_provenance(self):
+        limit = datum(500.0, "图10-20")
+        life = datum(0.9, "图10-18")
+        selection = calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
+            limit, life, 1.5, stress_mode="bending"
+        )
+        self.assertAlmostEqual(selection.allowable_stress.allowable_stress_mpa, 300.0)
+        self.assertIs(selection.fatigue_limit_datum, limit)
+        self.assertIs(selection.life_factor_datum, life)
+
+    def test_contact_requires_figures_10_21_and_10_19(self):
+        limit = datum(600.0, "图10-21")
+        life = datum(0.95, "图10-19")
+        selection = calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
+            limit, life, 1.0, stress_mode="contact"
+        )
+        self.assertAlmostEqual(selection.allowable_stress.allowable_stress_mpa, 570.0)
+
+    def test_estimate_only_chart_data_is_rejected(self):
+        limit = datum(500.0, "图10-20")
+        life = datum(0.9, "图10-18", status="interpolated_from_manual_endpoints_not_design_release")
+        with self.assertRaisesRegex(ValueError, "not approved for design release"):
+            calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
+                limit, life, 1.5, stress_mode="bending"
+            )
+
+    def test_wrong_figure_pair_is_rejected(self):
+        limit = datum(500.0, "图10-21")
+        life = datum(0.9, "图10-18")
+        with self.assertRaisesRegex(ValueError, "图10-20 is required"):
+            calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
+                limit, life, 1.5, stress_mode="bending"
+            )
+
+    def test_material_hardness_and_grade_must_match(self):
+        limit = datum(500.0, "图10-20")
+        life = datum(0.9, "图10-18", material_key="45steel_qt")
+        with self.assertRaisesRegex(ValueError, "material_key values must match"):
+            calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
+                limit, life, 1.5, stress_mode="bending"
+            )
+
+        life = datum(0.9, "图10-18", hardness_value=260.0)
+        with self.assertRaisesRegex(ValueError, "hardness values must match"):
+            calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
+                limit, life, 1.5, stress_mode="bending"
+            )
+
+        life = datum(0.9, "图10-18", quality_grade="ME")
+        with self.assertRaisesRegex(ValueError, "quality grades must match"):
+            calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
+                limit, life, 1.5, stress_mode="bending"
+            )
+
+    def test_extrapolated_chart_data_requires_explicit_opt_in(self):
+        limit = datum(500.0, "图10-20", extrapolated=True)
+        life = datum(0.9, "图10-18")
+        with self.assertRaisesRegex(ValueError, "explicit allow_extrapolation"):
+            calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
+                limit, life, 1.5, stress_mode="bending"
+            )
+        result = calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
+            limit, life, 1.5, stress_mode="bending", allow_extrapolation=True
+        )
+        self.assertAlmostEqual(result.allowable_stress.allowable_stress_mpa, 300.0)
+
+
+if __name__ == "__main__":
+    unittest.main()
