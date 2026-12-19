@@ -179,7 +179,7 @@ def calculate_v_belt_tension_and_shaft_force(
     belt_mass_per_length_kg_m: float,
     small_pulley_wrap_angle_deg: float,
 ) -> VBeltTensionResult:
-    """Calculate initial tension F0 (Eq. 8-27) and shaft pressure force Fp (8-28)."""
+    """Calculate initial tension F0 (Eq. 8-27) and shaft pressure force Fp (8-31)."""
     values = {
         "design_power_kw": design_power_kw,
         "wrap_angle_factor": wrap_angle_factor,
@@ -197,8 +197,8 @@ def calculate_v_belt_tension_and_shaft_force(
     if small_pulley_wrap_angle_deg > 180:
         raise ValueError("small_pulley_wrap_angle_deg must be <= 180 degrees")
 
-    f0 = 500.0 * (
-        (2.5 - wrap_angle_factor) * design_power_kw
+    f0 = (
+        500.0 * (2.5 - wrap_angle_factor) * design_power_kw
         / (wrap_angle_factor * selected_belt_count * belt_speed_m_s)
         + belt_mass_per_length_kg_m * belt_speed_m_s**2
     )
@@ -207,6 +207,6 @@ def calculate_v_belt_tension_and_shaft_force(
         * sin(radians(small_pulley_wrap_angle_deg / 2.0))
     )
     return VBeltTensionResult(
-        f0, fp, "BK-MD11-1to4", ("式(8-27)", "式(8-28)"),
-        (170,), (173,)
+        f0, fp, "BK-MD11-1to4", ("式(8-27)", "式(8-31)"),
+        (170, 171), (173, 174)
     )
