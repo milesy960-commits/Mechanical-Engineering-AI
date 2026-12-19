@@ -47,7 +47,7 @@ class TestPreliminaryShaftSizing(unittest.TestCase):
 
     def test_keyway_allowance_large_diameter_fixed_values(self):
         one = calculate_preliminary_shaft_diameter(
-            "45", 15.0, 100.0, 100.0,
+            "Q235A_20", 15.0, 100.0, 100.0,
             keyway_count=1, keyway_allowance_percent=3.0
         )
         self.assertGreater(one.base_minimum_diameter_mm, 100.0)
