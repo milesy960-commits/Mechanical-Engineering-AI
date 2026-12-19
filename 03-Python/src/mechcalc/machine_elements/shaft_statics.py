@@ -112,8 +112,8 @@ class ShaftStaticsResult:
 
     def moment_at(self, x_m: float) -> ShaftMoment:
         """Return signed bending moments at section x_m."""
-        if not isfinite(x_m) or not (0.0 <= x_m <= self.span_m):
-            raise ValueError("x_m must be finite and lie within the support span")
+        if not isfinite(x_m) or not (self.min_x_m <= x_m <= self.max_x_m):
+            raise ValueError("x_m must lie within the modeled shaft/load extent")
         my = 0.0
         mz = 0.0
         if x_m >= 0.0:
