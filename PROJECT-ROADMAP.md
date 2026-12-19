@@ -28,7 +28,10 @@
 - [x] Add seven unit tests; all seven passed in an isolated Python runtime.
 - [ ] Define shared unit-aware input/result/provenance types.
 - [ ] Migrate the A6 preliminary script into a reusable package.
-- [ ] Validate current prototypes against textbook examples and independent hand calculations.\n- [x] Add a preliminary standard spur-gear mesh force calculator (Ft, Fr, Fn; Fa=0 under spur-gear assumptions).\n- [x] Add Markdown report generation for multi-stage transmission shaft states and stage losses.\n- [ ] Run the complete committed Python test suite in the user's Windows environment.
+- [ ] Validate current prototypes against textbook examples and independent hand calculations.
+- [x] Add a preliminary standard spur-gear mesh force calculator (Ft, Fr, Fn; Fa=0 under spur-gear assumptions).
+- [x] Add Markdown report generation for multi-stage transmission shaft states and stage losses.
+- [ ] Run the complete committed Python test suite in the user's Windows environment.
 - [ ] Build and verify core machine-element calculators: shafts, gears, bearings, keys, fasteners, springs, couplings and seals.
 - [ ] Expand beyond basic powertrain into gear geometry, mechanisms and system-level calculations.
 - [ ] Add material selection, fatigue, stiffness, buckling and reliability checks.
@@ -76,10 +79,10 @@ Each capability is tracked from M0 to M5 as defined in ENGINEERING-DOMAIN-MAP.md
 A phase is not complete merely because files or prompts exist. Completion requires evidence at the appropriate maturity level.
 
 ## Immediate next execution sequence
-1. Build the multi-stage transmission-chain calculator and generate shaft power/speed/torque tables.
-2. Add per-stage efficiency accounting and checks against double-counted losses.
-3. Validate the calculator with textbook examples and independent benchmarks.
-4. Complete the remaining gear reference tables and allowable-stress data before implementing full gear strength sizing.
-5. Build shaft loading, support reactions and bending-moment calculation modules.
-6. Continue full-text textbook indexing and knowledge retrieval with exact source-page citations.
-7. Expand calculation coverage beyond the reducer while using A6 as the first regression case.
+1. Extend shaft statics to distributed loads and applied couples, with boundary-condition tests.
+2. Connect spur-gear force vectors to shaft load cases using explicit gear orientation and coordinate frames.
+3. Add shaft torque distribution and bending/torsion section-resultant reporting.
+4. Build source-backed shaft strength and fatigue checks only after material, notch and load-spectrum data are verified.
+5. Execute and maintain the complete CI suite; add textbook benchmark cases and Windows validation.
+6. Complete the three-book searchable index and formula/table provenance.
+7. Integrate the validated calculation engine with SolidWorks 2023/CAXA workflows.
