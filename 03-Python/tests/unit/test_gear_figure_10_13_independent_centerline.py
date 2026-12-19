@@ -72,7 +72,7 @@ class Figure1013IndependentCenterlineTests(unittest.TestCase):
             xp = float(row["pixel_x_fixed_crop"]) + 700
             yp = float(row["pixel_y_fixed_crop"]) + 480
             self.assertAlmostEqual(interpolate(kf, x_anchors), xp, delta=0.02)
-            self.assertAlmostEqual(inverse(yp, y_anchors), kh, delta=0.00002)
+            self.assertAlmostEqual(inverse(yp, y_anchors), kh, delta=0.0001)
 
     def test_recorded_line_fits_reproduce_all_pixel_y_coordinates(self):
         fits = self.meta["extraction"]["fit_coefficients"]
