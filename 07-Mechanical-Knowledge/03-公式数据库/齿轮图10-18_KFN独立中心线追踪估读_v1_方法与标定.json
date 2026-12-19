@@ -26,39 +26,39 @@
       "anchors_crop_px": [
         [
           100,
-          103.5
+          107
         ],
         [
           1000,
-          218.5
+          230
         ],
         [
           10000,
-          342.5
+          354
         ],
         [
           100000,
-          463.5
+          477
         ],
         [
           1000000,
-          587.5
+          600
         ],
         [
           10000000,
-          712
+          723
         ],
         [
           100000000,
-          836
+          846
         ],
         [
           1000000000,
-          961
+          969
         ],
         [
           10000000000,
-          1085.4
+          1099
         ]
       ]
     },
@@ -141,7 +141,7 @@
   "extraction": {
     "grayscale_threshold": 165,
     "grid_removal": "morphological opening with 1x45 and 45x1 kernels; subtract grid",
-    "fitting": "candidate curve corridor selected from visually identified N0-to-Nc segment, then iterative least squares with 2.5 px residual clipping",
+    "fitting": "visually identified N0-to-Nc curve corridor; iterative least squares with 2.5 px residual clipping",
     "samples_per_curve": 7,
     "total_samples": 28,
     "uncertainty": "N uncertainty from 1.5 px x-axis half-width; K uncertainty from sqrt(centerline RMS^2 + 1.5 px line half-width^2 + 1.0 px calibration allowance^2) propagated through local axis calibration."
