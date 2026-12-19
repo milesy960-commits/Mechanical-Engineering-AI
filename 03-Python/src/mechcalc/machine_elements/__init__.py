@@ -26,7 +26,9 @@ from .shaft_materials import (
 from .shaft_sections import (
     ShaftSectionModuli,
     calculate_hollow_circular_section_moduli,
+    calculate_keyway_shaft_section_moduli,
     calculate_solid_circular_section_moduli,
+    calculate_transverse_hole_shaft_section_moduli,
 )
 from .shaft_strength import (
     SolidShaftNominalStress,
@@ -68,6 +70,8 @@ __all__ = [
     "analyze_solid_shaft_section",
     "analyze_stepped_shaft_section",
     "calculate_hollow_circular_section_moduli",
+    "calculate_keyway_shaft_section_moduli",
+    "calculate_transverse_hole_shaft_section_moduli",
     "calculate_shaft_fatigue_safety_factors",
     "evaluate_shaft_fatigue_from_table15_1",
     "calculate_shaft_torque_distribution",
