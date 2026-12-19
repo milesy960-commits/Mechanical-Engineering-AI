@@ -137,7 +137,7 @@
   "extraction": {
     "grayscale_threshold": 165,
     "grid_removal": "morphological opening with 1x45 and 45x1 kernels; subtract grid",
-    "fitting": "candidate curve corridor selected from visually identified N0-to-Nc segment, then iterative least squares with 2.5 px residual clipping",
+    "fitting": "visually identified N0-to-Nc curve corridor; iterative least squares with 2.5 px residual clipping",
     "samples_per_curve": 7,
     "total_samples": 28,
     "uncertainty": "N uncertainty from 1.5 px x-axis half-width; K uncertainty from sqrt(centerline RMS^2 + 1.5 px line half-width^2 + 1.0 px calibration allowance^2) propagated through local axis calibration."
