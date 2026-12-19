@@ -11,12 +11,15 @@ from .shaft_geometry import (
     SteppedShaftGeometry,
     create_stepped_shaft_geometry,
 )
+from .shaft_materials import ShaftAllowableStress, select_shaft_allowable_bending_stress
 from .shaft_strength import (
     SolidShaftNominalStress,
+    TextbookShaftStrengthCheck,
     TextbookShaftEquivalentStress,
     TorqueLoadCase,
     calculate_solid_circular_shaft_nominal_stress,
     calculate_textbook_shaft_equivalent_stress,
+    evaluate_textbook_shaft_bending_strength,
 )
 from .shaft_torsion import AppliedShaftTorque, calculate_shaft_torque_distribution
 from .shaft_statics import (
@@ -32,9 +35,11 @@ __all__ = [
     "GearShaftLoad",
     "ShaftGeometrySegment",
     "ShaftSectionAnalysis",
+    "ShaftAllowableStress",
     "SolidShaftNominalStress",
     "SteppedShaftGeometry",
     "TextbookShaftEquivalentStress",
+    "TextbookShaftStrengthCheck",
     "TorqueLoadCase",
     "TransversePointLoad",
     "UniformDistributedLoad",
@@ -45,5 +50,7 @@ __all__ = [
     "calculate_solid_circular_shaft_nominal_stress",
     "calculate_textbook_shaft_equivalent_stress",
     "create_stepped_shaft_geometry",
+    "evaluate_textbook_shaft_bending_strength",
+    "select_shaft_allowable_bending_stress",
     "map_spur_gear_forces_to_shaft",
 ]
