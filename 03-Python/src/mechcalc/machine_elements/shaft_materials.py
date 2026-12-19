@@ -26,9 +26,9 @@ class ShaftAllowableStress:
 class _TableRow:
     material_grade: str
     heat_treatment: str
-    min_diameter_mm: float
+    min_blank_diameter_mm: float
     min_inclusive: bool
-    max_diameter_mm: float
+    max_blank_diameter_mm: float
     max_inclusive: bool
     allowable_mpa: float | None
     printed_page: int
