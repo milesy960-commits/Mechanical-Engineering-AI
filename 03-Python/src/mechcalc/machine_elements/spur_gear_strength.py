@@ -10,6 +10,20 @@ from math import cos, isfinite, pi, radians, sin, sqrt, tan
 
 
 @dataclass(frozen=True)
+class SpurGearApplicationFactor:
+    load_condition: str
+    prime_mover_class: str
+    transmission_type: str
+    application_factor_KA: float
+    is_lower_bound: bool
+    source_id: str
+    table_id: str
+    printed_page: int
+    pdf_page: int
+    notes: str
+
+
+@dataclass(frozen=True)
 class SpurGearForceComponents:
     tangential_force_n: float
     radial_force_n: float
@@ -75,6 +89,61 @@ _TOOTH_FORM_YSA = (
 def _positive(name: str, value: float) -> None:
     if not isfinite(value) or value <= 0:
         raise ValueError(f"{name} must be finite and > 0")
+
+
+
+_KA_TABLE_10_2 = {
+    "uniform_steady": {
+        "electric_motor_or_uniform_turbine": 1.00,
+        "steam_engine_gas_engine_hydraulic": 1.10,
+        "multi_cylinder_ic_engine": 1.25,
+        "single_cylinder_ic_engine": 1.50,
+    },
+    "slight_impact": {
+        "electric_motor_or_uniform_turbine": 1.25,
+        "steam_engine_gas_engine_hydraulic": 1.35,
+        "multi_cylinder_ic_engine": 1.50,
+        "single_cylinder_ic_engine": 1.75,
+    },
+    "medium_impact": {
+        "electric_motor_or_uniform_turbine": 1.50,
+        "steam_engine_gas_engine_hydraulic": 1.60,
+        "multi_cylinder_ic_engine": 1.75,
+        "single_cylinder_ic_engine": 2.00,
+    },
+    "severe_impact": {
+        "electric_motor_or_uniform_turbine": 1.75,
+        "steam_engine_gas_engine_hydraulic": 1.85,
+        "multi_cylinder_ic_engine": 2.00,
+        "single_cylinder_ic_engine": 2.25,
+    },
+}
+
+
+def select_spur_gear_application_factor(
+    load_condition: str,
+    prime_mover_class: str,
+    transmission_type: str,
+) -> SpurGearApplicationFactor:
+    """Lookup Table 10-2 KA; speed increasers use 1.1 times the table value."""
+    if load_condition not in _KA_TABLE_10_2:
+        raise ValueError("unsupported Table 10-2 load condition")
+    if prime_mover_class not in _KA_TABLE_10_2[load_condition]:
+        raise ValueError("unsupported Table 10-2 prime-mover class")
+    if transmission_type not in ("reducer", "speed_increasing"):
+        raise ValueError("transmission_type must be reducer or speed_increasing")
+    raw = _KA_TABLE_10_2[load_condition][prime_mover_class]
+    value = raw * (1.1 if transmission_type == "speed_increasing" else 1.0)
+    lower_bound = load_condition == "severe_impact" and prime_mover_class == "single_cylinder_ic_engine"
+    note = (
+        "Table states 2.25 or greater; 2.25 is a lower bound and may need to be increased."
+        if lower_bound else
+        "If external machinery and the gear unit are connected through a flexible coupling, the textbook allows KA to be reduced appropriately; no automatic reduction is applied."
+    )
+    return SpurGearApplicationFactor(
+        load_condition, prime_mover_class, transmission_type, value,
+        lower_bound, "BK-MD11-1to4", "表10-2", 205, 208, note
+    )
 
 
 def calculate_spur_gear_force_components(
