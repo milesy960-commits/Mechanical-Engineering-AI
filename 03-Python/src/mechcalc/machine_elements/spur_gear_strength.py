@@ -918,6 +918,7 @@ def build_spur_gear_post_nc_review_record(
 
 
 @dataclass(frozen=True)
+@dataclass(frozen=True)
 class SpurGearQualityMidpointReviewRecord:
     """Human-review record for the textbook's usual MQ/ML midpoint practice."""
 
@@ -991,6 +992,7 @@ def build_spur_gear_mq_ml_midpoint_review_record(
     )
 
 
+def calculate_spur_gear_allowable_fatigue_stress(
     fatigue_limit_mpa: float,
     life_factor_KN: float,
     safety_factor: float,
