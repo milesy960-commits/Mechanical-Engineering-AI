@@ -134,7 +134,7 @@ class ShaftStaticsResult:
         points = []
         for x_m, side in stations:
             shear = self.shear_at(x_m, side)
-            moment = self.moment_at(x_m)
+            moment = self.moment_at(x_m, side)
             points.append(ShaftDiagramPoint(
                 x_m, side, shear.shear_y_n, shear.shear_z_n,
                 moment.moment_y_nm, moment.moment_z_nm,
@@ -142,10 +142,12 @@ class ShaftStaticsResult:
             ))
         return tuple(points)
 
-    def moment_at(self, x_m: float) -> ShaftMoment:
-        """Return signed bending moments at section x_m."""
+    def moment_at(self, x_m: float, side: str = "right") -> ShaftMoment:
+        """Return signed bending moments; side resolves applied-couple jumps."""
         if not isfinite(x_m) or not (self.min_x_m <= x_m <= self.max_x_m):
             raise ValueError("x_m must lie within the modeled shaft/load extent")
+        if side not in ("left", "right"):
+            raise ValueError("side must be 'left' or 'right'")
         my = 0.0
         mz = 0.0
         if x_m >= 0.0:
@@ -166,9 +168,10 @@ class ShaftStaticsResult:
                 my += load.force_z_n_per_m * length * arm
                 mz += load.force_y_n_per_m * length * arm
         for couple in self.applied_couples:
-            if couple.x_m <= x_m:
-                my += couple.moment_y_nm
-                mz += couple.moment_z_nm
+            include = couple.x_m < x_m or (side == "right" and couple.x_m == x_m)
+            if include:
+                my -= couple.moment_y_nm
+                mz -= couple.moment_z_nm
         return ShaftMoment(x_m, my, mz, hypot(my, mz))
 
 
