@@ -24,6 +24,38 @@ class AxisCalibration:
     value_end: float
     scale: str = "linear"
 
+    @classmethod
+    def from_mappings(
+        cls,
+        rows,
+        *,
+        x_field: str,
+        y_field: str,
+        uncertainty_field: str,
+    ) -> "MonotoneCurveTrace":
+        """Build a trace from structured chart rows without dropping provenance fields."""
+        if not x_field or not y_field or not uncertainty_field:
+            raise ValueError("x_field, y_field and uncertainty_field are required")
+        points = []
+        for index, row in enumerate(rows):
+            try:
+                x_value = float(row[x_field])
+                y_value = float(row[y_field])
+                uncertainty = float(row[uncertainty_field])
+            except KeyError as exc:
+                raise ValueError(f"chart row {index} is missing field {exc.args[0]}") from exc
+            except (TypeError, ValueError) as exc:
+                raise ValueError(f"chart row {index} contains a non-numeric trace value") from exc
+            points.append((x_value, y_value, uncertainty))
+        if not points:
+            raise ValueError("at least two chart rows are required")
+        points.sort(key=lambda point: point[0])
+        return cls(
+            x_values=tuple(point[0] for point in points),
+            y_values=tuple(point[1] for point in points),
+            y_uncertainties=tuple(point[2] for point in points),
+        )
+
     def __post_init__(self) -> None:
         values = (
             self.pixel_start,
