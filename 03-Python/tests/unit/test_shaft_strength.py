@@ -9,7 +9,7 @@ from mechcalc.machine_elements.shaft_strength import (
 )
 
 
-class TestSolidShaftNominalStress(unittest.TestCase):
+from mechcalc.machine_elements.shaft_sections import (\n    calculate_hollow_circular_section_moduli,\n    calculate_solid_circular_section_moduli,\n)\n\n\nclass TestSolidShaftNominalStress(unittest.TestCase):
     def test_bending_and_torsion_hand_calculation(self):
         result = calculate_solid_circular_shaft_nominal_stress(
             0.02, 100.0, 50.0
@@ -127,6 +127,58 @@ class TestSolidShaftNominalStress(unittest.TestCase):
             evaluate_textbook_shaft_bending_strength(
                 0.05, 100.0, 0.0, TorqueLoadCase.STEADY,
                 "45", "unknown_treatment", blank_diameter_mm=60.0
+            )
+
+    def test_table_15_4_solid_section_moduli(self):
+        result = calculate_solid_circular_section_moduli(0.02)
+        self.assertAlmostEqual(result.bending_section_modulus_m3,
+                               math.pi * 0.02**3 / 32.0)
+        self.assertAlmostEqual(result.torsional_section_modulus_m3,
+                               math.pi * 0.02**3 / 16.0)
+
+    def test_hollow_section_with_zero_bore_matches_solid_section(self):
+        solid = calculate_solid_circular_section_moduli(0.04)
+        hollow = calculate_hollow_circular_section_moduli(0.04, 0.0)
+        self.assertAlmostEqual(hollow.bending_section_modulus_m3,
+                               solid.bending_section_modulus_m3)
+        self.assertAlmostEqual(hollow.torsional_section_modulus_m3,
+                               solid.torsional_section_modulus_m3)
+
+    def test_hollow_section_moduli_match_table_15_4(self):
+        outer, inner = 0.04, 0.02
+        beta = inner / outer
+        hollow = calculate_hollow_circular_section_moduli(outer, inner)
+        self.assertAlmostEqual(
+            hollow.bending_section_modulus_m3,
+            math.pi * outer**3 / 32.0 * (1.0 - beta**4)
+        )
+        self.assertAlmostEqual(
+            hollow.torsional_section_modulus_m3,
+            math.pi * outer**3 / 16.0 * (1.0 - beta**4)
+        )
+
+    def test_general_section_moduli_equivalent_stress(self):
+        section = calculate_hollow_circular_section_moduli(0.04, 0.02)
+        result = calculate_textbook_shaft_equivalent_stress_from_section_moduli(
+            100.0, 50.0,
+            section.bending_section_modulus_m3,
+            section.torsional_section_modulus_m3,
+            TorqueLoadCase.PULSATING
+        )
+        expected = math.sqrt(
+            (100.0 / section.bending_section_modulus_m3)**2
+            + 4.0 * (0.6 * 50.0 / section.torsional_section_modulus_m3)**2
+        )
+        self.assertAlmostEqual(result.equivalent_stress_pa, expected)
+
+    def test_rejects_invalid_hollow_section_dimensions(self):
+        with self.assertRaises(ValueError):
+            calculate_hollow_circular_section_moduli(0.04, 0.04)
+        with self.assertRaises(ValueError):
+            calculate_hollow_circular_section_moduli(0.04, -0.01)
+        with self.assertRaises(ValueError):
+            calculate_textbook_shaft_equivalent_stress_from_section_moduli(
+                100.0, 50.0, 0.0, 1e-6, TorqueLoadCase.STEADY
             )
 
     def test_rejects_non_positive_diameter_and_negative_magnitudes(self):
