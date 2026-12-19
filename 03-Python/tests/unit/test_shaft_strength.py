@@ -2,7 +2,9 @@ import math
 import unittest
 
 from mechcalc.machine_elements.shaft_strength import (
+    TorqueLoadCase,
     calculate_solid_circular_shaft_nominal_stress,
+    calculate_textbook_shaft_equivalent_stress,
 )
 
 
