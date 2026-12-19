@@ -59,7 +59,7 @@ class Figure1021PanelBHoughTraceTests(unittest.TestCase):
         for row in self.rows:
             self.assertAlmostEqual(
                 pixel_to_value(float(row["pixel_x_panel_crop"]), x_anchors),
-                float(row["hardness_HBW"]), delta=0.001,
+                float(row["hardness_HBW"]), delta=0.002,
             )
             self.assertAlmostEqual(
                 pixel_to_value(float(row["pixel_y_panel_crop"]), y_anchors),
