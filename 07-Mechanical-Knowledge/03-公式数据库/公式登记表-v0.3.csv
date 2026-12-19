@@ -76,3 +76,4 @@ BK-MD11-10-10,BK-MD11-1to4,第10章10.3,214,217,"σH=sqrt(2*KH*T1*(u+1)/(φd*d1^
 BK-MD11-10-11,BK-MD11-1to4,第10章10.3,215,218,"d1>=cuberoot((2*KH*T1*(u+1)/(φd*u))*((ZH*ZE*Zε)/[σH])^2)","KH接触载荷系数; T1转矩; u齿数比; φd齿宽系数; ZH区域系数; ZE弹性影响系数; Zε接触重合度系数; [σH]许用接触应力","无量纲; N·mm; 无量纲; 无量纲; 无量纲; MPa^0.5; 无量纲; MPa","小齿轮分度圆直径接触强度设计","image_checked_formula_implemented"
 BK-MD11-10-KF,BK-MD11-1to4,第10章10.2,205,208,"KF=KA*KV*KFα*KFβ","KA使用系数; KV动载系数; KFα齿间弯曲载荷分配系数; KFβ齿向弯曲载荷分布系数","无量纲","齿根弯曲疲劳强度计算载荷系数","image_checked_formula_implemented"
 BK-MD11-10-KH,BK-MD11-1to4,第10章10.3,205,208,"KH=KA*KV*KHα*KHβ","KA使用系数; KV动载系数; KHα齿间接触载荷分配系数; KHβ齿向接触载荷分布系数","无量纲","齿面接触疲劳强度计算载荷系数","image_checked_formula_implemented"
+BK-MD11-10-T2,BK-MD11-1to4,第10章10.1,205,208,"KA=Table10-2(load_condition,prime_mover)","load_condition载荷状态; prime_mover原动机类型; transmission_type减速/增速","无量纲","齿轮使用系数；增速传动按表值乘1.1；严重冲击单缸内燃机为2.25或更大","image_checked_table_structured"
