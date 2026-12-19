@@ -15,7 +15,8 @@ from mechcalc.machine_elements.shaft_strength import (
     calculate_solid_circular_shaft_nominal_stress,
     calculate_textbook_shaft_equivalent_stress,
 )
-from mechcalc.machine_elements.shaft_geometry import SteppedShaftGeometry\nfrom mechcalc.machine_elements.shaft_statics import ShaftStaticsResult
+from mechcalc.machine_elements.shaft_geometry import SteppedShaftGeometry
+from mechcalc.machine_elements.shaft_statics import ShaftStaticsResult
 from mechcalc.machine_elements.shaft_torsion import ShaftTorqueDistribution
 
 
