@@ -50,5 +50,30 @@ class GearFatigueLifeChartAnchorTests(unittest.TestCase):
         self.assertTrue(all(0 <= float(row["pixel_y_figure_crop"]) < 610 for row in rows))
 
 
+    def test_fatigue_limit_figure_panel_maps_cover_all_five_panels(self):
+        expected = {
+            "齿轮图10-20_材料系列与坐标映射.csv": ("图10-20", "σ_Flim_MPa", "219,220", "222,223"),
+            "齿轮图10-21_材料系列与坐标映射.csv": ("图10-21", "σ_Hlim_MPa", "221,222", "224,225"),
+        }
+        for filename, (figure, stress_axis, printed_pages, pdf_pages) in expected.items():
+            rows = load(filename)
+            with self.subTest(filename=filename):
+                self.assertEqual(len(rows), 5)
+                self.assertEqual({row["figure_id"] for row in rows}, {figure})
+                self.assertEqual({row["panel"] for row in rows}, {"a", "b", "c", "d", "e"})
+                self.assertTrue(all(row["stress_axis"] == stress_axis for row in rows))
+                self.assertTrue(all(row["hardness_axis"] in {"HBW", "HRC|HV"} for row in rows))
+                self.assertTrue(all(row["quality_grade_labels"] == "ME|MQ|ML" for row in rows))
+                self.assertTrue(all(row["verification_status"] == "legend_transcribed_no_numeric_curve_data" for row in rows))
+                self.assertEqual(
+                    {row["source_printed_pages"] for row in rows},
+                    set(printed_pages.split(",")),
+                )
+                self.assertEqual(
+                    {row["source_pdf_pages"] for row in rows},
+                    set(pdf_pages.split(",")),
+                )
+
+
 if __name__ == "__main__":
     unittest.main()
