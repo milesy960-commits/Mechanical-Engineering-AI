@@ -28,6 +28,7 @@ from .shaft_sections import (
     calculate_hollow_circular_section_moduli,
     calculate_keyway_shaft_section_moduli,
     calculate_solid_circular_section_moduli,
+    calculate_spline_shaft_section_moduli,
     calculate_transverse_hole_shaft_section_moduli,
 )
 from .shaft_strength import (
@@ -77,6 +78,7 @@ __all__ = [
     "calculate_shaft_torque_distribution",
     "calculate_simply_supported_shaft",
     "calculate_solid_circular_section_moduli",
+    "calculate_spline_shaft_section_moduli",
     "calculate_solid_circular_shaft_nominal_stress",
     "calculate_textbook_shaft_equivalent_stress",
     "calculate_textbook_shaft_equivalent_stress_from_section_moduli",
