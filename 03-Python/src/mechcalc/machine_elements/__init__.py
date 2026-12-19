@@ -59,7 +59,7 @@ from .shaft_size_surface_factors import (
     lookup_shaft_torsional_size_factor,
     lookup_steel_surface_quality_factor,
 )
-from .drive_baseline import (
+from .vbelts import (\n    VbeltCapacity,\n    VbeltGeometry,\n    calculate_vbelt_actual_center_distance,\n    calculate_vbelt_center_distance_adjustment_range,\n    calculate_vbelt_corrected_power_per_belt,\n    calculate_vbelt_count,\n    calculate_vbelt_design_power,\n    calculate_vbelt_driven_speed,\n    calculate_vbelt_initial_tension,\n    calculate_vbelt_preliminary_center_distance_range,\n    calculate_vbelt_shaft_load,\n    calculate_vbelt_small_pulley_wrap_angle,\n    calculate_vbelt_speed,\n    calculate_vbelt_theoretical_length,\n    select_standard_vbelt_pulley_diameter,\n    select_vbelt_linear_mass,\n    select_vbelt_minimum_diameter,\n    select_vbelt_service_factor,\n    select_vbelt_wrap_angle_factor,\n)\nfrom .drive_baseline import (
     BeltConveyorOperatingPoint,
     DriveEfficiencyBreakdown,
     DriveRatioCandidate,
@@ -152,7 +152,7 @@ __all__ = [
     "ShaftFatiguePipelineResult",
     "BearingDynamicFactors",
     "KeyAllowablePressureRange",
-    "BeltConveyorOperatingPoint",
+    "BeltConveyorOperatingPoint",\n    "VbeltCapacity",\n    "VbeltGeometry",
     "DriveEfficiencyBreakdown",
     "DriveRatioCandidate",
     "CouplingCatalogEntry",
@@ -207,7 +207,7 @@ __all__ = [
     "select_bearing_temperature_factor",
     "select_deep_groove_ball_dynamic_factors",
     "calculate_parallel_key_strength_check",
-    "calculate_belt_conveyor_operating_point",
+    "calculate_vbelt_actual_center_distance",\n    "calculate_vbelt_center_distance_adjustment_range",\n    "calculate_vbelt_corrected_power_per_belt",\n    "calculate_vbelt_count",\n    "calculate_vbelt_design_power",\n    "calculate_vbelt_driven_speed",\n    "calculate_vbelt_initial_tension",\n    "calculate_vbelt_preliminary_center_distance_range",\n    "calculate_vbelt_shaft_load",\n    "calculate_vbelt_small_pulley_wrap_angle",\n    "calculate_vbelt_speed",\n    "calculate_vbelt_theoretical_length",\n    "select_standard_vbelt_pulley_diameter",\n    "select_vbelt_linear_mass",\n    "select_vbelt_minimum_diameter",\n    "select_vbelt_service_factor",\n    "select_vbelt_wrap_angle_factor",\n    "calculate_belt_conveyor_operating_point",
     "calculate_required_motor_power",
     "calculate_total_transmission_ratio",
     "calculate_transmission_efficiency",
