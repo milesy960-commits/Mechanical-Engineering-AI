@@ -1,8 +1,14 @@
 """Unit-explicit preliminary powertrain calculations.
 
+Source/provenance map:
+- Work-machine power: BK-CD6-2-2 (force/linear-speed form; verify task force meaning).
+- Power/torque relation: BK-CD6-2-3 (torque/speed/power relation).
+- Two-stage expanded reducer split: BK-CD6-2-8.
+- Stage efficiency product and total ratio: BK-CD6-2-4, BK-CD6-2-6 and BK-CD6-2-7.
+
 All functions use named engineering units in argument and result names.
-This module uses the conventional engineering relation T[N·m] = 9550*P[kW]/n[r/min].
-The result is a calculation aid, not a substitute for source review or design approval.
+The conventional relation T[N·m] = 9550*P[kW]/n[r/min] is used.
+This is a calculation aid, not a substitute for source review or design approval.
 """
 from dataclasses import dataclass
 from math import pi, sqrt
