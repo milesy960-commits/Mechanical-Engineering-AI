@@ -2,7 +2,9 @@ import math
 import unittest
 
 from mechcalc.machine_elements.shaft_statics import (
+    AppliedBendingCouple,
     TransversePointLoad,
+    UniformDistributedLoad,
     calculate_simply_supported_shaft,
 )
 
@@ -113,6 +115,62 @@ class TestShaftStatics(unittest.TestCase):
         self.assertEqual(points[-1].x_m, 2.5)
         self.assertAlmostEqual(result.shear_at(-0.5, "left").shear_y_n, 0.0)
         self.assertAlmostEqual(result.shear_at(-0.5, "right").shear_y_n, -100.0)
+
+    def test_uniform_load_over_full_span(self):
+        result = calculate_simply_supported_shaft(
+            2.0,
+            distributed_loads=[UniformDistributedLoad(0.0, 2.0, force_y_n_per_m=-1000.0)],
+        )
+        self.assertAlmostEqual(result.reactions.reaction_a_y_n, 1000.0)
+        self.assertAlmostEqual(result.reactions.reaction_b_y_n, 1000.0)
+        self.assertAlmostEqual(result.shear_at(1.0).shear_y_n, 0.0)
+        self.assertAlmostEqual(result.moment_at(1.0).moment_z_nm, 500.0)
+
+    def test_partial_uniform_load(self):
+        result = calculate_simply_supported_shaft(
+            2.0,
+            distributed_loads=[UniformDistributedLoad(0.5, 1.5, force_y_n_per_m=-200.0)],
+        )
+        self.assertAlmostEqual(result.reactions.reaction_a_y_n, 50.0)
+        self.assertAlmostEqual(result.reactions.reaction_b_y_n, 150.0)
+        self.assertAlmostEqual(result.shear_at(1.0).shear_y_n, -50.0)
+        self.assertAlmostEqual(result.moment_at(1.0).moment_z_nm, 25.0)
+
+    def test_applied_couple_reactions_and_moment_jump(self):
+        result = calculate_simply_supported_shaft(
+            2.0,
+            applied_couples=[AppliedBendingCouple(1.0, moment_z_nm=200.0)],
+        )
+        self.assertAlmostEqual(result.reactions.reaction_a_y_n, 100.0)
+        self.assertAlmostEqual(result.reactions.reaction_b_y_n, -100.0)
+        self.assertAlmostEqual(result.moment_at(1.0, "left").moment_z_nm, 100.0)
+        self.assertAlmostEqual(result.moment_at(1.0, "right").moment_z_nm, -100.0)
+        self.assertAlmostEqual(result.moment_at(2.0).moment_z_nm, 0.0)
+
+    def test_combined_point_distributed_and_couple_loads(self):
+        result = calculate_simply_supported_shaft(
+            2.0,
+            loads=[TransversePointLoad(0.5, force_y_n=-100.0)],
+            distributed_loads=[UniformDistributedLoad(1.0, 2.0, force_z_n_per_m=-50.0)],
+            applied_couples=[AppliedBendingCouple(1.5, moment_y_nm=20.0)],
+        )
+        self.assertAlmostEqual(
+            result.reactions.reaction_a_y_n + result.reactions.reaction_b_y_n, 100.0
+        )
+        self.assertAlmostEqual(
+            result.reactions.reaction_a_z_n + result.reactions.reaction_b_z_n, 50.0
+        )
+        self.assertTrue(math.isfinite(result.moment_at(1.5).resultant_moment_nm))
+
+    def test_rejects_invalid_distributed_load_and_couple(self):
+        with self.assertRaises(ValueError):
+            calculate_simply_supported_shaft(
+                1.0, distributed_loads=[UniformDistributedLoad(0.5, 0.5, -100.0)]
+            )
+        with self.assertRaises(ValueError):
+            calculate_simply_supported_shaft(
+                1.0, applied_couples=[AppliedBendingCouple(float("inf"), 0.0, 0.0)]
+            )
 
     def test_rejects_non_finite_input(self):
         with self.assertRaises(ValueError):
