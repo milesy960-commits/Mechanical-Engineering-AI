@@ -3,7 +3,8 @@
 Source: printed pp.222-226, PDF pp.225-229. Chart factors are the
 values explicitly read and used by the printed worked example; this test
 checks arithmetic/engineering-equation integration, not independent chart
-accuracy.
+accuracy. The printed example's SF=1.4 conflicts with its own general
+straight-spur-gear SF>=1.5 rule; the library guard is intentionally retained.
 """
 import unittest
 
@@ -25,11 +26,24 @@ class Chapter10TextbookExample10_1Tests(unittest.TestCase):
         self.assertAlmostEqual(pinion_cycles, 1.746e9, delta=1.0)
         self.assertAlmostEqual(gear_cycles, 5.45625e8, delta=1.0)
 
-        bending_1 = calculate_spur_gear_allowable_fatigue_stress(
-            500.0, 0.85, 1.4, stress_mode="bending"
+        # Printed Example 10-1 uses SF=1.4, although the same source states
+        # SF>=1.5 for straight spur gears. Preserve the example arithmetic
+        # explicitly while ensuring the production API rejects that value.
+        with self.assertRaisesRegex(ValueError, "must be >= 1.5"):
+            calculate_spur_gear_allowable_fatigue_stress(
+                500.0, 0.85, 1.4, stress_mode="bending"
+            )
+        with self.assertRaisesRegex(ValueError, "must be >= 1.5"):
+            calculate_spur_gear_allowable_fatigue_stress(
+                320.0, 0.88, 1.4, stress_mode="bending"
+            )
+        bending_1_example = 0.85 * 500.0 / 1.4
+        bending_2_example = 0.88 * 320.0 / 1.4
+        bending_1_rule = calculate_spur_gear_allowable_fatigue_stress(
+            500.0, 0.85, 1.5, stress_mode="bending"
         )
-        bending_2 = calculate_spur_gear_allowable_fatigue_stress(
-            320.0, 0.88, 1.4, stress_mode="bending"
+        bending_2_rule = calculate_spur_gear_allowable_fatigue_stress(
+            320.0, 0.88, 1.5, stress_mode="bending"
         )
         contact_1 = calculate_spur_gear_allowable_fatigue_stress(
             600.0, 0.88, 1.0, stress_mode="contact"
@@ -37,8 +51,10 @@ class Chapter10TextbookExample10_1Tests(unittest.TestCase):
         contact_2 = calculate_spur_gear_allowable_fatigue_stress(
             550.0, 0.91, 1.0, stress_mode="contact"
         )
-        self.assertAlmostEqual(bending_1.allowable_stress_mpa, 303.5714286, places=6)
-        self.assertAlmostEqual(bending_2.allowable_stress_mpa, 201.1428571, places=6)
+        self.assertAlmostEqual(bending_1_example, 303.5714286, places=6)
+        self.assertAlmostEqual(bending_2_example, 201.1428571, places=6)
+        self.assertAlmostEqual(bending_1_rule.allowable_stress_mpa, 283.3333333, places=6)
+        self.assertAlmostEqual(bending_2_rule.allowable_stress_mpa, 187.7333333, places=6)
         self.assertAlmostEqual(contact_1.allowable_stress_mpa, 528.0, places=8)
         self.assertAlmostEqual(contact_2.allowable_stress_mpa, 500.5, places=8)
 
