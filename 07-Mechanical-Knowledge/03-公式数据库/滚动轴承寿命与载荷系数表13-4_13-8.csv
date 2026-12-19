@@ -21,3 +21,9 @@ static_safety,steady_high_precision,,,,,,,,,,2,3,BK-MD11-1to4,表13-8,340,343,�
 static_safety,normal,,,,,,,,,,1,1.5,BK-MD11-1to4,表13-8,340,343,运转平稳、无振动、正常旋转精度
 static_safety,impact_known,,,,,,,,,,1.5,3,BK-MD11-1to4,表13-8,340,343,承受冲击载荷且冲击大小可精确确定
 static_safety,impact_unknown,,,,,,,,,,>1.5,>3,BK-MD11-1to4,表13-8,340,343,承受冲击载荷且冲击大小未知
+angular_contact_ball,70000C_15deg,,,,,,,0.44,1.19,0.47,,,BK-MD11-1to4,表13-5,336,339,if Fa/Fr<=e use X=1 Y=0; if greater use X=0.44 Y=1.19
+angular_contact_ball,70000AC_25deg,,,,,,,0.41,0.87,0.68,,,BK-MD11-1to4,表13-5,336,339,if Fa/Fr<=e use X=1 Y=0; if greater use X=0.41 Y=0.87
+angular_contact_ball,70000B_40deg,,,,,,,0.35,0.57,1.14,,,BK-MD11-1to4,表13-5,336,339,if Fa/Fr<=e use X=1 Y=0; if greater use X=0.35 Y=0.57
+tapered_roller,30000_series,,,,,,,,,, ,,,BK-MD11-1to4,表13-5,336,339,X=1 Y=0 if Fa/Fr<=e; if greater X=0.40 and e/Y must be obtained from bearing catalogue
+self_aligning_ball,10000_series,,,,,,,,,, ,,,BK-MD11-1to4,表13-5,336,339,Y1 Y2 and e must be obtained from bearing catalogue; X=1 below e, X=0.65 above e
+spherical_roller,20000_series,,,,,,,,,, ,,,BK-MD11-1to4,表13-5,336,339,Y1 Y2 and e must be obtained from bearing catalogue; X=1 below e, X=0.67 above e
