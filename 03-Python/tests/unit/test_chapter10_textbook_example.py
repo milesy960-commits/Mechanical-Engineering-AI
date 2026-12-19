@@ -1,0 +1,85 @@
+"""Regression benchmark for 濮良贵《机械设计》第十一版例题10-1.
+
+Source: printed pp.222-226, PDF pp.225-229. Chart factors are the
+values explicitly read and used by the printed worked example; this test
+checks arithmetic/engineering-equation integration, not independent chart
+accuracy.
+"""
+import unittest
+
+from mechcalc.machine_elements.spur_gear_strength import (
+    calculate_spur_gear_allowable_fatigue_stress,
+    calculate_spur_gear_bending_stress,
+    calculate_spur_gear_contact_stress,
+    calculate_spur_gear_stress_cycles,
+    calculate_spur_gear_zone_factor,
+    design_spur_gear_module_from_bending,
+)
+
+
+class Chapter10TextbookExample10_1Tests(unittest.TestCase):
+    def test_life_cycles_and_allowable_stresses(self):
+        life_hours = 15 * 250 * 8
+        pinion_cycles = calculate_spur_gear_stress_cycles(970.0, 1.0, life_hours)
+        gear_cycles = calculate_spur_gear_stress_cycles(970.0 / 3.2, 1.0, life_hours)
+        self.assertAlmostEqual(pinion_cycles, 1.746e9, delta=1.0)
+        self.assertAlmostEqual(gear_cycles, 5.45625e8, delta=1.0)
+
+        bending_1 = calculate_spur_gear_allowable_fatigue_stress(
+            500.0, 0.85, 1.4, stress_mode="bending"
+        )
+        bending_2 = calculate_spur_gear_allowable_fatigue_stress(
+            320.0, 0.88, 1.4, stress_mode="bending"
+        )
+        contact_1 = calculate_spur_gear_allowable_fatigue_stress(
+            600.0, 0.88, 1.0, stress_mode="contact"
+        )
+        contact_2 = calculate_spur_gear_allowable_fatigue_stress(
+            550.0, 0.91, 1.0, stress_mode="contact"
+        )
+        self.assertAlmostEqual(bending_1.allowable_stress_mpa, 303.5714286, places=6)
+        self.assertAlmostEqual(bending_2.allowable_stress_mpa, 201.1428571, places=6)
+        self.assertAlmostEqual(contact_1.allowable_stress_mpa, 528.0, places=8)
+        self.assertAlmostEqual(contact_2.allowable_stress_mpa, 500.5, places=8)
+
+    def test_initial_bending_module_and_final_stresses(self):
+        module_trial = design_spur_gear_module_from_bending(
+            torque_nmm=1.083e5,
+            pinion_tooth_count=24,
+            face_width_coefficient_phi_d=1.0,
+            bending_load_factor_KF=1.3,
+            tooth_form_factor_YFa=2.226,
+            stress_correction_factor_YSa=1.764,
+            bending_contact_ratio_factor_Yepsilon=0.688,
+            allowable_bending_stress_mpa=201.0,
+        )
+        self.assertAlmostEqual(module_trial, 1.872, delta=0.002)
+
+        torque = 1.083e5
+        d1 = 70.0
+        ft = 2.0 * torque / d1
+        kf = 1.0 * 1.087 * 1.0 * 1.276
+        kh = 1.0 * 1.087 * 1.0 * 1.316
+        sigma_f1 = calculate_spur_gear_bending_stress(
+            torque, 2.0, 35, 75.0, kf, 2.65, 1.58, 0.688
+        )
+        sigma_f2 = calculate_spur_gear_bending_stress(
+            torque, 2.0, 35, 70.0, kf, 2.226, 1.764, 0.688
+        )
+        sigma_h = calculate_spur_gear_contact_stress(
+            torque, d1, 3.2, 70.0, kh,
+            calculate_spur_gear_zone_factor(20.0), 189.8, 0.873
+        )
+        self.assertAlmostEqual(ft, 3094.2857143, places=5)
+        self.assertAlmostEqual(kf, 1.387012, places=8)
+        self.assertAlmostEqual(kh, 1.430492, places=8)
+        self.assertAlmostEqual(sigma_f1, 82.42155, delta=0.02)
+        self.assertAlmostEqual(sigma_f2, 82.81801, delta=0.02)
+        self.assertAlmostEqual(sigma_h, 450.07122, delta=0.03)
+        self.assertLess(sigma_f1, 303.5714286)
+        self.assertLess(sigma_f2, 201.1428571)
+        self.assertLess(sigma_h, 500.5)
+
+
+if __name__ == "__main__":
+    unittest.main()
