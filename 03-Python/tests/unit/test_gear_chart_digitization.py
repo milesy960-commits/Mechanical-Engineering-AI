@@ -26,6 +26,12 @@ FIG_10_8 = (
     / "03-公式数据库"
     / "齿轮图10-8_KV初步数字化.csv"
 )
+FIG_10_8_SECOND_PASS = (
+    REPO_ROOT
+    / "07-Mechanical-Knowledge"
+    / "03-公式数据库"
+    / "齿轮图10-8_KV第二轮目视复核.csv"
+)
 
 
 def read_csv(path):
@@ -80,6 +86,30 @@ class TestPreliminaryGearChartDigitization(unittest.TestCase):
         for row in rows:
             self.assertTrue(math.isfinite(float(row["dynamic_factor_KV"])))
             self.assertGreaterEqual(float(row["dynamic_factor_KV"]), 1.0)
+
+
+    def test_figure_10_8_second_pass_preserves_values_and_provenance(self):
+        first_pass = read_csv(FIG_10_8)
+        second_pass = read_csv(FIG_10_8_SECOND_PASS)
+        self.assertEqual(len(first_pass), len(second_pass))
+        self.assertTrue(
+            all(
+                row["verification_status"] == "第二轮高分辨率目视复核（估读）"
+                for row in second_pass
+            )
+        )
+        for first, second in zip(first_pass, second_pass):
+            with self.subTest(curve=first["curve_C"], speed=first["pitch_line_velocity_m_s"]):
+                self.assertEqual(first["curve_C"], second["curve_C"])
+                self.assertEqual(
+                    first["pitch_line_velocity_m_s"],
+                    second["pitch_line_velocity_m_s"],
+                )
+                self.assertEqual(
+                    first["dynamic_factor_KV"],
+                    second["dynamic_factor_KV"],
+                )
+
 
 
 if __name__ == "__main__":
