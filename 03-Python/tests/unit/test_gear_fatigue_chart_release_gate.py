@@ -38,7 +38,7 @@ class SpurGearFatigueChartReleaseGateTests(unittest.TestCase):
         limit = datum(500.0, "图10-20")
         life = datum(0.9, "图10-18")
         selection = calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
-            limit, life, 1.5, stress_mode="bending"
+            limit, life, 1.5, stress_mode="bending", quality_grade="MQ"
         )
         self.assertAlmostEqual(selection.allowable_stress.allowable_stress_mpa, 300.0)
         self.assertIs(selection.fatigue_limit_datum, limit)
@@ -48,7 +48,7 @@ class SpurGearFatigueChartReleaseGateTests(unittest.TestCase):
         limit = datum(600.0, "图10-21")
         life = datum(0.95, "图10-19")
         selection = calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
-            limit, life, 1.0, stress_mode="contact"
+            limit, life, 1.0, stress_mode="contact", quality_grade="MQ"
         )
         self.assertAlmostEqual(selection.allowable_stress.allowable_stress_mpa, 570.0)
 
@@ -83,7 +83,7 @@ class SpurGearFatigueChartReleaseGateTests(unittest.TestCase):
             )
 
         life = datum(0.9, "图10-18", quality_grade="ME")
-        with self.assertRaisesRegex(ValueError, "quality grades must match"):
+        with self.assertRaisesRegex(ValueError, "does not cover requested quality_grade"):
             calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
                 limit, life, 1.5, stress_mode="bending"
             )
@@ -96,9 +96,24 @@ class SpurGearFatigueChartReleaseGateTests(unittest.TestCase):
                 limit, life, 1.5, stress_mode="bending"
             )
         result = calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
-            limit, life, 1.5, stress_mode="bending", allow_extrapolation=True
+            limit, life, 1.5, stress_mode="bending", quality_grade="MQ", allow_extrapolation=True
         )
         self.assertAlmostEqual(result.allowable_stress.allowable_stress_mpa, 300.0)
+
+
+    def test_shared_ml_equals_mq_curve_supports_explicit_ml_or_mq_request(self):
+        limit = datum(500.0, "图10-20", quality_grade="ML=MQ")
+        life = datum(0.9, "图10-18", quality_grade="ML=MQ")
+        ml = calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
+            limit, life, 1.5, stress_mode="bending", quality_grade="ML"
+        )
+        mq = calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
+            limit, life, 1.5, stress_mode="bending", quality_grade="MQ"
+        )
+        self.assertEqual(
+            ml.allowable_stress.allowable_stress_mpa,
+            mq.allowable_stress.allowable_stress_mpa,
+        )
 
 
 if __name__ == "__main__":
