@@ -59,7 +59,7 @@ from .shaft_size_surface_factors import (
     lookup_shaft_torsional_size_factor,
     lookup_steel_surface_quality_factor,
 )
-from .parallel_keys import (
+from .couplings import (\n    CouplingCatalogEntry,\n    CouplingSelectionCheck,\n    CouplingServiceFactor,\n    calculate_coupling_design_torque,\n    check_coupling_selection,\n    select_coupling_service_factor,\n)\nfrom .parallel_keys import (
     KeyAllowablePressureRange,
     ParallelKeySize,
     ParallelKeyStrengthCheck,
@@ -133,7 +133,7 @@ __all__ = [
     "ShaftFatigueInfluenceFactors",
     "ShaftFatiguePipelineResult",
     "BearingDynamicFactors",
-    "KeyAllowablePressureRange",
+    "KeyAllowablePressureRange",\n    "CouplingCatalogEntry",\n    "CouplingSelectionCheck",\n    "CouplingServiceFactor",
     "ParallelKeySize",
     "ParallelKeyStrengthCheck",
     "BearingLifeResult",
@@ -182,7 +182,7 @@ __all__ = [
     "select_bearing_static_safety_requirement",
     "select_bearing_temperature_factor",
     "select_deep_groove_ball_dynamic_factors",
-    "calculate_parallel_key_strength_check",
+    "calculate_parallel_key_strength_check",\n    "calculate_coupling_design_torque",\n    "check_coupling_selection",\n    "select_coupling_service_factor",
     "calculate_parallel_key_working_length",
     "select_key_allowable_pressure_range",
     "select_parallel_key_size",
