@@ -31,3 +31,7 @@ BK-MD11-15-1,BK-MD11-1to4,第15章15.3,386,389,"τT=T/WT≈9550000·P/(0.2d^3·n
 BK-MD11-15-2,BK-MD11-1to4,第15章15.3,386,389,"d≥A0·cuberoot(P/n); A0=cuberoot(9550000/(0.2[τT]))","P轴功率; n轴转速; [τT]许用扭转切应力; A0材料组系数","kW; r/min; MPa; mm·(r/min/kW)^(1/3)","实心轴按扭转强度初步估算直径","image_checked_formula_implemented_tested"
 BK-MD11-15-3,BK-MD11-1to4,第15章15.3,386,389,"d≥A0·cuberoot(P/(n(1-β^4))); β=d1/d","P轴功率; n轴转速; β空心轴内外径比; d1内径; d外径","kW; r/min; 无量纲; mm; mm","空心轴按扭转强度初步估算外径","image_checked_formula_implemented_tested"
 BK-MD11-15-3A,BK-MD11-1to4,第15章15.3,387,390,"dmin_after_keyway=dmin·(1+δ)","dmin扭转初估直径; δ键槽直径增量比例","mm; 无量纲","按键槽数量和初估直径应用教材给定的直径增量范围","image_checked_formula_implemented_tested"
+BK-MD11-CH3-ATT3-3,BK-MD11-1to4,第3章附3-3,45,49,"kσ=1+qσ(ασ-1); kτ=1+qτ(ατ-1)","α理论应力集中系数; q缺口敏感系数; k有效应力集中系数","无量纲","由理论应力集中系数与缺口敏感系数计算有效应力集中系数","image_checked_formula_implemented_as_exact_tables_only"
+BK-MD11-CH3-ATT3-5,BK-MD11-1to4,第3章附3-5,46,50,"εσ=σ-1d/σ-1; ετ=τ-1d/τ-1","σ-1d/τ-1d尺寸d下光滑试件疲劳极限; σ-1/τ-1标准尺寸试件疲劳极限","MPa; MPa","绝对尺寸及截面形状影响系数","image_checked_formula_recorded_graph_lookup_pending"
+BK-MD11-CH3-ATT3-6,BK-MD11-1to4,第3章附3-6,47,51,"βσ=σ-1β/σ-1; βτ=τ-1β/τ-1","σ-1β/τ-1β表面质量试件疲劳极限; σ-1/τ-1标准试件疲劳极限","MPa; MPa","表面质量系数，弯曲与扭转分别定义","image_checked_formula_recorded_graph_lookup_pending"
+BK-MD11-CH3-ATT3-7,BK-MD11-1to4,第3章附3-7,47,51,"βq=σ-1q/σ-1","σ-1q强化处理后试件弯曲疲劳极限; σ-1标准试件弯曲疲劳极限","MPa","表面强化系数","image_checked_formula_recorded_tables_pending"
