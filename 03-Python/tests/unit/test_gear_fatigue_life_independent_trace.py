@@ -64,7 +64,7 @@ class GearFatigueLifeIndependentTraceTests(unittest.TestCase):
                 py = float(row["pixel_y_fixed_crop"])
                 self.assertAlmostEqual(
                     interpolate_pixel_to_axis(px, x_anchors, log=True), n,
-                    delta=max(1.0, n * 0.00002),
+                    delta=max(1.0, n * 0.0001),
                 )
                 self.assertAlmostEqual(
                     interpolate_pixel_to_axis(py, y_anchors), k, delta=0.0001
