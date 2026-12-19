@@ -56,6 +56,24 @@ class Chapter10FatiguePanelConditionTests(unittest.TestCase):
         self.assertIn("J=12 mm", fig20d["source_condition_or_legend"])
         self.assertIn("心部硬度", fig20d["source_condition_or_legend"])
 
+    def test_source_condition_text_preserves_all_heat_treatment_branches(self):
+        by_key = {(row["figure_id"], row["panel"]): row for row in self.rows}
+        fig20d = by_key[("图10-20", "d")]["source_condition_or_legend"]
+        self.assertIn("心部硬度≥30 HRC", fig20d)
+        self.assertIn("心部硬度≥25 HRC", fig20d)
+        self.assertIn("J=12 mm", fig20d)
+        self.assertIn("≥28 HRC", fig20d)
+        self.assertIn("<28 HRC", fig20d)
+        fig20e = by_key[("图10-20", "e")]["source_condition_or_legend"]
+        self.assertIn("不含铝", fig20e)
+        self.assertIn("调质后气体渗氮", fig20e)
+        self.assertIn("碳氮共渗钢", fig20e)
+        fig21d = by_key[("图10-21", "d")]["design_gate"]
+        self.assertIn("有效层深", fig21d)
+        fig21e = by_key[("图10-21", "e")]["source_condition_or_legend"]
+        self.assertIn("碳氮共渗钢", fig21e)
+        self.assertIn("HRC/HV", by_key[("图10-21", "e")]["design_gate"])
+
     def test_numeric_estimates_remain_non_release(self):
         estimate_rows = [
             row for row in self.rows
