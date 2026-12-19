@@ -35,6 +35,7 @@
 - [x] Add signed, piecewise-constant shaft torque distribution with equilibrium checks.
 - [x] Add nominal elastic stress calculation for solid circular shaft sections under axial force, bending and torsion (not a design acceptance check).
 - [x] Implement textbook 《机械设计》第十一版 Eq. (15-4)/(15-5) shaft bending/torsion equivalent stress with explicit torque-cycle classification.
+- [x] Add stepped-shaft geometry segments, local diameter lookup and left/right shoulder boundary handling; connect to section analysis.
 - [x] Map spur-gear radial/tangential force magnitudes into shaft y-z coordinates using explicit designer-supplied orientation and direction signs.
 - [x] Add an integration test proving mapped gear loads can feed the shaft statics solver.
 - [x] Add signed, piecewise-constant shaft torque distribution with equilibrium checks.
@@ -89,8 +90,8 @@ Each capability is tracked from M0 to M5 as defined in ENGINEERING-DOMAIN-MAP.md
 A phase is not complete merely because files or prompts exist. Completion requires evidence at the appropriate maturity level.
 
 ## Immediate next execution sequence
-1. Extend the shaft model from solid circular sections to stepped-shaft geometry with local diameter and shoulder/keyway features.
-2. Structure material allowable-stress, size, surface and stress-concentration factors from the textbook tables; do not infer missing values.
+1. Structure material allowable-stress, size, surface and stress-concentration factors from the textbook tables; do not infer missing values.
+2. Add shoulder fillet and keyway geometry descriptors with explicit applicability checks before any stress-concentration calculation.
 3. Build source-backed fatigue and safety-factor checks after material, notch and load-spectrum inputs are verified.
 4. Add textbook example benchmarks and independent hand-calculation records for the shaft and gear workflows.
 5. Complete the three-book searchable index and formula/table provenance, prioritizing bearings, keys, V-belts, couplings and lubrication.
