@@ -45,6 +45,14 @@ class TestSolidWorks2023ShaftMacroGenerator(unittest.TestCase):
         self.assertIn("x(13) = 0", macro)
         self.assertIn("141764.368493", str(self.payload["analytic_volume_mm3"]))
         self.assertIn("geometry only", macro.lower())
+        self.assertIn("If Not IsArray(vBodies) Then", macro)
+        self.assertIn("UBound(vBodies) < LBound(vBodies)", macro)
+
+    def test_rejects_profile_that_disagrees_with_valid_segments(self):
+        payload = json.loads(json.dumps(self.payload))
+        payload["revolve_profile_points_mm"][1][1] += 0.25
+        with self.assertRaisesRegex(ValueError, "does not match segment geometry"):
+            validate_shaft_payload_for_solidworks(payload)
 
     def test_rejects_wrong_volume_before_generating_macro(self):
         payload = json.loads(json.dumps(self.payload))
