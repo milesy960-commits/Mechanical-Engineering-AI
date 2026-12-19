@@ -28,7 +28,7 @@
 - [x] Add seven unit tests; all seven passed in an isolated Python runtime.
 - [ ] Define shared unit-aware input/result/provenance types.
 - [ ] Migrate the A6 preliminary script into a reusable package.
-- [ ] Validate current prototypes against textbook examples and independent hand calculations.
+- [ ] Validate current prototypes against textbook examples and independent hand calculations.\n- [x] Add a preliminary standard spur-gear mesh force calculator (Ft, Fr, Fn; Fa=0 under spur-gear assumptions).\n- [x] Add Markdown report generation for multi-stage transmission shaft states and stage losses.\n- [ ] Run the complete committed Python test suite in the user's Windows environment.
 - [ ] Build and verify core machine-element calculators: shafts, gears, bearings, keys, fasteners, springs, couplings and seals.
 - [ ] Expand beyond basic powertrain into gear geometry, mechanisms and system-level calculations.
 - [ ] Add material selection, fatigue, stiffness, buckling and reliability checks.
