@@ -1,6 +1,23 @@
 """Machine-element calculations and statics models."""
 
 from .gear_shaft_loads import GearShaftLoad, map_spur_gear_forces_to_shaft
+from .spur_gear_strength import (
+    SpurGearForceComponents,
+    SpurGearStrengthResult,
+    SpurGearToothFormFactors,
+    calculate_spur_gear_bending_contact_ratio_factor,
+    calculate_spur_gear_bending_stress,
+    calculate_spur_gear_contact_ratio_factor,
+    calculate_spur_gear_contact_stress,
+    calculate_spur_gear_elastic_coefficient,
+    calculate_spur_gear_force_components,
+    calculate_spur_gear_load_factor,
+    calculate_spur_gear_zone_factor,
+    design_spur_gear_module_from_bending,
+    design_spur_gear_pitch_diameter_from_contact,
+    evaluate_spur_gear_strength,
+    select_spur_gear_tooth_form_factors,
+)
 from .shaft_analysis import (
     ShaftSectionAnalysis,
     analyze_solid_shaft_section,
@@ -171,6 +188,21 @@ from .shaft_statics import (
 )
 
 __all__ = [
+    "select_spur_gear_tooth_form_factors",
+    "evaluate_spur_gear_strength",
+    "design_spur_gear_pitch_diameter_from_contact",
+    "design_spur_gear_module_from_bending",
+    "calculate_spur_gear_zone_factor",
+    "calculate_spur_gear_load_factor",
+    "calculate_spur_gear_force_components",
+    "calculate_spur_gear_elastic_coefficient",
+    "calculate_spur_gear_contact_stress",
+    "calculate_spur_gear_contact_ratio_factor",
+    "calculate_spur_gear_bending_stress",
+    "calculate_spur_gear_bending_contact_ratio_factor",
+    "SpurGearToothFormFactors",
+    "SpurGearStrengthResult",
+    "SpurGearForceComponents",
     "AppliedBendingCouple",
     "AppliedShaftTorque",
     "GearShaftLoad",
