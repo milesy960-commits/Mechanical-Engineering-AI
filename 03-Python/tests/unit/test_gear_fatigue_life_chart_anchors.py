@@ -70,7 +70,7 @@ class GearFatigueLifeChartAnchorTests(unittest.TestCase):
                 for row in rows:
                     expected_status = (
                         "provisional_numeric_estimate_not_design_release"
-                        if figure == "图10-20" and row["panel"] == "b"
+                        if figure in ("图10-20", "图10-21") and row["panel"] == "b"
                         else "legend_transcribed_no_numeric_curve_data"
                     )
                     self.assertEqual(row["verification_status"], expected_status)
