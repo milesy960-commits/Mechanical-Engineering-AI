@@ -723,6 +723,31 @@ def select_spur_gear_transverse_load_distribution_factor(
 
 
 @dataclass(frozen=True)
+class StraightBevelGearTransverseLoadDistributionFactor:
+    KHalpha: float
+    KFalpha: float
+    source_id: str
+    rule_id: str
+    printed_page: int
+    pdf_page: int
+    notes: str
+
+
+def select_straight_bevel_gear_transverse_load_distribution_factor(
+) -> StraightBevelGearTransverseLoadDistributionFactor:
+    """Apply the textbook's simplified K-alpha rule specifically to straight bevel gears."""
+    return StraightBevelGearTransverseLoadDistributionFactor(
+        KHalpha=1.0,
+        KFalpha=1.0,
+        source_id="BK-MD11-1to4",
+        rule_id="表10-3前简化方法文字规则",
+        printed_page=207,
+        pdf_page=210,
+        notes="The text explicitly states KHα=KFα=1 for straight bevel gear transmission; this is not a rule for straight cylindrical spur gears.",
+    )
+
+
+@dataclass(frozen=True)
 class SpurGearGeometryFactors:
     """Bending/contact factors derived from one consistent spur-gear geometry."""
 
