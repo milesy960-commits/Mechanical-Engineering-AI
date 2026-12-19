@@ -1,6 +1,10 @@
 """Machine-element calculations and statics models."""
 
 from .gear_shaft_loads import GearShaftLoad, map_spur_gear_forces_to_shaft
+from .gear_table_10_4 import (
+    SpurGearFaceLoadDistributionFactor,
+    select_spur_gear_face_load_distribution_factor,
+)
 from .spur_gear_strength import (
     SpurGearApplicationFactor,
     SpurGearContactRatio,
@@ -201,6 +205,8 @@ from .shaft_statics import (
 
 __all__ = [
     "select_spur_gear_tooth_form_factors",
+    "select_spur_gear_face_load_distribution_factor",
+    "SpurGearFaceLoadDistributionFactor",
     "evaluate_spur_gear_strength",
     "design_spur_gear_pitch_diameter_from_contact",
     "design_spur_gear_module_from_bending",
