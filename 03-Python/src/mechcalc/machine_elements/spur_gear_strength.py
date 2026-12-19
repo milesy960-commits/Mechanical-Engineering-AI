@@ -1133,6 +1133,22 @@ def calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
             raise ValueError("chart datum approval_reference is required")
         if not datum.source_id.strip() or not datum.material_key.strip():
             raise ValueError("chart datum source_id and material_key are required")
+        if not datum.material_condition_key.strip():
+            raise ValueError("chart datum material_condition_key is required")
+        if not datum.curve_id.strip():
+            raise ValueError("chart datum curve_id is required")
+        if datum.chart_abscissa_value is None:
+            raise ValueError("chart datum chart_abscissa_value is required")
+        _positive("chart datum chart_abscissa_value", datum.chart_abscissa_value)
+        if not datum.chart_abscissa_quantity.strip():
+            raise ValueError("chart datum chart_abscissa_quantity is required")
+        if expected_figure in ("图10-20", "图10-21"):
+            if datum.chart_abscissa_quantity != datum.hardness_scale:
+                raise ValueError("fatigue-limit chart abscissa quantity must match hardness_scale")
+            if abs(datum.chart_abscissa_value - datum.hardness_value) > 1e-9:
+                raise ValueError("fatigue-limit chart abscissa value must match hardness_value")
+        elif datum.chart_abscissa_quantity != "N_cycles":
+            raise ValueError("fatigue-life chart abscissa quantity must be N_cycles")
         if datum.hardness_scale not in ("HBW", "HRC", "HV"):
             raise ValueError("hardness_scale must be HBW, HRC or HV")
         if datum.quality_grade not in ("ME", "MQ", "ML", "ML=MQ", "MQ_ML_MIDPOINT"):
