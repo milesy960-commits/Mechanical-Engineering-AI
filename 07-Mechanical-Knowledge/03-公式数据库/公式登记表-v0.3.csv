@@ -51,3 +51,5 @@ BK-MD11-CH13-13-8,BK-MD11-1to4,第13章13.1,336,339,"P=X*Fr+Y*Fa","X径向动载
 BK-MD11-CH13-13-8a,BK-MD11-1to4,第13章13.1,337,340,"P=fd*(X*Fr+Y*Fa)","fd载荷系数; X/Y动载荷系数; Fr/Fa径向/轴向载荷","无量纲; 无量纲; N","考虑冲击、不平衡和附加载荷后的实际当量动载荷","image_checked_formula_implemented_tested"
 BK-MD11-CH13-13-16,BK-MD11-1to4,第13章13.1,340,343,"P0=X0*Fr+Y0*Fa","X0/Y0静载荷系数; Fr/Fa径向/轴向载荷","无量纲; N","计算当量静载荷","image_checked_formula_implemented_tested"
 BK-MD11-CH13-13-17,BK-MD11-1to4,第13章13.1,340,343,"C0>=S0*P0","C0基本额定静载荷; S0静安全系数; P0当量静载荷","N; 无量纲; N","轴承静强度校核","image_checked_formula_implemented_tested"
+BK-MD11-CH6-6-1,BK-MD11-1to4,第6章6.2,115,119,"sigma_bs=2000*T/(k*l*d)=4000*T/(h*l*d)","T传递转矩(N·m); k键工作面接触高度约0.5h; l键工作长度; d轴径; h键高","N·m; mm; mm; mm; mm","普通平键静连接工作面挤压强度校核；T使用N·m时公式系数为2000/4000","image_checked_formula_implemented_tested"
+BK-MD11-CH6-6-2,BK-MD11-1to4,第6章6.2,115,119,"p=2000*T/(k*l*d)=4000*T/(h*l*d)","T传递转矩(N·m); k键工作面接触高度; l键工作长度; d轴径; h键高","N·m; mm; mm; mm; mm","导向平键连接和滑键连接的工作面压强校核；当前程序未开放该类键连接","image_checked_formula_registered"
