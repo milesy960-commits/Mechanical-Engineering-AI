@@ -480,7 +480,7 @@ class TestStraightSpurGearStrength(unittest.TestCase):
         self.assertTrue(below_threshold.is_lower_bound)
         with self.assertRaises(ValueError):
             select_spur_gear_transverse_load_distribution_factor(
-                "hard", 6, 99.999
+                "hard", 4, 99.999
             )
         # Non-hard spur low-load row is a source lower bound, not a final value.
         soft_low_load = select_spur_gear_transverse_load_distribution_factor(
