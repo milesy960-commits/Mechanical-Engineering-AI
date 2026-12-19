@@ -7,6 +7,8 @@ This module does not infer factors from geometry or material tables.
 from dataclasses import dataclass
 from math import isfinite, sqrt
 
+from .shaft_materials import ShaftFatigueLimits, select_shaft_fatigue_limits
+
 
 @dataclass(frozen=True)
 class ShaftFatigueSafetyCheck:
@@ -81,3 +83,43 @@ def calculate_shaft_fatigue_safety_factors(
         s_bending, s_torsion, combined, required_safety_factor,
         combined >= required_safety_factor
     )
+
+
+@dataclass(frozen=True)
+class TableBackedShaftFatigueCheck:
+    material_limits: ShaftFatigueLimits
+    fatigue_check: ShaftFatigueSafetyCheck
+
+
+def evaluate_shaft_fatigue_from_table15_1(
+    material_grade: str,
+    heat_treatment: str,
+    blank_diameter_mm: float,
+    bending_stress_amplitude_mpa: float,
+    bending_mean_stress_mpa: float,
+    torsional_stress_amplitude_mpa: float,
+    torsional_mean_stress_mpa: float,
+    bending_effective_stress_concentration: float,
+    torsion_effective_stress_concentration: float,
+    bending_mean_stress_sensitivity: float,
+    torsion_mean_stress_sensitivity: float,
+    required_safety_factor: float,
+) -> TableBackedShaftFatigueCheck:
+    """Use Table 15-1 fatigue limits, while requiring all correction factors explicitly."""
+    limits = select_shaft_fatigue_limits(
+        material_grade, heat_treatment, blank_diameter_mm
+    )
+    check = calculate_shaft_fatigue_safety_factors(
+        limits.bending_fatigue_limit_mpa,
+        limits.shear_fatigue_limit_mpa,
+        bending_stress_amplitude_mpa,
+        bending_mean_stress_mpa,
+        torsional_stress_amplitude_mpa,
+        torsional_mean_stress_mpa,
+        bending_effective_stress_concentration,
+        torsion_effective_stress_concentration,
+        bending_mean_stress_sensitivity,
+        torsion_mean_stress_sensitivity,
+        required_safety_factor,
+    )
+    return TableBackedShaftFatigueCheck(limits, check)
