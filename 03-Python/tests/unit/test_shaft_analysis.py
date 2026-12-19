@@ -1,7 +1,7 @@
 import math
 import unittest
 
-from mechcalc.machine_elements.shaft_analysis import analyze_solid_shaft_section
+from mechcalc.machine_elements.shaft_analysis import (\n    analyze_solid_shaft_section,\n    analyze_stepped_shaft_section,\n)\nfrom mechcalc.machine_elements.shaft_geometry import (\n    ShaftGeometrySegment,\n    create_stepped_shaft_geometry,\n)
 from mechcalc.machine_elements.shaft_strength import TorqueLoadCase
 from mechcalc.machine_elements.shaft_statics import (
     TransversePointLoad,
@@ -79,6 +79,48 @@ class TestCombinedShaftSectionAnalysis(unittest.TestCase):
             left.nominal_stress.torsional_shear_stress_pa,
             right.nominal_stress.torsional_shear_stress_pa
         )
+
+    def test_stepped_section_uses_local_diameter(self):
+        geometry = create_stepped_shaft_geometry([
+            ShaftGeometrySegment(0.0, 0.5, 0.04),
+            ShaftGeometrySegment(0.5, 1.5, 0.03),
+            ShaftGeometrySegment(1.5, 2.0, 0.025),
+        ])
+        result = analyze_stepped_shaft_section(
+            self.statics, self.torsion, geometry, 1.0
+        )
+        self.assertAlmostEqual(result.diameter_m, 0.03)
+        self.assertAlmostEqual(
+            result.nominal_stress.bending_stress_pa,
+            32.0 * result.resultant_bending_moment_nm / (math.pi * 0.03**3)
+        )
+
+    def test_stepped_section_shoulder_side_selects_local_diameter(self):
+        geometry = create_stepped_shaft_geometry([
+            ShaftGeometrySegment(0.0, 1.0, 0.04),
+            ShaftGeometrySegment(1.0, 2.0, 0.02),
+        ])
+        left = analyze_stepped_shaft_section(
+            self.statics, self.torsion, geometry, 1.0, side="left"
+        )
+        right = analyze_stepped_shaft_section(
+            self.statics, self.torsion, geometry, 1.0, side="right"
+        )
+        self.assertAlmostEqual(left.diameter_m, 0.04)
+        self.assertAlmostEqual(right.diameter_m, 0.02)
+        self.assertGreater(
+            right.nominal_stress.bending_stress_pa,
+            left.nominal_stress.bending_stress_pa
+        )
+
+    def test_stepped_section_requires_matching_torque_length(self):
+        geometry = create_stepped_shaft_geometry([
+            ShaftGeometrySegment(0.0, 1.0, 0.03)
+        ])
+        with self.assertRaises(ValueError):
+            analyze_stepped_shaft_section(
+                self.statics, self.torsion, geometry, 0.5
+            )
 
     def test_rejects_invalid_diameter_and_side(self):
         with self.assertRaises(ValueError):
