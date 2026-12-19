@@ -1,0 +1,55 @@
+{
+  "audit_title": "图10-18/图10-19源图叠加复核",
+  "textbook": "濮良贵等《机械设计》第十一版（第一至四篇）",
+  "source_pdf_sha256": "961199b5931f3f4c09fe6387b295ab814ad7a5a26489eafdc4e54343f686dd00",
+  "audit_method": "按既有方法与标定JSON中的固定裁切坐标重新从原书PDF渲染页面并裁切，将CSV内28个中心线采样像素点逐组叠加到原图；同时对网格剔除后的残差前景像素计算最近邻距离作为辅助诊断。",
+  "figures": {
+    "图10-18": {
+      "source_printed_page": 218,
+      "source_pdf_page": 221,
+      "page_raster_sha256": "e02b0202a9dc724f03ea6c2118c5eef5b4aeabcafb0932d657a704360e0e0b72",
+      "crop_sha256": "5bd5a16dcfd80a1316dde9db659fb15eb5d564f88e6da65bf9639438cd1addc3",
+      "sample_points": 28,
+      "curve_groups": 4,
+      "centerline_fit_rms_px": {
+        "min": 0.9819,
+        "max": 1.2741
+      },
+      "nearest_residual_pixel_distance_px": {
+        "mean": 0.7821,
+        "max": 3.7128
+      },
+      "visual_overlay_review": "passed_all_four_groups_points_follow_source_curve_centerlines",
+      "caveats": [
+        "端点附近的最近邻距离受曲线终点、网格交点和残差网格剔除影响；不是独立置信区间。",
+        "N0/Nc端点及材料组标签仍需独立工程核验。",
+        "N>Nc网纹区不是确定性曲线，禁止自动外插。"
+      ]
+    },
+    "图10-19": {
+      "source_printed_page": 219,
+      "source_pdf_page": 222,
+      "page_raster_sha256": "38c57aab010834babd2ea834c268be538b53308082274d3df50c9718a6b25907",
+      "crop_sha256": "80ffe1ea266425c54dea709ee2dd13f14acb2232527ac8db1da241fde1d3621c",
+      "sample_points": 28,
+      "curve_groups": 4,
+      "centerline_fit_rms_px": {
+        "min": 1.0269,
+        "max": 1.4526
+      },
+      "nearest_residual_pixel_distance_px": {
+        "mean": 2.0516,
+        "max": 7.1919
+      },
+      "visual_overlay_review": "passed_all_four_groups_points_follow_source_curve_centerlines_including_dashed_group_2_and_group_4",
+      "caveats": [
+        "虚线曲线的采样x可能落在印刷虚线空档；最近邻残差距离会高估实际中心线偏差。",
+        "端点附近和网格交点影响最近邻距离；不是独立置信区间。",
+        "N0/Nc端点及材料组标签仍需独立工程核验。",
+        "N>Nc网纹区不是确定性曲线，禁止自动外插。"
+      ]
+    }
+  },
+  "overall_status": "source_overlay_visual_review_passed_estimate_only_not_design_release",
+  "release_gate": "Do not upgrade any trace to approved_design_release based only on this overlay audit."
+}
