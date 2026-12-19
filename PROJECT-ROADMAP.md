@@ -74,7 +74,7 @@
 - [x] Add nominal elastic stress calculation for solid circular shaft sections under axial force, bending and torsion (not a design acceptance check).
 - [x] Add Markdown report generation for multi-stage transmission shaft states and stage losses.
 - [x] Run complete committed Python unit suite in GitHub Actions (24 passed on Python 3.11/Linux).
-- [ ] Run the complete committed Python test suite in the user's Windows environment.
+- [ ] Run the latest complete 254-test suite in the user's Windows environment. (User ran 234 tests successfully on Windows on 2026-12-19; the later 20 tests and new CAD bridge still need a Windows rerun.)
 - [ ] Build and verify core machine-element calculators: shafts, gears, bearings, keys, fasteners, springs, couplings and seals.
 - [ ] Expand beyond basic powertrain into gear geometry, mechanisms and system-level calculations.
 - [ ] Add material selection, fatigue, stiffness, buckling and reliability checks.
@@ -82,6 +82,7 @@
 - [ ] Maintain unit, boundary, regression and property-based tests.
 
 ## Phase 3 — CAD and drawing automation
+- [x] Define a model-neutral, unit-explicit stepped-shaft calculation-to-CAD payload and a SolidWorks adapter contract; JSON payload and revolve-profile generation are unit-tested, but no SolidWorks model has yet been created by this new bridge.
 - [ ] Verify SolidWorks 2023 API/MCP connection and supported operations.
 - [ ] Build parametric part creation and model inspection workflows.
 - [ ] Build assembly, mate, interference and mass-property checks.
@@ -128,5 +129,5 @@ A phase is not complete merely because files or prompts exist. Completion requir
 4. Build source-backed allowable contact/bending fatigue stress selection; do not treat Table 10-1 tensile/yield strength as allowable fatigue stress.
 5. Add a complete textbook gear worked-example benchmark with all intermediate factors and an independent hand-calculation record.
 6. Complete the remaining shaft fatigue benchmark/factor review and expand the three-book searchable index.
-7. Run the complete test suite in the user's Windows environment.
-8. Integrate the validated gear/shaft calculation outputs with SolidWorks 2023/CAXA parameter and drawing workflows.
+7. Rerun the latest 254-test suite in the user's Windows environment; the previously shown 234-test Windows run predates the latest additions.
+8. Continue the stepped-shaft vertical slice: generate the payload, implement a SolidWorks 2023 adapter, create/reopen one SLDPRT, compare measured dimensions/volume, then produce a drawing and inspect it. Keep the adapter unverified until tested in the user's actual SolidWorks installation.
