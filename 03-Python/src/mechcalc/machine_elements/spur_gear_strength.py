@@ -637,6 +637,7 @@ def calculate_spur_gear_transverse_contact_ratio(
 @dataclass(frozen=True)
 class SpurGearTransverseLoadDistributionFactor:
     hardness_class: str
+    gear_type: str
     precision_grade: int
     ka_ft_over_b_n_per_mm: float
     KHalpha: float
@@ -653,16 +654,19 @@ def select_spur_gear_transverse_load_distribution_factor(
     hardness_class: str,
     precision_grade: int,
     ka_ft_over_b_n_per_mm: float,
+    *,
+    gear_type: str = "spur",
 ) -> SpurGearTransverseLoadDistributionFactor:
-    """Select Table 10-3 KHα/KFα for supported external straight spur gears.
+    """Select Table 10-3 KHα/KFα for cylindrical spur or helical gears.
 
-    Only fully specified Table 10-3 rows are automated. For KA*Ft/b < 100
-    N/mm, the source provides a lower bound (>=1.2), not a final exact value;
-    the returned 1.2 is explicitly marked as a lower bound and must not be
-    treated as a completed design selection.
+    The low-load column (<100 N/mm) is printed as a lower bound and applies
+    to accuracy grade 5 or lower precision (grade number >= 5). It is not an
+    exact final selection. KA*Ft/b must include the application factor KA.
     """
     if hardness_class not in ("hard", "soft"):
         raise ValueError("hardness_class must be 'hard' or 'soft'")
+    if gear_type not in ("spur", "helical"):
+        raise ValueError("gear_type must be 'spur' or 'helical'")
     if (
         not isinstance(precision_grade, int)
         or isinstance(precision_grade, bool)
@@ -671,38 +675,50 @@ def select_spur_gear_transverse_load_distribution_factor(
         raise ValueError("precision_grade must be a positive integer")
     _positive("ka_ft_over_b_n_per_mm", ka_ft_over_b_n_per_mm)
 
-    lower_bound = False
-    if ka_ft_over_b_n_per_mm < 100.0:
-        if hardness_class == "hard" and precision_grade <= 5:
-            value = 1.2
-        elif hardness_class == "soft":
-            value = 1.2
-        else:
+    lower_bound = ka_ft_over_b_n_per_mm < 100.0
+    if lower_bound:
+        if precision_grade < 5:
             raise ValueError(
-                "Table 10-3 does not provide a complete low-load row for this condition"
+                "Table 10-3 low-load column applies only to accuracy grade 5 or lower precision"
             )
-        lower_bound = True
+        value = 1.2 if gear_type == "spur" else 1.4
         note = (
-            "Source gives KHα/KFα >= 1.2; 1.2 is only a lower bound. "
-            "A final value requires the complete source condition and engineering review."
+            f"Table 10-3 prints KHα/KFα >= {value:.1f} for "
+            f"{hardness_class}-tooth-face {gear_type} gears when KA*Ft/b < 100 N/mm; "
+            f"{value:.1f} is only a lower bound, not a final exact selection."
         )
-    elif hardness_class == "hard":
-        values = {5: 1.0, 6: 1.0, 7: 1.1, 8: 1.2}
-        if precision_grade not in values:
-            raise ValueError("unsupported hard-tooth spur-gear precision grade in Table 10-3")
-        value = values[precision_grade]
-        note = "Exact supported hard-tooth external straight spur-gear row; KA*Ft/b >= 100 N/mm."
     else:
-        values = {5: 1.0, 6: 1.0, 7: 1.0, 8: 1.1}
+        if gear_type == "spur" and hardness_class == "hard":
+            values = {5: 1.0, 6: 1.0, 7: 1.1, 8: 1.2}
+        elif gear_type == "spur" and hardness_class == "soft":
+            values = {5: 1.0, 6: 1.0, 7: 1.0, 8: 1.1}
+        elif gear_type == "helical" and hardness_class == "hard":
+            values = {5: 1.0, 6: 1.1, 7: 1.2, 8: 1.4}
+        else:
+            values = {5: 1.0, 6: 1.1, 7: 1.2, 8: 1.4}
         if precision_grade not in values:
-            raise ValueError("unsupported non-hard-tooth spur-gear precision grade in Table 10-3")
+            raise ValueError(
+                f"unsupported {hardness_class}-tooth-face {gear_type} precision grade in Table 10-3"
+            )
         value = values[precision_grade]
-        note = "Exact supported non-hard-tooth external straight spur-gear row; KA*Ft/b >= 100 N/mm."
+        note = (
+            f"Exact Table 10-3 row: {hardness_class}-tooth-face {gear_type}, "
+            f"accuracy grade {precision_grade}, KA*Ft/b >= 100 N/mm."
+        )
 
     return SpurGearTransverseLoadDistributionFactor(
-        hardness_class, precision_grade, ka_ft_over_b_n_per_mm,
-        value, value, lower_bound,
-        "BK-MD11-1to4", "表10-3", 207, 210, note
+        hardness_class=hardness_class,
+        gear_type=gear_type,
+        precision_grade=precision_grade,
+        ka_ft_over_b_n_per_mm=ka_ft_over_b_n_per_mm,
+        KHalpha=value,
+        KFalpha=value,
+        is_lower_bound=lower_bound,
+        source_id="BK-MD11-1to4",
+        table_id="表10-3",
+        printed_page=207,
+        pdf_page=210,
+        notes=note,
     )
 
 
