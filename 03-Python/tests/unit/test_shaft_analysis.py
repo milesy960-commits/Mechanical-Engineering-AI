@@ -1,7 +1,14 @@
 import math
 import unittest
 
-from mechcalc.machine_elements.shaft_analysis import (\n    analyze_solid_shaft_section,\n    analyze_stepped_shaft_section,\n)\nfrom mechcalc.machine_elements.shaft_geometry import (\n    ShaftGeometrySegment,\n    create_stepped_shaft_geometry,\n)
+from mechcalc.machine_elements.shaft_analysis import (
+    analyze_solid_shaft_section,
+    analyze_stepped_shaft_section,
+)
+from mechcalc.machine_elements.shaft_geometry import (
+    ShaftGeometrySegment,
+    create_stepped_shaft_geometry,
+)
 from mechcalc.machine_elements.shaft_strength import TorqueLoadCase
 from mechcalc.machine_elements.shaft_statics import (
     TransversePointLoad,
