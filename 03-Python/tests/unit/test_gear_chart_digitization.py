@@ -45,6 +45,12 @@ class TestPreliminaryGearChartDigitization(unittest.TestCase):
         self.assertEqual(len(rows), 53)
         pairs = {(float(row["KHbeta"]), row["b_over_h"]) for row in rows}
         self.assertEqual(len(pairs), len(rows))
+        kh_values = [float(row["KHbeta"]) for row in rows]
+        kf_values = [float(row["KFbeta_estimate"]) for row in rows]
+        self.assertGreaterEqual(min(kh_values), 1.03)
+        self.assertLessEqual(max(kh_values), 4.0)
+        self.assertGreaterEqual(min(kf_values), 1.03)
+        self.assertLessEqual(max(kf_values), 6.0)
         self.assertEqual(
             {row["b_over_h"] for row in rows},
             {"3", "4", "6", "12", "inf"},
