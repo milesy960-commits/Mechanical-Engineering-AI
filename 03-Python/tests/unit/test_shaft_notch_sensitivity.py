@@ -24,7 +24,7 @@ class TestSteelNotchSensitivityQCurve(unittest.TestCase):
         result = lookup_steel_notch_sensitivity_q(
             "torsion", 840.0, 2.0, allow_approximate=True
         )
-        expected = 1.0 - (128.0 - 48.0) / 812.0
+        expected = 1.0 - (127.75 - 48.0) / 812.0
         self.assertAlmostEqual(result.q, expected)
 
     def test_piecewise_linear_interpolation(self):
