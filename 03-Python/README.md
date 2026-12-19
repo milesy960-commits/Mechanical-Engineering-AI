@@ -18,17 +18,17 @@ Build reusable, unit-aware, testable engineering calculation modules. Calculator
 - Work-machine useful power, drum speed and torque from tangential force, linear speed and drum diameter.
 - Shaft torque from power and rotational speed.
 - Single-stage and multi-stage power/speed/torque transfer using per-stage ratio and efficiency; returns every shaft state, cumulative ratio/efficiency and stage/total power losses.
-- Two-stage expanded cylindrical reducer ratio split using the course-design textbook reference relation i1=sqrt(k*i), i2=i/i1, with k constrained to 1.3–1.4.\n- Standard external spur-gear mesh force magnitudes: tangential, radial, normal and zero axial force under the stated spur-gear assumptions.\n- Markdown transmission report generation with shaft-state and per-stage power-loss tables.
+- Two-stage expanded cylindrical reducer ratio split using the course-design textbook reference relation i1=sqrt(k*i), i2=i/i1, with k constrained to 1.3–1.4.\n- Standard external spur-gear mesh force magnitudes: tangential, radial, normal and zero axial force under the stated spur-gear assumptions.\n- Markdown transmission report generation with shaft-state and per-stage power-loss tables.\n- Preliminary shaft statics for a simply supported shaft with transverse point loads: signed support reactions in two perpendicular planes and bending-moment/resultant-moment evaluation at a selected section.
 - Nine unit tests for nominal calculations, ratio closure, multi-stage shaft states, torque consistency and invalid inputs.
 
 ## Verification result
-The test suite now includes the original nine powertrain tests, two spur-gear force tests and one report-rendering test (12 test methods total). Independent arithmetic spot-checks were run for the 20-degree spur-gear force equations and a two-stage power/efficiency example; the expected values matched. The complete committed Python test suite has not yet been executed. The complete committed test file has not yet been executed as a suite, and the Windows Python environment has not yet been tested. This is not a textbook benchmark or project validation.
+The repository currently contains 18 test methods: nine powertrain tests, two spur-gear force tests, one report-rendering test and six shaft-statics tests. Independent arithmetic spot-checks were run for the 20-degree spur-gear force equations and a two-stage power/efficiency example; the expected values matched. The complete committed Python test suite has not yet been executed. The complete committed test file has not yet been executed as a suite, and the Windows Python environment has not yet been tested. This is not a textbook benchmark or project validation.
 
 ## Engineering caveats
 - Function names encode units; this first prototype does not yet use a dimensional-units library.
 - The 9550 conversion factor is the conventional engineering approximation for kW, r/min and N·m.
 - Stage efficiency must be defined per stage and bearing losses must not be double-counted.
-- Spur-gear force functions return magnitudes only; load directions, gear-side sign conventions, shaft reactions and bearing loads must be established in the assembly free-body diagram. They do not apply to helical or bevel gears.\n- The textbook ratio split is a preliminary reference only. Gear diameter, immersion depth, lubrication, housing layout and strength may require adjustment.
+- Shaft statics currently assumes two ideal supports at x=0 and x=L and transverse point loads only within the support span. It does not handle overhung loads, distributed loads, applied couples, deflection or stress.\n- Spur-gear force functions return magnitudes only; load directions, gear-side sign conventions, shaft reactions and bearing loads must be established in the assembly free-body diagram. They do not apply to helical or bevel gears.\n- The textbook ratio split is a preliminary reference only. Gear diameter, immersion depth, lubrication, housing layout and strength may require adjustment.
 - A passing unit test proves only the tested cases; independent textbook benchmark and project review remain required.
 
 ## Run tests
