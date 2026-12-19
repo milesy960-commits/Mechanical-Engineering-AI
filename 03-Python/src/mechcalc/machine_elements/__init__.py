@@ -23,7 +23,7 @@ from .shaft_materials import (
     select_shaft_allowable_bending_stress,
     select_shaft_fatigue_limits,
 )
-from .shaft_preliminary_sizing import (
+from .shaft_notches import (\n    ShaftNotchCoefficient,\n    select_external_spline_effective_stress_concentration,\n    select_shaft_keyway_effective_stress_concentration,\n)\nfrom .shaft_preliminary_sizing import (
     ShaftTorsionSizingResult,
     calculate_preliminary_shaft_diameter,
 )
@@ -60,7 +60,7 @@ __all__ = [
     "GearShaftLoad",
     "ShaftAllowableStress",
     "ShaftFatigueSafetyCheck",
-    "ShaftFatigueLimits",
+    "ShaftFatigueLimits",\n    "ShaftNotchCoefficient",
     "TableBackedShaftFatigueCheck",
     "ShaftGeometrySegment",
     "ShaftSectionAnalysis",
@@ -93,5 +93,5 @@ __all__ = [
     "evaluate_textbook_shaft_strength_from_section_moduli",
     "map_spur_gear_forces_to_shaft",
     "select_shaft_allowable_bending_stress",
-    "select_shaft_fatigue_limits",
+    "select_shaft_fatigue_limits",\n    "select_external_spline_effective_stress_concentration",\n    "select_shaft_keyway_effective_stress_concentration",
 ]
