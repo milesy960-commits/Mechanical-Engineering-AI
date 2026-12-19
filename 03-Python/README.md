@@ -3,34 +3,38 @@
 ## Purpose
 Build reusable, unit-aware, testable engineering calculation modules. Calculators must be independent of any one course-design assignment.
 
-## Package direction
-- src/mechcalc/core/: units, validation, common result types and provenance.
-- src/mechcalc/transmission/: gears, belts, chains, shafts and drivetrain calculations.
-- src/mechcalc/machine_elements/: bearings, keys, splines, fasteners, springs, couplings and seals.
-- src/mechcalc/structures/: strength, stiffness, buckling, fatigue and structural checks.
-- src/mechcalc/materials/: material properties and allowable data with source/revision metadata.
-- src/mechcalc/optimization/: constrained sizing and trade studies.
+## Current package layout
+- src/mechcalc/core/: future shared units, validation, provenance and result types.
+- src/mechcalc/transmission/: drivetrain, gear, belt, chain and transmission calculations.
+- src/mechcalc/machine_elements/: future shafts, bearings, keys, splines, fasteners, springs, couplings and seals.
+- src/mechcalc/structures/: future strength, stiffness, buckling, fatigue and structural checks.
+- src/mechcalc/materials/: future material properties and allowable data with source/revision metadata.
+- src/mechcalc/optimization/: future constrained sizing and trade studies.
 - tests/unit/: formula-level tests and input validation.
 - tests/benchmarks/: textbook examples and independently checked cases.
-- data/reference/: structured reference datasets; each row retains source and applicability metadata.
+- data/reference/: structured reference datasets with source and applicability metadata.
 
-## Mandatory calculator interface
-Each public calculator should:
-1. accept named inputs with explicit units;
-2. reject invalid or dimensionally inconsistent values;
-3. state assumptions and applicability limits;
-4. return values with units, intermediate values and warnings;
-5. return provenance IDs for formulas and datasets;
-6. expose deterministic functions suitable for unit tests;
-7. distinguish preliminary, checked and released results.
+## Implemented in v0.1
+- Work-machine useful power, drum speed and torque from tangential force, linear speed and drum diameter.
+- Shaft torque from power and rotational speed.
+- Single-stage power/speed/torque transfer using stage ratio and efficiency.
+- Two-stage expanded cylindrical reducer ratio split using the course-design textbook reference relation i1=sqrt(k*i), i2=i/i1, with k constrained to 1.3–1.4.
+- Five unit tests for nominal calculations, ratio closure, torque consistency and invalid inputs.
 
-## Test strategy
-- Formula unit tests and dimensional checks.
-- Boundary and invalid-input tests.
-- Textbook example regression tests.
-- Independent benchmark calculations.
-- Property-based tests for monotonicity/invariants where useful.
-- Regression tests whenever formulas or reference data change.
+## Verification result
+The five tests in tests/unit/test_powertrain.py were executed against the same module/test source in an isolated Python runtime: **5 passed**. This is a module-level test result, not yet a textbook benchmark or project validation. The user's Windows Python environment has not yet been tested.
 
-## Current implementation
-The initial A6 work-machine pre-calculation script is stored under 07-Mechanical-Knowledge/06-计算工具/. It is a prototype and should later be migrated into this reusable package structure after its inputs and test expectations are reviewed. Do not claim broad calculation-engine coverage yet.
+## Engineering caveats
+- Function names encode units; this first prototype does not yet use a dimensional-units library.
+- The 9550 conversion factor is the conventional engineering approximation for kW, r/min and N·m.
+- Stage efficiency must be defined per stage and bearing losses must not be double-counted.
+- The textbook ratio split is a preliminary reference only. Gear diameter, immersion depth, lubrication, housing layout and strength may require adjustment.
+- A passing unit test proves only the tested cases; independent textbook benchmark and project review remain required.
+
+## Run tests
+From this directory, with Python 3.10+:
+```bash
+python -m unittest discover -s tests/unit -v
+```
+
+The A6 work-machine prototype remains under 07-Mechanical-Knowledge/06-计算工具 until its interface and regression expectations are migrated and reviewed.
