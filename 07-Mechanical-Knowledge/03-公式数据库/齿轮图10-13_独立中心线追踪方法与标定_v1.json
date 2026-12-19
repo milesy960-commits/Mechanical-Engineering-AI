@@ -135,7 +135,7 @@
   "extraction": {
     "grayscale_threshold": 165,
     "grid_removal": "morphological opening with 1x80 and 80x1 kernels, subtract horizontal/vertical grid",
-    "model": "five independent straight centerline least-squares fits in fixed crop coordinates, iterative residual clipping at 2.7 px",
+    "model": "five independent first-order straight-line fits to thresholded raster pixels; diagnostic approximation only, not a nonlinear curve-centerline trace",
     "residual_rms_px": {
       "3": 1.305,
       "4": 1.3522,
@@ -179,6 +179,7 @@
     "Values are independent pixel-centerline estimates from the fixed source-page raster, not exact tabulated values.",
     "Axis anchors are manually read and piecewise linear; the axis is nonlinear and local interpolation error remains.",
     "The crop PNG is not committed as a binary asset; source PDF SHA-256 and crop/page hashes are recorded for reproducibility.",
-    "All values remain estimate-only / not-design-release pending independent second-person review and explicit engineering approval."
+    "All values remain estimate-only / not-design-release pending independent second-person review and explicit engineering approval.",
+    "Comparison against the prior 53 manual estimates shows high-KFbeta divergence up to about 1.175 for b/h=3 at KFbeta=3.0; source curves bend downward at the high end. Do not use this straight-line diagnostic CSV as a replacement for the nonlinear curve. A spline/pixel-path trace is still required."
   ]
 }
