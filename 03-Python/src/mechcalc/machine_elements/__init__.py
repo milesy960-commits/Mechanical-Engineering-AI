@@ -23,7 +23,7 @@ from .shaft_materials import (
     select_shaft_allowable_bending_stress,
     select_shaft_fatigue_limits,
 )
-from .shaft_sections import (
+from .shaft_preliminary_sizing import (\n    ShaftTorsionSizingResult,\n    calculate_preliminary_shaft_diameter,\n)\nfrom .shaft_sections import (
     ShaftSectionModuli,
     calculate_hollow_circular_section_moduli,
     calculate_keyway_shaft_section_moduli,
@@ -60,7 +60,7 @@ __all__ = [
     "TableBackedShaftFatigueCheck",
     "ShaftGeometrySegment",
     "ShaftSectionAnalysis",
-    "ShaftSectionModuli",
+    "ShaftSectionModuli",\n    "ShaftTorsionSizingResult",
     "SolidShaftNominalStress",
     "SteppedShaftGeometry",
     "TextbookShaftEquivalentStress",
@@ -77,7 +77,7 @@ __all__ = [
     "evaluate_shaft_fatigue_from_table15_1",
     "calculate_shaft_torque_distribution",
     "calculate_simply_supported_shaft",
-    "calculate_solid_circular_section_moduli",
+    "calculate_preliminary_shaft_diameter",\n    "calculate_solid_circular_section_moduli",
     "calculate_spline_shaft_section_moduli",
     "calculate_solid_circular_shaft_nominal_stress",
     "calculate_textbook_shaft_equivalent_stress",
