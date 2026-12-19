@@ -151,24 +151,21 @@ class TextbookShaftStrengthCheck:
     passes: bool
 
 
-def evaluate_textbook_shaft_bending_strength(
-    diameter_m: float,
+def evaluate_textbook_shaft_strength_from_section_moduli(
     bending_moment_nm: float,
     torque_nm: float,
+    bending_section_modulus_m3: float,
+    torsional_section_modulus_m3: float,
     torque_load_case: TorqueLoadCase,
     material_grade: str,
     heat_treatment: str,
     *,
     blank_diameter_mm: float,
 ) -> TextbookShaftStrengthCheck:
-    """Evaluate solid-round shaft bending/torsion against MD11 Table 15-1.
-
-    Uses Eq. (15-5) and the exact Table 15-1 material/treatment/blank-diameter row.
-    It performs no interpolation, no safety-factor addition, and no notch,
-    keyway, fatigue-spectrum or stress-concentration correction.
-    """
-    equivalent = calculate_textbook_shaft_equivalent_stress(
-        diameter_m, bending_moment_nm, torque_nm, torque_load_case
+    """Evaluate MD11 Eq. (15-4) against Table 15-1 using supplied W and WT."""
+    equivalent = calculate_textbook_shaft_equivalent_stress_from_section_moduli(
+        bending_moment_nm, torque_nm, bending_section_modulus_m3,
+        torsional_section_modulus_m3, torque_load_case
     )
     allowable = select_shaft_allowable_bending_stress(
         material_grade, heat_treatment, blank_diameter_mm
@@ -181,4 +178,25 @@ def evaluate_textbook_shaft_bending_strength(
     )
     return TextbookShaftStrengthCheck(
         equivalent, allowable, utilization, margin, utilization <= 1.0
+    )
+
+
+def evaluate_textbook_shaft_bending_strength(
+    diameter_m: float,
+    bending_moment_nm: float,
+    torque_nm: float,
+    torque_load_case: TorqueLoadCase,
+    material_grade: str,
+    heat_treatment: str,
+    *,
+    blank_diameter_mm: float,
+) -> TextbookShaftStrengthCheck:
+    """Evaluate solid-round shaft using MD11 Eq. (15-5) and Table 15-1."""
+    if not isfinite(diameter_m) or diameter_m <= 0:
+        raise ValueError("diameter_m must be finite and > 0")
+    w = pi * diameter_m**3 / 32.0
+    wt = pi * diameter_m**3 / 16.0
+    return evaluate_textbook_shaft_strength_from_section_moduli(
+        bending_moment_nm, torque_nm, w, wt, torque_load_case,
+        material_grade, heat_treatment, blank_diameter_mm=blank_diameter_mm
     )
