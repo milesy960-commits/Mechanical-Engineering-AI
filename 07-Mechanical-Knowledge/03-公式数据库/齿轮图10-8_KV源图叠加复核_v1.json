@@ -123,13 +123,16 @@
     },
     "review_status": "visual_overlay_passed_all_7_curve_groups",
     "method": "All 49 second-pass estimates were projected onto the fixed source crop using piecewise axis anchors; every point group was visually inspected against its corresponding source curve.",
-    "residual_note": "A grid-suppressed pixel nearest-neighbour distance was explored but not accepted as a formal residual because curve/grid intersections and printed labels remove or contaminate local pixels. No statistical error bound is claimed."
+    "residual_note": "A grid-suppressed pixel nearest-neighbour distance was explored but not accepted as a formal residual because curve/grid intersections and printed labels remove or contaminate local pixels. No statistical error bound is claimed.",
+    "provisional_value_uncertainty_KV": 0.02,
+    "uncertainty_basis": "A provisional ±0.02 KV image-reading bound is used for interpolation tests, based on the chart's local vertical-axis pixel sensitivity and the observed overlay/grid-intersection deviations. It is not a statistical confidence interval or a final engineering tolerance."
   },
   "limits": [
     "All 49 values remain high-resolution visual estimates, not exact tabulated values.",
     "The crop overlay review confirms visual alignment only; line width, scanning, axis-anchor and manual trace uncertainty are not yet fully quantified.",
     "The hatched high-precision gear region is a separate source condition and is not a deterministic KV curve.",
-    "Do not use the KV estimates for automatic design release until an independent engineering review approves the selected precision grade and interpolation."
+    "Do not use the KV estimates for automatic design release until an independent engineering review approves the selected precision grade and interpolation.",
+    "The 0.02 KV uncertainty is provisional and must not be treated as a statistical confidence interval or final design tolerance."
   ],
   "overall_status": "source_overlay_visual_review_passed_estimate_only_not_design_release"
 }
