@@ -23,7 +23,7 @@ class TestParallelKeys(unittest.TestCase):
 
     def test_select_standard_length_within_hub_and_table_limits(self):
         self.assertEqual(select_standard_parallel_key_length(35.0, 63.0), 63)
-        self.assertEqual(select_standard_parallel_key_length(35.0, 50.0), 45)
+        self.assertEqual(select_standard_parallel_key_length(35.0, 50.0), 50)
 
     def test_working_length_for_A_B_C_key_ends(self):
         self.assertEqual(calculate_parallel_key_working_length("A", 70.0, 18.0), 52.0)
