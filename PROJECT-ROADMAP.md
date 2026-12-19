@@ -23,13 +23,14 @@
 
 ## Phase 2 — Reusable calculation engine
 - [x] Establish initial reusable Python package layout and unit-explicit calculation interfaces.
-- [x] Implement work-machine power/speed/torque, shaft power-speed-torque conversion, single-stage transmission and two-stage ratio split prototypes.
-- [x] Add five unit tests; all five passed in an isolated Python runtime.
+- [x] Implement work-machine power/speed/torque, shaft power-speed-torque conversion, single-stage and multi-stage transmission, two-stage ratio split prototypes.
+- [x] Calculate per-stage and total power losses; return all intermediate shaft states.
+- [x] Add seven unit tests; all seven passed in an isolated Python runtime.
 - [ ] Define shared unit-aware input/result/provenance types.
 - [ ] Migrate the A6 preliminary script into a reusable package.
 - [ ] Validate current prototypes against textbook examples and independent hand calculations.
 - [ ] Build and verify core machine-element calculators: shafts, gears, bearings, keys, fasteners, springs, couplings and seals.
-- [ ] Add mechanisms, drivetrain and system-level calculations.
+- [ ] Expand beyond basic powertrain into gear geometry, mechanisms and system-level calculations.
 - [ ] Add material selection, fatigue, stiffness, buckling and reliability checks.
 - [ ] Validate every implemented formula against textbook examples and independent benchmarks.
 - [ ] Maintain unit, boundary, regression and property-based tests.
