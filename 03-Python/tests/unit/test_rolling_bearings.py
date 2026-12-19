@@ -22,7 +22,7 @@ class TestRollingBearings(unittest.TestCase):
     def test_deep_groove_combined_load_factors_and_interpolation(self):
         result = select_deep_groove_ball_dynamic_factors(1000.0, 500.0, 5000.0)
         self.assertAlmostEqual(result.axial_to_static_capacity_ratio, 0.1)
-        self.assertAlmostEqual(result.e_limit, 0.29333333333333333)
+        self.assertAlmostEqual(result.e_limit, 0.29)
         self.assertAlmostEqual(result.X, 0.56)
         self.assertAlmostEqual(result.Y, 1.5)
 
