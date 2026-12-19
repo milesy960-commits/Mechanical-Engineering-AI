@@ -28,11 +28,12 @@
 - [工程质量门槛](ENGINEERING-QUALITY-GATES.md)
 - [项目建设路线图](PROJECT-ROADMAP.md)
 - [Python计算引擎](03-Python/README.md)
-- [最新知识库进度 v1.46](07-Mechanical-Knowledge/06-进度/建库进度-v1.46.md)
+- [最新知识库进度 v1.47](07-Mechanical-Knowledge/06-进度/建库进度-v1.47.md)
 - [第10章齿轮传动收尾审计](07-Mechanical-Knowledge/06-进度/第10章齿轮传动收尾审计-2026-12-19.md)
 - [第10章表10-3与表10-4异常值复核](07-Mechanical-Knowledge/06-进度/第10章表10-3与表10-4异常值复核-2026-12-19.md)
 - [第10章图10-13坐标轴复核纠错](07-Mechanical-Knowledge/06-进度/第10章图10-13坐标轴复核纠错-2026-12-19.md)
 - [第10章教材例题10-1独立复算基准](07-Mechanical-Knowledge/06-进度/第10章教材例题10-1独立复算基准-2026-12-19.md)
+- [通用工程图表坐标数字化工具](03-Python/src/mechcalc/core/chart_digitization.py)
 - [第10章图10-18/10-19寿命曲线端点估读数据](07-Mechanical-Knowledge/03-公式数据库/齿轮图10-18_KFN曲线锚点估读.csv)
 - [第10章图10-19接触寿命曲线端点估读数据](07-Mechanical-Knowledge/03-公式数据库/齿轮图10-19_KHN曲线锚点估读.csv)
 
