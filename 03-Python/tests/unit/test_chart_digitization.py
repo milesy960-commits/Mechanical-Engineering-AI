@@ -3,6 +3,7 @@ import unittest
 
 from mechcalc.core.chart_digitization import (
     AxisCalibration,
+    PiecewiseAxisCalibration,
     digitize_pixel_points,
 )
 
@@ -73,6 +74,39 @@ class AxisCalibrationTests(unittest.TestCase):
             axis.value_uncertainty_from_pixels(0.5, 1)
         with self.assertRaisesRegex(ValueError, "exceeds calibrated axis"):
             axis.value_uncertainty_from_pixels(99.5, 1)
+
+
+    def test_piecewise_axis_calibration_handles_nonuniform_tick_spacing(self):
+        axis = PiecewiseAxisCalibration(
+            ((0, 0.7), (30, 0.8), (70, 1.0), (130, 1.4), (200, 2.4), (250, 3.0))
+        )
+        self.assertAlmostEqual(axis.pixel_to_value(30), 0.8)
+        self.assertAlmostEqual(axis.pixel_to_value(100), 1.2)
+        self.assertAlmostEqual(axis.value_to_pixel(1.4), 130)
+        self.assertAlmostEqual(axis.value_to_pixel(0.9), 50)
+
+    def test_piecewise_log_axis_with_reversed_values(self):
+        axis = PiecewiseAxisCalibration(
+            ((0, 1e10), (100, 1e8), (250, 1e4)), scale="log10"
+        )
+        self.assertAlmostEqual(axis.pixel_to_value(50), 1e9)
+        self.assertAlmostEqual(axis.value_to_pixel(1e6), 175)
+
+    def test_piecewise_axis_rejects_nonmonotonic_or_duplicate_anchors(self):
+        with self.assertRaisesRegex(ValueError, "strictly increasing"):
+            PiecewiseAxisCalibration(((0, 1), (20, 2), (10, 3)))
+        with self.assertRaisesRegex(ValueError, "strictly monotonic"):
+            PiecewiseAxisCalibration(((0, 1), (10, 3), (20, 2)))
+        with self.assertRaisesRegex(ValueError, "at least two"):
+            PiecewiseAxisCalibration(((0, 1),))
+
+    def test_piecewise_axis_rejects_extrapolation_by_default(self):
+        axis = PiecewiseAxisCalibration(((0, 1), (50, 2), (100, 4)))
+        with self.assertRaisesRegex(ValueError, "extrapolation is disabled"):
+            axis.pixel_to_value(-1)
+        with self.assertRaisesRegex(ValueError, "extrapolation is disabled"):
+            axis.value_to_pixel(5)
+        self.assertGreater(axis.pixel_to_value(-1, allow_extrapolation=True), 0)
 
 
 if __name__ == "__main__":
