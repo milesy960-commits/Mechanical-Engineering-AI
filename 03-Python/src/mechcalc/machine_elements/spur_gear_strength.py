@@ -776,3 +776,66 @@ def calculate_spur_gear_pair_stresses_from_geometry(
         bending_stress_mpa=bending_stress,
         contact_stress_mpa=contact_stress,
     )
+
+@dataclass(frozen=True)
+class SpurGearAllowableFatigueStress:
+    """Allowable gear fatigue stress from explicit chart fatigue limit and life factor."""
+
+    allowable_stress_mpa: float
+    fatigue_limit_mpa: float
+    life_factor_KN: float
+    safety_factor: float
+    stress_mode: str
+    source_id: str = "BK-MD11-1to4"
+    formula_id: str = "式(10-14)"
+    printed_page: int = 218
+    pdf_page: int = 221
+    notes: str = "Fatigue limit and life factor are explicit inputs; no material/chart value is inferred."
+
+
+def calculate_spur_gear_stress_cycles(
+    gear_speed_rpm: float,
+    engagements_per_revolution: float,
+    operating_life_hours: float,
+) -> float:
+    """Calculate tooth stress cycles N=60*n*j*Lh, textbook Eq. (10-15).
+
+    n is gear speed in r/min, j is the number of engagements of the same
+    tooth flank per revolution, and Lh is operating life in hours.
+    """
+    _positive("gear_speed_rpm", gear_speed_rpm)
+    _positive("engagements_per_revolution", engagements_per_revolution)
+    _positive("operating_life_hours", operating_life_hours)
+    return 60.0 * gear_speed_rpm * engagements_per_revolution * operating_life_hours
+
+
+def calculate_spur_gear_allowable_fatigue_stress(
+    fatigue_limit_mpa: float,
+    life_factor_KN: float,
+    safety_factor: float,
+    *,
+    stress_mode: str,
+) -> SpurGearAllowableFatigueStress:
+    """Calculate [σ]=KN*σlim/S from textbook Eq. (10-14).
+
+    KN and σlim must be selected from the applicable original textbook
+    figures/material conditions by the caller. For straight spur gears,
+    the textbook requires SF >= 1.5 for tooth-root bending; contact fatigue
+    may use SH=1.0. The function deliberately does not infer either input.
+    """
+    _positive("fatigue_limit_mpa", fatigue_limit_mpa)
+    _positive("life_factor_KN", life_factor_KN)
+    _positive("safety_factor", safety_factor)
+    if stress_mode not in ("bending", "contact"):
+        raise ValueError("stress_mode must be 'bending' or 'contact'")
+    if stress_mode == "bending" and safety_factor < 1.5:
+        raise ValueError("straight spur-gear bending safety factor must be >= 1.5 per textbook")
+    if stress_mode == "contact" and safety_factor < 1.0:
+        raise ValueError("contact fatigue safety factor must be >= 1.0 per textbook")
+    return SpurGearAllowableFatigueStress(
+        allowable_stress_mpa=life_factor_KN * fatigue_limit_mpa / safety_factor,
+        fatigue_limit_mpa=fatigue_limit_mpa,
+        life_factor_KN=life_factor_KN,
+        safety_factor=safety_factor,
+        stress_mode=stress_mode,
+    )
