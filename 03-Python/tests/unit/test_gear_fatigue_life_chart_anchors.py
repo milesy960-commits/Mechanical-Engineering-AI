@@ -1,7 +1,10 @@
 """Structural tests for manually read Chapter 10 fatigue-life chart anchors."""
 import csv
+import math
 import unittest
 from pathlib import Path
+
+from mechcalc.core.chart_digitization import PiecewiseAxisCalibration
 
 
 ROOT = next(
@@ -73,6 +76,51 @@ class GearFatigueLifeChartAnchorTests(unittest.TestCase):
                     {row["source_pdf_pages"] for row in rows},
                     set(pdf_pages.split(",")),
                 )
+
+
+    def test_life_chart_endpoint_estimates_match_multi_tick_axis_calibration(self):
+        figures = (
+            (
+                "图10-18",
+                "齿轮图10-18_坐标轴刻度锚点.csv",
+                "齿轮图10-18_KFN曲线锚点估读.csv",
+            ),
+            (
+                "图10-19",
+                "齿轮图10-19_坐标轴刻度锚点.csv",
+                "齿轮图10-19_KHN曲线锚点估读.csv",
+            ),
+        )
+        for figure, calibration_file, endpoint_file in figures:
+            calibration_rows = load(calibration_file)
+            endpoint_rows = load(endpoint_file)
+            x_rows = sorted(
+                (row for row in calibration_rows if row["axis_name"] == "x"),
+                key=lambda row: float(row["pixel_coordinate"]),
+            )
+            y_rows = sorted(
+                (row for row in calibration_rows if row["axis_name"] == "y"),
+                key=lambda row: float(row["pixel_coordinate"]),
+            )
+            x_axis = PiecewiseAxisCalibration(
+                tuple((float(row["pixel_coordinate"]), float(row["axis_value"])) for row in x_rows),
+                scale="log10",
+            )
+            y_axis = PiecewiseAxisCalibration(
+                tuple((float(row["pixel_coordinate"]), float(row["axis_value"])) for row in y_rows),
+                scale="linear",
+            )
+            for row in endpoint_rows:
+                self.assertEqual(row["figure_id"], figure)
+                n_from_pixel = x_axis.pixel_to_value(float(row["pixel_x_figure_crop"]))
+                k_from_pixel = y_axis.pixel_to_value(float(row["pixel_y_figure_crop"]))
+                n_declared = float(row["N_cycles"])
+                k_declared = float(
+                    row["K_FN_estimate"] if figure == "图10-18" else row["K_HN_estimate"]
+                )
+                with self.subTest(figure=figure, group=row["curve_group"], endpoint=row["anchor_type"]):
+                    self.assertLess(abs(math.log10(n_from_pixel / n_declared)), 0.08)
+                    self.assertLess(abs(k_from_pixel - k_declared), 0.03)
 
 
 if __name__ == "__main__":
