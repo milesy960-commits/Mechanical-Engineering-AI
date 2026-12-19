@@ -56,6 +56,33 @@ class TestShaftStatics(unittest.TestCase):
         with self.assertRaises(ValueError):
             valid.moment_at(1.1)
 
+    def test_shear_jump_at_point_load(self):
+        result = calculate_simply_supported_shaft(
+            2.0, [TransversePointLoad(1.0, force_y_n=-1000.0)]
+        )
+        left = result.shear_at(1.0, "left")
+        right = result.shear_at(1.0, "right")
+        self.assertAlmostEqual(left.shear_y_n, 500.0)
+        self.assertAlmostEqual(right.shear_y_n, -500.0)
+
+    def test_diagram_has_left_and_right_load_stations(self):
+        result = calculate_simply_supported_shaft(
+            2.0, [TransversePointLoad(0.5, -200.0), TransversePointLoad(1.5, -400.0)]
+        )
+        points = result.diagram_points()
+        self.assertEqual(
+            [(p.x_m, p.side) for p in points],
+            [(0.0, "right"), (0.5, "left"), (0.5, "right"),
+             (1.5, "left"), (1.5, "right"), (2.0, "left")]
+        )
+
+    def test_rejects_invalid_shear_side(self):
+        result = calculate_simply_supported_shaft(
+            1.0, [TransversePointLoad(0.5, -100.0)]
+        )
+        with self.assertRaises(ValueError):
+            result.shear_at(0.5, "middle")
+
     def test_rejects_non_finite_input(self):
         with self.assertRaises(ValueError):
             calculate_simply_supported_shaft(
