@@ -13,7 +13,7 @@ from math import isfinite
 class ShaftAllowableStress:
     material_grade: str
     heat_treatment: str
-    shaft_diameter_mm: float
+    blank_diameter_mm: float
     allowable_bending_stress_mpa: float
     source_id: str
     table_id: str
@@ -61,9 +61,9 @@ _ROWS = (
 def select_shaft_allowable_bending_stress(
     material_grade: str,
     heat_treatment: str,
-    shaft_diameter_mm: float,
+    blank_diameter_mm: float,
 ) -> ShaftAllowableStress:
-    """Select [sigma_-1] from Table 15-1 using exact material/treatment/range.
+    """Select [sigma_-1] from Table 15-1 using exact material/treatment/blank-diameter range.
 
     Canonical heat-treatment keys are explicit, for example 'normalizing',
     'quenching_and_tempering', or 'carburizing_quenching_and_tempering'.
@@ -98,7 +98,7 @@ def select_shaft_allowable_bending_stress(
     if not matches:
         raise ValueError(
             "no Table 15-1 row matches the specified material, heat treatment "
-            "and shaft diameter"
+            "and blank diameter"
         )
     if len(matches) != 1:
         raise ValueError("ambiguous Table 15-1 material selection")
