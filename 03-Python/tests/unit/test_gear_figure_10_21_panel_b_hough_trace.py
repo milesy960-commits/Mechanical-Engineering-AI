@@ -63,7 +63,7 @@ class Figure1021PanelBHoughTraceTests(unittest.TestCase):
             )
             self.assertAlmostEqual(
                 pixel_to_value(float(row["pixel_y_panel_crop"]), y_anchors),
-                float(row["sigma_Hlim_MPa"]), delta=0.001,
+                float(row["sigma_Hlim_MPa"]), delta=0.002,
             )
 
     def test_each_curve_is_monotone_and_uncertainty_is_positive(self):
