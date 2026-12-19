@@ -123,6 +123,16 @@ class Chapter10FatiguePanelConditionTests(unittest.TestCase):
         self.assertIn("不得用于材料选型", row["design_gate"])
         self.assertNotIn("approved_design_release", row["curve_data_status"])
 
+    def test_figure_10_21_panel_c_partial_trace_status_does_not_imply_full_digitization(self):
+        row = next(
+            item for item in self.registry
+            if item["figure_id"] == "图10-21" and item["panel"] == "c"
+        )
+        self.assertIn("partial_hough_trace", row["curve_data_status"])
+        self.assertIn("material_crosswalk_pending", row["curve_data_status"])
+        self.assertIn("不得用于材料选型", row["design_gate"])
+        self.assertNotIn("approved_design_release", row["curve_data_status"])
+
     def test_numeric_estimates_remain_non_release(self):
         estimate_rows = [
             row for row in self.rows
