@@ -40,6 +40,24 @@ class ShaftMoment:
 
 
 @dataclass(frozen=True)
+class ShaftShear:
+    x_m: float
+    shear_y_n: float
+    shear_z_n: float
+
+
+@dataclass(frozen=True)
+class ShaftDiagramPoint:
+    x_m: float
+    side: str
+    shear_y_n: float
+    shear_z_n: float
+    moment_y_nm: float
+    moment_z_nm: float
+    resultant_moment_nm: float
+
+
+@dataclass(frozen=True)
 class ShaftStaticsResult:
     span_m: float
     loads: tuple[TransversePointLoad, ...]
