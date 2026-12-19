@@ -4,6 +4,7 @@ import unittest
 from mechcalc.transmission.powertrain import (
     ShaftState,
     calculate_work_machine,
+    calculate_transmission_chain,
     shaft_state_from_power_speed,
     split_two_stage_expanded_ratio,
     transmit_through_stage,
@@ -34,6 +35,19 @@ class TestPowertrain(unittest.TestCase):
         self.assertAlmostEqual(result.high_speed_ratio * result.low_speed_ratio, 10.0)
         self.assertGreater(result.high_speed_ratio, 1.0)
         self.assertGreater(result.low_speed_ratio, 1.0)
+
+    def test_two_stage_chain_outputs_each_shaft(self):
+        source = shaft_state_from_power_speed(6.0, 1440.0)
+        result = calculate_transmission_chain(source, [(3.0, 0.97), (4.0, 0.96)])
+        self.assertEqual(len(result.shaft_states), 3)
+        self.assertAlmostEqual(result.total_ratio, 12.0, places=10)
+        self.assertAlmostEqual(result.total_efficiency, 0.97 * 0.96, places=10)
+        self.assertAlmostEqual(result.shaft_states[-1].speed_rpm, 120.0, places=10)
+        self.assertAlmostEqual(result.shaft_states[-1].power_kw, 6.0 * 0.97 * 0.96, places=10)
+
+    def test_rejects_empty_transmission_chain(self):
+        with self.assertRaises(ValueError):
+            calculate_transmission_chain(shaft_state_from_power_speed(6.0, 1440.0), [])
 
     def test_rejects_invalid_efficiency(self):
         with self.assertRaises(ValueError):
