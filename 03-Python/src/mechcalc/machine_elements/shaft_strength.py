@@ -5,6 +5,7 @@ stress concentrations, keyways, shoulders, fatigue, residual stress, plasticity,
 material allowables, reliability factors and code-specific safety factors.
 """
 from dataclasses import dataclass
+from enum import Enum
 from math import isfinite, pi, sqrt
 
 
@@ -55,4 +56,62 @@ def calculate_solid_circular_shaft_nominal_stress(
     return SolidShaftNominalStress(
         sigma_axial, sigma_bending, tau_torsion,
         sigma_normal_max, von_mises, max_shear
+    )
+
+
+
+class TorqueLoadCase(str, Enum):
+    STEADY = "steady"
+    PULSATING = "pulsating"
+    ALTERNATING = "alternating"
+
+
+@dataclass(frozen=True)
+class TextbookShaftEquivalentStress:
+    alpha: float
+    section_modulus_m3: float
+    equivalent_stress_pa: float
+    torque_load_case: TorqueLoadCase
+
+
+def calculate_textbook_shaft_equivalent_stress(
+    diameter_m: float,
+    bending_moment_nm: float,
+    torque_nm: float,
+    torque_load_case: TorqueLoadCase,
+) -> TextbookShaftEquivalentStress:
+    """Calculate solid-round shaft equivalent stress per MD11 Eq. (15-5).
+
+    For a solid circular shaft, W = pi*d**3/32 and
+    sigma_ca = sqrt(M**2 + (alpha*T)**2) / W.
+    The textbook sets alpha=0.3 for steady torque, 0.6 for pulsating torque,
+    and 1.0 for symmetric alternating torque. This function does not compare
+    the result with the material allowable stress [sigma_-1].
+    """
+    for name, value in (
+        ("diameter_m", diameter_m),
+        ("bending_moment_nm", bending_moment_nm),
+        ("torque_nm", torque_nm),
+    ):
+        if not isfinite(value):
+            raise ValueError(f"{name} must be finite")
+    if diameter_m <= 0:
+        raise ValueError("diameter_m must be > 0")
+    if bending_moment_nm < 0 or torque_nm < 0:
+        raise ValueError("bending_moment_nm and torque_nm must be magnitudes >= 0")
+    try:
+        load_case = TorqueLoadCase(torque_load_case)
+    except ValueError as exc:
+        raise ValueError("unsupported torque_load_case") from exc
+    alpha = {
+        TorqueLoadCase.STEADY: 0.3,
+        TorqueLoadCase.PULSATING: 0.6,
+        TorqueLoadCase.ALTERNATING: 1.0,
+    }[load_case]
+    section_modulus = pi * diameter_m**3 / 32.0
+    equivalent = sqrt(
+        bending_moment_nm**2 + (alpha * torque_nm)**2
+    ) / section_modulus
+    return TextbookShaftEquivalentStress(
+        alpha, section_modulus, equivalent, load_case
     )
