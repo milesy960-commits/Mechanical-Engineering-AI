@@ -97,7 +97,7 @@ bending,980,980,2.8125,0.92303,BK-MD11-1to4,附图3-1,45,49,raster_trace
 bending,980,980,3.0625,0.92734,BK-MD11-1to4,附图3-1,45,49,raster_trace
 bending,980,980,3.3125,0.93103,BK-MD11-1to4,附图3-1,45,49,raster_trace
 bending,980,980,3.5625,0.93165,BK-MD11-1to4,附图3-1,45,49,raster_trace
-bending,980,980,3.8125,0.93103,BK-MD11-1to4,附图3-1,45,49,raster_trace
+bending,980,980,3.8125,0.93165,BK-MD11-1to4,附图3-1,45,49,raster_trace
 bending,980,980,4,0.93227,BK-MD11-1to4,附图3-1,45,49,raster_trace
 bending,1400,1400,0,0.69951,BK-MD11-1to4,附图3-1,45,49,lower_manual_reconstruction
 bending,1400,1400,0.0625,0.85591,BK-MD11-1to4,附图3-1,45,49,lower_manual_reconstruction
@@ -157,7 +157,7 @@ torsion,840,980,2.8125,0.92303,BK-MD11-1to4,附图3-1,45,49,raster_trace
 torsion,840,980,3.0625,0.92734,BK-MD11-1to4,附图3-1,45,49,raster_trace
 torsion,840,980,3.3125,0.93103,BK-MD11-1to4,附图3-1,45,49,raster_trace
 torsion,840,980,3.5625,0.93165,BK-MD11-1to4,附图3-1,45,49,raster_trace
-torsion,840,980,3.8125,0.93103,BK-MD11-1to4,附图3-1,45,49,raster_trace
+torsion,840,980,3.8125,0.93165,BK-MD11-1to4,附图3-1,45,49,raster_trace
 torsion,840,980,4,0.93227,BK-MD11-1to4,附图3-1,45,49,raster_trace
 torsion,560,700,0,0.40025,BK-MD11-1to4,附图3-1,45,49,lower_manual_reconstruction
 torsion,560,700,0.0625,0.59360,BK-MD11-1to4,附图3-1,45,49,lower_manual_reconstruction
