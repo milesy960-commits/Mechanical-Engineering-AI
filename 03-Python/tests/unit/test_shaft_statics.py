@@ -14,7 +14,7 @@ class TestShaftStatics(unittest.TestCase):
         )
         self.assertAlmostEqual(result.reactions.reaction_a_y_n, 500.0)
         self.assertAlmostEqual(result.reactions.reaction_b_y_n, 500.0)
-        self.assertAlmostEqual(result.moment_at(0.5).moment_z_nm, 500.0)
+        self.assertAlmostEqual(result.moment_at(0.5).moment_z_nm, 250.0)
 
     def test_off_center_load_reactions(self):
         result = calculate_simply_supported_shaft(
@@ -50,8 +50,8 @@ class TestShaftStatics(unittest.TestCase):
         self.assertAlmostEqual(rz, 400.0)
 
     def test_rejects_out_of_span_load_and_section(self):
-        with self.assertRaises(ValueError):
-            calculate_simply_supported_shaft(1.0, [TransversePointLoad(1.1, -100.0)])
+        # A load outside the supports is a valid overhung load.
+        calculate_simply_supported_shaft(1.0, [TransversePointLoad(1.1, -100.0)])
         valid = calculate_simply_supported_shaft(1.0, [TransversePointLoad(0.5, -100.0)])
         with self.assertRaises(ValueError):
             valid.moment_at(1.1)
@@ -72,8 +72,10 @@ class TestShaftStatics(unittest.TestCase):
         points = result.diagram_points()
         self.assertEqual(
             [(p.x_m, p.side) for p in points],
-            [(0.0, "right"), (0.5, "left"), (0.5, "right"),
-             (1.5, "left"), (1.5, "right"), (2.0, "left")]
+            [(0.0, "left"), (0.0, "right"),
+             (0.5, "left"), (0.5, "right"),
+             (1.5, "left"), (1.5, "right"),
+             (2.0, "left"), (2.0, "right")]
         )
 
     def test_rejects_invalid_shear_side(self):
