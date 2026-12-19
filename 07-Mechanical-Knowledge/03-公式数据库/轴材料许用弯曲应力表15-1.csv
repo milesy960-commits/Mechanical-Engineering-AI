@@ -1,4 +1,4 @@
-material_grade,heat_treatment,diameter_min_mm,diameter_min_inclusive,diameter_max_mm,diameter_max_inclusive,hardness_hbw,hardness_hrc,tensile_strength_mpa,yield_strength_mpa,bending_fatigue_limit_mpa,shear_fatigue_limit_mpa,allowable_bending_stress_mpa,notes,source_id,table_id,printed_page,pdf_page
+material_grade,heat_treatment,blank_diameter_min_mm,blank_diameter_min_inclusive,blank_diameter_max_mm,blank_diameter_max_inclusive,hardness_hbw,hardness_hrc,tensile_strength_mpa,yield_strength_mpa,bending_fatigue_limit_mpa,shear_fatigue_limit_mpa,allowable_bending_stress_mpa,notes,source_id,table_id,printed_page,pdf_page
 Q235A,hot_rolled_or_forged_air_cooled,0,true,100,true,,,400-420,225,170,105,40,用于不重要及受载荷不大的轴,BK-MD11-1to4,表15-1,378,381
 Q235A,hot_rolled_or_forged_air_cooled,100,false,250,true,,,375-390,215,170,105,40,用于不重要及受载荷不大的轴,BK-MD11-1to4,表15-1,378,381
 45,normalizing,0,true,100,true,170-217,,590,295,255,140,55,应用最广泛,BK-MD11-1to4,表15-1,378,381
