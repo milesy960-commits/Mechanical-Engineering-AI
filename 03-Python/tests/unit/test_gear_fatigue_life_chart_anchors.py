@@ -137,7 +137,7 @@ class GearFatigueLifeChartAnchorTests(unittest.TestCase):
                 self.assertTrue(all(row["source_pdf_page"] == pdf_page for row in rows))
                 self.assertTrue(all(row["verification_status"] == "interpolated_from_manual_endpoints_not_design_release" for row in rows))
                 self.assertTrue(all(float(row["N_uncertainty"]) > 0 for row in rows))
-                self.assertTrue(all(float(row[factor_column + "_uncertainty"]) > 0 for row in rows))
+                self.assertTrue(all(float(row[factor_column.replace("_estimate", "") + "_uncertainty"]) > 0 for row in rows))
                 self.assertEqual({row["pixel_half_width_assumption"] for row in rows}, {"1.5"})
                 for group in ("1", "2", "3", "4"):
                     curve = sorted(
