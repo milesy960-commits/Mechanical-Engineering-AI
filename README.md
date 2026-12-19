@@ -28,7 +28,7 @@
 - [工程质量门槛](ENGINEERING-QUALITY-GATES.md)
 - [项目建设路线图](PROJECT-ROADMAP.md)
 - [Python计算引擎](03-Python/README.md)
-- [最新知识库进度 v1.67](07-Mechanical-Knowledge/06-进度/建库进度-v1.67.md)
+- [最新知识库进度 v1.68](07-Mechanical-Knowledge/06-进度/建库进度-v1.68.md)
 - [第10章疲劳图表原书扫描页哈希清单](07-Mechanical-Knowledge/03-公式数据库/第10章疲劳图表原书扫描页哈希清单.csv)
 - [第10章图10-13像素坐标可复现性审计](07-Mechanical-Knowledge/06-进度/第10章图10-13像素坐标可复现性审计-2026-12-20.md)
 - [第10章齿轮传动收尾审计](07-Mechanical-Knowledge/06-进度/第10章齿轮传动收尾审计-2026-12-19.md)
