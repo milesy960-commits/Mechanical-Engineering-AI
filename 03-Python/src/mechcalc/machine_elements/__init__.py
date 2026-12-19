@@ -6,13 +6,13 @@ from .shaft_analysis import (
     analyze_solid_shaft_section,
     analyze_stepped_shaft_section,
 )
-from .shaft_fatigue import ShaftFatigueSafetyCheck, calculate_shaft_fatigue_safety_factors
+from .shaft_fatigue import (\n    ShaftFatigueSafetyCheck,\n    TableBackedShaftFatigueCheck,\n    calculate_shaft_fatigue_safety_factors,\n    evaluate_shaft_fatigue_from_table15_1,\n)
 from .shaft_geometry import (
     ShaftGeometrySegment,
     SteppedShaftGeometry,
     create_stepped_shaft_geometry,
 )
-from .shaft_materials import ShaftAllowableStress, select_shaft_allowable_bending_stress
+from .shaft_materials import (\n    ShaftAllowableStress,\n    ShaftFatigueLimits,\n    select_shaft_allowable_bending_stress,\n    select_shaft_fatigue_limits,\n)
 from .shaft_sections import (
     ShaftSectionModuli,
     calculate_hollow_circular_section_moduli,
@@ -42,7 +42,7 @@ __all__ = [
     "AppliedShaftTorque",
     "GearShaftLoad",
     "ShaftAllowableStress",
-    "ShaftFatigueSafetyCheck",
+    "ShaftFatigueSafetyCheck",\n    "ShaftFatigueLimits",\n    "TableBackedShaftFatigueCheck",
     "ShaftGeometrySegment",
     "ShaftSectionAnalysis",
     "ShaftSectionModuli",
@@ -56,7 +56,7 @@ __all__ = [
     "analyze_solid_shaft_section",
     "analyze_stepped_shaft_section",
     "calculate_hollow_circular_section_moduli",
-    "calculate_shaft_fatigue_safety_factors",
+    "calculate_shaft_fatigue_safety_factors",\n    "evaluate_shaft_fatigue_from_table15_1",
     "calculate_shaft_torque_distribution",
     "calculate_simply_supported_shaft",
     "calculate_solid_circular_section_moduli",
@@ -67,5 +67,5 @@ __all__ = [
     "evaluate_textbook_shaft_bending_strength",
     "evaluate_textbook_shaft_strength_from_section_moduli",
     "map_spur_gear_forces_to_shaft",
-    "select_shaft_allowable_bending_stress",
+    "select_shaft_allowable_bending_stress",\n    "select_shaft_fatigue_limits",
 ]
