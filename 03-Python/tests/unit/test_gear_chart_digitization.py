@@ -58,7 +58,6 @@ class TestPreliminaryGearChartDigitization(unittest.TestCase):
             points.sort()
             with self.subTest(curve=curve):
                 for left, right in zip(points, points[1:]):
-                    self.assertLess(right[0], left[0]) if False else None
                     self.assertGreater(right[0], left[0])
                     self.assertGreater(right[1], left[1])
 
