@@ -37,6 +37,15 @@ class StageResult:
 
 
 @dataclass(frozen=True)
+class TransmissionChainResult:
+    initial_state: ShaftState
+    shaft_states: tuple[ShaftState, ...]
+    stage_results: tuple[StageResult, ...]
+    total_ratio: float
+    total_efficiency: float
+
+
+@dataclass(frozen=True)
 class TwoStageRatio:
     total_ratio: float
     high_speed_ratio: float
@@ -94,6 +103,45 @@ def transmit_through_stage(
     output_speed = input_state.speed_rpm / ratio
     output_state = shaft_state_from_power_speed(output_power, output_speed)
     return StageResult(input_state, output_state, ratio, efficiency)
+
+
+
+def calculate_transmission_chain(
+    input_state: ShaftState,
+    stage_specs: tuple[tuple[float, float], ...] | list[tuple[float, float]],
+) -> TransmissionChainResult:
+    """Calculate sequential shaft states for a chain of reduction stages.
+
+    Each stage specification is (ratio, efficiency). The returned shaft_states
+    includes the input shaft followed by each stage output shaft. Efficiency is
+    applied once per stage; do not also apply a separate aggregate efficiency.
+    """
+    if not stage_specs:
+        raise ValueError("stage_specs must contain at least one stage")
+    _positive("input_state.power_kw", input_state.power_kw)
+    _positive("input_state.speed_rpm", input_state.speed_rpm)
+    states = [input_state]
+    results = []
+    current = input_state
+    total_ratio = 1.0
+    total_efficiency = 1.0
+    for index, (ratio, efficiency) in enumerate(stage_specs, start=1):
+        try:
+            stage = transmit_through_stage(current, ratio, efficiency)
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"invalid stage {index}: {exc}") from exc
+        results.append(stage)
+        current = stage.output_state
+        states.append(current)
+        total_ratio *= ratio
+        total_efficiency *= efficiency
+    return TransmissionChainResult(
+        initial_state=input_state,
+        shaft_states=tuple(states),
+        stage_results=tuple(results),
+        total_ratio=total_ratio,
+        total_efficiency=total_efficiency,
+    )
 
 
 def split_two_stage_expanded_ratio(
