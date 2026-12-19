@@ -30,6 +30,8 @@ class SpurGearChartTraceBridgeTests(unittest.TestCase):
             source_id="BK-MD11-1to4",
             printed_page=219,
             pdf_page=222,
+            material_condition_key="normalizing_steel_core_hardness_qualified",
+            curve_id="panel_a_ME_curve",
         )
 
     def test_trace_interpolation_preserves_value_uncertainty_and_provenance(self):
@@ -60,6 +62,7 @@ class SpurGearChartTraceBridgeTests(unittest.TestCase):
             pdf_page=221,
             verification_status="approved_design_release",
             approval_reference="ENG-LIFE-REVIEW-001",
+            material_condition_key="normalizing_steel_core_hardness_qualified",
         )
         with self.assertRaisesRegex(ValueError, "not approved for design release"):
             calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
@@ -80,6 +83,33 @@ class SpurGearChartTraceBridgeTests(unittest.TestCase):
             500.0 * 0.95 / 1.5,
         )
         self.assertEqual(result.fatigue_limit_datum.value_uncertainty, 6.0)
+
+    def test_fatigue_limit_and_life_factor_must_match_heat_treatment_condition(self):
+        estimate = self.build_limit()
+        approved_limit = replace(
+            estimate,
+            verification_status="approved_design_release",
+            approval_reference="ENG-FLIM-REVIEW-002",
+        )
+        mismatched_life = SpurGearFatigueChartDatum(
+            value=0.95,
+            figure_id="图10-18",
+            material_key="normalizing_low_carbon_steel",
+            hardness_value=280.0,
+            hardness_scale="HBW",
+            quality_grade="ME",
+            source_id="BK-MD11-1to4",
+            printed_page=218,
+            pdf_page=221,
+            verification_status="approved_design_release",
+            approval_reference="ENG-LIFE-REVIEW-002",
+            material_condition_key="cast_steel_different_heat_treatment",
+        )
+        with self.assertRaisesRegex(ValueError, "material_condition_key"):
+            calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
+                approved_limit, mismatched_life, 1.5,
+                stress_mode="bending", quality_grade="ME",
+            )
 
     def test_required_chart_metadata_and_trace_type_are_enforced(self):
         with self.assertRaisesRegex(TypeError, "MonotoneCurveTrace"):
