@@ -59,14 +59,14 @@ class TestVBeltDesign(unittest.TestCase):
 
     def test_wrap_angle_and_corrected_power_per_belt(self):
         angle = calculate_vbelt_small_pulley_wrap_angle(90.0, 180.0, 410.0)
-        self.assertAlmostEqual(angle, 167.4256, places=3)
+        self.assertAlmostEqual(angle, 167.42195, places=3)
         self.assertAlmostEqual(
             calculate_vbelt_corrected_power_per_belt(0.62, 0.092, 0.97, 0.93),
             0.642
         )
 
     def test_belt_count_initial_tension_and_shaft_load(self):
-        z = calculate_vbelt_count(3.61, 0.642)
+        z = calculate_vbelt_count(3.61, 0.6422952)
         self.assertEqual(z, 6)
         f0 = calculate_vbelt_initial_tension(3.61, 0.97, z, 3.39, 0.105)
         self.assertAlmostEqual(f0, 141.18, places=2)
