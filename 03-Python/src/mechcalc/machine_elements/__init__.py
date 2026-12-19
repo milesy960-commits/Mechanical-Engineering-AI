@@ -2,7 +2,7 @@
 
 from .gear_shaft_loads import GearShaftLoad, map_spur_gear_forces_to_shaft
 from .spur_gear_strength import (
-    SpurGearApplicationFactor,
+    SpurGearApplicationFactor,\n    SpurGearContactRatio,
     SpurGearForceComponents,
     SpurGearStrengthResult,
     SpurGearToothFormFactors,
@@ -14,7 +14,7 @@ from .spur_gear_strength import (
     calculate_spur_gear_contact_load_factor,
     calculate_spur_gear_contact_stress,
     calculate_spur_gear_elastic_coefficient,
-    calculate_spur_gear_force_components,
+    calculate_spur_gear_force_components,\n    calculate_spur_gear_transverse_contact_ratio,
     calculate_spur_gear_load_factor,
     calculate_spur_gear_zone_factor,
     design_spur_gear_module_from_bending,
@@ -209,7 +209,7 @@ __all__ = [
     "calculate_spur_gear_bending_load_factor",
     "SpurGearToothFormFactors",
     "SpurGearStrengthResult",
-    "SpurGearApplicationFactor",
+    "SpurGearApplicationFactor",\n    "SpurGearContactRatio",\n    "calculate_spur_gear_transverse_contact_ratio",
     "SpurGearForceComponents",
     "AppliedBendingCouple",
     "AppliedShaftTorque",
