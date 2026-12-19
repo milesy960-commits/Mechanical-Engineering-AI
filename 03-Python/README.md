@@ -6,7 +6,7 @@ Build reusable, unit-aware, testable engineering calculation modules. Calculator
 ## Current package layout
 - src/mechcalc/core/: shared explicit-unit quantities, source/formula provenance and structured calculation-result envelope (initial limited unit set).
 - src/mechcalc/transmission/: drivetrain, gear, belt, chain and transmission calculations.
-- src/mechcalc/machine_elements/: future shafts, bearings, keys, splines, fasteners, springs, couplings and seals.
+- src/mechcalc/machine_elements/: shaft statics and explicit spur-gear-to-shaft load mapping; future bearings, keys, splines, fasteners, springs, couplings and seals.
 - src/mechcalc/structures/: future strength, stiffness, buckling, fatigue and structural checks.
 - src/mechcalc/materials/: future material properties and allowable data with source/revision metadata.
 - src/mechcalc/optimization/: future constrained sizing and trade studies.
@@ -21,19 +21,19 @@ Build reusable, unit-aware, testable engineering calculation modules. Calculator
 - Two-stage expanded cylindrical reducer ratio split using the course-design textbook reference relation i1=sqrt(k*i), i2=i/i1, with k constrained to 1.3–1.4.
 - Standard external spur-gear mesh force magnitudes: tangential, radial, normal and zero axial force under the stated spur-gear assumptions.
 - Markdown transmission report generation with shaft-state and per-stage power-loss tables.
-- Shaft statics for two ideal supports with transverse point loads (including overhangs), uniform distributed loads over finite intervals, and applied bending couples; calculates signed reactions, two-plane shear, bending moments, resultant moments and left/right discontinuity stations.
+- Shaft statics for two ideal supports with transverse point loads (including overhangs), uniform distributed loads over finite intervals, and applied bending couples; calculates signed reactions, two-plane shear, bending moments, resultant moments and left/right discontinuity stations.\n- Explicit spur-gear force mapping into a shaft y-z coordinate frame, with designer-supplied radial orientation and force direction signs; returns a shaft point-load object ready for statics analysis.
 - Shared core types for explicit units/conversions, source references with printed/PDF page metadata, formula applicability/verification status and structured calculation results.
 - Nine unit tests for nominal calculations, ratio closure, multi-stage shaft states, torque consistency and invalid inputs.
 
 ## Verification result
-The repository currently contains 35 test methods: nine powertrain tests, two spur-gear force tests, one report-rendering test, seventeen shaft-statics tests and six core-data-model tests. Independent arithmetic spot-checks were run for the 20-degree spur-gear force equations and a two-stage power/efficiency example; the expected values matched. GitHub Actions run #8 executed the prior complete suite on Python 3.11/Linux: **24 tests passed**. GitHub Actions run #22 executed the complete 35-test suite on Python 3.11/Linux: **35 tests passed (OK)**. This covers the current unit tests, not yet textbook benchmark or project validation. The user's Windows Python environment has not yet been tested, and this is not a textbook benchmark or project validation. This is not a textbook benchmark or project validation.
+The repository currently contains 41 test methods: nine powertrain tests, two spur-gear force tests, one report-rendering test, seventeen shaft-statics tests, six gear-to-shaft mapping tests and six core-data-model tests. Independent arithmetic spot-checks were run for the 20-degree spur-gear force equations and a two-stage power/efficiency example; the expected values matched. GitHub Actions run #8 executed the prior complete suite on Python 3.11/Linux: **24 tests passed**. GitHub Actions run #22 executed the prior complete 35-test suite on Python 3.11/Linux: **35 tests passed (OK)**. The new 41-test suite, including gear-to-shaft mapping, is awaiting CI verification. This covers the current unit tests, not yet textbook benchmark or project validation. The user's Windows Python environment has not yet been tested; no textbook benchmark or project validation has been completed.
 
 ## Engineering caveats
 - The shared Quantity model currently supports a deliberately small unit set and dimension checking; it is not yet a full dimensional-analysis system and existing calculators have not all been migrated to it.
 - The 9550 conversion factor is the conventional engineering approximation for kW, r/min and N·m.
 - Stage efficiency must be defined per stage and bearing losses must not be double-counted.
 - Shaft statics currently assumes two ideal supports at x=0 and x=L and supports transverse point loads, uniform distributed loads and applied bending couples, including overhung load regions. It does not handle non-uniform distributed loads, axial loads, torsion distribution, deflection or stress.
-- Spur-gear force functions return magnitudes only; load directions, gear-side sign conventions, shaft reactions and bearing loads must be established in the assembly free-body diagram. They do not apply to helical or bevel gears.
+- Spur-gear force functions return magnitudes only. The mapping helper requires the user to supply radial orientation and both force direction signs from the actual free-body diagram; it deliberately does not infer mesh side, rotation or torque direction. It covers only standard external spur gears, not helical or bevel gears.
 - The textbook ratio split is a preliminary reference only. Gear diameter, immersion depth, lubrication, housing layout and strength may require adjustment.
 - A passing unit test proves only the tested cases; independent textbook benchmark and project review remain required.
 
