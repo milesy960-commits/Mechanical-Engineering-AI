@@ -3,7 +3,7 @@ figure_id,curve_group,material_group_reference,anchor_type,N_cycles,K_FN_estimat
 图10-18,1,见材料组映射CSV,Nc,3.0e6,1.00,611,441,218,221,manual_scan_anchor_estimate_not_design_release,像素坐标来自随仓库保留的独立图表裁切图；端点读数为人工估读
 图10-18,2,见材料组映射CSV,N0,1.0e4,2.40,350,94,218,221,manual_scan_anchor_estimate_not_design_release,像素坐标来自随仓库保留的独立图表裁切图；端点读数为人工估读
 图10-18,2,见材料组映射CSV,Nc,3.0e6,1.00,611,441,218,221,manual_scan_anchor_estimate_not_design_release,像素坐标来自随仓库保留的独立图表裁切图；端点读数为人工估读
-图10-18,3,见材料组映射CSV,N0,1.0e3,1.60,241,224,218,221,manual_scan_anchor_estimate_not_design_release,像素坐标来自随仓库保留的独立图表裁切图；端点读数为人工估读
+图10-18,3,见材料组映射CSV,N0,1.0e3,1.60,241,254,218,221,manual_scan_anchor_estimate_not_design_release,像素坐标来自随仓库保留的独立图表裁切图；端点读数为人工估读
 图10-18,3,见材料组映射CSV,Nc,3.0e6,1.00,611,441,218,221,manual_scan_anchor_estimate_not_design_release,像素坐标来自随仓库保留的独立图表裁切图；端点读数为人工估读
-图10-18,4,见材料组映射CSV,N0,1.0e3,1.10,241,333,218,221,manual_scan_anchor_estimate_not_design_release,像素坐标来自随仓库保留的独立图表裁切图；端点读数为人工估读
+图10-18,4,见材料组映射CSV,N0,1.0e3,1.10,241,403,218,221,manual_scan_anchor_estimate_not_design_release,像素坐标来自随仓库保留的独立图表裁切图；端点读数为人工估读
 图10-18,4,见材料组映射CSV,Nc,3.0e6,1.00,611,441,218,221,manual_scan_anchor_estimate_not_design_release,像素坐标来自随仓库保留的独立图表裁切图；端点读数为人工估读
