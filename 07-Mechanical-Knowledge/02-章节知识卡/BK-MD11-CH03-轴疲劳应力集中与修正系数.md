@@ -141,7 +141,21 @@ S_tau = tau_-1 / (K_tau * tau_a + phi_tau * tau_m)
 
 S_ca = S_sigma * S_tau / sqrt(S_sigma^2 + S_tau^2) >= S
 
-其中phi_sigma、phi_tau是材料平均应力相关常数；教材给出扭转材料常数可近似取phi_tau约等于0.5*phi_sigma。当前计算器仍要求显式输入平均应力相关系数，未根据不完整材料信息自动猜值。
+其中phi_sigma、phi_tau是材料平均应力相关常数。印刷页27（PDF物理页31）式(3-6)给出：
+- phi_sigma = (2*sigma_-1 - sigma_0) / sigma_0
+- 低碳钢可参考phi_sigma约0.1–0.2；合金钢约0.2–0.3（教材给出的经验范围，仍需材料数据核验）。
+
+印刷页28（PDF物理页32）式(3-15)给出：
+- phi_tau = (2*tau_-1 - tau_0) / tau_0
+- 教材说明phi_tau可近似取0.5*phi_sigma。
+
+sigma_0、tau_0必须使用与教材极限应力图定义一致的材料参数，不能未经核对就把抗拉强度、屈服强度或其他强度指标代入。程序接口：
+- calculate_bending_mean_stress_sensitivity_phi
+- calculate_torsional_mean_stress_sensitivity_phi
+- approximate_torsional_phi_from_bending（必须显式同意教材近似）
+- build_shaft_mean_stress_sensitivity
+
+当前计算器仍要求显式输入或明确选择近似，不根据不完整材料信息自动猜值。
 
 特别区分：
 - k_sigma、k_tau：局部有效应力集中系数；
