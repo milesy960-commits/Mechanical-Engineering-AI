@@ -63,14 +63,27 @@ class ShaftStaticsResult:
     loads: tuple[TransversePointLoad, ...]
     reactions: SupportReactions
 
+    @property
+    def min_x_m(self) -> float:
+        return min(0.0, *(load.x_m for load in self.loads))
+
+    @property
+    def max_x_m(self) -> float:
+        return max(self.span_m, *(load.x_m for load in self.loads))
+
     def shear_at(self, x_m: float, side: str = "right") -> ShaftShear:
         """Return signed internal shear; side selects the value at a load jump."""
-        if not isfinite(x_m) or not (0.0 <= x_m <= self.span_m):
-            raise ValueError("x_m must be finite and lie within the support span")
+        if not isfinite(x_m) or not (self.min_x_m <= x_m <= self.max_x_m):
+            raise ValueError("x_m must lie within the modeled shaft/load extent")
         if side not in ("left", "right"):
             raise ValueError("side must be 'left' or 'right'")
-        shear_y = self.reactions.reaction_a_y_n
-        shear_z = self.reactions.reaction_a_z_n
+        include_a = x_m > 0.0 or (side == "right" and x_m == 0.0)
+        include_b = x_m > self.span_m or (side == "right" and x_m == self.span_m)
+        shear_y = self.reactions.reaction_a_y_n if include_a else 0.0
+        shear_z = self.reactions.reaction_a_z_n if include_a else 0.0
+        if include_b:
+            shear_y += self.reactions.reaction_b_y_n
+            shear_z += self.reactions.reaction_b_z_n
         for load in self.loads:
             include = load.x_m < x_m or (side == "right" and load.x_m == x_m)
             if include:
@@ -80,11 +93,12 @@ class ShaftStaticsResult:
 
     def diagram_points(self) -> tuple[ShaftDiagramPoint, ...]:
         """Return left/right stations at each internal point-load discontinuity."""
-        positions = sorted(set(load.x_m for load in self.loads if 0.0 < load.x_m < self.span_m))
-        stations = [(0.0, "right")]
+        positions = sorted(set(
+            [0.0, self.span_m] + [load.x_m for load in self.loads]
+        ))
+        stations = []
         for position in positions:
             stations.extend(((position, "left"), (position, "right")))
-        stations.append((self.span_m, "left"))
         points = []
         for x_m, side in stations:
             shear = self.shear_at(x_m, side)
@@ -100,8 +114,14 @@ class ShaftStaticsResult:
         """Return signed bending moments at section x_m."""
         if not isfinite(x_m) or not (0.0 <= x_m <= self.span_m):
             raise ValueError("x_m must be finite and lie within the support span")
-        my = self.reactions.reaction_a_z_n * x_m
-        mz = self.reactions.reaction_a_y_n * x_m
+        my = 0.0
+        mz = 0.0
+        if x_m >= 0.0:
+            my += self.reactions.reaction_a_z_n * x_m
+            mz += self.reactions.reaction_a_y_n * x_m
+        if x_m >= self.span_m:
+            my += self.reactions.reaction_b_z_n * (x_m - self.span_m)
+            mz += self.reactions.reaction_b_y_n * (x_m - self.span_m)
         for load in self.loads:
             if load.x_m <= x_m:
                 my += load.force_z_n * (x_m - load.x_m)
@@ -130,8 +150,7 @@ def calculate_simply_supported_shaft(
         _finite(f"loads[{index}].x_m", load.x_m)
         _finite(f"loads[{index}].force_y_n", load.force_y_n)
         _finite(f"loads[{index}].force_z_n", load.force_z_n)
-        if not (0.0 <= load.x_m <= span_m):
-            raise ValueError(f"loads[{index}] must lie between supports")
+        # Loads may act on overhung shaft portions outside either support.
 
     sum_y = sum(load.force_y_n for load in normalized)
     sum_z = sum(load.force_z_n for load in normalized)
