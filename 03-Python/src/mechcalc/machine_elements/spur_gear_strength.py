@@ -8,6 +8,8 @@ Units: torque N·mm, lengths mm, forces N, stresses MPa (N/mm²).
 from dataclasses import dataclass
 from math import acos, cos, isfinite, pi, radians, sin, sqrt, tan
 
+from mechcalc.core.chart_digitization import MonotoneCurveTrace
+
 
 @dataclass(frozen=True)
 class SpurGearApplicationFactor:
@@ -87,6 +89,63 @@ class SpurGearFatigueChartDatum:
     verification_status: str
     approval_reference: str
     is_extrapolated: bool = False
+    value_uncertainty: float = 0.0
+    chart_abscissa_value: float | None = None
+    chart_abscissa_quantity: str = ""
+
+
+def build_spur_gear_fatigue_chart_datum_from_trace(
+    trace: MonotoneCurveTrace,
+    *,
+    chart_abscissa_value: float,
+    chart_abscissa_quantity: str,
+    figure_id: str,
+    material_key: str,
+    hardness_value: float,
+    hardness_scale: str,
+    quality_grade: str,
+    source_id: str,
+    printed_page: int,
+    pdf_page: int,
+) -> SpurGearFatigueChartDatum:
+    """Interpolate a source-traced chart and return a blocked estimate datum.
+
+    This is the chart-to-calculation connection layer. It preserves the
+    interpolation abscissa and propagated chart-value uncertainty, but always
+    returns estimate_only with no approval reference. Eq. (10-14) therefore
+    rejects it until a separate engineering review explicitly approves the
+    datum. The trace itself refuses out-of-domain interpolation by default.
+    """
+    if not isinstance(trace, MonotoneCurveTrace):
+        raise TypeError("trace must be MonotoneCurveTrace")
+    _positive("chart datum hardness_value", hardness_value)
+    if not chart_abscissa_quantity.strip():
+        raise ValueError("chart_abscissa_quantity is required")
+    if not figure_id.strip() or not material_key.strip() or not source_id.strip():
+        raise ValueError("figure_id, material_key and source_id are required")
+    if not hardness_scale.strip() or not quality_grade.strip():
+        raise ValueError("hardness_scale and quality_grade are required")
+    if printed_page <= 0 or pdf_page <= 0:
+        raise ValueError("printed_page and pdf_page must be positive")
+    value = trace.value_at(chart_abscissa_value)
+    uncertainty = trace.uncertainty_at(chart_abscissa_value)
+    return SpurGearFatigueChartDatum(
+        value=value,
+        figure_id=figure_id,
+        material_key=material_key,
+        hardness_value=hardness_value,
+        hardness_scale=hardness_scale,
+        quality_grade=quality_grade,
+        source_id=source_id,
+        printed_page=printed_page,
+        pdf_page=pdf_page,
+        verification_status="estimate_only",
+        approval_reference="",
+        is_extrapolated=False,
+        value_uncertainty=uncertainty,
+        chart_abscissa_value=chart_abscissa_value,
+        chart_abscissa_quantity=chart_abscissa_quantity,
+    )
 
 
 @dataclass(frozen=True)
