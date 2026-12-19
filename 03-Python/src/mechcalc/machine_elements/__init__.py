@@ -6,7 +6,7 @@ from .shaft_analysis import (
     analyze_solid_shaft_section,
     analyze_stepped_shaft_section,
 )
-from .shaft_fatigue import (
+from .shaft_fatigue_factors import (\n    ShaftFatigueInfluenceFactors,\n    calculate_effective_stress_concentration_from_theoretical,\n    calculate_shaft_fatigue_influence_factors,\n)\nfrom .shaft_fatigue import (
     ShaftFatigueSafetyCheck,
     TableBackedShaftFatigueCheck,
     calculate_shaft_fatigue_safety_factors,
@@ -84,7 +84,7 @@ __all__ = [
     "AppliedShaftTorque",
     "GearShaftLoad",
     "ShaftAllowableStress",
-    "ShaftFatigueSafetyCheck",
+    "ShaftFatigueSafetyCheck",\n    "ShaftFatigueInfluenceFactors",
     "ShaftFatigueLimits",
     "ShaftNotchCoefficient",
     "ShaftNotchSensitivity",
@@ -109,7 +109,7 @@ __all__ = [
     "calculate_hollow_circular_section_moduli",
     "calculate_keyway_shaft_section_moduli",
     "calculate_transverse_hole_shaft_section_moduli",
-    "calculate_shaft_fatigue_safety_factors",
+    "calculate_shaft_fatigue_safety_factors",\n    "calculate_effective_stress_concentration_from_theoretical",\n    "calculate_shaft_fatigue_influence_factors",
     "evaluate_shaft_fatigue_from_table15_1",
     "calculate_shaft_torque_distribution",
     "calculate_simply_supported_shaft",
