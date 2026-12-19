@@ -7,6 +7,7 @@ from mechcalc.machine_elements.shaft_strength import (
     calculate_textbook_shaft_equivalent_stress,
     calculate_textbook_shaft_equivalent_stress_from_section_moduli,
     evaluate_textbook_shaft_bending_strength,
+    evaluate_textbook_shaft_strength_from_section_moduli,
 )
 from mechcalc.machine_elements.shaft_sections import (
     calculate_hollow_circular_section_moduli,
@@ -185,6 +186,54 @@ class TestSolidShaftNominalStress(unittest.TestCase):
             calculate_textbook_shaft_equivalent_stress_from_section_moduli(
                 100.0, 50.0, 0.0, 1e-6, TorqueLoadCase.STEADY
             )
+
+    def test_chapter_15_gearbox_shaft_example_section_c_benchmark(self):
+        # Table 15-4 approximate W/WT for d=70 mm; example page 397 (PDF 400).
+        w = 0.1 * 0.07**3
+        wt = 0.2 * 0.07**3
+        result = evaluate_textbook_shaft_strength_from_section_moduli(
+            270938.0 / 1000.0,
+            9.6e5 / 1000.0,
+            w,
+            wt,
+            TorqueLoadCase.PULSATING,
+            "45",
+            "quenching_and_tempering",
+            blank_diameter_mm=100.0,
+        )
+        self.assertAlmostEqual(result.equivalent_stress.equivalent_stress_pa / 1e6,
+                               18.56, places=2)
+        self.assertEqual(result.allowable_stress.allowable_bending_stress_mpa, 60.0)
+        self.assertTrue(result.passes)
+
+    def test_chapter_15_section_iv_left_stress_benchmark(self):
+        w = 0.1 * 0.065**3
+        wt = 0.2 * 0.065**3
+        result = calculate_textbook_shaft_equivalent_stress_from_section_moduli(
+            133561.0 / 1000.0,
+            9.6e5 / 1000.0,
+            w,
+            wt,
+            TorqueLoadCase.PULSATING,
+        )
+        sigma_b_mpa = (133561.0 / (0.1 * 65.0**3))
+        tau_mpa = (9.6e5 / (0.2 * 65.0**3))
+        self.assertAlmostEqual(sigma_b_mpa, 4.86, places=2)
+        self.assertAlmostEqual(tau_mpa, 17.48, places=2)
+        self.assertGreater(result.equivalent_stress_pa / 1e6, sigma_b_mpa)
+
+    def test_hollow_section_strength_check_uses_table_allowable(self):
+        section = calculate_hollow_circular_section_moduli(0.04, 0.02)
+        result = evaluate_textbook_shaft_strength_from_section_moduli(
+            10.0, 20.0,
+            section.bending_section_modulus_m3,
+            section.torsional_section_modulus_m3,
+            TorqueLoadCase.STEADY,
+            "45", "normalizing",
+            blank_diameter_mm=50.0,
+        )
+        self.assertEqual(result.allowable_stress.allowable_bending_stress_mpa, 55.0)
+        self.assertTrue(result.passes)
 
     def test_rejects_non_positive_diameter_and_negative_magnitudes(self):
         with self.assertRaises(ValueError):
