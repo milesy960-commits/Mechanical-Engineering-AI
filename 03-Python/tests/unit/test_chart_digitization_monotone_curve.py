@@ -56,5 +56,42 @@ class MonotoneCurveTraceTests(unittest.TestCase):
             MonotoneCurveTrace((0.0, 1.0), (1.0, 2.0), (0.1, -0.1))
 
 
+    def test_from_mappings_sorts_rows_and_preserves_uncertainty(self):
+        rows = [
+            {"HBW": "300", "sigma": "550", "sigma_u": "8"},
+            {"HBW": "100", "sigma": "400", "sigma_u": "4"},
+            {"HBW": "200", "sigma": "500", "sigma_u": "6"},
+        ]
+        curve = MonotoneCurveTrace.from_mappings(
+            rows, x_field="HBW", y_field="sigma", uncertainty_field="sigma_u"
+        )
+        self.assertEqual(curve.x_values, (100.0, 200.0, 300.0))
+        self.assertEqual(curve.y_values, (400.0, 500.0, 550.0))
+        self.assertAlmostEqual(curve.value_at(150.0), 450.0)
+        self.assertAlmostEqual(curve.uncertainty_at(150.0), 5.0)
+
+    def test_from_mappings_rejects_missing_fields_empty_rows_and_non_numeric_values(self):
+        with self.assertRaisesRegex(ValueError, "at least two chart rows"):
+            MonotoneCurveTrace.from_mappings(
+                [], x_field="x", y_field="y", uncertainty_field="u"
+            )
+        with self.assertRaisesRegex(ValueError, "missing field"):
+            MonotoneCurveTrace.from_mappings(
+                [{"x": 1, "y": 2}], x_field="x", y_field="y", uncertainty_field="u"
+            )
+        with self.assertRaisesRegex(ValueError, "non-numeric"):
+            MonotoneCurveTrace.from_mappings(
+                [{"x": "bad", "y": 2, "u": 0.1}],
+                x_field="x", y_field="y", uncertainty_field="u",
+            )
+        with self.assertRaisesRegex(ValueError, "strictly increasing"):
+            MonotoneCurveTrace.from_mappings(
+                [
+                    {"x": 1, "y": 2, "u": 0.1},
+                    {"x": 1, "y": 3, "u": 0.1},
+                ],
+                x_field="x", y_field="y", uncertainty_field="u",
+            )
+
 if __name__ == "__main__":
     unittest.main()
