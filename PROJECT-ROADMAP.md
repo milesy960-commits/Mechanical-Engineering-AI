@@ -51,6 +51,7 @@
 - [x] Implement Chapter 13 rolling-bearing dynamic equivalent load, rating life, temperature factor, deep-groove ball bearing X/Y/e selection and static capacity checks.
 - [x] Extend Table 13-5 X/Y/e selection to angular-contact ball bearings; add explicit catalogue-input paths for tapered-roller and self-aligning bearing families.
 - [x] Implement Chapter 6 standard parallel-key size/length selection and working-face pressure checks from Tables 6-1/6-2; optional shear check requires separate allowable input.
+- [x] Implement Chapter 14 coupling service factor lookup, design torque and catalogue-based torque/speed/bore/shaft-extension checks.
 - [x] Add a chapter 15 Figure 15-26 worked-example regression benchmark for combined bending/torsion stress and fatigue safety factors.
 - [x] Add stepped-shaft geometry segments, local diameter lookup and left/right shoulder boundary handling; connect to section analysis.
 - [x] Map spur-gear radial/tangential force magnitudes into shaft y-z coordinates using explicit designer-supplied orientation and direction signs.
