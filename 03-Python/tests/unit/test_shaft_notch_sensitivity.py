@@ -39,6 +39,27 @@ class TestSteelNotchSensitivityQCurve(unittest.TestCase):
         )
         self.assertAlmostEqual(mid.q, (a.q + b.q) / 2.0)
 
+    def test_q_sigma_curves_are_monotonic_and_bounded(self):
+        for strength in (350.0, 420.0, 560.0, 700.0, 980.0, 1400.0):
+            values = [
+                lookup_steel_notch_sensitivity_q(
+                    "bending", strength, radius, allow_approximate=True
+                ).q
+                for radius in (0.0, 0.0625, 0.125, 0.1875, 0.3125,
+                               0.4375, 0.75, 1.5625, 2.5625, 4.0)
+            ]
+            self.assertTrue(all(0.0 <= value <= 1.0 for value in values))
+            self.assertTrue(all(a <= b for a, b in zip(values, values[1:])))
+
+    def test_parenthesized_q_tau_curve_maps_to_matching_q_sigma_curve(self):
+        q_sigma = lookup_steel_notch_sensitivity_q(
+            "bending", 1400.0, 2.5, allow_approximate=True
+        )
+        q_tau = lookup_steel_notch_sensitivity_q(
+            "torsion", 1250.0, 2.5, allow_approximate=True
+        )
+        self.assertAlmostEqual(q_sigma.q, q_tau.q)
+
     def test_rejects_unlisted_strength_and_radius_outside_figure(self):
         with self.assertRaises(ValueError):
             lookup_steel_notch_sensitivity_q(
