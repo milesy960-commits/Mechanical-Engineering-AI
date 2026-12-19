@@ -123,5 +123,32 @@ class GearFatigueLifeChartAnchorTests(unittest.TestCase):
                     self.assertLess(abs(k_from_pixel - k_declared), 0.03)
 
 
+    def test_provisional_kfn_khn_segment_samples_are_monotonic_and_bounded(self):
+        datasets = (
+            ("齿轮图10-18_KFN曲线分段采样估读.csv", "K_FN_estimate", "218", "221"),
+            ("齿轮图10-19_KHN曲线分段采样估读.csv", "K_HN_estimate", "219", "222"),
+        )
+        for filename, factor_column, printed_page, pdf_page in datasets:
+            rows = load(filename)
+            with self.subTest(filename=filename):
+                self.assertEqual(len(rows), 28)
+                self.assertEqual({row["curve_group"] for row in rows}, {"1", "2", "3", "4"})
+                self.assertTrue(all(row["source_printed_page"] == printed_page for row in rows))
+                self.assertTrue(all(row["source_pdf_page"] == pdf_page for row in rows))
+                self.assertTrue(all(row["verification_status"] == "interpolated_from_manual_endpoints_not_design_release" for row in rows))
+                self.assertTrue(all(float(row["N_uncertainty"]) > 0 for row in rows))
+                self.assertTrue(all(float(row[factor_column + "_uncertainty"]) > 0 for row in rows))
+                for group in ("1", "2", "3", "4"):
+                    curve = sorted(
+                        (row for row in rows if row["curve_group"] == group),
+                        key=lambda row: int(row["sample_index"]),
+                    )
+                    cycles = [float(row["N_cycles"]) for row in curve]
+                    factors = [float(row[factor_column]) for row in curve]
+                    self.assertEqual(len(curve), 7)
+                    self.assertTrue(all(a < b for a, b in zip(cycles, cycles[1:])))
+                    self.assertTrue(all(a > b for a, b in zip(factors, factors[1:])))
+
+
 if __name__ == "__main__":
     unittest.main()
