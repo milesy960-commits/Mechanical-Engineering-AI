@@ -29,7 +29,8 @@ Build reusable, unit-aware, testable engineering calculation modules. Calculator
 - Textbook-backed shaft bending/torsion equivalent stress per 《机械设计》第十一版 Eq. (15-5), with explicit torque-cycle case (steady/pulsating/alternating → α=0.3/0.6/1.0); the code does not infer the torque load cycle or perform allowable-stress acceptance.
 - Stepped-shaft geometry model with contiguous diameter segments, local diameter lookup, and left/right shoulder-boundary selection; feeds the selected local diameter into the combined shaft-section analysis.
 - Table 15-1 source-backed shaft allowable bending stress lookup by material, heat treatment and blank diameter range (not finished shaft diameter); Eq. (15-5) can now be compared with the selected allowable stress. No interpolation or inferred heat treatment is allowed.
-- Table 15-4 section-modulus calculations for solid and hollow circular shafts; the general Eq. (15-4) calculation accepts separate bending and torsional section moduli W/WT.\n- Shaft fatigue safety factors per textbook Eqs. (15-6)–(15-8), with explicit fatigue limits, stress amplitudes/means, effective stress concentration factors and mean-stress sensitivity factors.
+- Table 15-4 section-modulus calculations for solid and hollow circular shafts; the general Eq. (15-4) calculation accepts separate bending and torsional section moduli W/WT.
+- Shaft fatigue safety factors per textbook Eqs. (15-6)–(15-8), with explicit fatigue limits, stress amplitudes/means, effective stress concentration factors and mean-stress sensitivity factors.
 - Shared core types for explicit units/conversions, source references with printed/PDF page metadata, formula applicability/verification status and structured calculation results.
 - Nine unit tests for nominal calculations, ratio closure, multi-stage shaft states, torque consistency and invalid inputs.
 
