@@ -33,7 +33,8 @@
 - [x] Implement component-efficiency product calculation with work-machine efficiency kept separate from transmission efficiency.
 - [x] Implement motor/V-belt/two-stage-gear ratio candidate evaluation and working-shaft speed-deviation check against the A6 ±5% requirement.
 - [ ] Complete the A6 design workflow after verifying the designated course-design textbook's efficiency, motor catalogue and ratio recommendations.
-- [ ] Complete V-belt Table 8-5 ΔP0 correction data and automate Table 8-11 belt-section selection.
+- [x] Structure Table 8-5 ΔP0 correction data for Z/A/B/C/D belts; use textbook-example-supported linear interpolation between adjacent speed columns, while preserving ratio bands and blank cells.
+- [ ] Automate Figure 8-11 belt-section selection and complete A6 V-belt design after motor selection.
 - [ ] Validate current prototypes against textbook examples and independent hand calculations.
 - [x] Add a preliminary standard spur-gear mesh force calculator (Ft, Fr, Fn; Fa=0 under spur-gear assumptions).
 - [x] Map spur-gear radial/tangential force magnitudes into shaft y-z coordinates using explicit designer-supplied orientation and direction signs.
