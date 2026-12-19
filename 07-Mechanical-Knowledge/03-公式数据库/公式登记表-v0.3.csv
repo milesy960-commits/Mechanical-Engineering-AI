@@ -18,4 +18,4 @@ BK-MD11-10-6,BK-MD11-1to4,第10章10.5.2,213,216,"σF=2KF·T1·Yε·YFa·YSa/(φ
 BK-MD11-10-7,BK-MD11-1to4,第10章10.5.2,213,216,"m≥cuberoot((2KF·T1·Yε/(φd·z1²))·(YFa·YSa/[σF]))","KF弯曲载荷系数; T1转矩; Yε/YFa/YSa齿轮系数; φd齿宽系数; z1齿数; [σF]许用弯曲应力","mm; N·mm; MPa","标准直齿圆柱齿轮模数设计式","image_checked_formula_symbols_need_final_crosscheck"
 BK-MD11-10-8,BK-MD11-1to4,第10章10.5.3,213,216,"σH=ZE·sqrt(Fn/(ρΣ·L))","ZE弹性影响系数; Fn法向载荷; ρΣ综合曲率半径; L接触线长度","MPa; MPa^0.5; N; mm; mm","赫兹接触应力基础表达式","image_checked"
 BK-MD11-10-9,BK-MD11-1to4,第10章10.5.3,214,217,"Zε=sqrt((4-εα)/3)","εα端面重合度","无量纲","直齿圆柱齿轮接触疲劳重合度系数；εα<2时教材给出Zε=1.0","image_checked"
-BK-MD11-10-10,BK-MD11-1to4,第10章10.5.3,214,217,"σH=sqrt((2KH·T1/(φd·d1³))·((u±1)/u))·ZH·Zε·Zβ≤[σH]","KH接触载荷系数; T1小齿轮转矩; φd齿宽系数; d1分度圆直径; u齿数比; ZH区域系数; Zε重合度系数; Zβ螺旋角系数","MPa; N·mm; mm; 无量纲","标准直齿圆柱齿轮接触疲劳强度条件；正负号按教材适用情形判定","image_checked_formula_sign_requires_case_check"
+BK-MD11-10-10,BK-MD11-1to4,第10章10.5.3,214,217,"σH=sqrt((2KH·T1/(φd·d1³))·((u±1)/u))·ZH·Zε≤[σH]","KH=KA·Kv·KHα·KHβ接触载荷系数; T1小齿轮转矩; φd齿宽系数; d1分度圆直径; u齿数比; ZH区域系数; Zε重合度系数","MPa; N·mm; mm; 无量纲","标准直齿圆柱齿轮接触疲劳强度条件；不含斜齿轮螺旋角系数；正负号按教材适用情形判定","image_checked_formula_sign_requires_case_check"
