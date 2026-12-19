@@ -74,14 +74,14 @@ class Figure1013IndependentCenterlineTests(unittest.TestCase):
             self.assertAlmostEqual(interpolate(kf, x_anchors), xp, delta=0.02)
             self.assertAlmostEqual(inverse(yp, y_anchors), kh, delta=0.0001)
 
-    def test_high_kf_beta_linear_fit_divergence_is_flagged_not_released(self):
+    def test_rejected_global_line_fit_is_kept_as_non_release_method_audit(self):
         path = DATA / "齿轮图10-13_线性拟合与既有估读差值诊断.csv"
         with path.open(encoding="utf-8-sig", newline="") as stream:
             rows = list(csv.DictReader(stream))
         self.assertEqual(len(rows), 53)
         self.assertTrue(all(row["release_status"] == "not_for_release" for row in rows))
         max_delta = max(abs(float(row["delta_linear_minus_prior"])) for row in rows)
-        self.assertGreater(max_delta, 1.0)
+        self.assertGreater(max_delta, 1.0)  # Method mismatch only; not a source-curve error estimate.
         flagged = [row for row in rows if row["review_flag"].startswith("high_x")]
         self.assertTrue(flagged)
 
