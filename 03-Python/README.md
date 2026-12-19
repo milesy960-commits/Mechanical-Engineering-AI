@@ -25,7 +25,7 @@ Build reusable, unit-aware, testable engineering calculation modules. Calculator
 - Nine unit tests for nominal calculations, ratio closure, multi-stage shaft states, torque consistency and invalid inputs.
 
 ## Verification result
-The repository currently contains 24 test methods: nine powertrain tests, two spur-gear force tests, one report-rendering test and twelve shaft-statics tests. Independent arithmetic spot-checks were run for the 20-degree spur-gear force equations and a two-stage power/efficiency example; the expected values matched. The complete committed Python test suite has not yet been executed. The complete committed test file has not yet been executed as a suite, and the Windows Python environment has not yet been tested. This is not a textbook benchmark or project validation.
+The repository currently contains 24 test methods: nine powertrain tests, two spur-gear force tests, one report-rendering test and twelve shaft-statics tests. Independent arithmetic spot-checks were run for the 20-degree spur-gear force equations and a two-stage power/efficiency example; the expected values matched. GitHub Actions run #8 executed the complete suite on Python 3.11/Linux: **24 tests passed**. The user's Windows Python environment has not yet been tested, and this is not a textbook benchmark or project validation. This is not a textbook benchmark or project validation.
 
 ## Engineering caveats
 - Function names encode units; this first prototype does not yet use a dimensional-units library.
