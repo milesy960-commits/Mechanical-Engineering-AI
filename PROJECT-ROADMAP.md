@@ -41,6 +41,7 @@
 - [x] Structure Table 15-3 allowable torsional shear-stress ranges and implement preliminary solid/hollow shaft sizing per Eqs. (15-1)–(15-3), including explicit keyway diameter allowances.
 - [x] Add source-backed exact-grid theoretical stress-concentration lookups for shaft shoulder fillets and transverse holes (Appendix Tables 3-2/3-3).
 - [x] Add source-backed effective stress-concentration lookups for shaft keyways and external splines (Appendix Tables 3-4/3-5).
+- [x] Structure and query surface-strengthening factor ranges for high-frequency quenching, nitriding, carburizing, cyaniding, roller burnishing and shot peening (Appendix Tables 3-9/3-11).
 - [x] Add a chapter 15 Figure 15-26 worked-example regression benchmark for combined bending/torsion stress and fatigue safety factors.
 - [x] Add stepped-shaft geometry segments, local diameter lookup and left/right shoulder boundary handling; connect to section analysis.
 - [x] Map spur-gear radial/tangential force magnitudes into shaft y-z coordinates using explicit designer-supplied orientation and direction signs.
@@ -97,7 +98,7 @@ Each capability is tracked from M0 to M5 as defined in ENGINEERING-DOMAIN-MAP.md
 A phase is not complete merely because files or prompts exist. Completion requires evidence at the appropriate maturity level.
 
 ## Immediate next execution sequence
-1. Digitize and validate notch-sensitivity q curves, size factors ε, surface-quality factors β and strengthening factors βq; then establish the exact Chapter 3 to Chapter 15 combination rule.
+1. Digitize and validate notch-sensitivity q curves, size factors ε and surface-quality factors β; then establish the exact Chapter 3 to Chapter 15 combination rule.
 2. Structure material allowable-stress, size, surface and stress-concentration factors from the remaining textbook tables; do not infer missing values.
 3. Add shoulder fillet and keyway geometry descriptors with explicit applicability checks before any stress-concentration calculation.
 4. Build source-backed fatigue and safety-factor checks after material, notch and load-spectrum inputs are verified.
