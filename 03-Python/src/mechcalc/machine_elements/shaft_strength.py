@@ -139,10 +139,12 @@ def evaluate_textbook_shaft_bending_strength(
     torque_load_case: TorqueLoadCase,
     material_grade: str,
     heat_treatment: str,
+    *,
+    blank_diameter_mm: float,
 ) -> TextbookShaftStrengthCheck:
     """Evaluate solid-round shaft bending/torsion against MD11 Table 15-1.
 
-    Uses Eq. (15-5) and the exact Table 15-1 material/treatment/diameter row.
+    Uses Eq. (15-5) and the exact Table 15-1 material/treatment/blank-diameter row.
     It performs no interpolation, no safety-factor addition, and no notch,
     keyway, fatigue-spectrum or stress-concentration correction.
     """
@@ -150,7 +152,7 @@ def evaluate_textbook_shaft_bending_strength(
         diameter_m, bending_moment_nm, torque_nm, torque_load_case
     )
     allowable = select_shaft_allowable_bending_stress(
-        material_grade, heat_treatment, diameter_m * 1000.0
+        material_grade, heat_treatment, blank_diameter_mm
     )
     utilization = equivalent.equivalent_stress_pa / (
         allowable.allowable_bending_stress_mpa * 1e6
