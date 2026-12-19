@@ -80,6 +80,24 @@ class Figure1021PanelBHoughTraceTests(unittest.TestCase):
                 self.assertGreater(float(row["hardness_uncertainty_HBW"]), 0)
                 self.assertGreater(float(row["stress_uncertainty_MPa"]), 0)
 
+    def test_source_overlay_audit_covers_all_four_curves(self):
+        review = self.meta["review"]
+        self.assertEqual(
+            review["source_overlay_visual_review"],
+            "passed_all_four_curve_groups_all_28_samples",
+        )
+        diagnostic = review["pixel_overlay_diagnostic"]
+        self.assertEqual(diagnostic["sample_count"], 28)
+        self.assertEqual(diagnostic["samples_with_curve_pixel_within_4px"], 28)
+        self.assertLess(diagnostic["nearest_residual_distance_px"]["mean"], 0.75)
+        self.assertLessEqual(diagnostic["nearest_residual_distance_px"]["max"], 3.0)
+        self.assertEqual(
+            set(diagnostic["nearest_residual_distance_px"]["by_curve"]),
+            {"normalizing_steel_ME", "cast_steel_ME",
+             "normalizing_steel_ML_MQ", "cast_steel_ML_MQ"},
+        )
+        self.assertIn("not a statistical confidence interval", diagnostic["caveat"])
+
     def test_hough_endpoints_agree_with_legacy_manual_estimates_within_review_tolerance(self):
         for curve_id in {row["curve_id"] for row in self.rows}:
             for sample_index in ("0", "6"):
