@@ -93,26 +93,53 @@ def _positive(name: str, value: float) -> None:
 
 
 
+
+def _interpolate_table_speed(
+    speed_rpm: float,
+    speed_columns: tuple[int, ...],
+    values: list[float | None],
+    table_label: str,
+) -> float:
+    """Linear interpolation between adjacent speed columns; never extrapolate."""
+    if not isfinite(speed_rpm) or speed_rpm < speed_columns[0] or speed_rpm > speed_columns[-1]:
+        raise ValueError(f"speed_rpm is outside the {table_label} speed range")
+    for index, column in enumerate(speed_columns):
+        if speed_rpm == column:
+            value = values[index]
+            if value is None:
+                raise ValueError(f"{table_label} has no value at this speed")
+            return float(value)
+        if speed_rpm < column:
+            lower_speed = speed_columns[index - 1]
+            lower_value = values[index - 1]
+            upper_value = values[index]
+            if lower_value is None or upper_value is None:
+                raise ValueError(f"{table_label} has a blank cell bracketing this speed")
+            fraction = (speed_rpm - lower_speed) / (column - lower_speed)
+            return float(lower_value + fraction * (upper_value - lower_value))
+    raise ValueError(f"no {table_label} value for this speed")
+
+
 def select_vbelt_basic_power_per_belt(
     belt_type: str,
     small_pulley_diameter_mm: float,
     driver_speed_rpm: float,
 ) -> float:
-    """Exact-grid lookup of Table 8-4 P0; no interpolation or extrapolation."""
+    """Lookup Table 8-4 P0; interpolate linearly in speed only, no extrapolation.
+
+    Textbook Example 8-3 interpolates 1440 r/min between the 1200 and
+    1450 r/min columns. Pulley diameter remains an exact table row.
+    """
     if belt_type not in _P0_TABLE:
         raise ValueError("Table 8-4 contains only Z, A, B, C and D belt rows")
     _positive("small_pulley_diameter_mm", small_pulley_diameter_mm)
     _positive("driver_speed_rpm", driver_speed_rpm)
     diameter = int(small_pulley_diameter_mm)
-    speed = int(driver_speed_rpm)
     if diameter != small_pulley_diameter_mm or diameter not in _P0_TABLE[belt_type]:
         raise ValueError("no exact Table 8-4 pulley-diameter row")
-    if speed != driver_speed_rpm or speed not in _P0_SPEEDS:
-        raise ValueError("no exact Table 8-4 speed column; interpolation is disabled")
-    value = _P0_TABLE[belt_type][diameter][_P0_SPEEDS.index(speed)]
-    if value is None:
-        raise ValueError("Table 8-4 has no rated-power value for this combination")
-    return float(value)
+    return _interpolate_table_speed(
+        driver_speed_rpm, _P0_SPEEDS, _P0_TABLE[belt_type][diameter], "Table 8-4 P0"
+    )
 
 
 def select_vbelt_power_increment(
@@ -120,14 +147,15 @@ def select_vbelt_power_increment(
     transmission_ratio: float,
     driver_speed_rpm: float,
 ) -> float:
-    """Exact lookup of Table 8-5 additional rated power ΔP0; no interpolation."""
+    """Lookup Table 8-5 ΔP0; interpolate linearly in speed only, no extrapolation.
+
+    The transmission ratio must fall inside a printed ratio band. Textbook
+    Example 8-3 interpolates 1440 r/min between the 1200 and 1450 columns.
+    """
     if belt_type not in _P0_INCREMENT_TABLE:
         raise ValueError("Table 8-5 contains only Z, A, B, C and D belt rows")
     _positive("transmission_ratio", transmission_ratio)
     _positive("driver_speed_rpm", driver_speed_rpm)
-    speed = int(driver_speed_rpm)
-    if speed != driver_speed_rpm or speed not in _P0_INCREMENT_SPEEDS:
-        raise ValueError("no exact Table 8-5 speed column; interpolation is disabled")
     matched_band = None
     for band in _P0_INCREMENT_TABLE[belt_type]:
         if band.startswith(">="):
@@ -142,12 +170,10 @@ def select_vbelt_power_increment(
                 break
     if matched_band is None:
         raise ValueError("transmission ratio is outside the Table 8-5 ratio bands")
-    value = _P0_INCREMENT_TABLE[belt_type][matched_band][
-        _P0_INCREMENT_SPEEDS.index(speed)
-    ]
-    if value is None:
-        raise ValueError("Table 8-5 has no ΔP0 value for this belt type/ratio/speed")
-    return float(value)
+    return _interpolate_table_speed(
+        driver_speed_rpm, _P0_INCREMENT_SPEEDS,
+        _P0_INCREMENT_TABLE[belt_type][matched_band], "Table 8-5 ΔP0"
+    )
 
 def select_vbelt_service_factor(
     load_variation: str,
