@@ -16,7 +16,7 @@
 - [x] Create initial chapter cards, formula register and variable dictionary.
 - [x] Extract and image-check a first set of gear formulas and selected tables.
 - [ ] Complete searchable chapter-level indexing for all three books.
-- [x] Image-check and structure shaft Table 15-1 allowable bending stress data and Table 15-4 section modulus formulas; keyway-section labels/applicability remain pending.
+- [x] Image-check and structure shaft Table 15-1 allowable/fatigue material data and Table 15-4 section modulus formulas; implement solid/hollow circular, single-keyway, opposed-double-keyway and transverse-hole forms. Spline formula remains pending independent verification.
 - [ ] Add source/revision metadata for relevant national/international standards and manufacturer catalogs.
 - [ ] Build retrieval that returns the source page/table/figure and confidence/verification status.
 - [ ] Add a review workflow for OCR corrections and knowledge updates.
@@ -94,7 +94,7 @@ Each capability is tracked from M0 to M5 as defined in ENGINEERING-DOMAIN-MAP.md
 A phase is not complete merely because files or prompts exist. Completion requires evidence at the appropriate maturity level.
 
 ## Immediate next execution sequence
-1. Verify the Table 15-4 keyway-section labels and applicability; then add section-modulus support for non-solid sections where justified.
+1. Independently verify the Table 15-4 spline formula and its geometry variables; then implement and test spline section moduli if justified.
 2. Structure material allowable-stress, size, surface and stress-concentration factors from the remaining textbook tables; do not infer missing values.
 3. Add shoulder fillet and keyway geometry descriptors with explicit applicability checks before any stress-concentration calculation.
 4. Build source-backed fatigue and safety-factor checks after material, notch and load-spectrum inputs are verified.
