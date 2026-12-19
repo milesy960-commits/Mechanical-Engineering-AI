@@ -19,10 +19,10 @@ Build reusable, unit-aware, testable engineering calculation modules. Calculator
 - Shaft torque from power and rotational speed.
 - Single-stage and multi-stage power/speed/torque transfer using per-stage ratio and efficiency; returns every shaft state, cumulative ratio/efficiency and stage/total power losses.
 - Two-stage expanded cylindrical reducer ratio split using the course-design textbook reference relation i1=sqrt(k*i), i2=i/i1, with k constrained to 1.3–1.4.
-- Ten unit tests for nominal calculations, ratio closure, multi-stage shaft states, torque consistency and invalid inputs.
+- Nine unit tests for nominal calculations, ratio closure, multi-stage shaft states, torque consistency and invalid inputs.
 
 ## Verification result
-The test file now contains ten unit tests. Targeted isolated checks were run for multi-stage output states, per-stage/total power losses, and rejection of NaN/infinite inputs; these targeted checks passed. The complete committed test file has not yet been executed as a suite, and the Windows Python environment has not yet been tested. This is not a textbook benchmark or project validation.
+The test file now contains nine unit tests. Targeted isolated checks were run for multi-stage output states, per-stage/total power losses, and rejection of NaN/infinite inputs; these targeted checks passed. The complete committed test file has not yet been executed as a suite, and the Windows Python environment has not yet been tested. This is not a textbook benchmark or project validation.
 
 ## Engineering caveats
 - Function names encode units; this first prototype does not yet use a dimensional-units library.
