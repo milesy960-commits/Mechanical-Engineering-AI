@@ -1025,7 +1025,8 @@ def build_spur_gear_mq_ml_midpoint_review_record(
         raise ValueError("MQ and ML approval references are required")
     matching_fields = (
         "figure_id", "material_key", "hardness_value", "hardness_scale",
-        "source_id", "printed_page", "pdf_page",
+        "source_id", "printed_page", "pdf_page", "material_condition_key",
+        "chart_abscissa_value", "chart_abscissa_quantity",
     )
     for field_name in matching_fields:
         if getattr(mq_datum, field_name) != getattr(ml_datum, field_name):
@@ -1034,6 +1035,9 @@ def build_spur_gear_mq_ml_midpoint_review_record(
         raise ValueError("MQ/ML midpoint does not accept extrapolated source data")
     if not engineering_rationale.strip():
         raise ValueError("engineering_rationale is required for MQ/ML midpoint review")
+    uncertainties = (mq_datum.value_uncertainty, ml_datum.value_uncertainty)
+    if not all(isfinite(value) and value >= 0 for value in uncertainties):
+        raise ValueError("MQ and ML value_uncertainty values must be finite and >= 0")
     midpoint = SpurGearFatigueChartDatum(
         value=(mq_datum.value + ml_datum.value) / 2.0,
         figure_id=mq_datum.figure_id,
@@ -1047,6 +1051,11 @@ def build_spur_gear_mq_ml_midpoint_review_record(
         verification_status="manual_review_required_quality_midpoint",
         approval_reference="",
         is_extrapolated=False,
+        value_uncertainty=(mq_datum.value_uncertainty + ml_datum.value_uncertainty) / 2.0,
+        chart_abscissa_value=mq_datum.chart_abscissa_value,
+        chart_abscissa_quantity=mq_datum.chart_abscissa_quantity,
+        material_condition_key=mq_datum.material_condition_key,
+        curve_id="derived_MQ_ML_midpoint",
     )
     return SpurGearQualityMidpointReviewRecord(
         mq_datum=mq_datum,
