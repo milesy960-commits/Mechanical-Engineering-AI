@@ -74,6 +74,17 @@ class Chapter10FatiguePanelConditionTests(unittest.TestCase):
         self.assertIn("碳氮共渗钢", fig21e)
         self.assertIn("HRC/HV", by_key[("图10-21", "e")]["design_gate"])
 
+    def test_bending_limit_cycle_conversion_and_grade_policy_are_explicit(self):
+        fig20a = next(
+            row for row in self.rows
+            if row["figure_id"] == "图10-20" and row["panel"] == "a"
+        )
+        self.assertIn("70%", fig20a["design_gate"])
+        for row in self.rows:
+            self.assertEqual(row["quality_grade_rule"], "ME/MQ/ML")
+            self.assertTrue(row["source_condition_or_legend"].strip())
+            self.assertTrue(row["design_gate"].strip())
+
     def test_numeric_estimates_remain_non_release(self):
         estimate_rows = [
             row for row in self.rows
