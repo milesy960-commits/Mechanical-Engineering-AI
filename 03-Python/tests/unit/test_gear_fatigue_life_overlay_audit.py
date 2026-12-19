@@ -34,7 +34,7 @@ class GearFatigueLifeOverlayAuditTests(unittest.TestCase):
             self.data["overall_status"],
             "source_overlay_visual_review_passed_estimate_only_not_design_release",
         )
-        self.assertIn("not approved_design_release", self.data["release_gate"])
+        self.assertIn("Do not upgrade any trace", self.data["release_gate"])
         for row in self.data["figures"].values():
             self.assertTrue(row["visual_overlay_review"].startswith("passed"))
             self.assertGreater(row["centerline_fit_rms_px"]["max"], 0)
