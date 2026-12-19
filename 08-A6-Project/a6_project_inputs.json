@@ -23,39 +23,27 @@
     "drum_input_torque_Nm": 210.9375
   },
   "unresolved": [
-    "transmission efficiencies",
-    "motor rated power and speed",
-    "belt ratio",
-    "gear stage ratios",
-    "shift hours",
+    "V-belt, gear-stage, bearing-pair and coupling efficiencies must be verified directly from the designated Design Course Book 6e Table 12-4",
+    "motor rated power and exact catalogue model",
+    "motor full-load speed and catalogue confirmation",
+    "V-belt ratio and recommended ratio range",
+    "two gear-stage ratios and recommended ratio ranges",
+    "shift hours per day",
     "catalogue bearing and coupling data",
-    "confirm effective drum diameter"
+    "confirm task-book drum diameter is effective working diameter"
   ],
-  "provisional_efficiencies": {
-    "source_status": "candidate_only_from_A9_report_citing_DesignCourseBook_6e_Table_12_4; must verify against the designated reference book before final A6 calculations",
-    "v_belt": 0.96,
-    "spur_gear_each_stage": 0.98,
-    "rolling_ball_bearing_each_pair": 0.99,
-    "elastic_coupling": 0.99,
-    "gear_stage_count": 2,
-    "bearing_pair_count": 3,
-    "coupling_count": 1,
-    "transmission_efficiency_excluding_work_machine": 0.88565415168384,
-    "total_efficiency_including_work_machine": 0.8502279856164864
-  },
-  "provisional_motor_sizing": {
-    "required_motor_power_kW": 4.057735170289016,
-    "next_standard_power_candidate_kW": 5.5,
-    "motor_speed_candidates_rpm": [
+  "kinematic_candidates": {
+    "drum_speed_rpm": 162.69171960504855,
+    "candidate_motor_speeds_rpm": [
       960,
       1440,
       2900
     ],
-    "total_ratio_candidates": {
+    "total_ratio_by_candidate": {
       "960": 5.900730549351264,
       "1440": 8.851095824026897,
       "2900": 17.825123534498612
     },
-    "status": "provisional; motor catalogue and ratio recommendations must be verified"
+    "status": "kinematic comparison only; no motor selected and no A9-group efficiencies imported"
   }
 }
