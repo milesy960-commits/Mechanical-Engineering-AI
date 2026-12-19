@@ -36,7 +36,7 @@ from .shaft_preliminary_sizing import (
     ShaftTorsionSizingResult,
     calculate_preliminary_shaft_diameter,
 )
-from .shaft_sections import (
+from .shaft_size_surface_factors import (\n    ShaftSizeFactor,\n    ShaftSurfaceQualityFactor,\n    lookup_shaft_bending_size_factor,\n    lookup_shaft_torsional_size_factor,\n    lookup_steel_surface_quality_factor,\n)\nfrom .shaft_sections import (
     ShaftSectionModuli,
     calculate_hollow_circular_section_moduli,
     calculate_keyway_shaft_section_moduli,
@@ -80,7 +80,7 @@ __all__ = [
     "ShaftFatigueSafetyCheck",
     "ShaftFatigueLimits",
     "ShaftNotchCoefficient",
-    "ShaftNotchSensitivity",
+    "ShaftNotchSensitivity",\n    "ShaftSizeFactor",\n    "ShaftSurfaceQualityFactor",
     "TableBackedShaftFatigueCheck",
     "ShaftGeometrySegment",
     "ShaftSectionAnalysis",
@@ -115,7 +115,7 @@ __all__ = [
     "evaluate_textbook_shaft_strength_from_section_moduli",
     "map_spur_gear_forces_to_shaft",
     "lookup_shaft_surface_strengthening_factor_range",
-    "lookup_steel_notch_sensitivity_q",
+    "lookup_steel_notch_sensitivity_q",\n    "lookup_shaft_bending_size_factor",\n    "lookup_shaft_torsional_size_factor",\n    "lookup_steel_surface_quality_factor",
     "select_shaft_allowable_bending_stress",
     "select_shaft_fatigue_limits",
     "select_external_spline_effective_stress_concentration",
