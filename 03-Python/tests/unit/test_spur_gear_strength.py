@@ -209,7 +209,7 @@ class TestStraightSpurGearStrength(unittest.TestCase):
         with self.assertRaises(ValueError):
             select_spur_gear_transverse_load_distribution_factor("hard", 9, 120)
         with self.assertRaises(ValueError):
-            select_spur_gear_transverse_load_distribution_factor("hard", 6, 99)
+            select_spur_gear_transverse_load_distribution_factor("hard", 4, 99)
         with self.assertRaises(ValueError):
             select_spur_gear_transverse_load_distribution_factor("hard", 7, 120, gear_type="invalid")
         with self.assertRaises(ValueError):
