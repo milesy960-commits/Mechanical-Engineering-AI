@@ -51,6 +51,10 @@ class Figure1020CSourceLegendCrosswalkTests(unittest.TestCase):
             self.assertEqual(left[branch]["confidence"], "unresolved")
             self.assertIn("not_design_release", left[branch]["status"])
 
+    def test_crop_rectangle_is_one_csv_field_and_preserves_column_alignment(self):
+        self.assertTrue(all(r["crop_rect_page_px"] == "1480,660,3360,2300" for r in self.rows))
+        self.assertTrue(all(r["confidence"] in {"high", "medium", "unresolved"} for r in self.rows))
+
     def test_source_and_release_gate_are_preserved_across_registry_files(self):
         for r in self.rows:
             self.assertEqual(r["printed_page"], "220")
