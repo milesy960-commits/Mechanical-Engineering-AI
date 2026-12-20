@@ -98,7 +98,7 @@ class Figure1013FullResolutionReviewTests(unittest.TestCase):
         self.assertEqual(self.meta["x_axis"], "KFbeta")
         self.assertEqual(self.meta["y_axis"], "KHbeta")
         self.assertEqual(self.meta["samples"], 67)
-        self.assertIn("b/h", self.meta["method"])
+        self.assertIn("人工按原图连续线条顺序确认", self.meta["method"])
 
 
 if __name__ == "__main__":
