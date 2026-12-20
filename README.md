@@ -30,7 +30,10 @@
 - [图10-18/10-19中心线端点与来源复现审计](07-Mechanical-Knowledge/06-进度/第10章图10-18_10-19中心线端点与来源复现收尾审计_v1.md)
 
 
-- [双入口统一工作规范](AGENTS.md)\n- [ChatGPT Work 与 Codex 双入口启动指南](10-Documentation/DUAL-ENTRYPOINT-GUIDE.md)\n- [双入口端到端验收门槛](09-Testing/DUAL-ENTRYPOINT-ACCEPTANCE.md)\n- [系统总体架构](SYSTEM-ARCHITECTURE.md)
+- [双入口统一工作规范](AGENTS.md)
+- [ChatGPT Work 与 Codex 双入口启动指南](10-Documentation/DUAL-ENTRYPOINT-GUIDE.md)
+- [双入口端到端验收门槛](09-Testing/DUAL-ENTRYPOINT-ACCEPTANCE.md)
+- [系统总体架构](SYSTEM-ARCHITECTURE.md)
 - [机械工程全领域能力地图](ENGINEERING-DOMAIN-MAP.md)
 - [工程质量门槛](ENGINEERING-QUALITY-GATES.md)
 - [项目建设路线图](PROJECT-ROADMAP.md)
