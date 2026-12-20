@@ -197,6 +197,33 @@ class Chapter10FatiguePanelConditionTests(unittest.TestCase):
         self.assertTrue(all("line_style_estimate" in row for row in left_rows))
         self.assertTrue(all("material_family" not in row for row in left_rows))
 
+    def test_figure_10_21_panel_c_legend_style_dictionary_matches_source_review(self):
+        method_path = DATA / "齿轮图10-21_c_左侧局部曲线追踪方法与标定_v1.json"
+        method = json.loads(method_path.read_text(encoding="utf-8"))
+        legend = method["legend"]
+        self.assertEqual(
+            legend["line_style_to_material_family"],
+            {
+                "solid_thick": "调质合金钢",
+                "dash_dot": "调质合金铸钢",
+                "solid_thin": "调质碳钢",
+                "dashed": "调质碳素铸钢",
+            },
+        )
+        self.assertEqual(legend["legend_style_dictionary_status"],
+                         "source_image_visually_verified")
+        self.assertEqual(
+            legend["crosswalk_status"],
+            "legend_style_dictionary_verified_branch_assignment_pending",
+        )
+        review = legend["source_image_review"]
+        self.assertEqual(review["source_printed_page"], 221)
+        self.assertEqual(review["source_pdf_page"], 224)
+        self.assertEqual(review["source_pdf_sha256"],
+                         "961199b5931f3f4c09fe6387b295ab814ad7a5a26489eafdc4e54343f686dd00")
+        for key in ("page_raster_sha256", "panel_crop_sha256", "legend_crop_sha256"):
+            self.assertEqual(len(review[key]), 64)
+
     def test_numeric_estimates_remain_non_release(self):
         estimate_rows = [
             row for row in self.rows
