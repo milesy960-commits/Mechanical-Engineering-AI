@@ -225,15 +225,33 @@ class Chapter10FatiguePanelConditionTests(unittest.TestCase):
         for key in ("page_raster_sha256", "panel_crop_sha256", "legend_crop_sha256"):
             self.assertEqual(len(review[key]), 64)
 
-    def test_numeric_estimates_remain_non_release(self):
-        estimate_rows = [
-            row for row in self.rows
-            if row["verification_status"] == "provisional_estimates_not_design_release"
-        ]
-        self.assertEqual(len(estimate_rows), 2)
-        self.assertEqual({row["panel"] for row in estimate_rows}, {"b"})
-        for row in estimate_rows:
-            self.assertIn("不得当作独立曲线数字化", row["design_gate"])
+    def test_all_ten_panel_statuses_match_the_current_trace_inventory(self):
+        expected = {
+            ("图10-20", "a"): "source_image_trace_30_points_five_curves_legend_crosswalk_resolved_estimate_only_not_design_release",
+            ("图10-20", "b"): "source_raster_hough_trace_28_points_four_curves_overlay_reviewed_estimate_only_not_design_release",
+            ("图10-20", "c"): "partial_hough_trace_10_branches_57_points_material_crosswalk_pending_partial_source_image_crosswalk_5_right_2_left_3_left_solid_unresolved_not_design_release",
+            ("图10-20", "d"): "source_image_centerline_trace_51_points_six_branches_dual_axis_estimate_only_not_design_release",
+            ("图10-20", "e"): "source_image_centerline_trace_69_points_eight_branches_dual_axis_estimate_only_not_design_release",
+            ("图10-21", "a"): "source_image_centerline_trace_228_points_six_branches_crosschecked_not_design_release",
+            ("图10-21", "b"): "source_image_centerline_trace_600dpi_28_points_four_curves_overlay_reviewed_not_design_release",
+            ("图10-21", "c"): "partial_hough_trace_5_right_hand_branches_34_points_plus_5_left_fragments_27_points_material_crosswalk_pending_partial_source_image_crosswalk_5_right_3_left_2_left_solid_unresolved_not_design_release",
+            ("图10-21", "d"): "partial_six_branch_trace_27_points_carb_3_each_surface_6_each_grid_overlap_not_design_release",
+            ("图10-21", "e"): "source_image_centerline_trace_75_points_six_branches_dual_axis_estimate_only_not_design_release",
+        }
+        by_key = {(row["figure_id"], row["panel"]): row for row in self.rows}
+        self.assertEqual(set(by_key), set(expected))
+        for key, expected_status in expected.items():
+            row = by_key[key]
+            self.assertEqual(row["verification_status"], expected_status)
+            self.assertIn("不得设计放行", row["design_gate"])
+            self.assertNotIn("approved_design_release", row["verification_status"])
+
+        panel_20b = by_key[("图10-20", "b")]
+        panel_21b = by_key[("图10-21", "b")]
+        self.assertIn("Hough", panel_20b["design_gate"])
+        self.assertIn("历史记录", panel_20b["design_gate"])
+        self.assertIn("Hough", panel_21b["design_gate"])
+        self.assertIn("历史记录", panel_21b["design_gate"])
 
 
 if __name__ == "__main__":
