@@ -1,0 +1,40 @@
+{
+  "figure_id":"图10-21","panel":"c",
+  "textbook":"濮良贵等《机械设计》第十一版（第一至四篇）",
+  "source_id":"BK-MD11-1to4","source_printed_page":221,"source_pdf_page":224,
+  "source_pdf_sha256":"961199b5931f3f4c09fe6387b295ab814ad7a5a26489eafdc4e54343f686dd00",
+  "page_raster":{"render_command":"PyMuPDF page 224 rendered with Matrix(600/72, 600/72)","render_dpi":600,"width_px":4225,"height_px":6138,"sha256":"0b9520071ef39a2ae4cb816681aa890118d571ea65477b36882e6bc74958409f"},
+  "crop":{"rectangle_page_px":[480,2600,1840,5040],"width_px":1360,"height_px":2440,"sha256":"317f2698ff09eff989665e9ea74ad0f681f88683412fe924dc8487123e81fa6e","coordinate_origin":"crop top-left"},
+  "axis_calibration":{
+    "x":{"quantity":"hardness_HBW","scale":"piecewise_linear","anchors_value_pixel":[[100,64],[200,480],[300,900],[400,1320]]},
+    "y":{"quantity":"sigma_Hlim_MPa","scale":"piecewise_linear","anchors_value_pixel":[[1100,160],[1000,390],[900,600],[800,820],[700,1040],[600,1260],[500,1480],[400,1700],[300,1920],[250,2140]]}
+  },
+  "extraction":{
+    "software":"OpenCV 4.13.0","threshold_grayscale":185,
+    "grid_removal":"morphological opening with 100x1 and 1x100 kernels; subtract horizontal and vertical grid lines",
+    "centerline_pick":"manually seeded local branch corridors; median residual foreground y in a 7-pixel-wide column and +/-8-pixel seed corridor",
+    "curve_count":5,"total_samples":27,
+    "branch_sample_counts":{"left_MQ_upper":6,"left_ME_mid":6,"left_ML_mid":6,"left_ME_lower":5,"left_ML_EQ_MQ_bottom":4},
+    "manual_seed_centerline_pixels":{
+      "left_MQ_upper":[[205,1494],[255,1472],[305,1450],[355,1428],[405,1406],[455,1384]],
+      "left_ME_mid":[[230,1612],[280,1584],[330,1556],[380,1529],[430,1501],[480,1473]],
+      "left_ML_mid":[[230,1791],[280,1759],[330,1726],[380,1694],[430,1662],[480,1629]],
+      "left_ME_lower":[[222,1775],[272,1753],[322,1730],[372,1708],[422,1686]],
+      "left_ML_EQ_MQ_bottom":[[124,1668],[139,1660],[154,1652],[169,1644]]
+    },
+    "line_width_half_assumption_px":3.0,"axis_calibration_allowance_px":2.0,
+    "uncertainty":"RSS(sqrt(3.0^2+2.0^2)) px propagated through local piecewise axis sensitivity; image-reading uncertainty only.",
+    "quality_grade_labels":["MQ","ME","ML","ME","ML=MQ"],
+    "line_style_estimates":["solid","dash_dot","dashed","solid","dash_dot"],
+    "material_mapping":"Pending independent legend-to-curve crosswalk; line styles are provisional visual observations only."
+  },
+  "legend":{"families":["调质合金钢","调质合金铸钢","调质碳钢","调质碳素铸钢"],"crosswalk_status":"pending_independent_visual_review","reason":"No material family is assigned to any row until independent legend-to-curve review."},
+  "applicability":{"quantity":"sigma_Hlim_MPa","must_pair_with":"图10-19 KHN","formula":"[sigma_H]=K_HN*sigma_Hlim/S_H","formula_source":"《机械设计》第十一版，印刷页218/PDF221，式(10-14)","not_for":"齿根弯曲疲劳σ_Flim or K_FN"},
+  "limits":[
+    "27 points are local left-hand fragments only; they are not automatically joined to the 34 right-hand samples.",
+    "Four material-family assignments remain unresolved; do not infer material identity from quality-grade labels.",
+    "Line-style estimates are provisional and require independent visual review.",
+    "All values are estimate-only and not design-release; do not use them in formal allowable-stress calculations.",
+    "3.0 px line half-width and 2.0 px calibration allowance are provisional image-reading bounds, not material test scatter."
+  ]
+}

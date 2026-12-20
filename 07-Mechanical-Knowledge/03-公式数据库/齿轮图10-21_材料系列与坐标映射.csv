@@ -1,6 +1,6 @@
 figure_id,panel,material_family,series_or_legend_text,hardness_axis,stress_axis,quality_grade_labels,source_printed_pages,source_pdf_pages,additional_conditions,verification_status
 图10-21,a,铸铁,球墨铸铁；灰铸铁；可锻铸铁,HBW,σ_Hlim_MPa,ME|MQ|ML,221,224,六条材料/质量分支28个源图局部墨迹候选点；仍需中心线及误差复核，不得用于材料选型或设计放行,six_branch_source_ink_candidates_not_design_release
 图10-21,b,正火处理钢及铸钢,正火处理钢；铸钢,HBW,σ_Hlim_MPa,ME|MQ|ML,221,224,两种材料分别按图中线型读取；已有四条端点驱动暂定分段曲线，禁止设计放行,hough_trace_estimate_not_design_release
-图10-21,c,调质钢,调质合金钢；调质合金铸钢；调质碳钢；调质碳素铸钢,HBW,σ_Hlim_MPa,ME|MQ|ML,221,224,不同材料线型分别读取；五条右侧标注分支已有34点，材料线型映射及左侧片段待核验,partial_hough_trace_5_right_hand_branches_34_points_material_crosswalk_pending_not_design_release
+图10-21,c,调质钢,调质合金钢；调质合金铸钢；调质碳钢；调质碳素铸钢,HBW,σ_Hlim_MPa,ME|MQ|ML,221,224,不同材料线型分别读取；五条右侧标注分支已有34点，材料线型映射及左侧片段待核验,partial_hough_trace_5_right_hand_branches_34_points_plus_5_left_fragments_27_points_material_crosswalk_pending_not_design_release
 图10-21,d,渗碳钢及表面硬化钢,渗碳钢；表面硬化（火焰或感应淬火）钢；铸钢,HRC|HV,σ_Hlim_MPa,ME|MQ|ML,221,224,图中标注心部硬度及J=12 mm有效层深条件；须满足适当有效层深,legend_transcribed_no_numeric_curve_data
 图10-21,e,渗氮及碳氮共渗钢,调质后气体渗氮的渗氮钢（不含铝）；调质后气体渗氮的调质钢；碳氮共渗钢,HRC|HV,σ_Hlim_MPa,ME|MQ|ML,222,225,硬度分段和材料线型需分别保留,legend_transcribed_no_numeric_curve_data
