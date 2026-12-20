@@ -28,7 +28,7 @@ class Figure1020ECenterlineTraceTests(unittest.TestCase):
         cls.meta = json.loads(METHOD.read_text(encoding="utf-8"))
         cls.data = rows()
 
-    def test_eight_branches_and_61_points_have_expected_counts(self):
+    def test_eight_branches_and_69_points_have_expected_counts(self):
         expected = {"nitrided_no_al_ME": 7, "nitrided_no_al_MQ": 7, "nitrided_no_al_ML": 7, "tempered_gas_nitrided_ME": 8, "tempered_gas_nitrided_MQ": 8, "tempered_gas_nitrided_ML": 8, "carbonitrided_forged_ME_EQ_MQ": 12, "carbonitrided_forged_ML": 12}
         self.assertEqual(len(self.data), 69)
         self.assertEqual({key: sum(r["branch_id"] == key for r in self.data) for key in expected}, expected)
@@ -62,6 +62,10 @@ class Figure1020ECenterlineTraceTests(unittest.TestCase):
                 self.assertEqual(row["hardness_HV"],"")
 
     def test_source_provenance_and_non_release_gate(self):
+        self.assertEqual(self.meta["extraction"]["total_sample_count"], 69)
+        self.assertEqual(sum(self.meta["extraction"]["branch_sample_counts"].values()), 69)
+        self.assertTrue(any("69 points" in item for item in self.meta["limits"]))
+        self.assertFalse(any("61 points" in item for item in self.meta["limits"]))
         self.assertEqual(self.meta["source_printed_page"],220)
         self.assertEqual(self.meta["source_pdf_page"],223)
         self.assertEqual(self.meta["source_pdf_sha256"],"961199b5931f3f4c09fe6387b295ab814ad7a5a26489eafdc4e54343f686dd00")
