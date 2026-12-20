@@ -2,6 +2,8 @@
 
 面向真实机械工程工作的 AI 机械工程师知识与自动化系统。
 
+**双入口目标：ChatGPT Work 与 Codex 是两个能力对等的 AI 机械工程师入口。** 两者共享本仓库、知识库、`03-Python/mechcalc`、CAD 参数契约与 MCP 工具；任何能力不得只保存在 Codex 专属 Skill/配置中。入口规则见 [AGENTS.md](AGENTS.md)，实际操作见 [双入口启动与使用指南](10-Documentation/DUAL-ENTRYPOINT-GUIDE.md)，验收门槛见 [双入口端到端验收](09-Testing/DUAL-ENTRYPOINT-ACCEPTANCE.md)。
+
 ## 1. 长期使命
 
 建设一套能够理解机械工程任务、检索可靠工程知识、完成可追溯计算、辅助设计决策、驱动CAD/CAE工具、验证工程结果并形成完整交付资料的系统。
@@ -14,7 +16,7 @@
 - 02-CAD-CAXA：二维工程制图、尺寸标注和图纸交付
 - 03-Python：可复用、带单位、可测试的机械工程计算引擎
 - 04-MCP：机械软件和工程工具的受控自动化接口
-- 05-Codex-Skills：可复用工程工作技能
+- 05-Codex-Skills：Codex 入口发现/薄封装层（非能力本体；通用规则与实现必须在共享目录）
 - 06-AI-Agents：需求理解、方案规划、知识检索、任务编排和审查
 - 07-Mechanical-Knowledge：教材、标准、手册、公式、材料与案例知识库
 - 08-Projects：独立工程项目及其输入、设计、计算和交付物
@@ -28,7 +30,7 @@
 - [图10-18/10-19中心线端点与来源复现审计](07-Mechanical-Knowledge/06-进度/第10章图10-18_10-19中心线端点与来源复现收尾审计_v1.md)
 
 
-- [系统总体架构](SYSTEM-ARCHITECTURE.md)
+- [双入口统一工作规范](AGENTS.md)\n- [ChatGPT Work 与 Codex 双入口启动指南](10-Documentation/DUAL-ENTRYPOINT-GUIDE.md)\n- [双入口端到端验收门槛](09-Testing/DUAL-ENTRYPOINT-ACCEPTANCE.md)\n- [系统总体架构](SYSTEM-ARCHITECTURE.md)
 - [机械工程全领域能力地图](ENGINEERING-DOMAIN-MAP.md)
 - [工程质量门槛](ENGINEERING-QUALITY-GATES.md)
 - [项目建设路线图](PROJECT-ROADMAP.md)
