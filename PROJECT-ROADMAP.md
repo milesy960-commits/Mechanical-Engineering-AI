@@ -74,7 +74,7 @@
 - [x] Add nominal elastic stress calculation for solid circular shaft sections under axial force, bending and torsion (not a design acceptance check).
 - [x] Add Markdown report generation for multi-stage transmission shaft states and stage losses.
 - [x] Run complete committed Python unit suite in GitHub Actions (24 passed on Python 3.11/Linux).
-- [ ] Run the current complete suite in the user's Windows environment (GitHub Actions: 455 tests passed on Python 3.11/Linux; Windows full-suite run still pending; earlier user evidence: 234 tests).
+- [ ] Run the current complete suite in the user's Windows environment (GitHub Actions: 518 tests passed on Python 3.11/Linux in run 50601397638; Windows full-suite run still pending; earlier user evidence: 234 tests).
 - [ ] Build and verify core machine-element calculators: shafts, gears, bearings, keys, fasteners, springs, couplings and seals.
 - [ ] Expand beyond basic powertrain into gear geometry, mechanisms and system-level calculations.
 - [ ] Add material selection, fatigue, stiffness, buckling and reliability checks.
