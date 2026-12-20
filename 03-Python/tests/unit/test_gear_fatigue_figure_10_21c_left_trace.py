@@ -88,7 +88,7 @@ class Figure1021CLeftTraceTests(unittest.TestCase):
                       method["extraction"]["material_mapping"])
         self.assertIn("two left solid fragments remain ambiguous",
                       method["extraction"]["material_mapping"])
-        self.assertTrue(any("estimate-only" in item and "not-design-release" in item for item in method["limits"]))
+        self.assertTrue(any("estimate-only" in item and "not design-release" in item for item in method["limits"]))
 
 
 if __name__ == "__main__":
