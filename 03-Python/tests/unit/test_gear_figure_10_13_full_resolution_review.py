@@ -101,5 +101,19 @@ class Figure1013FullResolutionReviewTests(unittest.TestCase):
         self.assertIn("人工按原图连续线条顺序确认", self.meta["method"])
 
 
+    def test_independent_rerender_review_keeps_scan_skew_out_of_release_gate(self):
+        review = self.meta["independent_rerender_review"]
+        self.assertEqual(review["source_pdf_sha256"], self.meta["source_pdf_sha256"]
+                         if "source_pdf_sha256" in self.meta else
+                         "961199b5931f3f4c09fe6387b295ab814ad7a5a26489eafdc4e54343f686dd00")
+        self.assertEqual(review["cross_resolution_overlay"]["sample_count"], 67)
+        self.assertEqual(review["cross_resolution_overlay"]["samples_300dpi_within_0_5px_of_grid_suppressed_curve_ink"], 67)
+        self.assertEqual(review["cross_resolution_overlay"]["samples_600dpi_within_0_5px_of_grid_suppressed_curve_ink"], 67)
+        self.assertGreater(review["grid_geometry_review"]["max_horizontal_gridline_drift_over_plot_width_px"], 3.0)
+        self.assertGreater(review["grid_geometry_review"]["max_vertical_gridline_drift_over_plot_height_px"], 4.0)
+        self.assertFalse(review["uncertainty_gate"]["current_v3_reading_halfwidths_updated"])
+        self.assertFalse(review["uncertainty_gate"]["release_eligible"])
+
+
 if __name__ == "__main__":
     unittest.main()
