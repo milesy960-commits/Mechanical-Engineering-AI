@@ -7,7 +7,7 @@
 ## 当前总判定
 
 - 阶段一主试点：已有 Codex Skill 文件与独立 Python 3.12 venv；登记记录显示依赖满足、MCP 协议可发现72个工具，但共享 MCP 尚未注册；SolidWorks 2023 SP5.0 真机兼容性及原生建模/工程图未验收。
-- 阶段二 CAXA：外部仓库 v0.3.0 公开声明支持 CAXA CAD 2023+；本机 CAXA 精确版本仍待确认，不能把历史项目环境记录当成本轮真机确认。尚未安装/注册/真机测试。
+- 阶段二 CAXA：外部仓库 v0.3.0 公开声明支持 CAXA CAD 2023+；用户已确认本机 CAXA CAD 为 2023 版；满足该仓库 README 声明的 CAXA 2023+版本门槛，可进入阶段二独立试点，但尚未安装/注册/真机测试。
 - AutoCAD：本机 AutoCAD 2023 已安装的历史诊断记录存在；版本版型（完整 AutoCAD 或 LT）及本轮 File IPC 资格未确认。
 - 阶段三 OmniSolidWorks：未启动；仅作阶段一失败后的参考备选。
 - 双入口五段阶梯轴金样：Work 与 Codex 均未独立完成原生 SLDPRT + SLDDRW 保存、关闭、重开和回读；总体状态 `PARTIAL — ENTRYPOINT PARITY PENDING`。
@@ -29,7 +29,7 @@
 
 - 仓库：`https://github.com/phosugar/caxa-mcp`；MIT；固定 `v0.3.0` / `d5f6b1438a07ec0662328dd1549c21e54c2c5baf`。
 - 依赖：Python >=3.10；公开README支持Windows10/11 x64，CAXA CAD电子图板2023或更高；建议 `uv tool install 'git+https://github.com/phosugar/caxa-mcp.git@v0.3.0'`，或独立venv安装项目依赖。README的工具集包括状态、启动、绘制图元/尺寸、参数化零件、打开/导出、截图等11项。
-- 本机适用性：CAXA精确版本待确认。若实际版本低于2023，**跳过原生CAXA试点**；若2023+，进入独立试点。
+- 本机适用性：CAXA精确版本待确认。用户已确认版本为CAXA CAD 2023，符合公开声明的最低版本门槛；明天只需读取本机产品信息/可执行文件作实机复核，随后可进入独立试点。
 - 架构与风险：主要绘图引擎生成R2010 DXF并通过CAXA进程打开/预览；临时DXF不等于原生EXB。窗口控制要求已登录且未锁屏Windows桌面；路径探测需核对实际 `CDRAFT_M.exe`。不得以DXF能打开宣布原生工程图闭环。
 - 试点步骤：确认产品版本/可执行文件 → 固定tag安装隔离环境 → `caxa-mcp --check` / `caxa_status` → 同一阶梯轴绘制 → 导出并由CAXA另存EXB → 关闭重开EXB → 图元/尺寸/图框回读 → 双入口独立重复。
 - 双入口：同一Windows主机的同一stdio MCP服务；Codex和Work Local分别发现 `caxa_status` 等工具并调用；纯云端Work不算本机控制。
@@ -72,3 +72,10 @@
 - `PARTIAL`：部分步骤有证据，但缺客户端发现、版本、原生文件或回读证据。
 - `SKIP`：明确版本不满足或风险不可接受，不做硬适配。
 - `STOP`：触发止损条件，记录证据后转备选。
+
+
+## 用户确认的本机 CAD 版本补充（2026-12-20）
+
+- CAXA CAD：2023版（用户明确确认）。满足 caxa-mcp v0.3.0 README 的 CAXA CAD 2023+最低版本声明；实际安装路径、产品完整版本和EXB保存重开仍需本机诊断。
+- AutoCAD：2023完整版，明确不是LT（用户明确确认）。因此不适用 AutoCAD LT 2024+ 的版本门槛；但 puran-water/autocad-mcp 对 AutoCAD 2023完整版的原生 File IPC 仍需实机验证，不能将“完整版”推导为“已兼容”。
+- 这两项是用户确认的环境信息，不是今晚重新读取本机注册信息所得的诊断证据。
