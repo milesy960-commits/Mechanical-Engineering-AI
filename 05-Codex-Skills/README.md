@@ -1,0 +1,35 @@
+# 05-Codex-Skills — Codex 入口适配层（非能力本体）
+
+本目录名称沿用历史约定，但从现在起它只保存 Codex 的发现元数据、薄封装和 Codex 特有启动说明。**不得把唯一的机械工程规则、计算公式、CAD 模板、Schema、工作流或验收标准只放在这里。**
+
+## 双入口原则
+
+- Codex 自动读取仓库根目录 `AGENTS.md`，并可发现其用户级 `~/.codex/skills/` 技能。
+- ChatGPT Work 不会自动扫描 Codex 的 Skill 目录。Work 的等价用法是打开同一个仓库文件夹，明确读取 `AGENTS.md` 与 `10-Documentation/DUAL-ENTRYPOINT-GUIDE.md`，并通过同一 MCP Server 调用 CAD 工具。
+- 工程逻辑必须在 `03-Python`、`01-SolidWorks`、`02-CAD-CAXA`、`04-MCP`、`06-AI-Agents` 的普通文档/代码/Schema 中维护。
+
+## 当前 Codex 专属资产登记
+
+| 资产 | 所在位置/性质 | Codex 能力 | ChatGPT Work 等价方式 | 处理状态 |
+|---|---|---|---|---|
+| Codex Skill 自动发现目录 | `C:\Users\Lenovo\.codex\skills\solidworks-automation` | 自动发现 Skill 目录与 SKILL.md | Work 不扫描该路径；读取仓库 AGENTS/双入口指南并调用共享 MCP | 保留；等价流程已文档化 |
+| 外部 Skill 主说明 | 外部仓库 `SKILL.md` | Skill 自动注入 | Work 需授权外部仓库文件夹后显式读取；核心工作规则已迁入本仓库 AGENTS/指南 | 保留原文件，不复制/删改 |
+| `agents/openai.yaml` | 外部仓库的 Codex Agent 元数据 | 提供显示名、默认提示词、隐式调用元数据 | Work 由 AGENTS.md 与任务开场指令提供相同工程约束 | Codex 专属元数据，不需也不能强制 Work 读取 |
+| `codex mcp list/add` | Codex CLI | 查询/添加 Codex MCP | ChatGPT 桌面端 Settings → MCP servers；同一 Codex host 支持共享配置 | 两种入口分别说明 |
+| 外部 MCP Server 与 Python 脚本 | 外部试点仓库 `mcp-server/`、`scripts/` | Codex 通过 MCP/Skill 调用 | Work 本地任务连接同一 MCP Server；云端任务需核验可达性 | 实现可共享，当前未安装依赖/未注册 |
+| Codex 用户配置目录 | `C:\Users\Lenovo\.codex\` | 保存 Codex 本地配置 | Work 桌面端 MCP 设置可配置共享 host；其他 Codex-only 配置不会自动成为 Work 指令 | 不复制用户私有配置，不依赖其存工程规则 |
+
+## 外部试点锁定信息
+
+- 仓库：`wzyn20051216/solidworks-automation-skill`
+- 固定提交：`07704974cbff9ce2714df031b9f19054a069ebea`
+- 用户克隆路径：`D:\AI-Projects\External-Pilots\solidworks-automation-skill`
+- Codex 安装路径：`C:\Users\Lenovo\.codex\skills\solidworks-automation`
+- 安装状态：Skill 文件安装成功；Python 依赖未安装；MCP 未注册（安装命令显式使用 `--no-install-deps --no-register-mcp`）。
+- 该版本含 SolidWorks 工具、SolidWorks 工程图子技能、AutoCAD 子技能及多种 MCP/脚本能力；未发现 CAXA CAD 专用子技能。
+- 版本风险：外部项目文档把原生 SolidWorks 2026 作为当前支持/验收目标；用户设备是 SolidWorks 2023。不得假设兼容，先做 2023 真机能力探测。
+- 不删除、不移动、不覆盖上述两份现有克隆或任何 Codex 用户配置。
+
+## 完成定义
+
+本目录中的 Skill 只能算入口包装。每项能力只有在 ChatGPT Work 与 Codex 都能发现同一共享实现、独立调用同一工具、生成并回读一致的真实工程结果后，才可标记为双入口完成。
