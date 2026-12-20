@@ -72,7 +72,7 @@ class GearFatigueLifeChartAnchorTests(unittest.TestCase):
                         ("图10-20", "a"): "partial_hough_trace_5_visible_curves_legend_crosswalk_reviewed_not_design_release",
                         ("图10-20", "b"): "source_raster_hough_trace_28_points_overlay_reviewed_not_design_release",
                         ("图10-20", "c"): "partial_hough_trace_10_branches_57_points_material_crosswalk_pending_partial_source_image_crosswalk_5_right_2_left_branches_3_left_solid_unresolved_not_design_release",
-                        ("图10-20", "d"): "legend_transcribed_no_numeric_curve_data",
+                        ("图10-20", "d"): "source_image_centerline_trace_51_points_six_branches_dual_axis_estimate_only_not_design_release",
                         ("图10-20", "e"): "legend_transcribed_no_numeric_curve_data",
                         ("图10-21", "a"): "six_branch_source_ink_candidates_not_design_release",
                         ("图10-21", "b"): "source_image_centerline_trace_600dpi_28_points_crosschecked_not_design_release",
