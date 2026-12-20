@@ -243,7 +243,10 @@ class Chapter10FatiguePanelConditionTests(unittest.TestCase):
         for key, expected_status in expected.items():
             row = by_key[key]
             self.assertEqual(row["verification_status"], expected_status)
-            self.assertIn("不得设计放行", row["design_gate"])
+            self.assertTrue(
+                "不得设计放行" in row["design_gate"]
+                or "不得用于正式材料选型或设计放行" in row["design_gate"]
+            )
             self.assertNotIn("approved_design_release", row["verification_status"])
 
         panel_20a = by_key[("图10-20", "a")]
