@@ -257,7 +257,7 @@ class Chapter10FatiguePanelConditionTests(unittest.TestCase):
         panel_21b = by_key[("图10-21", "b")]
         self.assertIn("Hough", panel_20b["design_gate"])
         self.assertIn("历史记录", panel_20b["design_gate"])
-        self.assertIn("Hough", panel_21b["design_gate"])
+        self.assertIn("600 dpi原书源图", panel_21b["design_gate"])
         self.assertIn("历史记录", panel_21b["design_gate"])
 
 
