@@ -52,7 +52,7 @@ class SpurGearFaceLoadFactorChainTests(unittest.TestCase):
         self.assertEqual(result.verification_status, "estimate_only")
 
     def test_invalid_exact_grid_input_is_rejected(self):
-        with self.assertRaisesRegex(ValueError, "exact grid"):
+        with self.assertRaisesRegex(ValueError, "must be one of"):
             estimate_spur_gear_face_load_factors_from_table_10_4_and_figure_10_13(
                 b_over_h="inf",
                 face_width_coefficient_phi_d=0.3,
