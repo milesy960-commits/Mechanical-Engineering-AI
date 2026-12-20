@@ -52,7 +52,7 @@ class Figure1013HoughTraceTests(unittest.TestCase):
         self.assertEqual(counts, {"inf": 11, "12": 11, "6": 11, "4": 10, "3": 10})
         self.assertEqual(
             {row["verification_status"] for row in self.rows},
-            {"hough_local_centerline_trace_estimate_not_design_release"},
+            {"superseded_coordinate_scale_and_tick_error_not_design_release"},
         )
         self.assertEqual([int(row["sample_id"]) for row in self.rows], list(range(1, 54)))
 
@@ -125,7 +125,7 @@ class Figure1013HoughTraceTests(unittest.TestCase):
         self.assertIn("identical decoded RGB pixels", check["alternate_encoding_note"])
         self.assertEqual(
             self.meta["review"]["pixel_overlay_diagnostic"]["reproduction_status"],
-            "reproduced_from_600dpi_source_crop_and_csv_on_2026-12-20",
+            "superseded_not_reproduced_at_full_resolution",
         )
 
     def test_pixel_uncertainties_are_positive_and_bounded(self):
@@ -139,7 +139,7 @@ class Figure1013HoughTraceTests(unittest.TestCase):
         review = self.meta["review"]
         self.assertEqual(
             review["source_overlay_visual_review"],
-            "passed_all_five_curve_groups_all_53_samples",
+            "superseded_previous_overlay_used_mismatched_coordinate_scale",
         )
         diagnostic = review["pixel_overlay_diagnostic"]
         self.assertEqual(diagnostic["points_with_nearest_residual_pixel"], 50)

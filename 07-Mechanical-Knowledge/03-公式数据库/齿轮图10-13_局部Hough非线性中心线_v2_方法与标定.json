@@ -209,7 +209,7 @@
       265
     ],
     "visual_review": "Curve order and sampled points were checked against the 600-dpi original source crop; no straight-line extrapolation is used for the curved high-KFbeta region.",
-    "source_overlay_visual_review": "passed_all_five_curve_groups_all_53_samples",
+    "source_overlay_visual_review": "superseded_previous_overlay_used_mismatched_coordinate_scale",
     "pixel_overlay_diagnostic": {
       "grayscale_threshold": 165,
       "grid_removal": "morphological opening with 80x1 and 1x80 kernels; subtract horizontal and vertical grid",
@@ -279,7 +279,7 @@
         }
       },
       "caveat": "The three left-boundary seed points lie on the vertical chart boundary/axis and are manually seeded; they are excluded from the nearest-residual metric. The metric is a raster-overlay diagnostic, not a statistical confidence interval or final engineering tolerance.",
-      "reproduction_status": "reproduced_from_600dpi_source_crop_and_csv_on_2026-12-20"
+      "reproduction_status": "superseded_not_reproduced_at_full_resolution"
     }
   },
   "limits": [
@@ -287,6 +287,9 @@
     "The manual seed at KFbeta=1.03 and Hough segment clustering are image-reading operations; residual curve identity/centerline uncertainty remains.",
     "The earlier first-order global line-fit CSV is a rejected-method diagnostic and must not be used as the source curve.",
     "The source PDF hash, page-raster hash and crop hash provide reproducible source provenance.",
-    "A 600-dpi source-overlay audit found 50/53 points within a 6-pixel residual search of grid-suppressed source curve pixels (mean nearest distance 0.481 px, max 3.606 px); the remaining three are the manually seeded left-axis intersections. This supports visual trace alignment but does not authorize design release."
-  ]
+    "A 600-dpi source-overlay audit found 50/53 points within a 6-pixel residual search of grid-suppressed source curve pixels (mean nearest distance 0.481 px, max 3.606 px); the remaining three are the manually seeded left-axis intersections. This supports visual trace alignment but does not authorize design release.",
+    "原600dpi实际轴刻度1.03横轴x164（旧102），1.08横轴x587（旧433）；旧像素坐标与刻度有误，所有旧数值及叠加残差撤回。"
+  ],
+  "release_status": "superseded_coordinate_scale_and_tick_error_not_design_release",
+  "superseded_by": "齿轮图10-13_KFbeta_KHbeta原尺寸中心线复核_v3.csv"
 }

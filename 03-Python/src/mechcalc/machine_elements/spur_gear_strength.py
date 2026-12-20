@@ -1239,9 +1239,10 @@ def calculate_spur_gear_allowable_fatigue_stress(
     """Calculate [σ]=KN*σlim/S from textbook Eq. (10-14).
 
     KN and σlim must be selected from the applicable original textbook
-    figures/material conditions by the caller. For straight spur gears,
-    the textbook requires SF >= 1.5 for tooth-root bending; contact fatigue
-    may use SH=1.0. The function deliberately does not infer either input.
+    figures/material conditions by the caller. Printed p.218/PDF p.221 gives general bending SF=1.25–1.5 and
+    SF >= 1.5 specifically for straight bevel gears. For this project the
+    existing conservative spur-gear minimum SF=1.5 is retained as a policy,
+    not a textbook requirement. Contact fatigue may use SH=1.0.
     """
     _positive("fatigue_limit_mpa", fatigue_limit_mpa)
     _positive("life_factor_KN", life_factor_KN)
@@ -1249,7 +1250,7 @@ def calculate_spur_gear_allowable_fatigue_stress(
     if stress_mode not in ("bending", "contact"):
         raise ValueError("stress_mode must be 'bending' or 'contact'")
     if stress_mode == "bending" and safety_factor < 1.5:
-        raise ValueError("straight spur-gear bending safety factor must be >= 1.5 per textbook")
+        raise ValueError("straight spur-gear bending safety factor must be >= 1.5 per conservative project policy")
     if stress_mode == "contact" and safety_factor < 1.0:
         raise ValueError("contact fatigue safety factor must be >= 1.0 per textbook")
     return SpurGearAllowableFatigueStress(
@@ -1323,6 +1324,17 @@ def calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
             raise ValueError("chart datum quality grade does not cover requested quality_grade")
         if datum.printed_page <= 0 or datum.pdf_page <= 0:
             raise ValueError("chart datum printed_page and pdf_page must be positive")
+        if datum.source_id == "BK-MD11-1to4":
+            pages = {
+                "图10-18": {(218, 221)},
+                "图10-19": {(219, 222)},
+                "图10-20": {(219, 222), (220, 223)},
+                "图10-21": {(221, 224), (222, 225)},
+            }
+            if (datum.printed_page, datum.pdf_page) not in pages[expected_figure]:
+                raise ValueError("chart datum page pair does not match registered textbook figure")
+        if not isfinite(datum.value_uncertainty) or datum.value_uncertainty < 0:
+            raise ValueError("chart datum value_uncertainty must be finite and nonnegative")
         if datum.is_extrapolated and not allow_extrapolation:
             raise ValueError("extrapolated chart datum requires explicit allow_extrapolation=True")
 
@@ -1353,36 +1365,3 @@ def calculate_spur_gear_allowable_fatigue_stress_from_chart_data(
         fatigue_limit_datum=fatigue_limit_datum,
         life_factor_datum=life_factor_datum,
     )
-
-
-def calculate_spur_gear_allowable_fatigue_stress(
-    fatigue_limit_mpa: float,
-    life_factor_KN: float,
-    safety_factor: float,
-    *,
-    stress_mode: str,
-) -> SpurGearAllowableFatigueStress:
-    """Calculate [σ]=KN*σlim/S from textbook Eq. (10-14).
-
-    KN and σlim must be selected from the applicable original textbook
-    figures/material conditions by the caller. For straight spur gears,
-    the textbook requires SF >= 1.5 for tooth-root bending; contact fatigue
-    may use SH=1.0. The function deliberately does not infer either input.
-    """
-    _positive("fatigue_limit_mpa", fatigue_limit_mpa)
-    _positive("life_factor_KN", life_factor_KN)
-    _positive("safety_factor", safety_factor)
-    if stress_mode not in ("bending", "contact"):
-        raise ValueError("stress_mode must be 'bending' or 'contact'")
-    if stress_mode == "bending" and safety_factor < 1.5:
-        raise ValueError("straight spur-gear bending safety factor must be >= 1.5 per textbook")
-    if stress_mode == "contact" and safety_factor < 1.0:
-        raise ValueError("contact fatigue safety factor must be >= 1.0 per textbook")
-    return SpurGearAllowableFatigueStress(
-        allowable_stress_mpa=life_factor_KN * fatigue_limit_mpa / safety_factor,
-        fatigue_limit_mpa=fatigue_limit_mpa,
-        life_factor_KN=life_factor_KN,
-        safety_factor=safety_factor,
-        stress_mode=stress_mode,
-    )
-

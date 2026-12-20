@@ -3,8 +3,8 @@
 Source: printed pp.222-226, PDF pp.225-229. Chart factors are the
 values explicitly read and used by the printed worked example; this test
 checks arithmetic/engineering-equation integration, not independent chart
-accuracy. The printed example's SF=1.4 conflicts with its own general
-straight-spur-gear SF>=1.5 rule; the library guard is intentionally retained.
+accuracy. Printed p.218 specifies SF>=1.5 for straight bevel gears, not
+spur gears. The more conservative project guard is intentionally retained.
 """
 import unittest
 
@@ -26,8 +26,8 @@ class Chapter10TextbookExample10_1Tests(unittest.TestCase):
         self.assertAlmostEqual(pinion_cycles, 1.746e9, delta=1.0)
         self.assertAlmostEqual(gear_cycles, 5.45625e8, delta=1.0)
 
-        # Printed Example 10-1 uses SF=1.4, although the same source states
-        # SF>=1.5 for straight spur gears. Preserve the example arithmetic
+        # Printed Example 10-1 uses SF=1.4, within the general textbook range.
+        # The project independently retains its conservative SF>=1.5 policy. Preserve the example arithmetic
         # explicitly while ensuring the production API rejects that value.
         with self.assertRaisesRegex(ValueError, "must be >= 1.5"):
             calculate_spur_gear_allowable_fatigue_stress(

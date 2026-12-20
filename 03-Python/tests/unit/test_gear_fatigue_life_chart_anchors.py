@@ -74,7 +74,7 @@ class GearFatigueLifeChartAnchorTests(unittest.TestCase):
                         ("图10-20", "c"): "partial_hough_trace_5_right_hand_branches_30_points_material_crosswalk_pending_not_design_release",
                         ("图10-20", "d"): "legend_transcribed_no_numeric_curve_data",
                         ("图10-20", "e"): "legend_transcribed_no_numeric_curve_data",
-                        ("图10-21", "a"): "legend_transcribed_no_numeric_curve_data",
+                        ("图10-21", "a"): "six_branch_source_ink_candidates_not_design_release",
                         ("图10-21", "b"): "hough_trace_estimate_not_design_release",
                         ("图10-21", "c"): "partial_hough_trace_5_right_hand_branches_34_points_material_crosswalk_pending_not_design_release",
                         ("图10-21", "d"): "legend_transcribed_no_numeric_curve_data",
@@ -148,7 +148,7 @@ class GearFatigueLifeChartAnchorTests(unittest.TestCase):
                 self.assertEqual({row["curve_group"] for row in rows}, {"1", "2", "3", "4"})
                 self.assertTrue(all(row["source_printed_page"] == printed_page for row in rows))
                 self.assertTrue(all(row["source_pdf_page"] == pdf_page for row in rows))
-                self.assertTrue(all(row["verification_status"] == "interpolated_from_manual_endpoints_not_design_release" for row in rows))
+                self.assertTrue(all(row["verification_status"] == "superseded_wrong_group_or_endpoint_not_design_release" for row in rows))
                 self.assertTrue(all(float(row["N_uncertainty"]) > 0 for row in rows))
                 self.assertTrue(all(float(row[factor_column.replace("_estimate", "") + "_uncertainty"]) > 0 for row in rows))
                 self.assertEqual({row["pixel_half_width_assumption"] for row in rows}, {"1.5"})

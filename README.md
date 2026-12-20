@@ -28,7 +28,7 @@
 - [工程质量门槛](ENGINEERING-QUALITY-GATES.md)
 - [项目建设路线图](PROJECT-ROADMAP.md)
 - [Python计算引擎](03-Python/README.md)
-- [最新知识库进度 v1.70](07-Mechanical-Knowledge/06-进度/建库进度-v1.70.md)
+- [最新知识库进度 v1.71](07-Mechanical-Knowledge/06-进度/建库进度-v1.71.md)
 - [第10章疲劳图表原书扫描页哈希清单](07-Mechanical-Knowledge/03-公式数据库/第10章疲劳图表原书扫描页哈希清单.csv)
 - [第10章图10-13像素坐标可复现性审计](07-Mechanical-Knowledge/06-进度/第10章图10-13像素坐标可复现性审计-2026-12-20.md)
 - [第10章齿轮传动收尾审计](07-Mechanical-Knowledge/06-进度/第10章齿轮传动收尾审计-2026-12-19.md)
@@ -36,17 +36,20 @@
 - [第10章图10-13坐标轴复核纠错](07-Mechanical-Knowledge/06-进度/第10章图10-13坐标轴复核纠错-2026-12-19.md)
 - [第10章教材例题10-1独立复算基准](07-Mechanical-Knowledge/06-进度/第10章教材例题10-1独立复算基准-2026-12-19.md)
 - [通用工程图表坐标数字化工具](03-Python/src/mechcalc/core/chart_digitization.py)
-- [第10章图10-18/10-19寿命曲线端点估读数据](07-Mechanical-Knowledge/03-公式数据库/齿轮图10-18_KFN曲线锚点估读.csv)
+- [第10章图10-18/10-19原图组号端点复核 v2（估读）](07-Mechanical-Knowledge/03-公式数据库/齿轮图10-18_10-19原图组号端点复核_v2.csv)
 - [第10章图10-18/10-19坐标轴刻度锚点](07-Mechanical-Knowledge/03-公式数据库/齿轮图10-18_坐标轴刻度锚点.csv)
-- [第10章图10-18 KFN分段估读](07-Mechanical-Knowledge/03-公式数据库/齿轮图10-18_KFN曲线分段采样估读.csv)
-- [第10章图10-19 KHN分段估读](07-Mechanical-Knowledge/03-公式数据库/齿轮图10-19_KHN曲线分段采样估读.csv)
+- [第10章图10-18 KFN旧分段估读（已隔离）](07-Mechanical-Knowledge/03-公式数据库/齿轮图10-18_KFN曲线分段采样估读.csv)
+- [第10章图10-19 KHN旧分段估读（已隔离）](07-Mechanical-Knowledge/03-公式数据库/齿轮图10-19_KHN曲线分段采样估读.csv)
 - [第10章图10-20材料系列映射](07-Mechanical-Knowledge/03-公式数据库/齿轮图10-20_材料系列与坐标映射.csv)
 - [第10章图10-20(b)坐标轴锚点](07-Mechanical-Knowledge/03-公式数据库/齿轮图10-20_b_坐标轴刻度锚点.csv)
 - [第10章图10-20(b)σFlim估读数据](07-Mechanical-Knowledge/03-公式数据库/齿轮图10-20_b_正火低碳钢铸钢_σFlim估读.csv)
 - [第10章图10-21(b)坐标轴锚点](07-Mechanical-Knowledge/03-公式数据库/齿轮图10-21_b_坐标轴刻度锚点.csv)
 - [第10章图10-21(b)σHlim估读数据](07-Mechanical-Knowledge/03-公式数据库/齿轮图10-21_b_正火处理钢铸钢_σHlim估读.csv)
 - [第10章图10-21材料系列映射](07-Mechanical-Knowledge/03-公式数据库/齿轮图10-21_材料系列与坐标映射.csv)
-- [第10章图10-19接触寿命曲线端点估读数据](07-Mechanical-Knowledge/03-公式数据库/齿轮图10-19_KHN曲线锚点估读.csv)
+- [第10章图10-19旧接触寿命端点（已隔离）](07-Mechanical-Knowledge/03-公式数据库/齿轮图10-19_KHN曲线锚点估读.csv)
+
+- [第10章图10-13原尺寸中心线复核 v3（67点，估读）](07-Mechanical-Knowledge/03-公式数据库/齿轮图10-13_KFbeta_KHbeta原尺寸中心线复核_v3.csv)
+- [第10章图10-21(a)铸铁六分支源图候选点](07-Mechanical-Knowledge/03-公式数据库/齿轮图10-21_a_铸铁六分支源图候选点_v1.csv)
 
 ## 4. 初始技术环境
 

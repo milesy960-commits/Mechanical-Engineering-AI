@@ -1,0 +1,195 @@
+{
+  "source": "濮良贵等《机械设计》第十一版（第一至四篇）",
+  "printed_page": 221,
+  "pdf_page": 224,
+  "page_raster_sha256": "68bb27fb3906b5e6e7b63c00e477287d6748fd466b1ebfea071a08f7185cbce4",
+  "page_size_px": [
+    2113,
+    3069
+  ],
+  "x_HBW_anchors_page_px": [
+    [
+      285,
+      100
+    ],
+    [
+      405,
+      150
+    ],
+    [
+      529,
+      200
+    ],
+    [
+      648,
+      250
+    ],
+    [
+      767,
+      300
+    ],
+    [
+      888,
+      350
+    ]
+  ],
+  "y_MPa_anchors_page_px": [
+    [
+      397,
+      700
+    ],
+    [
+      536,
+      600
+    ],
+    [
+      675,
+      500
+    ],
+    [
+      813,
+      400
+    ],
+    [
+      951,
+      300
+    ]
+  ],
+  "method": "原图300dpi页面；直接人工确定六条线型与等级，再以直线走廊为候选，去长横竖网格后于x±2、预测y±7内定位最近前景像素；无候选跳过。只对300—700MPa刻度区标定，底轴0不参与标定。候选墨迹不等于中心线或工程公差；虚线空档及交叉点须独立复查。",
+  "branches": [
+    {
+      "curve_id": "ductile_ME",
+      "material": "球墨铸铁",
+      "quality_grade": "ME",
+      "seed_endpoints": [
+        [
+          529,
+          606
+        ],
+        [
+          766,
+          397
+        ]
+      ],
+      "requested_x": [
+        550,
+        580,
+        615,
+        665,
+        720
+      ]
+    },
+    {
+      "curve_id": "ductile_shared",
+      "material": "球墨铸铁",
+      "quality_grade": "ML=MQ",
+      "seed_endpoints": [
+        [
+          489,
+          725
+        ],
+        [
+          766,
+          475
+        ]
+      ],
+      "requested_x": [
+        510,
+        555,
+        595,
+        675,
+        730
+      ]
+    },
+    {
+      "curve_id": "malleable_ME",
+      "material": "可锻铸铁",
+      "quality_grade": "ME",
+      "seed_endpoints": [
+        [
+          457,
+          675
+        ],
+        [
+          648,
+          535
+        ]
+      ],
+      "requested_x": [
+        470,
+        495,
+        540,
+        570,
+        610
+      ]
+    },
+    {
+      "curve_id": "malleable_shared",
+      "material": "可锻铸铁",
+      "quality_grade": "ML=MQ",
+      "seed_endpoints": [
+        [
+          360,
+          912
+        ],
+        [
+          647,
+          713
+        ]
+      ],
+      "requested_x": [
+        375,
+        425,
+        462,
+        550,
+        610
+      ]
+    },
+    {
+      "curve_id": "gray_ME",
+      "material": "灰铸铁",
+      "quality_grade": "ME",
+      "seed_endpoints": [
+        [
+          480,
+          824
+        ],
+        [
+          711,
+          622
+        ]
+      ],
+      "requested_x": [
+        503,
+        560,
+        589,
+        625,
+        681
+      ]
+    },
+    {
+      "curve_id": "gray_shared",
+      "material": "灰铸铁",
+      "quality_grade": "ML=MQ",
+      "seed_endpoints": [
+        [
+          403,
+          963
+        ],
+        [
+          630,
+          821
+        ]
+      ],
+      "requested_x": [
+        420,
+        450,
+        500,
+        550,
+        600
+      ]
+    }
+  ],
+  "actual_sample_count": 28,
+  "verification_status": "candidate_only_not_design_release"
+}

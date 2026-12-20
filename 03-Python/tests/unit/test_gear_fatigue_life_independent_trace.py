@@ -48,7 +48,7 @@ class GearFatigueLifeIndependentTraceTests(unittest.TestCase):
                 self.assertEqual({row["source_pdf_page"] for row in rows}, {str(pdf)})
                 self.assertEqual(
                     {row["verification_status"] for row in rows},
-                    {"independent_pixel_centerline_trace_estimate_not_design_release"},
+                    {"superseded_wrong_group_or_endpoint_not_design_release"},
                 )
 
     def test_centerline_pixels_reproduce_axis_values(self):

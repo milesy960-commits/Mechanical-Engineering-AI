@@ -32,7 +32,7 @@ class GearFatigueLifeOverlayAuditTests(unittest.TestCase):
     def test_overlay_review_passes_but_data_remains_non_release(self):
         self.assertEqual(
             self.data["overall_status"],
-            "source_overlay_visual_review_passed_estimate_only_not_design_release",
+            "superseded_wrong_group_or_endpoint_not_design_release",
         )
         self.assertIn("Do not upgrade any trace", self.data["release_gate"])
         for row in self.data["figures"].values():

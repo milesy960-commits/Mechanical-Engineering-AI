@@ -146,6 +146,9 @@
     "N0 and Nc endpoints and material-group labels remain manual source-figure reads.",
     "Fitted centerlines are source-raster pixel estimates; all numerical outputs remain estimate-only and not design-release.",
     "N>Nc hatched empirical region is not digitized as a deterministic curve and must use explicit engineering review.",
-    "Crop PNG binaries are not committed; source PDF and raster/crop hashes are recorded."
-  ]
+    "Crop PNG binaries are not committed; source PDF and raster/crop hashes are recorded.",
+    "原曲线组1/2与原图引线相反；图10-19第4组Nc也不正确。旧数据保留供错误追踪，不得查询或用于计算。"
+  ],
+  "superseded_by": "齿轮图10-18_10-19原图组号端点复核_v2.csv",
+  "release_status": "superseded_wrong_group_or_endpoint_not_design_release"
 }

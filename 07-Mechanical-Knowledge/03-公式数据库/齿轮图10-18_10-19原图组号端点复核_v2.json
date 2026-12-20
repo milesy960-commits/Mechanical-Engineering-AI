@@ -1,0 +1,89 @@
+{
+  "source": "濮良贵等《机械设计》第十一版（第一至四篇）",
+  "method": "按原图数字引线确定组号；原图裁切坐标，横轴按对数十进刻度分段读数，K取对应印刷水平值。N读数为三位有效数字的近似，不代表精度。扫描倾斜及端点画线宽度未完整误差化。",
+  "figures": {
+    "图10-18": {
+      "crop_filename": "fig10_18_crop.png",
+      "crop_sha256": "5bd5a16dcfd80a1316dde9db659fb15eb5d564f88e6da65bf9639438cd1addc3",
+      "printed_page": 218,
+      "pdf_page": 221,
+      "x_log10_tick_pixel_anchors": [
+        [
+          107,
+          2
+        ],
+        [
+          230,
+          3
+        ],
+        [
+          354,
+          4
+        ],
+        [
+          477,
+          5
+        ],
+        [
+          600,
+          6
+        ],
+        [
+          723,
+          7
+        ],
+        [
+          846,
+          8
+        ],
+        [
+          969,
+          9
+        ],
+        [
+          1099,
+          10
+        ]
+      ]
+    },
+    "图10-19": {
+      "crop_filename": "fig10_19_crop.png",
+      "crop_sha256": "80ffe1ea266425c54dea709ee2dd13f14acb2232527ac8db1da241fde1d3621c",
+      "printed_page": 219,
+      "pdf_page": 222,
+      "x_log10_tick_pixel_anchors": [
+        [
+          157,
+          4
+        ],
+        [
+          307,
+          5
+        ],
+        [
+          452,
+          6
+        ],
+        [
+          598,
+          7
+        ],
+        [
+          742,
+          8
+        ],
+        [
+          886,
+          9
+        ],
+        [
+          1032,
+          10
+        ]
+      ]
+    }
+  },
+  "legacy_status": "superseded_wrong_group_or_endpoint_not_design_release",
+  "post_Nc": "empirical_hatched_region_no_automatic_extrapolation",
+  "release_status": "not_design_release"
+}

@@ -1,9 +1,9 @@
 figure_id,curve_group,material_group_reference,anchor_type,N_cycles,K_HN_estimate,pixel_x_figure_crop,pixel_y_figure_crop,source_printed_page,source_pdf_page,verification_status,notes
-图10-19,1,见材料组映射CSV,N0,1.0e5,1.60,251,72,219,222,manual_scan_anchor_estimate_not_design_release,像素坐标来自随仓库保留的独立图表裁切图；端点读数为人工估读
-图10-19,1,见材料组映射CSV,Nc,4.5e7,1.00,590,448,219,222,manual_scan_anchor_estimate_not_design_release,像素坐标来自随仓库保留的独立图表裁切图；端点读数为人工估读
-图10-19,2,见材料组映射CSV,N0,4.0e5,1.60,326,73,219,222,manual_scan_anchor_estimate_not_design_release,像素坐标来自随仓库保留的独立图表裁切图；端点读数为人工估读
-图10-19,2,见材料组映射CSV,Nc,1.0e9,1.00,760,448,219,222,manual_scan_anchor_estimate_not_design_release,像素坐标来自随仓库保留的独立图表裁切图；端点读数为人工估读
-图10-19,3,见材料组映射CSV,N0,1.0e5,1.30,251,246,219,222,manual_scan_anchor_estimate_not_design_release,像素坐标来自随仓库保留的独立图表裁切图；端点读数为人工估读
-图10-19,3,见材料组映射CSV,Nc,2.0e6,1.00,410,448,219,222,manual_scan_anchor_estimate_not_design_release,像素坐标来自随仓库保留的独立图表裁切图；端点读数为人工估读
-图10-19,4,见材料组映射CSV,N0,1.0e5,1.10,251,383,219,222,manual_scan_anchor_estimate_not_design_release,像素坐标来自随仓库保留的独立图表裁切图；端点读数为人工估读
-图10-19,4,见材料组映射CSV,Nc,1.0e6,1.00,379,448,219,222,manual_scan_anchor_estimate_not_design_release,像素坐标来自随仓库保留的独立图表裁切图；端点读数为人工估读
+图10-19,1,见材料组映射CSV,N0,1.0e5,1.60,251,72,219,222,superseded_wrong_group_or_endpoint_not_design_release,像素坐标来自随仓库保留的独立图表裁切图；端点读数为人工估读
+图10-19,1,见材料组映射CSV,Nc,4.5e7,1.00,590,448,219,222,superseded_wrong_group_or_endpoint_not_design_release,像素坐标来自随仓库保留的独立图表裁切图；端点读数为人工估读
+图10-19,2,见材料组映射CSV,N0,4.0e5,1.60,326,73,219,222,superseded_wrong_group_or_endpoint_not_design_release,像素坐标来自随仓库保留的独立图表裁切图；端点读数为人工估读
+图10-19,2,见材料组映射CSV,Nc,1.0e9,1.00,760,448,219,222,superseded_wrong_group_or_endpoint_not_design_release,像素坐标来自随仓库保留的独立图表裁切图；端点读数为人工估读
+图10-19,3,见材料组映射CSV,N0,1.0e5,1.30,251,246,219,222,superseded_wrong_group_or_endpoint_not_design_release,像素坐标来自随仓库保留的独立图表裁切图；端点读数为人工估读
+图10-19,3,见材料组映射CSV,Nc,2.0e6,1.00,410,448,219,222,superseded_wrong_group_or_endpoint_not_design_release,像素坐标来自随仓库保留的独立图表裁切图；端点读数为人工估读
+图10-19,4,见材料组映射CSV,N0,1.0e5,1.10,251,383,219,222,superseded_wrong_group_or_endpoint_not_design_release,像素坐标来自随仓库保留的独立图表裁切图；端点读数为人工估读
+图10-19,4,见材料组映射CSV,Nc,1.0e6,1.00,379,448,219,222,superseded_wrong_group_or_endpoint_not_design_release,像素坐标来自随仓库保留的独立图表裁切图；端点读数为人工估读

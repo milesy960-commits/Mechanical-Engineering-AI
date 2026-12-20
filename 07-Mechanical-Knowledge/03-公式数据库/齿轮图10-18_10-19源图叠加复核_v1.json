@@ -50,6 +50,7 @@
       ]
     }
   },
-  "overall_status": "source_overlay_visual_review_passed_estimate_only_not_design_release",
-  "release_gate": "Do not upgrade any trace to approved_design_release based only on this overlay audit."
+  "overall_status": "superseded_wrong_group_or_endpoint_not_design_release",
+  "release_gate": "Do not upgrade any trace; source overlay did not verify group identity or endpoint validity.",
+  "superseded_by": "齿轮图10-18_10-19原图组号端点复核_v2.csv"
 }
