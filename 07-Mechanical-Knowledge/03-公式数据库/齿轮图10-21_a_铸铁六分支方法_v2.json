@@ -1,0 +1,211 @@
+{
+  "source": "濮良贵等《机械设计》第十一版（第一至四篇）",
+  "figure_id": "图10-21(a)",
+  "printed_page": 221,
+  "pdf_page": 224,
+  "pdf_sha256": "961199b5931f3f4c09fe6387b295ab814ad7a5a26489eafdc4e54343f686dd00",
+  "page_raster": {
+    "file": "p224.png",
+    "dpi": 300,
+    "size_px": [
+      2113,
+      3069
+    ],
+    "sha256": "68bb27fb3906b5e6e7b63c00e477287d6748fd466b1ebfea071a08f7185cbce4"
+  },
+  "crop": {
+    "rectangle_page_px": [
+      160,
+      120,
+      1060,
+      1250
+    ],
+    "size_px": [
+      900,
+      1130
+    ],
+    "file_sha256": "d3a1d819e00c7f00eefeaf53c4c70fe0628fa64b84cfae153f3d734b8699afb3",
+    "pixel_array_sha256": "487ae03d7a4b558f688ce8e58f35fc95335f6724f6fa14a2b1977f49546f7db0"
+  },
+  "axis_calibration": {
+    "x_HBW_page_px": [
+      [
+        285,
+        100
+      ],
+      [
+        405,
+        150
+      ],
+      [
+        529,
+        200
+      ],
+      [
+        648,
+        250
+      ],
+      [
+        767,
+        300
+      ],
+      [
+        888,
+        350
+      ]
+    ],
+    "y_sigma_Hlim_MPa_page_px": [
+      [
+        397,
+        700
+      ],
+      [
+        536,
+        600
+      ],
+      [
+        675,
+        500
+      ],
+      [
+        813,
+        400
+      ],
+      [
+        951,
+        300
+      ]
+    ],
+    "restriction": "only 300–700 MPa calibrated region; bottom-axis 0 not used; points below 300 MPa excluded"
+  },
+  "branches": [
+    {
+      "curve_id": "ductile_ME",
+      "material": "球墨铸铁",
+      "quality_grade": "ME",
+      "seed_endpoints_page_px": [
+        [
+          529,
+          606
+        ],
+        [
+          766,
+          397
+        ]
+      ],
+      "point_count": 39,
+      "search_halfheight_px": 6
+    },
+    {
+      "curve_id": "ductile_shared",
+      "material": "球墨铸铁",
+      "quality_grade": "ML=MQ",
+      "seed_endpoints_page_px": [
+        [
+          489,
+          725
+        ],
+        [
+          766,
+          475
+        ]
+      ],
+      "point_count": 46,
+      "search_halfheight_px": 8
+    },
+    {
+      "curve_id": "malleable_ME",
+      "material": "可锻铸铁",
+      "quality_grade": "ME",
+      "seed_endpoints_page_px": [
+        [
+          457,
+          675
+        ],
+        [
+          648,
+          535
+        ]
+      ],
+      "point_count": 31,
+      "search_halfheight_px": 6
+    },
+    {
+      "curve_id": "malleable_shared",
+      "material": "可锻铸铁",
+      "quality_grade": "ML=MQ",
+      "seed_endpoints_page_px": [
+        [
+          360,
+          912
+        ],
+        [
+          647,
+          713
+        ]
+      ],
+      "point_count": 47,
+      "search_halfheight_px": 6
+    },
+    {
+      "curve_id": "gray_ME",
+      "material": "灰铸铁",
+      "quality_grade": "ME",
+      "seed_endpoints_page_px": [
+        [
+          480,
+          824
+        ],
+        [
+          711,
+          622
+        ]
+      ],
+      "point_count": 35,
+      "search_halfheight_px": 6
+    },
+    {
+      "curve_id": "gray_shared",
+      "material": "灰铸铁",
+      "quality_grade": "ML=MQ",
+      "seed_endpoints_page_px": [
+        [
+          403,
+          963
+        ],
+        [
+          630,
+          821
+        ]
+      ],
+      "point_count": 30,
+      "search_halfheight_px": 6
+    }
+  ],
+  "legend_crosswalk": "solid heavy=球墨铸铁; thin solid=可锻铸铁; dash-dot=灰铸铁; quality labels ME and ML=MQ read from original leader annotations",
+  "extraction": {
+    "grayscale_threshold": 150,
+    "grid_suppression": "morphological opening 50x1 and 1x50; subtract grid mask after 3x3 dilation",
+    "sampling_step_px": 6,
+    "uncertainty": "curve halfwidth 2 px and axis calibration allowance 1 px, RSS 2.236 px propagated locally"
+  },
+  "legacy_candidate_crosscheck": {
+    "legacy_point_count": 28,
+    "median_nearest_trace_distance_px": 2.236,
+    "maximum_nearest_trace_distance_px": 3.606,
+    "meaning": "same-source image digitization cross-check only; not independent physical/material validation"
+  },
+  "trace_summary": {
+    "total_points": 228,
+    "branches": 6,
+    "all_within_300_to_700_MPa": true,
+    "HBW_strictly_increasing_per_branch": true,
+    "sigma_Hlim_non_decreasing_per_branch": true
+  },
+  "verification_status": "source_image_centerline_trace_estimate_not_design_release",
+  "limitations": [
+    "No extrapolation below 300 MPa or outside visible branch extents.",
+    "Pixel trace and legacy candidate points derive from same raster; not independent material test validation.",
+    "Human engineering approval and real gear design verification remain required."
+  ]
+}
