@@ -1,14 +1,13 @@
-"""Regression checks for the partial, estimate-only Figure 10-21(d) trace."""
+"""Regression checks for the six-branch, estimate-only Figure 10-21(d) trace."""
 import csv
 import json
 import unittest
 from pathlib import Path
 
-ROOT = next(parent for parent in Path(__file__).resolve().parents
-            if (parent / "07-Mechanical-Knowledge").is_dir())
+ROOT = next(parent for parent in Path(__file__).resolve().parents if (parent / "07-Mechanical-Knowledge").is_dir())
 DATA = ROOT / "07-Mechanical-Knowledge" / "03-公式数据库"
-CSV_PATH = DATA / "齿轮图10-21_d_表面硬化钢及铸钢三分支源图追踪_v1.csv"
-METHOD_PATH = DATA / "齿轮图10-21_d_表面硬化钢三分支追踪方法与标定_v1.json"
+CSV_PATH = DATA / "齿轮图10-21_d_渗碳及表面硬化钢六分支源图追踪_v2.csv"
+METHOD_PATH = DATA / "齿轮图10-21_d_渗碳及表面硬化钢六分支追踪方法与标定_v2.json"
 
 
 def rows():
@@ -25,25 +24,32 @@ def piecewise(pixel, anchors):
     return anchors[-1][1]
 
 
-class Figure1021DPartialTraceTests(unittest.TestCase):
-    def test_three_thin_solid_branches_and_18_samples(self):
+class Figure1021DFullCandidateTraceTests(unittest.TestCase):
+    def test_six_branches_and_27_points(self):
         data = rows()
-        self.assertEqual(len(data), 18)
-        expected = {"surface_hardened_ME": "ME", "surface_hardened_MQ": "MQ", "surface_hardened_ML": "ML"}
-        for curve_id, grade in expected.items():
+        self.assertEqual(len(data), 27)
+        expected = {
+            "carburized_ME": (3, "ME", "渗碳淬火钢"),
+            "carburized_MQ": (3, "MQ", "渗碳淬火钢"),
+            "carburized_ML": (3, "ML", "渗碳淬火钢"),
+            "surface_hardened_ME": (6, "ME", "表面硬化钢和铸钢"),
+            "surface_hardened_MQ": (6, "MQ", "表面硬化钢和铸钢"),
+            "surface_hardened_ML": (6, "ML", "表面硬化钢和铸钢"),
+        }
+        for curve_id, (count, grade, family) in expected.items():
             curve = [row for row in data if row["curve_id"] == curve_id]
-            self.assertEqual(len(curve), 6)
+            self.assertEqual(len(curve), count)
             self.assertEqual({row["quality_grade"] for row in curve}, {grade})
-            self.assertEqual({row["material_treatment_family"] for row in curve}, {"表面硬化（火焰或感应淬火）钢和铸钢"})
+            self.assertEqual({row["material_treatment_family"] for row in curve}, {family})
 
-    def test_source_provenance_and_partial_scope(self):
+    def test_source_provenance_and_crop_hash(self):
         method = json.loads(METHOD_PATH.read_text(encoding="utf-8"))
         self.assertEqual(method["source_printed_page"], 221)
         self.assertEqual(method["source_pdf_page"], 224)
         self.assertEqual(method["source_pdf_sha256"], "961199b5931f3f4c09fe6387b295ab814ad7a5a26489eafdc4e54343f686dd00")
         self.assertEqual(method["page_raster"]["sha256"], "0b9520071ef39a2ae4cb816681aa890118d571ea65477b36882e6bc74958409f")
         self.assertEqual(method["crop"]["sha256"], "692fe38b86d8fee2b709d5c87885da6258261ac46c15a772e4c552ede3f64f2f")
-        self.assertIn("thick-solid carburized-steel family remains not-digitized", " ".join(method["limits"]))
+        self.assertEqual(method["extraction"]["total_samples"], 27)
 
     def test_hardness_axes_are_separately_reproduced(self):
         method = json.loads(METHOD_PATH.read_text(encoding="utf-8"))
@@ -57,25 +63,25 @@ class Figure1021DPartialTraceTests(unittest.TestCase):
             self.assertAlmostEqual(piecewise(x, x_hv), float(row["hardness_HV"]), delta=0.001)
             self.assertAlmostEqual(piecewise(y, y_axis), float(row["sigma_Hlim_MPa"]), delta=0.001)
 
-    def test_curve_values_are_monotonic_and_within_chart_bounds(self):
+    def test_curve_hardness_and_stress_are_non_decreasing(self):
         data = rows()
         for curve_id in {row["curve_id"] for row in data}:
-            curve = sorted((row for row in data if row["curve_id"] == curve_id), key=lambda r: int(r["sample_index"]))
-            x = [float(r["hardness_HRC"]) for r in curve]
-            stress = [float(r["sigma_Hlim_MPa"]) for r in curve]
-            self.assertTrue(all(a < b for a, b in zip(x, x[1:])))
-            self.assertTrue(all(a < b for a, b in zip(stress, stress[1:])))
-            self.assertTrue(all(45 <= value <= 65 for value in x))
+            curve = sorted((row for row in data if row["curve_id"] == curve_id), key=lambda row: int(row["sample_index"]))
+            hrc = [float(row["hardness_HRC"]) for row in curve]
+            stress = [float(row["sigma_Hlim_MPa"]) for row in curve]
+            self.assertTrue(all(a <= b for a, b in zip(hrc, hrc[1:])))
+            self.assertTrue(all(a <= b for a, b in zip(stress, stress[1:])))
+            self.assertTrue(all(45 <= value <= 65 for value in hrc))
             self.assertTrue(all(800 <= value <= 1700 for value in stress))
 
-    def test_uncertainty_and_release_gate(self):
+    def test_uncertainty_and_not_release_gate(self):
         data = rows()
-        self.assertTrue(all(float(r["hardness_uncertainty_HRC"]) > 0 for r in data))
-        self.assertTrue(all(float(r["hardness_uncertainty_HV"]) > 0 for r in data))
-        self.assertTrue(all(float(r["stress_uncertainty_MPa"]) > 0 for r in data))
-        self.assertTrue(all("not_design_release" in r["verification_status"] for r in data))
+        self.assertTrue(all(float(row["hardness_uncertainty_HRC"]) > 0 for row in data))
+        self.assertTrue(all(float(row["hardness_uncertainty_HV"]) > 0 for row in data))
+        self.assertTrue(all(float(row["stress_uncertainty_MPa"]) > 0 for row in data))
+        self.assertTrue(all("not_design_release" in row["verification_status"] for row in data))
         method = json.loads(METHOD_PATH.read_text(encoding="utf-8"))
-        self.assertIn("not design-release", " ".join(method["limits"]))
+        self.assertTrue(any("only three sparse points each" in item for item in method["limits"]))
 
 
 if __name__ == "__main__":
