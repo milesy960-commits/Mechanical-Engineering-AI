@@ -1,0 +1,206 @@
+{
+  "figure_id": "图10-21",
+  "panel": "e",
+  "textbook": "濮良贵等《机械设计》第十一版",
+  "source_printed_page": 222,
+  "source_pdf_page": 225,
+  "source_pdf_sha256": "961199b5931f3f4c09fe6387b295ab814ad7a5a26489eafdc4e54343f686dd00",
+  "source_page_raster": {
+    "render_dpi": 600,
+    "width_px": 4206,
+    "height_px": 6073,
+    "sha256": "370a58757c00a55fef411b7d3f280928fa0f554d9a49a27f68cbcd473220aa57",
+    "render_method": "PyMuPDF page 225, Matrix(600/72,600/72)"
+  },
+  "source_crop": {
+    "file": "p225_fig10_21e_crop600.png",
+    "rectangle_page_px": [
+      1435,
+      535,
+      3060,
+      2210
+    ],
+    "width_px": 1625,
+    "height_px": 1675,
+    "file_sha256": "ac4060185cd6c6cc417fd141fc2e26a7e90e4c02cf7bd14f3276658a3fc133ef",
+    "pixel_sha256": "1cd57f9fb1433f1a9310e900656b11ad157775da0917470c5ec8292fa581554f",
+    "template_match_ncc": 0.9999985
+  },
+  "axis_calibration": {
+    "x_HRC": {
+      "scale": "piecewise_linear",
+      "anchors_crop_px": [
+        [
+          26,
+          30
+        ],
+        [
+          159,
+          35
+        ],
+        [
+          293,
+          40
+        ],
+        [
+          428,
+          45
+        ],
+        [
+          561,
+          50
+        ],
+        [
+          695,
+          55
+        ],
+        [
+          828,
+          60
+        ],
+        [
+          960,
+          65
+        ]
+      ],
+      "valid_range_HRC": [
+        30,
+        65
+      ],
+      "no_extrapolation": true
+    },
+    "x_HV": {
+      "scale": "piecewise_linear",
+      "anchors_crop_px": [
+        [
+          26,
+          300
+        ],
+        [
+          293,
+          400
+        ],
+        [
+          561,
+          500
+        ],
+        [
+          828,
+          600
+        ],
+        [
+          1092,
+          700
+        ],
+        [
+          1359,
+          800
+        ],
+        [
+          1625,
+          900
+        ]
+      ],
+      "valid_range_HV": [
+        300,
+        900
+      ],
+      "no_extrapolation": true
+    },
+    "y_sigma_Hlim_MPa": {
+      "scale": "piecewise_linear",
+      "anchors_crop_px": [
+        [
+          16,
+          1500
+        ],
+        [
+          108,
+          1450
+        ],
+        [
+          200,
+          1400
+        ],
+        [
+          293,
+          1350
+        ],
+        [
+          385,
+          1300
+        ],
+        [
+          478,
+          1250
+        ],
+        [
+          570,
+          1200
+        ],
+        [
+          752,
+          1100
+        ],
+        [
+          935,
+          1000
+        ],
+        [
+          1118,
+          900
+        ],
+        [
+          1301,
+          800
+        ],
+        [
+          1484,
+          700
+        ],
+        [
+          1665,
+          600
+        ]
+      ],
+      "no_extrapolation": true
+    }
+  },
+  "extraction": {
+    "method": "Manual seed of six source-visible branch corridors followed by local 600-dpi centerline pixel inspection; points are not smoothed or interpolated.",
+    "branch_count": 6,
+    "total_sample_count": 75,
+    "branch_sample_counts": {
+      "E-NITRIDED-QT-STEEL-ME-MQ": 13,
+      "E-NITRIDED-STEEL-NO-AL-ML": 9,
+      "E-NITRIDED-STEEL-NO-AL-MQ": 13,
+      "E-NITRIDED-QT-STEEL-ML": 6,
+      "E-CARBONITRIDED-STEEL-ME-EQ-MQ": 18,
+      "E-CARBONITRIDED-STEEL-ML": 16
+    },
+    "missing_samples_not_interpolated": true,
+    "uncertainty_model": "RSS of 2.0 px line-center half-width and 1.5 px axis-calibration allowance; propagated independently through HRC, HV and sigma_Hlim piecewise axes.",
+    "pixel_uncertainty_px": 2.5
+  },
+  "legend": {
+    "solid": "调质后气体渗氮的渗氮钢（不含铝）",
+    "dash_dot": "调质后气体渗氮的调质钢",
+    "dashed": "碳氮共渗钢",
+    "shared_label_policy": "ME|MQ and ME=MQ remain literal shared annotations; they are not split into separate curves without source evidence."
+  },
+  "applicability": {
+    "quantity": "sigma_Hlim_MPa",
+    "must_pair_with": "图10-19 KHN",
+    "formula": "[sigma_H]=K_HN*sigma_Hlim/S_H",
+    "formula_source": "《机械设计》第十一版，印刷页218/PDF221，式(10-14)",
+    "not_for": "齿根弯曲疲劳σ_Flim or K_FN",
+    "hardness_rule": "HRC and HV are independently read from their own printed axes; no conversion is applied; HRC values are blank when x exceeds the printed HRC tick range 30–65."
+  },
+  "limits": [
+    "All 75 points are source-image estimates only and not design-release.",
+    "HRC is not extrapolated beyond the printed 30–65 tick range; those samples retain HV only.",
+    "No missing segment is interpolated and no line is extended beyond the source crop.",
+    "The ME|MQ top dash-dot platform remains one shared annotated branch; ME=MQ dashed branch remains one shared grade branch.",
+    "Image-reading uncertainty is not material-test scatter or independent engineering approval."
+  ]
+}
