@@ -74,7 +74,7 @@
 - [x] Add nominal elastic stress calculation for solid circular shaft sections under axial force, bending and torsion (not a design acceptance check).
 - [x] Add Markdown report generation for multi-stage transmission shaft states and stage losses.
 - [x] Run complete committed Python unit suite in GitHub Actions (24 passed on Python 3.11/Linux).
-- [ ] Run the current complete suite in the user's Windows environment (GitHub Actions: 450 tests passed on Python 3.11/Linux; Windows full-suite run still pending; earlier user evidence: 234 tests).
+- [ ] Run the current complete suite in the user's Windows environment (GitHub Actions: 455 tests passed on Python 3.11/Linux; Windows full-suite run still pending; earlier user evidence: 234 tests).
 - [ ] Build and verify core machine-element calculators: shafts, gears, bearings, keys, fasteners, springs, couplings and seals.
 - [ ] Expand beyond basic powertrain into gear geometry, mechanisms and system-level calculations.
 - [ ] Add material selection, fatigue, stiffness, buckling and reliability checks.
@@ -139,6 +139,6 @@ A phase is not complete merely because files or prompts exist. Completion requir
 - [x] Structure Fig.10-20(d/e) into six material/treatment applicability branches, separate core-hardness/J=12 mm gates and HRC/HV axis rules; preserve not-digitized/not-release status (2026-12-20, v1.75; CI success, 438 tests).
 - [x] Upgrade Fig.10-21(a) from 28 local candidate points to six source-image centerline traces/228 points; map three cast-iron families and ME/ML=MQ branches from the original legend, cross-check all 28 legacy points within 3.61 px (2026-12-20, v1.76; seven regression tests; CI success, 445 tests).
 - [x] Extend Fig.10-21(c) with five left-side local branches/27 estimate-only points; preserve original quality labels, provisional line-style observations, 600-dpi source-page/crop hashes, axis calibration and uncertainty; leave four-family material crosswalk unresolved (2026-12-20, v1.77; five targeted regression tests pass locally; GitHub Actions run 50586262022 passed all 450 tests on Python 3.11/Linux).
-- [x] Trace Fig.10-21(d) thin-solid surface-hardened steel/cast-steel ME/MQ/ML branches (18 estimate-only points); independently calibrate HRC and HV axes, preserve effective-layer-depth gate, and leave thick-solid carburized-steel branches pending (2026-12-20, v1.78; five targeted regression tests pass locally; full CI pending).
+- [x] Trace Fig.10-21(d) thin-solid surface-hardened steel/cast-steel ME/MQ/ML branches (18 estimate-only points); independently calibrate HRC and HV axes, preserve effective-layer-depth gate, and leave thick-solid carburized-steel branches pending (2026-12-20, v1.78; five targeted regression tests pass locally; GitHub Actions run 50586933920 passed all 455 tests on Python 3.11/Linux).
 6. [ ] Hold SolidWorks real-model testing until the user-requested Chapter 10 closeout gate is passed and reported. After that, synchronize the local repository, implement/run the SolidWorks 2023 stepped-shaft adapter, create/save/reopen one SLDPRT, compare measured dimensions and volume, then generate and inspect a drawing.
 7. Continue CAXA and AutoCAD 2D drawing automation after the SolidWorks model/drawing consistency gate is proven.
