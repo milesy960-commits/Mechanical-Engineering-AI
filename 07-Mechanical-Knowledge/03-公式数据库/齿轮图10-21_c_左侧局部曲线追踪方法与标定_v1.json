@@ -298,7 +298,7 @@
   "limits": [
     "27 left-side local samples and 34 right-side samples are separate partial branches and are not automatically joined.",
     "Eight of ten visible branch fragments have source-image material-family candidates; two left solid fragments remain ambiguous between tempered alloy steel and tempered carbon steel.",
-    "All 61 values are image estimates only and not design-release; do not use in formal allowable-stress calculations.",
+    "All 61 values are estimate-only and not design-release; do not use in formal allowable-stress calculations.",
     "3.0 px line half-width and 2.0 px calibration allowance are provisional image-reading bounds, not material test scatter."
   ]
 }
