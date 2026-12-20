@@ -56,6 +56,19 @@ class Figure1020DEConditionGateTests(unittest.TestCase):
             row = next(item for item in registry if item["figure_id"] == "图10-20" and item["panel"] == panel)
             self.assertIn("不得混用", row["design_gate"])
 
+    def test_d_and_e_curve_datasets_match_the_condition_gate_and_remain_estimates(self):
+        expected = {
+            "d": ("齿轮图10-20_d_六分支中心线追踪_v1_估读.csv", 51),
+            "e": ("齿轮图10-20_e_八分支中心线追踪_v1_估读.csv", 69),
+        }
+        for panel, (filename, count) in expected.items():
+            with (DATA / filename).open(encoding="utf-8-sig", newline="") as stream:
+                rows = list(csv.DictReader(stream))
+            self.assertEqual(len(rows), count)
+            self.assertTrue(all(row["figure_id"] == "图10-20" and row["panel"] == panel for row in rows))
+            self.assertTrue(all("not_design_release" in row["verification_status"] for row in rows))
+            self.assertEqual(len({row["branch_id"] for row in rows}), 6 if panel == "d" else 8)
+
     def test_source_provenance_and_nonrelease_status(self):
         self.assertEqual({row["source_printed_page"] for row in self.rows}, {"220"})
         self.assertEqual({row["source_pdf_page"] for row in self.rows}, {"223"})
@@ -64,7 +77,7 @@ class Figure1020DEConditionGateTests(unittest.TestCase):
         })
         self.assertEqual(
             {row["verification_status"] for row in self.rows},
-            {"condition_transcribed_not_digitized_not_design_release"},
+            {"conditions_transcribed_curve_traces_complete_120_points_estimate_only_not_design_release"},
         )
         for row in self.rows:
             self.assertAlmostEqual(float(row["crop_match_ncc"]), float(row["crop_match_ncc"]))
