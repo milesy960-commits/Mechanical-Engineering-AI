@@ -164,3 +164,25 @@ A phase is not complete merely because files or prompts exist. Completion requir
 ## Chapter 10 closeout boundary (2026-12-20)
 
 The knowledge-base and calculation-engine implementation for Chapter 10 is closed. This does **not** promote scanned chart estimates to design-release data. All chart-derived KV, KFβ, KFN, KHN, σFlim and σHlim values remain estimate-only unless independently reviewed and approved with a real approval reference. The Eq.(10-14) API rejects unapproved values and mismatched figure/material/hardness/quality/page pairs. Unresolved short solid branches in Fig.10-20(c)/10-21(c), Example 10-1's unspecified ME/MQ/ML branch, post-Nc empirical selections, and Fig.10-21(d)'s sparse carburized-steel candidates remain explicitly blocked rather than guessed. Future real designs must supply independently approved source data or remain blocked at the fatigue allowable-stress gate.
+
+
+## Phase 7 — 双入口 AI 机械工程师对等能力
+- [x] 明确 ChatGPT Work 与 Codex 为两个独立、能力对等的设计入口，共享知识库和计算引擎。
+- [x] 新增根目录 AGENTS.md，统一目标、目录职责、开工检查、计算调用、CAD流程和验收规则。
+- [x] 编写 ChatGPT Work（桌面端本地文件授权）与 Codex（打开本地仓库）的双入口大白话操作指南。
+- [x] 建立 Codex 专属资产清单，说明 Work 的等价读取/调用方式；保留已有 Codex Skill，不删除成果。
+- [x] 建立双入口五段阶梯轴端到端验收门槛。
+- [ ] 在用户 Windows 本地克隆同步本次文档提交，并分别验证 Work 与 Codex 都能读取仓库根目录规则。
+- [ ] 安装外部 SolidWorks Automation Skill 试点的专用 Python 依赖（先只在独立 venv 中进行），分别从 Work 与 Codex 验证 MCP 工具发现。
+- [ ] 在 SolidWorks 2023 中验证外部试点兼容性；完成五段阶梯轴零件建模、保存重开、尺寸/体积回读。
+- [ ] Work 独立生成阶梯轴工程图并回读检查。
+- [ ] Codex 独立生成同一阶梯轴工程图并回读检查。
+- [ ] 对比两入口模型、图纸和回读结果；全部通过后才将 SolidWorks 双入口能力标记为对等完成。
+- [ ] 建立 AutoCAD 2023 双入口真机验收；研究并实现 CAXA CAD 独立适配器及双入口验收。
+
+### 双入口当前未完成项
+- Codex 的 `~/.codex/skills/solidworks-automation` 自动发现能力是 Codex 专属；Work 通过仓库 AGENTS/操作指南和共享 MCP 工具实现等价工作流，不依赖读取 Codex 私有目录。
+- 外部试点安装时显式跳过 Python 依赖安装和 MCP 注册，因此当前两个入口都尚未连通该 MCP Server。
+- 外部试点原生 SolidWorks 文档以 SW2026 为当前支持/验收目标；本机是 SW2023，版本兼容性未验证。
+- 外部试点含 AutoCAD 子技能，但没有 CAXA CAD 专用子技能；CAXA 自动化仍需单独建设。
+- 本仓库已有计算参数到 SolidWorks CAD payload 的桥接和实验性 VBA 宏生成器，但没有 SolidWorks 2023 真机保存重开/工程图验收证据。
