@@ -22,6 +22,7 @@ class Figure1020DEConditionGateTests(unittest.TestCase):
 
     def test_three_d_and_three_e_condition_branches(self):
         self.assertEqual(len(self.rows), 6)
+        self.assertEqual({row["material_line_crosswalk_status"] for row in self.rows}, {"source_legend_mapping_verified_engineering_review_pending"})
         self.assertEqual(Counter(row["panel"] for row in self.rows), {"d": 3, "e": 3})
 
     def test_d_panel_core_hardness_and_j12_conditions_are_separate(self):
