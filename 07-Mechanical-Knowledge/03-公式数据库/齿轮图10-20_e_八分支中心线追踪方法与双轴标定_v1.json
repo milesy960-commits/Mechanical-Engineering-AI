@@ -171,7 +171,7 @@
     "material_state_gate": "Nitrided steel branch requires steel without aluminum and gas-nitrided tempering; carbonitrided forged-steel branch is separate and must not be substituted."
   },
   "limits": [
-    "All 61 points are source-image estimates only and not design-release.",
+    "All 69 points are source-image estimates only and not design-release.",
     "HRC 30–65 and HV 300–900 are independently calibrated; no conversion or extrapolation is used.",
     "The ME=MQ dash-dot branch remains one shared quality-grade trace.",
     "No missing segments are interpolated and no curve is extended beyond the visible source segment.",
