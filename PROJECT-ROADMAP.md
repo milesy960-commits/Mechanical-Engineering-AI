@@ -186,3 +186,14 @@ The knowledge-base and calculation-engine implementation for Chapter 10 is close
 - 外部试点原生 SolidWorks 文档以 SW2026 为当前支持/验收目标；本机是 SW2023，版本兼容性未验证。
 - 外部试点含 AutoCAD 子技能，但没有 CAXA CAD 专用子技能；CAXA 自动化仍需单独建设。
 - 本仓库已有计算参数到 SolidWorks CAD payload 的桥接和实验性 VBA 宏生成器，但没有 SolidWorks 2023 真机保存重开/工程图验收证据。
+
+
+## Phase 7A — External CAD repository pilots (2026-12-20)
+
+- [x] Establish a staged external CAD pilot register with source URLs, pinned versions, licenses, compatibility claims, install state, and Work/Codex parity requirements: [EXTERNAL-CAD-PILOT-REGISTER.md](10-Documentation/EXTERNAL-CAD-PILOT-REGISTER.md).
+- [ ] Stage 1 primary: finish isolated dependency installation for `wzyn20051216/solidworks-automation-skill` and register its MCP server for the shared local host without replacing the existing MCP configuration.
+- [ ] Stage 1: verify the same MCP server and identical tool schemas are discoverable independently from ChatGPT Work Local and Codex.
+- [ ] Stage 1: complete SolidWorks 2023 five-step shaft native SLDPRT + SLDDRW save/close/reopen/readback acceptance in both entrypoints; stop the same compatibility blocker at two hours and record a fallback decision.
+- [ ] Stage 2: after Stage 1 reaches a recorded pass/stop decision, trial `phosugar/caxa-mcp` v0.3.0 because the recorded target CAXA version is 2023; verify native EXB save/reopen and Work/Codex parity.
+- [ ] Stage 3 AutoCAD fallback: only if the primary AutoCAD subskill mini-test fails and the installed AutoCAD version meets the repository's requirements; otherwise do not install `puran-water/autocad-mcp`.
+- [ ] Stage 3 SolidWorks reference fallback: only after Stage 1 fails; evaluate `Haruhi764/OmniSolidWorks-Skill` as reference first, without replacing the primary pilot.
