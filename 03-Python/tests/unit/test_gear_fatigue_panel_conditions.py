@@ -246,6 +246,10 @@ class Chapter10FatiguePanelConditionTests(unittest.TestCase):
             self.assertIn("不得设计放行", row["design_gate"])
             self.assertNotIn("approved_design_release", row["verification_status"])
 
+        panel_20a = by_key[("图10-20", "a")]
+        self.assertIn("图例映射已复核", panel_20a["design_gate"])
+        self.assertNotIn("partial_source_image_crosswalk", panel_20a["verification_status"])
+
         panel_20b = by_key[("图10-20", "b")]
         panel_21b = by_key[("图10-21", "b")]
         self.assertIn("Hough", panel_20b["design_gate"])
