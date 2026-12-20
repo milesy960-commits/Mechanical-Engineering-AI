@@ -5,7 +5,9 @@ from pathlib import Path
 from mechcalc.machine_elements.gear_figure_10_13_kfbeta import (
     estimate_spur_gear_face_load_factor_from_figure_10_13,
 )
-from mechcalc.machine_elements.gear_figure_10_13_kfbeta_data import (\n    FIGURE_10_13_KFBETA_SAMPLES, FIGURE_10_13_SCAN_DISTORTION_BOUNDS\n)
+from mechcalc.machine_elements.gear_figure_10_13_kfbeta_data import (
+    FIGURE_10_13_KFBETA_SAMPLES, FIGURE_10_13_SCAN_DISTORTION_BOUNDS
+)
 
 
 ROOT = next(parent for parent in Path(__file__).resolve().parents if (parent / "07-Mechanical-Knowledge").is_dir())
