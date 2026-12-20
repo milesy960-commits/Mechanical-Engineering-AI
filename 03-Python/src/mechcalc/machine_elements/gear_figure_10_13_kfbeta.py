@@ -6,7 +6,7 @@ inverse interpolation along the selected source-traced curve. It never
 extrapolates and never returns a design-release value.
 """
 from dataclasses import dataclass
-from math import hypot, isfinite, sqrt
+from math import isfinite
 
 from .gear_figure_10_13_kfbeta_data import (
     FIGURE_10_13_KFBETA_SAMPLES,
