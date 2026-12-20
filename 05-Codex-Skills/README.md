@@ -13,11 +13,20 @@
 | 资产 | 所在位置/性质 | Codex 能力 | ChatGPT Work 等价方式 | 处理状态 |
 |---|---|---|---|---|
 | Codex Skill 自动发现目录 | `C:\Users\Lenovo\.codex\skills\solidworks-automation` | 自动发现 Skill 目录与 SKILL.md | Work 不扫描该路径；读取仓库 AGENTS/双入口指南并调用共享 MCP | 保留；等价流程已文档化 |
-| 外部 Skill 主说明 | 外部仓库 `SKILL.md` | Skill 自动注入 | Work 需授权外部仓库文件夹后显式读取；核心工作规则已迁入本仓库 AGENTS/指南 | 保留原文件，不复制/删改 |
-| `agents/openai.yaml` | 外部仓库的 Codex Agent 元数据 | 提供显示名、默认提示词、隐式调用元数据 | Work 由 AGENTS.md 与任务开场指令提供相同工程约束 | Codex 专属元数据，不需也不能强制 Work 读取 |
+| 外部 Skill 主/子技能说明 | 外部仓库 `SKILL.md`、`subskills/*/SKILL.md` | Codex Skill 自动发现/注入 | Work 需授权外部试点文件夹后显式读取；通用规则已迁入本仓库 AGENTS/指南，工具执行走共享 MCP | 保留原文件，不复制/删改 |
+| Codex Agent 元数据 | 外部仓库 `agents/openai.yaml`、`subskills/solidworks-fillet-chamfer-cnc/agents/openai.yaml`、`subskills/solidworks-threaded-holes/agents/openai.yaml` | 提供显示名、默认提示词、隐式调用元数据 | Work 由 AGENTS.md、双入口指南与任务开场指令提供相同工程约束 | Codex 专属元数据，不需也不能强制 Work 读取 |
 | `codex mcp list/add` | Codex CLI | 查询/添加 Codex MCP | ChatGPT 桌面端 Settings → MCP servers；同一 Codex host 支持共享配置 | 两种入口分别说明 |
 | 外部 MCP Server 与 Python 脚本 | 外部试点仓库 `mcp-server/`、`scripts/` | Codex 通过 MCP/Skill 调用 | Work 本地任务连接同一 MCP Server；云端任务需核验可达性 | 实现可共享，当前未安装依赖/未注册 |
 | Codex 用户配置目录 | `C:\Users\Lenovo\.codex\` | 保存 Codex 本地配置 | Work 桌面端 MCP 设置可配置共享 host；其他 Codex-only 配置不会自动成为 Work 指令 | 不复制用户私有配置，不依赖其存工程规则 |
+
+## Codex 专属资产完整清单（当前已检查的外部试点）
+
+1. `C:\\Users\\Lenovo\\.codex\\skills\\solidworks-automation`：Codex 用户级 Skill 自动发现路径；Work 不扫描此目录。Work 等价方式：读取仓库 AGENTS/双入口指南，并连接共享 MCP。
+2. 外部试点 `SKILL.md` 和 `subskills/*/SKILL.md`：由 Codex Skill 加载；Work 可在授权外部仓库文件夹后显式读取，但常用通用流程已写入本仓库普通文档。
+3. `agents/openai.yaml` 及两个子技能的 `agents/openai.yaml`：Codex Agent 显示/默认提示/隐式调用元数据；Work 以 AGENTS.md 和开场指令等价。
+4. `C:\\Users\\Lenovo\\.codex\\config.toml`：Codex MCP/其他客户端设置文件；ChatGPT 桌面端可在 Settings → MCP servers 管理同一 Codex host 的共享 MCP，不应把其他 Codex-only 配置当成 Work 指令。
+5. `codex mcp list` / `codex mcp add`：Codex CLI 专用管理命令；Work 等价操作为桌面端 Settings → MCP servers 与消息框中的 `/mcp` 检查。
+6. `mcp-server/server.py`、`mcp-server/*` 与 `scripts/*`：不是 Codex 专属；这是共享本地工具实现，两个入口都应通过同一个 MCP Server/本地执行环境调用。
 
 ## 外部试点锁定信息
 
