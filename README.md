@@ -33,6 +33,7 @@
 - [双入口统一工作规范](AGENTS.md)
 - [ChatGPT Work 与 Codex 双入口启动指南](10-Documentation/DUAL-ENTRYPOINT-GUIDE.md)
 - [双入口端到端验收门槛](09-Testing/DUAL-ENTRYPOINT-ACCEPTANCE.md)
+- [外部 CAD 自动化仓库分阶段试点登记](10-Documentation/EXTERNAL-CAD-PILOT-REGISTER.md)
 - [系统总体架构](SYSTEM-ARCHITECTURE.md)
 - [机械工程全领域能力地图](ENGINEERING-DOMAIN-MAP.md)
 - [工程质量门槛](ENGINEERING-QUALITY-GATES.md)
