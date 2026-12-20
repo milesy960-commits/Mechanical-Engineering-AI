@@ -1,4 +1,5 @@
 import csv
+import json
 import unittest
 from pathlib import Path
 
@@ -147,6 +148,52 @@ class Chapter10FatiguePanelConditionTests(unittest.TestCase):
             self.assertIn("partial_hough_trace", row["verification_status"])
             self.assertIn("material_crosswalk_pending", row["verification_status"])
             self.assertIn("not_design_release", row["verification_status"])
+
+
+    def test_figure_10_21_panel_c_registry_preserves_all_four_legend_families_without_branch_assignment(self):
+        registry_row = next(
+            row for row in self.registry
+            if row["figure_id"] == "图10-21" and row["panel"] == "c"
+        )
+        expected = {
+            "调质合金钢", "调质合金铸钢", "调质碳钢", "调质碳素铸钢"
+        }
+        self.assertEqual(set(registry_row["material_families"].split("、")), expected)
+
+        with (DATA / "齿轮图10-21_材料系列与坐标映射.csv").open(
+            encoding="utf-8-sig", newline=""
+        ) as stream:
+            mapping = list(csv.DictReader(stream))
+        mapping_row = next(
+            row for row in mapping
+            if row["figure_id"] == "图10-21" and row["panel"] == "c"
+        )
+        self.assertEqual(set(mapping_row["material_family"].split("；")), expected)
+
+        method_path = DATA / "齿轮图10-21_c_左侧局部曲线追踪方法与标定_v1.json"
+        method = json.loads(method_path.read_text(encoding="utf-8"))
+        self.assertEqual(set(method["legend"]["families"]), expected)
+        self.assertEqual(
+            method["legend"]["crosswalk_status"],
+            "pending_independent_visual_review",
+        )
+        self.assertIn("Pending independent legend-to-curve crosswalk",
+                      method["extraction"]["material_mapping"])
+
+        right_path = DATA / "齿轮图10-21_c_调质钢五条右侧曲线Hough估读_v1.csv"
+        left_path = DATA / "齿轮图10-21_c_左侧局部曲线分支源图追踪_v1.csv"
+        for path in (right_path, left_path):
+            with path.open(encoding="utf-8-sig", newline="") as stream:
+                rows = list(csv.DictReader(stream))
+            self.assertTrue(rows)
+            self.assertTrue(all(
+                "material_crosswalk_pending" in row.get(
+                    "verification_status",
+                    row.get("material_family_mapping_status", "")
+                )
+                or row.get("material_family_mapping_status") == "unknown_pending_legend_crosswalk"
+                for row in rows
+            ))
 
     def test_numeric_estimates_remain_non_release(self):
         estimate_rows = [
