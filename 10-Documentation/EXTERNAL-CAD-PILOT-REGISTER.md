@@ -118,3 +118,11 @@
 ## 当前执行边界
 
 本次 Work 本机 PowerShell 与文件读取已验证；实际主仓库和用户级 MCP 配置不在当前任务的授权写入范围内。继续注册需通过允许写入该配置的本地环境完成，不要求用户检查代码。
+
+
+## 后续本机注册准备（2026-12-20）
+
+- 再次读取本地 AGENTS、路线图、README、v1.103 进度、最近20次提交及 GitHub 最新登记；真实 D 盘克隆仍为 948695e，原有 .gitignore 未提交变更保持不动。
+- Windows 任务实际工作目录仍为 `C:\Users\Lenovo\Documents\ChatGPT\Mechanical-Engineering-AI`，当前系统授权写入范围未包含真实 D 盘克隆或用户级 `.codex` 配置。用户明确同意注册和备份，但任务宿主权限未发生变化；不绕过限制。
+- 用户级 config.toml 已在当前授权工作区 `external-cad-pilot-runtime` 中完成原文件备份并验证 SHA-256 一致；原配置保持不变，现有 node_repl、blender、solidworks2023 三个服务未被覆盖。已生成并通过 TOML 解析检查的 `shared-mcp-registration.pending.toml`，拟新增独立 `solidworks_automation_pilot`，指向固定试点源码和已验证独立 Python 环境，保留任务审批且禁用自动补装依赖。
+- 尚未写入实际 MCP 配置，不将待应用片段算成注册成功；未执行双入口真机验收或产生新 CAD 文件。下一项仍为实际注册并分别从 Work、Codex 独立发现工具。当前为权限阻断，非新增 COM 故障；未启动备选或阶段二。
