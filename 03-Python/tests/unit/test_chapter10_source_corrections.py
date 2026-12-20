@@ -53,7 +53,7 @@ class Chapter10SourceCorrectionTests(unittest.TestCase):
         self.assertEqual(k["图10-19", "3", "Nc"], k["图10-19", "4", "Nc"])
 
     def test_endpoint_coordinates_reproduce_cycles_and_remain_estimates(self):
-        meta = json.loads((DATA / "齿轮图10-18_10-19原图组号端点复核_v2.json").read_text())
+        meta = json.loads((DATA / "齿轮图10-18_10-19原图组号端点复核_v2.json").read_text(encoding="utf-8"))
         for r in read("齿轮图10-18_10-19原图组号端点复核_v2.csv"):
             f = meta["figures"][r["figure_id"]]
             actual = interp(float(r["pixel_x"]), f["x_log10_tick_pixel_anchors"], log=True)
@@ -68,7 +68,7 @@ class Chapter10SourceCorrectionTests(unittest.TestCase):
                                  {"superseded_wrong_group_or_endpoint_not_design_release"})
 
     def test_1013_full_size_axis_and_order(self):
-        meta = json.loads((DATA / "齿轮图10-13_原尺寸中心线复核_v3_方法与标定.json").read_text())
+        meta = json.loads((DATA / "齿轮图10-13_原尺寸中心线复核_v3_方法与标定.json").read_text(encoding="utf-8"))
         self.assertEqual(meta["crop_size_px"], [1800, 2100])
         self.assertEqual(meta["x_pixel_value_anchors"][0], [164, 1.03])
         self.assertEqual(meta["x_pixel_value_anchors"][3], [587, 1.08])
@@ -89,7 +89,7 @@ class Chapter10SourceCorrectionTests(unittest.TestCase):
 
     def test_1021a_six_material_quality_branches(self):
         rows = read("齿轮图10-21_a_铸铁六分支源图候选点_v1.csv")
-        meta = json.loads((DATA / "齿轮图10-21_a_铸铁六分支方法_v1.json").read_text())
+        meta = json.loads((DATA / "齿轮图10-21_a_铸铁六分支方法_v1.json").read_text(encoding="utf-8"))
         self.assertEqual(len(rows), 28)
         self.assertEqual(meta["actual_sample_count"], len(rows))
         self.assertEqual({(r["material"],r["quality_grade"]) for r in rows},
