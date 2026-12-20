@@ -34,6 +34,16 @@ class Figure1021CBranchCrosswalkTests(unittest.TestCase):
             self.assertEqual(data[key]["material_family_candidate"], "unknown")
             self.assertEqual(data[key]["mapping_status"], "right_branch_crosswalk_pending")
 
+    def test_panel_registry_keeps_partial_crosswalk_pending_until_all_branches_are_mapped(self):
+        registry_path = DATA / "第10章图10-20_10-21面板材料条件与数据状态注册表.csv"
+        with registry_path.open(encoding="utf-8-sig", newline="") as stream:
+            registry = list(csv.DictReader(stream))
+        row = next(item for item in registry if item["figure_id"] == "图10-21" and item["panel"] == "c")
+        self.assertIn("partial_hough_trace", row["curve_data_status"])
+        self.assertIn("material_crosswalk_pending", row["curve_data_status"])
+        self.assertIn("right_pending", row["curve_data_status"])
+        self.assertNotIn("approved_design_release", row["curve_data_status"])
+
     def test_all_rows_keep_source_provenance_and_not_release_scope(self):
         data = rows()
         self.assertTrue(all(row["source_printed_page"] == "221" for row in data))
