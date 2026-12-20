@@ -215,7 +215,7 @@ class Chapter10FatiguePanelConditionTests(unittest.TestCase):
                          "source_image_visually_verified")
         self.assertEqual(
             legend["crosswalk_status"],
-            "legend_style_dictionary_verified_branch_assignment_pending",
+            "partial_source_image_crosswalk_5_right_3_left_2_left_solid_unresolved_not_design_release",
         )
         review = legend["source_image_review"]
         self.assertEqual(review["source_printed_page"], 221)

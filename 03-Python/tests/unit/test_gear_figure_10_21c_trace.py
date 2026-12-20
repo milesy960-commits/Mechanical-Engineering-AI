@@ -87,7 +87,7 @@ class Figure1021PanelCTraceTests(unittest.TestCase):
                 self.assertTrue(math.isfinite(float(row["stress_uncertainty_MPa"])))
 
     def test_material_mapping_and_design_release_remain_blocked(self):
-        self.assertIn("Pending independent legend line-style crosswalk",
+        self.assertIn("Partial source-image crosswalk v2",
                       self.meta["extraction"]["material_mapping"])
         self.assertTrue(all("not_design_release" in row["verification_status"]
                             for row in self.rows))

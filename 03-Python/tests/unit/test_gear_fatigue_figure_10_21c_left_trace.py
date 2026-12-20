@@ -84,8 +84,10 @@ class Figure1021CLeftTraceTests(unittest.TestCase):
         self.assertTrue(all(float(row["stress_uncertainty_MPa"]) > 0 for row in rows))
         self.assertTrue(all(int(row["centerline_pixel_count_in_pick_window"]) > 0 for row in rows))
         method = json.loads(METHOD.read_text(encoding="utf-8"))
-        self.assertEqual(method["extraction"]["material_mapping"],
-                         "Pending independent legend-to-curve crosswalk; line styles are provisional visual observations only.")
+        self.assertIn("Partial source-image crosswalk v2",
+                      method["extraction"]["material_mapping"])
+        self.assertIn("two left solid fragments remain ambiguous",
+                      method["extraction"]["material_mapping"])
         self.assertTrue(any("estimate-only" in item and "not design-release" in item for item in method["limits"]))
 
 

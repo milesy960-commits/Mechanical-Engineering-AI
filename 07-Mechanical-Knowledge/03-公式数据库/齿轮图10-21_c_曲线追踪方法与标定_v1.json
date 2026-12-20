@@ -158,13 +158,12 @@
       "ML=MQ",
       "ML"
     ],
-    "material_mapping": "Pending independent legend line-style crosswalk; the current data represent only five right-hand labelled branches, not all visible curve fragments."
+    "material_mapping": "Partial source-image crosswalk v2 assigns five right-hand branches: ME_upper/ME_mid/ML_lower to tempered alloy steel, MQ_mid to tempered carbon steel, and ML_EQ_MQ to tempered alloy cast steel. This is a branch-level visual candidate mapping only; all 34 numeric estimates remain estimate-only/not-design-release."
   },
   "limits": [
-    "The five traces are partial right-hand branches only; left-hand branches and all material family line-style assignments remain incomplete.",
-    "Material mapping to tempered alloy steel, alloy cast steel, tempered carbon steel and tempered carbon cast steel remains unresolved; do not select material from these rows.",
-    "All values are estimate-only and not design-release; ME/MQ/ML=MQ/ML labels are preserved literally.",
-    "The 1.5 px half-width and 1.0 px calibration allowance are provisional image-reading bounds, not statistical confidence intervals.",
-    "Crop image is not committed as a binary asset; source PDF, page raster and crop hashes are recorded for reproducibility."
+    "The five traces are partial right-hand branches only; left-hand branches are separate records and are not automatically joined.",
+    "Source-image crosswalk maps the five right-hand branches to the material-family candidates recorded in the branch crosswalk v2.",
+    "All values are estimate-only and not design-release; do not use in formal allowable-stress calculations.",
+    "The 1.5 px half-width and 1.0 px calibration allowance are provisional image-reading bounds, not statistical confidence intervals."
   ]
 }
