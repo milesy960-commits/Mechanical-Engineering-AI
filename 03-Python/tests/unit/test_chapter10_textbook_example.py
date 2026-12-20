@@ -128,5 +128,58 @@ class Chapter10TextbookExample10_1Tests(unittest.TestCase):
             self.assertGreater(gear_cycles, max(nc_values), figure)
 
 
+    def test_example_10_1_fatigue_material_and_life_factor_source_crosswalk(self):
+        root = Path(__file__).resolve().parents[3]
+        data_path = (
+            root / "07-Mechanical-Knowledge" / "03-公式数据库"
+            / "例题10-1疲劳极限与寿命系数材料组来源闭环.csv"
+        )
+        with data_path.open(encoding="utf-8-sig", newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual([row["gear_member"] for row in rows], ["pinion", "gear"])
+        expected = {
+            "pinion": {
+                "material": "40Cr", "hardness": 280,
+                "sigma_F_lim_mpa": 500, "K_FN": 0.85,
+                "sigma_H_lim_mpa": 600, "K_HN": 0.88,
+                "stress_cycles": 3.492e9,
+            },
+            "gear": {
+                "material": "45钢", "hardness": 240,
+                "sigma_F_lim_mpa": 320, "K_FN": 0.88,
+                "sigma_H_lim_mpa": 550, "K_HN": 0.91,
+                "stress_cycles": 1.088e9,
+            },
+        }
+        for row in rows:
+            values = expected[row["gear_member"]]
+            self.assertEqual(row["material"], values["material"])
+            self.assertEqual(row["heat_treatment"], "调质")
+            self.assertEqual(int(row["hardness"]), values["hardness"])
+            for field in ("sigma_F_lim_mpa", "K_FN", "sigma_H_lim_mpa", "K_HN", "stress_cycles"):
+                self.assertAlmostEqual(float(row[field]), values[field], delta=1.0e-8)
+            self.assertEqual(row["figure_K_FN_group"], "1")
+            self.assertEqual(row["figure_K_HN_group"], "1")
+            self.assertEqual(row["figure_K_FN"], "图10-18")
+            self.assertEqual(row["figure_K_HN"], "图10-19")
+            self.assertEqual(row["figure_sigma_F_lim"], "图10-20(c)")
+            self.assertEqual(row["figure_sigma_H_lim"], "图10-21(c)")
+            self.assertEqual(row["quality_branch_status"], "not_explicitly_identified_in_example")
+            self.assertEqual(row["verification_status"], "source_example_benchmark_only")
+            self.assertIn("调质钢", row["applicability_note"])
+            self.assertIn("不可由主曲线外插", row["applicability_note"])
+        self.assertEqual(
+            {(row["figure_sigma_F_printed_page"], row["figure_sigma_F_pdf_page"]) for row in rows},
+            {("220", "223")},
+        )
+        self.assertEqual(
+            {(row["figure_sigma_H_printed_page"], row["figure_sigma_H_pdf_page"]) for row in rows},
+            {("221", "224")},
+        )
+        self.assertEqual(
+            {(row["example_value_page_printed"], row["example_value_page_pdf"]) for row in rows},
+            {("225", "228")},
+        )
+
 if __name__ == "__main__":
     unittest.main()
