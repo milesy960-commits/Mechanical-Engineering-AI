@@ -20,11 +20,12 @@ from mechcalc.machine_elements.spur_gear_strength import (
 
 class Chapter10TextbookExample10_1Tests(unittest.TestCase):
     def test_life_cycles_and_allowable_stresses(self):
-        life_hours = 15 * 250 * 8
+        life_hours = 15 * 250 * 2 * 8  # two shifts/day, 8 h/shift
         pinion_cycles = calculate_spur_gear_stress_cycles(970.0, 1.0, life_hours)
-        gear_cycles = calculate_spur_gear_stress_cycles(970.0 / 3.2, 1.0, life_hours)
-        self.assertAlmostEqual(pinion_cycles, 1.746e9, delta=1.0)
-        self.assertAlmostEqual(gear_cycles, 5.45625e8, delta=1.0)
+        actual_ratio = 77.0 / 24.0  # selected integer tooth counts in Example 10-1
+        gear_cycles = calculate_spur_gear_stress_cycles(970.0 / actual_ratio, 1.0, life_hours)
+        self.assertAlmostEqual(pinion_cycles, 3.492e9, delta=1.0)
+        self.assertAlmostEqual(gear_cycles, 1.0884155844e9, delta=1.0)
 
         # Printed Example 10-1 uses SF=1.4, within the general textbook range.
         # The project independently retains its conservative SF>=1.5 policy. Preserve the example arithmetic
