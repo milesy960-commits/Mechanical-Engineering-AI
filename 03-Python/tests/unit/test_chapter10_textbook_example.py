@@ -6,7 +6,9 @@ checks arithmetic/engineering-equation integration, not independent chart
 accuracy. Printed p.218 specifies SF>=1.5 for straight bevel gears, not
 spur gears. The more conservative project guard is intentionally retained.
 """
+import csv
 import unittest
+from pathlib import Path
 
 from mechcalc.machine_elements.spur_gear_strength import (
     calculate_spur_gear_allowable_fatigue_stress,
@@ -96,6 +98,34 @@ class Chapter10TextbookExample10_1Tests(unittest.TestCase):
         self.assertLess(sigma_f1, 303.5714286)
         self.assertLess(sigma_f2, 201.1428571)
         self.assertLess(sigma_h, 500.5)
+
+
+    def test_example_10_1_cycles_are_in_the_post_nc_empirical_regions(self):
+        # Example 10-1 selects KFN/KHN from the hatched N>Nc regions.
+        # Those values are experience-based selections, not points to extrapolate
+        # from the digitized N<=Nc centerline datasets.
+        life_hours = 15 * 250 * 2 * 8
+        pinion_cycles = calculate_spur_gear_stress_cycles(970.0, 1.0, life_hours)
+        actual_ratio = 77.0 / 24.0
+        gear_cycles = calculate_spur_gear_stress_cycles(
+            970.0 / actual_ratio, 1.0, life_hours
+        )
+        root = Path(__file__).resolve().parents[3]
+        endpoint_path = (
+            root / "07-Mechanical-Knowledge" / "03-公式数据库"
+            / "齿轮图10-18_10-19原图组号端点复核_v2.csv"
+        )
+        with endpoint_path.open(encoding="utf-8-sig", newline="") as stream:
+            endpoints = list(csv.DictReader(stream))
+        for figure in ("图10-18", "图10-19"):
+            nc_values = [
+                float(row["N_cycles_estimate"])
+                for row in endpoints
+                if row["figure_id"] == figure and row["anchor_type"] == "Nc"
+            ]
+            self.assertEqual(len(nc_values), 4)
+            self.assertGreater(pinion_cycles, max(nc_values), figure)
+            self.assertGreater(gear_cycles, max(nc_values), figure)
 
 
 if __name__ == "__main__":
