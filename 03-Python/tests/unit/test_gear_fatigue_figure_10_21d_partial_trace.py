@@ -74,6 +74,39 @@ class Figure1021DFullCandidateTraceTests(unittest.TestCase):
             self.assertTrue(all(45 <= value <= 65 for value in hrc))
             self.assertTrue(all(800 <= value <= 1700 for value in stress))
 
+
+    def test_carburized_branches_remain_sparse_horizontal_candidates(self):
+        data = rows()
+        for curve_id in ("carburized_ME", "carburized_MQ", "carburized_ML"):
+            curve = sorted(
+                (row for row in data if row["curve_id"] == curve_id),
+                key=lambda row: int(row["sample_index"]),
+            )
+            self.assertEqual(len(curve), 3)
+            xs = [float(row["pixel_x_crop_600dpi"]) for row in curve]
+            stresses = [float(row["sigma_Hlim_MPa"]) for row in curve]
+            self.assertEqual(len(set(xs)), 3)
+            self.assertTrue(all(b > a for a, b in zip(xs, xs[1:])))
+            self.assertLessEqual(max(stresses) - min(stresses), 5.0)
+            self.assertTrue(all(
+                "estimate_only_not_design_release" in row["verification_status"]
+                for row in curve
+            ))
+
+    def test_carburized_candidates_are_not_interpolated_into_dense_curves(self):
+        data = rows()
+        carburized = [row for row in data if row["curve_id"].startswith("carburized_")]
+        self.assertEqual(len(carburized), 9)
+        for curve_id in ("carburized_ME", "carburized_MQ", "carburized_ML"):
+            self.assertEqual(
+                {int(row["sample_index"]) for row in carburized if row["curve_id"] == curve_id},
+                {1, 2, 3},
+            )
+        method = json.loads(METHOD_PATH.read_text(encoding="utf-8"))
+        self.assertTrue(any(
+            "only three sparse points each" in item for item in method["limits"]
+        ))
+
     def test_uncertainty_and_not_release_gate(self):
         data = rows()
         self.assertTrue(all(float(row["hardness_uncertainty_HRC"]) > 0 for row in data))

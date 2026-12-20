@@ -28,7 +28,7 @@
 - [工程质量门槛](ENGINEERING-QUALITY-GATES.md)
 - [项目建设路线图](PROJECT-ROADMAP.md)
 - [Python计算引擎](03-Python/README.md)
-- [最新知识库进度 v1.82](07-Mechanical-Knowledge/06-进度/建库进度-v1.82.md)
+- [最新知识库进度 v1.83](07-Mechanical-Knowledge/06-进度/建库进度-v1.83.md)
 - [第10章疲劳图表原书扫描页哈希清单](07-Mechanical-Knowledge/03-公式数据库/第10章疲劳图表原书扫描页哈希清单.csv)
 - [第10章图10-13像素坐标可复现性审计](07-Mechanical-Knowledge/06-进度/第10章图10-13像素坐标可复现性审计-2026-12-20.md)
 - [第10章图10-13原尺寸中心线v3独立结构复核](07-Mechanical-Knowledge/06-进度/第10章图10-13原尺寸中心线v3独立结构复核_v1.md)
@@ -73,6 +73,7 @@
 
 - [第10章图10-13原尺寸中心线复核 v3（67点，估读）](07-Mechanical-Knowledge/03-公式数据库/齿轮图10-13_KFbeta_KHbeta原尺寸中心线复核_v3.csv)
 - [第10章图10-21(a)铸铁六分支源图候选点](07-Mechanical-Knowledge/03-公式数据库/齿轮图10-21_a_铸铁六分支源图候选点_v1.csv)
+- [第10章图10-21(d)渗碳钢9个稀疏候选点一致性审计](07-Mechanical-Knowledge/06-进度/第10章图10-21(d)渗碳钢稀疏候选数据独立一致性审计_v1.md)
 
 ## 4. 初始技术环境
 
