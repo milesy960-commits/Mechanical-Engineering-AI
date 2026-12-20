@@ -1,0 +1,37 @@
+{
+  "figure_id":"图10-21","panel":"d","textbook":"濮良贵等《机械设计》第十一版（第一至四篇）",
+  "source_id":"BK-MD11-1to4","source_printed_page":221,"source_pdf_page":224,
+  "source_pdf_sha256":"961199b5931f3f4c09fe6387b295ab814ad7a5a26489eafdc4e54343f686dd00",
+  "page_raster":{"render_command":"PyMuPDF page 224 rendered with Matrix(600/72, 600/72)","render_dpi":600,"width_px":4225,"height_px":6138,"sha256":"0b9520071ef39a2ae4cb816681aa890118d571ea65477b36882e6bc74958409f"},
+  "crop":{"rectangle_page_px":[2150,3150,3650,5000],"width_px":1500,"height_px":1850,"sha256":"692fe38b86d8fee2b709d5c87885da6258261ac46c15a772e4c552ede3f64f2f","coordinate_origin":"crop top-left"},
+  "axis_calibration":{
+    "x_HRC":{"scale":"piecewise_linear","anchors_pixel_value":[[138,45],[407,50],[676,55],[949,60],[1225,65]]},
+    "x_HV":{"scale":"piecewise_linear","anchors_pixel_value":[[138,400],[407,500],[676,600],[949,700],[1225,800]]},
+    "y_sigma_Hlim_MPa":{"scale":"piecewise_linear","anchors_pixel_value":[[111,1700],[275,1600],[436,1500],[598,1400],[762,1300],[926,1200],[1090,1100],[1255,1000],[1421,900],[1585,800]]},
+    "hardness_scale_rule":"HRC and HV are two separately printed axes at the same pixel positions. Read independently; do not convert HRC to HV."
+  },
+  "extraction":{
+    "software":"OpenCV 4.13.0","threshold_grayscale":185,
+    "grid_removal":"vertical grid only, 1x100 morphological opening; horizontal pixels retained because horizontal carburized-steel traces overlap or closely follow grid lines.",
+    "centerline_pick":"three clearly visible thin-solid diagonal branches; median residual foreground y in a 7-pixel-wide column and +/-6-pixel seed corridor.",
+    "curve_count":3,"total_samples":18,
+    "branch_sample_counts":{"surface_hardened_ME":6,"surface_hardened_MQ":6,"surface_hardened_ML":6},
+    "manual_seed_centerline_pixels":{
+      "surface_hardened_ME":[[430,823],[480,806],[530,789],[580,772],[630,755],[730,721]],
+      "surface_hardened_MQ":[[420,1005],[460,991],[500,977],[540,963],[580,950],[620,936]],
+      "surface_hardened_ML":[[390,1310],[450,1273],[510,1235],[570,1198],[630,1160],[690,1123]]
+    },
+    "line_width_half_assumption_px":3.0,"axis_calibration_allowance_px":2.0,
+    "uncertainty":"RSS(sqrt(3.0^2+2.0^2)) px propagated independently through HRC, HV and sigma_Hlim axes.",
+    "legend_mapping":"Printed legend: thick solid=carburized steel; thin solid=surface-hardened steel and cast steel. These three diagonal branches are thin-solid and carry ME/MQ/ML labels.",
+    "not_digitized":"The thick-solid carburized-steel family remains not-digitized because its horizontal traces overlap or closely follow grid lines and annotations; no values are inferred from grid lines."
+  },
+  "applicability":{"quantity":"sigma_Hlim_MPa","material_treatment":"表面硬化（火焰或感应淬火）钢和铸钢","condition":"保证适当的有效层深；HRC/HV双刻度分别读取","must_pair_with":"图10-19 KHN","formula":"[sigma_H]=K_HN*sigma_Hlim/S_H","formula_source":"《机械设计》第十一版，印刷页218/PDF221，式(10-14)"},
+  "limits":[
+    "Only the thin-solid surface-hardened steel/cast-steel family is traced here: three quality branches, 18 points.",
+    "The thick-solid carburized-steel family remains not-digitized; panel d is therefore partial.",
+    "HRC and HV values are alternative readings from their own printed axes, not a conversion pair.",
+    "All values are estimate-only and not design-release; independent numerical review is still required.",
+    "The 3.0 px line half-width and 2.0 px calibration allowance are image-reading assumptions, not material test scatter or statistical confidence intervals."
+  ]
+}
