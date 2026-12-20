@@ -51,6 +51,7 @@ class Figure1020DEConditionGateTests(unittest.TestCase):
             registry = list(csv.DictReader(stream))
         panel_c = next(row for row in registry if row["figure_id"] == "图10-20" and row["panel"] == "c")
         self.assertIn("partial_hough_trace", panel_c["curve_data_status"])
+        self.assertIn("不得用于材料选型", panel_c["design_gate"])
         for panel in ("d", "e"):
             row = next(item for item in registry if item["figure_id"] == "图10-20" and item["panel"] == panel)
             self.assertIn("不得混用", row["design_gate"])
