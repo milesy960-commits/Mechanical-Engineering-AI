@@ -47,13 +47,18 @@ class Figure1021PanelCTraceTests(unittest.TestCase):
             {row["quality_grade_label"] for row in self.rows},
             {"ME", "MQ", "ML=MQ", "ML"},
         )
+        expected_families = {
+            "source_image_style_family_candidate_verified:调质合金钢",
+            "source_image_style_family_candidate_verified:调质碳钢",
+            "source_image_style_family_candidate_verified:调质合金铸钢",
+        }
         self.assertEqual(
             {row["material_family_mapping_status"] for row in self.rows},
-            {"unknown_pending_legend_crosswalk"},
+            expected_families,
         )
         self.assertEqual(
             {row["verification_status"] for row in self.rows},
-            {"local_Hough_centerline_estimate_material_crosswalk_pending_not_design_release"},
+            {"local_Hough_centerline_estimate_source_image_material_crosswalk_partial_not_design_release"},
         )
 
     def test_stored_pixels_reproduce_hbw_and_stress_axes(self):
