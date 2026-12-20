@@ -131,6 +131,7 @@ class Chapter10FatiguePanelConditionTests(unittest.TestCase):
         )
         self.assertIn("partial_hough_trace", row["curve_data_status"])
         self.assertIn("material_crosswalk_pending", row["curve_data_status"])
+        self.assertIn("partial_source_image_crosswalk", row["curve_data_status"])
         self.assertIn("不得用于材料选型", row["design_gate"])
         self.assertNotIn("approved_design_release", row["curve_data_status"])
 
@@ -150,7 +151,7 @@ class Chapter10FatiguePanelConditionTests(unittest.TestCase):
             self.assertIn("not_design_release", row["verification_status"])
 
 
-    def test_figure_10_21_panel_c_registry_preserves_all_four_legend_families_without_branch_assignment(self):
+    def test_figure_10_21_panel_c_registry_preserves_partial_branch_crosswalk_and_four_families(self):
         registry_row = next(
             row for row in self.registry
             if row["figure_id"] == "图10-21" and row["panel"] == "c"
@@ -175,9 +176,9 @@ class Chapter10FatiguePanelConditionTests(unittest.TestCase):
         self.assertEqual(set(method["legend"]["families"]), expected)
         self.assertEqual(
             method["legend"]["crosswalk_status"],
-            "legend_style_dictionary_verified_branch_assignment_pending",
+            "partial_source_image_crosswalk_5_right_3_left_2_left_solid_unresolved_not_design_release",
         )
-        self.assertIn("Pending independent legend-to-curve crosswalk",
+        self.assertIn("Partial source-image crosswalk v2",
                       method["extraction"]["material_mapping"])
 
         right_path = DATA / "齿轮图10-21_c_调质钢五条右侧曲线Hough估读_v1.csv"
@@ -185,11 +186,11 @@ class Chapter10FatiguePanelConditionTests(unittest.TestCase):
         with right_path.open(encoding="utf-8-sig", newline="") as stream:
             right_rows = list(csv.DictReader(stream))
         self.assertEqual(len(right_rows), 34)
-        self.assertTrue(all(
-            row["material_family_mapping_status"] == "unknown_pending_legend_crosswalk"
-            and "material_crosswalk_pending" in row["verification_status"]
-            for row in right_rows
-        ))
+        expected_right = {"ME_upper": "调质合金钢", "ME_mid": "调质合金钢", "MQ_mid": "调质碳钢", "ML_EQ_MQ": "调质合金铸钢", "ML_lower": "调质合金钢"}
+        for row in right_rows:
+            self.assertEqual(row["material_family_mapping_status"], "source_image_style_family_candidate_verified:" + expected_right[row["curve_id"]])
+            self.assertIn("material_crosswalk_partial", row["verification_status"])
+            self.assertIn("not_design_release", row["verification_status"])
 
         with left_path.open(encoding="utf-8-sig", newline="") as stream:
             left_rows = list(csv.DictReader(stream))
