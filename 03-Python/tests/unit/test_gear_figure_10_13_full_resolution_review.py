@@ -115,5 +115,18 @@ class Figure1013FullResolutionReviewTests(unittest.TestCase):
         self.assertFalse(review["uncertainty_gate"]["release_eligible"])
 
 
+    def test_manual_source_overlay_curve_identity_review_is_explicit_and_non_release(self):
+        review = self.meta["curve_identity_visual_review"]
+        self.assertEqual(review["status"], "source_overlay_visual_review_passed_external_engineering_approval_pending")
+        self.assertEqual(review["sample_count"], 67)
+        self.assertEqual(review["curve_count"], 5)
+        self.assertEqual(review["curve_labels"], {
+            "inf": "b/h=∞", "12": "b/h=12", "6": "b/h=6", "4": "b/h=4", "3": "b/h=3"
+        })
+        self.assertEqual(review["common_kfbeta_sample_count"], 12)
+        self.assertTrue(review["order_preserved_at_all_common_samples"])
+        self.assertFalse(review["release_eligible"])
+
+
 if __name__ == "__main__":
     unittest.main()
