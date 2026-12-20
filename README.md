@@ -23,6 +23,11 @@
 
 ## 3. 系统总览文档
 
+第十章知识库/计算引擎收尾审计（2026-12-20）：
+- [第十章收尾审计](07-Mechanical-Knowledge/06-进度/第10章知识库与计算引擎收尾审计-2026-12-20.md)
+- [图10-18/10-19中心线端点与来源复现审计](07-Mechanical-Knowledge/06-进度/第10章图10-18_10-19中心线端点与来源复现收尾审计_v1.md)
+
+
 - [系统总体架构](SYSTEM-ARCHITECTURE.md)
 - [机械工程全领域能力地图](ENGINEERING-DOMAIN-MAP.md)
 - [工程质量门槛](ENGINEERING-QUALITY-GATES.md)
