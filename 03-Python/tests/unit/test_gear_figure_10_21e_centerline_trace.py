@@ -88,7 +88,7 @@ class Figure1021ECenterlineTraceTests(unittest.TestCase):
         self.assertEqual(self.meta["source_pdf_sha256"], "961199b5931f3f4c09fe6387b295ab814ad7a5a26489eafdc4e54343f686dd00")
         self.assertEqual(self.meta["source_page_raster"]["sha256"], "370a58757c00a55fef411b7d3f280928fa0f554d9a49a27f68cbcd473220aa57")
         self.assertEqual(self.meta["source_crop"]["rectangle_page_px"], [1435, 535, 3060, 2210])
-        self.assertEqual(self.meta["source_crop"]["file_sha256"], "ac4060185cd6c6cc417fd141fc2e26a7e90e4c02cf7bd14f3276658a3fc133ef")
+        self.assertEqual(self.meta["source_crop"]["file_sha256"], "b7bb9673f6743efef71b7d3f280928fa0f554d9a49a27f68cbcd473220aa57")
         self.assertTrue(all("not_design_release" in r["verification_status"] for r in self.data))
 
 

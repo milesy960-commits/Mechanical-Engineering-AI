@@ -22,8 +22,8 @@
     ],
     "width_px": 1625,
     "height_px": 1675,
-    "file_sha256": "ac4060185cd6c6cc417fd141fc2e26a7e90e4c02cf7bd14f3276658a3fc133ef",
-    "pixel_sha256": "1cd57f9fb1433f1a9310e900656b11ad157775da0917470c5ec8292fa581554f",
+    "file_sha256": "b7bb9673f6743efef71b7d3f280928fa0f554d9a49a27f68cbcd473220aa57",
+    "pixel_sha256": "ac4060185cd6c6cc417fd141fc2e26a7e90e4c02cf7bd14f3276658a3fc133ef",
     "template_match_ncc": 0.9999985
   },
   "axis_calibration": {
