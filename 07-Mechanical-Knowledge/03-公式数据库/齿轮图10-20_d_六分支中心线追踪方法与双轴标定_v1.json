@@ -1,0 +1,169 @@
+{
+  "figure_id": "图10-20",
+  "panel": "d",
+  "textbook": "濮良贵等《机械设计》第十一版",
+  "source_printed_page": 220,
+  "source_pdf_page": 223,
+  "source_pdf_sha256": "961199b5931f3f4c09fe6387b295ab814ad7a5a26489eafdc4e54343f686dd00",
+  "source_page_raster": {
+    "file": "p223_600.png",
+    "render_dpi": 600,
+    "width_px": 4218,
+    "height_px": 6066,
+    "sha256": "e46681dc5d16e30a5893d11e3d9d6c9bfe3f0874a3dd3138fb4cfa429b784987"
+  },
+  "source_crop": {
+    "file": "p223_fig10_20d_crop600.png",
+    "rectangle_page_px": [
+      1300,
+      1800,
+      3300,
+      3900
+    ],
+    "width_px": 2000,
+    "height_px": 2100,
+    "file_sha256": "c26a9861bed728190956699a9f112a2ed40762d8d071d489652e41e773c562bc",
+    "pixel_sha256": "21f1aee592fab6b2eb9438a1dd5da688e44abaa4c66691d191e0e97e5a725891"
+  },
+  "axis_calibration": {
+    "x_HRC": {
+      "scale": "piecewise_linear",
+      "anchors_crop_px": [
+        [
+          500,
+          50
+        ],
+        [
+          900,
+          55
+        ],
+        [
+          1300,
+          60
+        ],
+        [
+          1700,
+          65
+        ]
+      ],
+      "valid_range_HRC": [
+        50,
+        65
+      ],
+      "no_extrapolation": true
+    },
+    "x_HV": {
+      "scale": "piecewise_linear",
+      "anchors_crop_px": [
+        [
+          300,
+          450
+        ],
+        [
+          500,
+          500
+        ],
+        [
+          900,
+          600
+        ],
+        [
+          1300,
+          700
+        ],
+        [
+          1700,
+          800
+        ]
+      ],
+      "valid_range_HV": [
+        450,
+        800
+      ],
+      "no_extrapolation": true
+    },
+    "y_sigma_Flim_MPa": {
+      "scale": "piecewise_linear",
+      "anchors_crop_px": [
+        [
+          470,
+          1200
+        ],
+        [
+          700,
+          1000
+        ],
+        [
+          930,
+          800
+        ],
+        [
+          1160,
+          600
+        ],
+        [
+          1390,
+          400
+        ],
+        [
+          1620,
+          200
+        ]
+      ],
+      "valid_range_MPa": [
+        200,
+        1200
+      ],
+      "no_extrapolation": true
+    }
+  },
+  "extraction": {
+    "method": "Manual seed of six source-visible branch corridors followed by local 600-dpi centerline pixel inspection; points are not smoothed or interpolated.",
+    "branch_count": 6,
+    "total_sample_count": 51,
+    "branch_sample_counts": {
+      "carburized_steel_ME": 7,
+      "carburized_steel_MQ": 8,
+      "carburized_steel_ML": 9,
+      "surface_hardened_ME": 9,
+      "surface_hardened_MQ": 9,
+      "surface_hardened_ML": 9
+    },
+    "missing_samples_not_interpolated": true,
+    "terminal_step_policy": "The carburized-steel MQ trace includes the source-visible vertical terminal segment at the right boundary as a separate same-x endpoint; it is not smoothed into the horizontal portion.",
+    "uncertainty_model": "RSS of 2.0 px line-center half-width and 1.5 px axis-calibration allowance; propagated through local piecewise HRC/HV/stress axes.",
+    "pixel_uncertainty_px": 2.5
+  },
+  "legend": {
+    "thick_solid": "渗碳钢",
+    "thin_solid": "表面硬化（火焰或感应淬火）钢和铸钢",
+    "quality_grade_labels": [
+      "ME",
+      "MQ",
+      "ML"
+    ],
+    "no_cross_family_substitution": true
+  },
+  "applicability": {
+    "quantity": "sigma_Flim_MPa",
+    "loading_cycle": "pulsating bending cycle",
+    "carburized_steel_core_hardness": "心部硬度≥30 HRC",
+    "surface_hardening_core_hardness": "心部硬度≥25 HRC",
+    "J_12mm_conditions": [
+      "J=12 mm时≥28 HRC",
+      "J=12 mm时<28 HRC"
+    ],
+    "effective_layer_depth": "保证适当的有效层深",
+    "must_pair_with": "图10-18 KFN",
+    "formula": "[σ_F]=K_FN·σ_Flim/S_F",
+    "formula_source": "《机械设计》第十一版，印刷页218/PDF221，式(10-14)",
+    "not_for": "接触疲劳σ_Hlim"
+  },
+  "limits": [
+    "All 51 points are source-image estimates only and not design-release.",
+    "HRC is read only within the printed 50–65 ticks; HV is read only within the printed 450–800 ticks; no axis extrapolation.",
+    "The carburized-steel MQ right-end vertical segment is retained as a terminal step, not smoothed.",
+    "The J=12 mm and core-hardness conditions are panel-level applicability gates; do not infer an unprinted condition split for individual branches.",
+    "Image-reading uncertainty is not material-test scatter or independent engineering approval."
+  ]
+}
