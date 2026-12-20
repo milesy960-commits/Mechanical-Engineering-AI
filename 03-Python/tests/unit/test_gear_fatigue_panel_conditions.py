@@ -261,5 +261,43 @@ class Chapter10FatiguePanelConditionTests(unittest.TestCase):
         self.assertIn("历史记录", panel_21b["design_gate"])
 
 
+    def test_figure_10_18_and_10_19_material_group_captions_match_original_source(self):
+        expected = {
+            "图10-18": {
+                "1": "调质钢；球墨铸铁（珠光体、贝氏体）；珠光体可锻铸铁",
+                "2": "渗碳淬火渗碳钢；全齿廓火焰或感应淬火钢；球墨铸铁",
+                "3": "渗氮钢；球墨铸铁（铁素体）；灰铸铁；结构钢",
+                "4": "氮碳共渗调质钢；渗氮钢",
+            },
+            "图10-19": {
+                "1": "允许一定点蚀的结构钢；调质钢；球墨铸铁（珠光体、贝氏体）；珠光体可锻铸铁；渗碳淬火的渗碳钢",
+                "2": "结构钢；调质钢；渗碳淬火钢；全齿廓感应淬火钢；球墨铸铁；珠光体可锻铸铁",
+                "3": "灰铸铁；球墨铸铁（铁素体）；渗氮的渗氮钢；调质钢；渗碳钢",
+                "4": "氮碳共渗的调质钢；渗氮钢",
+            },
+        }
+        filenames = {
+            "图10-18": ("齿轮图10-18_KFN原图中心线追踪_v3_估读.csv", 218, 221, "K_FN"),
+            "图10-19": ("齿轮图10-19_KHN原图中心线追踪_v3_估读.csv", 219, 222, "K_HN"),
+        }
+        for figure_id, (filename, printed_page, pdf_page, factor_name) in filenames.items():
+            with (DATA / filename).open(encoding="utf-8-sig", newline="") as stream:
+                rows = list(csv.DictReader(stream))
+            self.assertTrue(rows)
+            groups = {}
+            for row in rows:
+                groups.setdefault(row["curve_group"], row["applicability"])
+                self.assertEqual(row["figure_id"], figure_id)
+                self.assertEqual(int(row["source_printed_page"]), printed_page)
+                self.assertEqual(int(row["source_pdf_page"]), pdf_page)
+                self.assertEqual(row["verification_status"], "source_image_trace_estimate_not_design_release")
+            self.assertEqual(set(groups), set(expected[figure_id]))
+            for group, caption in expected[figure_id].items():
+                self.assertTrue(groups[group].startswith(caption), (figure_id, group))
+                self.assertIn("N>Nc网纹区仅按经验取值", groups[group])
+                self.assertIn("禁止默认外插", groups[group])
+        self.assertNotEqual(filenames["图10-18"][3], filenames["图10-19"][3])
+
+
 if __name__ == "__main__":
     unittest.main()
