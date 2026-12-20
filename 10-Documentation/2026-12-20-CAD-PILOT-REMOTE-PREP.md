@@ -147,3 +147,25 @@ B. ChatGPT Work 本地任务：
 - 双入口 SLDDRW保存重开与PDF复核：通过/未通过。
 - 双入口结果对比：通过/未通过。
 - 任一缺证据，整体保持 `PARTIAL — ENTRYPOINT PARITY PENDING`。
+
+
+## 6. 双入口能力差距清单（当前证据）
+
+| 能力 | ChatGPT Work 当前缺口 | Codex 当前缺口 | 共同补齐方法 |
+|---|---|---|---|
+| 仓库规则读取 | 需 Work Local 授权并在每个新任务显式读取 AGENTS.md；纯云端没有本机仓库事实 | 本地打开仓库可自动读取 AGENTS.md，但仍须执行路线图/进度/提交检查 | 仓库 AGENTS/README/路线图作为唯一共享规则源；两边都留读取证据 |
+| 本地文件与命令 | 云端任务不具备 D 盘本地文件/PowerShell；必须确认 Work Local | 可访问已打开的本地仓库与终端，但需确认工作区路径、权限与未提交修改 | 同一克隆、同一分支；每次先 git status/fetch/pull；不得覆盖脏工作区 |
+| Skill 自动发现 | 不会自动扫描 `.codex/skills` 私有目录 | 能发现 Codex Skill；这是入口特有能力 | 共享能力必须落入仓库普通文件或 MCP；Work通过共享MCP/文档调用，不把Codex Skill算共享能力 |
+| MCP 连接 | 纯云端不能保证访问本地stdio；Work Local是否共享Codex host须实测 | 可通过Codex用户级配置连接stdio；当前待正式注册 | 单一共享Windows MCP Server；备份配置后增量注册；两端独立发现相同Schema |
+| 工具审批/副作用 | 需验证Work端工具调用的审批与本地桌面权限边界 | 现有配置可有审批策略，但服务端task模式不等同逐工具真人确认 | 保留task审批和服务端参数/目标限制；写操作前明确用户任务授权，不关闭安全门禁 |
+| 计算引擎 | 当前云端不能直接调用本机mechcalc；Work Local需实测Python解释器 | 可在本地终端运行mechcalc；尚需与Work输出对照 | 同一03-Python包、同一依赖锁/输入输出Schema；相同基准回归 |
+| SolidWorks真机 | 没有本机会话不能COM调用；Work Local需确认MCP与SolidWorks会话 | Skill文件存在但MCP尚未注册；SW2023 COM握手曾失败 | 共用MCP + SW2023五段轴原生保存重开回读；两边分别独立生成 |
+| 工程图 | 尚无Work独立SLDDRW/PDF证据 | 尚无Codex独立SLDDRW/PDF证据 | 共用模板/检查器；分别生成、重开、回读尺寸/视图/PDF |
+| CAXA/AutoCAD | 尚无Work本机原生文件证据 | 尚无Codex本机原生文件证据 | 各自接入同一服务；CAXA验EXB，AutoCAD验DWG，DXF只作交换格式 |
+| 交付归档与自检 | 尚无Work独立证据归档流程实测 | 尚无Codex独立证据归档流程实测 | 同一09-Testing结构、日志/回读JSON/截图/hash/报告；入口标识分目录 |
+
+### 能力对等的验收定义
+
+- 共享代码、知识、Schema、模板与MCP工具属于共同实现，不要求复制两份。
+- Work和Codex各自必须独立完成工具发现、参数计算/读取、CAD写操作、保存重开、回读和报告；不得由一端执行、另一端只总结。
+- 任何一端受限时，明确记录受限层（云端/本地、MCP发现、工具Schema、CAD版本、COM、原生文件回读），不得把“理论可行”记为PASS。
