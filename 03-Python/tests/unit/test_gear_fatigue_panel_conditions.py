@@ -182,18 +182,20 @@ class Chapter10FatiguePanelConditionTests(unittest.TestCase):
 
         right_path = DATA / "齿轮图10-21_c_调质钢五条右侧曲线Hough估读_v1.csv"
         left_path = DATA / "齿轮图10-21_c_左侧局部曲线分支源图追踪_v1.csv"
-        for path in (right_path, left_path):
-            with path.open(encoding="utf-8-sig", newline="") as stream:
-                rows = list(csv.DictReader(stream))
-            self.assertTrue(rows)
-            self.assertTrue(all(
-                "material_crosswalk_pending" in row.get(
-                    "verification_status",
-                    row.get("material_family_mapping_status", "")
-                )
-                or row.get("material_family_mapping_status") == "unknown_pending_legend_crosswalk"
-                for row in rows
-            ))
+        with right_path.open(encoding="utf-8-sig", newline="") as stream:
+            right_rows = list(csv.DictReader(stream))
+        self.assertEqual(len(right_rows), 34)
+        self.assertTrue(all(
+            row["material_family_mapping_status"] == "unknown_pending_legend_crosswalk"
+            and "material_crosswalk_pending" in row["verification_status"]
+            for row in right_rows
+        ))
+
+        with left_path.open(encoding="utf-8-sig", newline="") as stream:
+            left_rows = list(csv.DictReader(stream))
+        self.assertEqual(len(left_rows), 27)
+        self.assertTrue(all("line_style_estimate" in row for row in left_rows))
+        self.assertTrue(all("material_family" not in row for row in left_rows))
 
     def test_numeric_estimates_remain_non_release(self):
         estimate_rows = [
