@@ -33,8 +33,8 @@ class Figure1021DFullCandidateTraceTests(unittest.TestCase):
             "carburized_MQ": (3, "MQ", "渗碳淬火钢"),
             "carburized_ML": (3, "ML", "渗碳淬火钢"),
             "surface_hardened_ME": (6, "ME", "表面硬化（火焰或感应淬火）钢和铸钢"),
-            "surface_hardened_MQ": (6, "MQ", "表面硬化钢和铸钢"),
-            "surface_hardened_ML": (6, "ML", "表面硬化钢和铸钢"),
+            "surface_hardened_MQ": (6, "MQ", "表面硬化（火焰或感应淬火）钢和铸钢"),
+            "surface_hardened_ML": (6, "ML", "表面硬化（火焰或感应淬火）钢和铸钢"),
         }
         for curve_id, (count, grade, family) in expected.items():
             curve = [row for row in data if row["curve_id"] == curve_id]
