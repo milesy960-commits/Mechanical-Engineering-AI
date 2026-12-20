@@ -168,7 +168,7 @@ class Chapter10FatiguePanelConditionTests(unittest.TestCase):
             row for row in mapping
             if row["figure_id"] == "图10-21" and row["panel"] == "c"
         )
-        self.assertEqual(set(mapping_row["material_family"].split("；")), expected)
+        self.assertEqual(set(mapping_row["series_or_legend_text"].split("；")), expected)
 
         method_path = DATA / "齿轮图10-21_c_左侧局部曲线追踪方法与标定_v1.json"
         method = json.loads(method_path.read_text(encoding="utf-8"))
