@@ -140,7 +140,7 @@
   "extraction": {
     "method": "Manual seed of eight source-visible branch corridors followed by local 600-dpi centerline pixel inspection; points are not smoothed or interpolated.",
     "branch_count": 8,
-    "total_sample_count": 61,
+    "total_sample_count": 69,
     "branch_sample_counts": {
       "nitrided_no_al_ME": 7,
       "nitrided_no_al_MQ": 7,

@@ -30,7 +30,7 @@ class Figure1020ECenterlineTraceTests(unittest.TestCase):
 
     def test_eight_branches_and_61_points_have_expected_counts(self):
         expected = {"nitrided_no_al_ME": 7, "nitrided_no_al_MQ": 7, "nitrided_no_al_ML": 7, "tempered_gas_nitrided_ME": 8, "tempered_gas_nitrided_MQ": 8, "tempered_gas_nitrided_ML": 8, "carbonitrided_forged_ME_EQ_MQ": 12, "carbonitrided_forged_ML": 12}
-        self.assertEqual(len(self.data), 61)
+        self.assertEqual(len(self.data), 69)
         self.assertEqual({key: sum(r["branch_id"] == key for r in self.data) for key in expected}, expected)
 
     def test_material_state_line_style_and_shared_grade_are_preserved(self):
