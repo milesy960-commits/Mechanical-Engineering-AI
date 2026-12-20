@@ -6,7 +6,7 @@
 
 ## 当前总判定
 
-- 阶段一主试点：已克隆并安装 Codex Skill 文件；依赖安装未完成，MCP 尚未完成注册；SolidWorks 2023 真机兼容性未通过验收。
+- 阶段一主试点：已克隆并安装 Codex Skill 文件；2026-12-20 本机复核现有独立 Python 3.12 venv 的两份 requirements 均满足，MCP 协议测试通过；共享 MCP 尚未注册，SolidWorks 2023 真机兼容性未通过验收。
 - 阶段二 CAXA：版本条件符合项目记录中的 CAXA 2023；仓库版本和依赖已完成只读审查，尚未克隆/安装/注册/真机测试。
 - 阶段三两个备选：未启动；严格等待阶段一失败后按条件启动。
 - 双入口五段阶梯轴金样：Work 与 Codex 均未独立完成原生 SLDPRT + SLDDRW 保存、关闭、重开和回读；总体状态为 `PARTIAL — ENTRYPOINT PARITY PENDING`。
@@ -104,6 +104,17 @@
 
 最终样本固定使用主仓库五段阶梯轴 JSON 与 Schema。Work、Codex 必须独立创建原生模型和工程图，分别保存、关闭、重开并回读几何、体积、工程图视图与尺寸；文件、日志、回读 JSON、截图和检查报告归档到 `09-Testing/dual-entry-stepped-shaft/<date>/`。一端失败则总体仍为 `PARTIAL — ENTRYPOINT PARITY PENDING`。
 
+## 2026-12-20 Work 本机执行复核
+
+- Windows PowerShell 7.7.0、主机 WBK、Python 3.12.10 x64 可实际运行。真实主仓库路径为 `D:\AI-Projects\Mechanical-Engineering-AI`，本地 HEAD `948695e`，工作区原有 `.gitignore` 未提交修改，未覆盖；试点登记尚未同步到此克隆，因此从 GitHub 读取。已读取本地 AGENTS、ROADMAP、README、v1.103 进度及最近20提交。
+- 主仓库 Windows 本地全量单元测试：521/521，0 failures，0.124s；对应本地 HEAD，未修改计算代码。外部试点 HEAD 与固定 commit 完全一致且工作区当时干净。
+- 在授权的 C 盘工作区创建新 venv（Python 3.12.10）；两份 requirements 联网安装因本机执行环境到 127.0.0.1 的连接超时而失败，未安装全局包。随后检查已存在的试点专用 `C:\Users\Lenovo\.codex\skills\solidworks-automation\.venv-py312`：10 项直接依赖全部满足版本限制，`pip --python <venv> check` 返回 No broken requirements found，全部相关模块成功导入。故复用现有环境，不宣称新 venv 下载完成。
+- cad_doctor 使用该现有独立环境及 `--live-cad`（不执行允许启动 CAD 的 --probe-cad）：SolidWorks 2023 已安装、COM 已注册，AutoCAD 2023 已安装；SolidWorks 可执行文件 ProductVersion 31.5.0.0052，存在 sldworks.tlb/swconst.tlb。运行实例握手返回 not_running；既有 solidworks2023 MCP 单独返回 MK_E_UNAVAILABLE (0x800401E3)。未更改注册表、未启动/关闭软件；doctor 内置目录探针报告 Documents 在当前任务沙箱内不可写。可选 OCP/CalculiX 等未验证，不计作原生建模通过。
+- 外部试点的 validate_mcp.py 使用固定版本源代码与现有专用 venv 成功执行：完整模式 72 个工具可见，发现模式 3 个入口、69 个必需工具均可按名称检索及读取 Schema。仅为本机 stdio 协议验证，不是客户端注册或两入口独立验收。
+- 共享配置读取成功，当前 MCP 名称为 node_repl、blender、solidworks2023；外部试点尚无独立条目。当前任务授权写入范围在 C 盘指定工作区及临时目录，不包括 D 盘真实克隆或用户级 .codex 配置，故未写入配置、未覆盖既有 MCP。需要在允许该配置写入的本地任务中增量注册，之后双入口独立发现和真机验证。
+- 本机日志位置：`C:\Users\Lenovo\Documents\ChatGPT\Mechanical-Engineering-AI\external-cad-pilot-runtime`（dependency-install.log、cad-doctor-existing-venv.json、mcp-protocol-validation.log）。
+- 结论：依赖可复用、协议已通；双入口注册和真实 CAD 闭环保留 PARTIAL。未切换阶段二或备选。
+
 ## 当前执行边界
 
-本登记只记录已获得的 GitHub 文件证据和此前本机截图/操作记录。当前会话没有本机 Windows PowerShell、文件系统或桌面 CAD 控制工具，因此不能代替用户声称已在本机安装依赖、写入 MCP 配置或生成 CAD 文件。需要在可访问同一 Windows 会话的 Work Local/本机执行环境中完成这些动作；用户不承担代码检查，执行方必须提供可直接运行的自动化安装/验收步骤并自行分析日志。
+本次 Work 本机 PowerShell 与文件读取已验证；实际主仓库和用户级 MCP 配置不在当前任务的授权写入范围内。继续注册需通过允许写入该配置的本地环境完成，不要求用户检查代码。
