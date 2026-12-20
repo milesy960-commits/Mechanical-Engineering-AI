@@ -189,9 +189,24 @@
     },
     "uncertainty_gate": {
       "current_v3_reading_halfwidths_updated": false,
-      "unmodelled_systematic_component": "scan/grid skew and the unknown reference x/y location used for the one-dimensional axis anchors",
-      "required_before_design_release": "Apply a documented two-dimensional grid correction or propagate a conservative position-dependent systematic component into both axes, then independently review the revised values.",
+      "v4_conservative_scan_bounds_applied": true,
+      "unmodelled_systematic_component": "Residual curve-identity, source-image reading and material/engineering uncertainty remain; v3 raw halfwidths are preserved.",
+      "required_before_design_release": "Independent engineering review of curve identity, material applicability, post-Nc empirical choices and complete source provenance.",
       "release_eligible": false
     }
+  },
+  "v4_uncertainty_budget": {
+    "source_csv_v3": "齿轮图10-13_KFbeta_KHbeta原尺寸中心线复核_v3.csv",
+    "output_csv_v4": "齿轮图10-13_KFbeta_KHbeta原尺寸中心线复核_v4_含扫描畸变保守误差.csv",
+    "scan_distortion_bound_600dpi_px": {
+      "KFbeta_x_axis": 10,
+      "KHbeta_y_axis": 7
+    },
+    "derivation": "Measured full-span gridline drift plus twice the maximum linear-fit residual from the independent 300 dpi crop; scaled to 600 dpi and rounded upward.",
+    "combination": "linear_worst_case_addition",
+    "coordinates_and_central_values_changed": false,
+    "sample_count": 67,
+    "release_eligible": false,
+    "note": "Conservative full-span position bound because the original one-dimensional axis-anchor reference positions are not fully documented. This adds a bounded uncertainty component; it does not geometrically rectify the scan."
   }
 }
