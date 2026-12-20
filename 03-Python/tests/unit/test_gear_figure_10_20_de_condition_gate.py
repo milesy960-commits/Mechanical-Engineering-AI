@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 DATA = ROOT / "07-Mechanical-Knowledge" / "03-公式数据库"
 CSV_PATH = DATA / "齿轮图10-20_d_e_材料处理条件分支门禁_v1.csv"
+REGISTRY_PATH = DATA / "第10章图10-20_10-21面板材料条件与数据状态注册表.csv"
 
 
 def read_rows():
@@ -44,6 +45,15 @@ class Figure1020DEConditionGateTests(unittest.TestCase):
             self.assertIn("HRC", policy)
             self.assertIn("HV", policy)
             self.assertIn("不得混轴", policy)
+
+    def test_panel_registry_keeps_validation_contract_and_dual_axis_gate(self):
+        with REGISTRY_PATH.open(encoding="utf-8-sig", newline="") as stream:
+            registry = list(csv.DictReader(stream))
+        panel_c = next(row for row in registry if row["figure_id"] == "图10-20" and row["panel"] == "c")
+        self.assertIn("partial_hough_trace", panel_c["curve_data_status"])
+        for panel in ("d", "e"):
+            row = next(item for item in registry if item["figure_id"] == "图10-20" and item["panel"] == panel)
+            self.assertIn("不得混用", row["design_gate"])
 
     def test_source_provenance_and_nonrelease_status(self):
         self.assertEqual({row["source_printed_page"] for row in self.rows}, {"220"})
