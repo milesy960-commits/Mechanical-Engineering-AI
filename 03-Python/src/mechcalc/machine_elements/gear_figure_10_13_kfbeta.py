@@ -30,8 +30,9 @@ class SpurGearFaceLoadFactorEstimate:
     release_eligible: bool = False
     notes: str = (
         "Inverse piecewise-linear interpolation of source-image centerline estimates; "
-        "reading uncertainty is provisional and excludes scan distortion, curve identity "
-        "and material/engineering uncertainty. Not approved for design release."
+        "reading halfwidths include conservative full-span scan/grid-skew bounds by "
+        "linear worst-case addition; curve identity and material/engineering "
+        "uncertainty remain unresolved. Not approved for design release."
     )
 
 
@@ -74,8 +75,9 @@ def estimate_spur_gear_face_load_factor_from_figure_10_13(
     used between adjacent source samples; no extrapolation is allowed.
 
     input_KHbeta_uncertainty is an optional non-negative half-width for the
-    supplied KHβ input. It is combined with the two source-point reading
-    half-widths and propagated through the local inverse slope by RSS.
+    supplied KHβ input. The source reading half-widths include a conservative
+    scan/grid-skew bound; bounded half-widths are propagated by worst-case
+    linear addition rather than assuming independent random errors.
     """
     key = _normalize_b_over_h(b_over_h)
     if not isfinite(KHbeta) or KHbeta <= 0:
@@ -113,8 +115,8 @@ def estimate_spur_gear_face_load_factor_from_figure_10_13(
         source_ukh = ukh0 + ratio * (ukh1 - ukh0)
         interpolation = "piecewise_linear_inverse_interpolation_between_source_estimates"
 
-    propagated_kh_uncertainty = hypot(source_ukh, input_KHbeta_uncertainty)
-    uncertainty = sqrt(ukf * ukf + (slope * propagated_kh_uncertainty) ** 2)
+    propagated_kh_uncertainty = source_ukh + input_KHbeta_uncertainty
+    uncertainty = ukf + abs(slope) * propagated_kh_uncertainty
     return SpurGearFaceLoadFactorEstimate(
         b_over_h=key,
         KHbeta_input=target,
