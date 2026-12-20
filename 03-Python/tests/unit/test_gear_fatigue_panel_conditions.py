@@ -175,7 +175,7 @@ class Chapter10FatiguePanelConditionTests(unittest.TestCase):
         self.assertEqual(set(method["legend"]["families"]), expected)
         self.assertEqual(
             method["legend"]["crosswalk_status"],
-            "pending_independent_visual_review",
+            "legend_style_dictionary_verified_branch_assignment_pending",
         )
         self.assertIn("Pending independent legend-to-curve crosswalk",
                       method["extraction"]["material_mapping"])
