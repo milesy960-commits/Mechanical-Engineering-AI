@@ -208,5 +208,23 @@
     "sample_count": 67,
     "release_eligible": false,
     "note": "Conservative full-span position bound because the original one-dimensional axis-anchor reference positions are not fully documented. This adds a bounded uncertainty component; it does not geometrically rectify the scan."
+  },
+  "curve_identity_visual_review": {
+    "status": "source_overlay_visual_review_passed_external_engineering_approval_pending",
+    "sample_count": 67,
+    "curve_count": 5,
+    "curve_labels": {
+      "3": "b/h=3",
+      "4": "b/h=4",
+      "6": "b/h=6",
+      "12": "b/h=12",
+      "inf": "b/h=∞"
+    },
+    "common_kfbeta_sample_count": 12,
+    "order_preserved_at_all_common_samples": true,
+    "review_method": "Manually inspect a 600-dpi rendering of the canonical PDF crop with all 67 v3 sample coordinates overlaid as markers; compare each branch to its printed b/h leader label and the five-curve ordering.",
+    "conclusion": "All 67 markers visually follow the five printed curve branches; no branch swap or use of the dashed example-construction guide as a fatigue curve was observed.",
+    "limitation": "Same textbook PDF source and image-derived points; this is a source-overlay identity review, not independent material testing or external engineering approval.",
+    "release_eligible": false
   }
 }
