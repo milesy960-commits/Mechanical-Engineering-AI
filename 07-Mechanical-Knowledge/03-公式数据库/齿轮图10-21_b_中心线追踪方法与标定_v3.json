@@ -1,0 +1,168 @@
+{
+  "figure_id": "图10-21",
+  "panel": "b",
+  "version": "v3",
+  "textbook": "濮良贵等《机械设计》第十一版（第一至四篇）",
+  "source_id": "BK-MD11-1to4",
+  "source_printed_page": 221,
+  "source_pdf_page": 224,
+  "source_pdf_sha256": "961199b5931f3f4c09fe6387b295ab814ad7a5a26489eafdc4e54343f686dd00",
+  "page_raster": {
+    "render_command": "pdftoppm -f 224 -l 224 -r 600 -png -singlefile",
+    "render_dpi": 600,
+    "width_px": 4225,
+    "height_px": 6138,
+    "file_sha256": "0b9520071ef39a2ae4cb816681aa890118d571ea65477b36882e6bc74958409f"
+  },
+  "crop": {
+    "rectangle_page_px": [
+      2300,
+      200,
+      3900,
+      2500
+    ],
+    "width_px": 1600,
+    "height_px": 2300,
+    "coordinate_origin": "crop top-left",
+    "crop_file_sha256": "9936b31ce05afaaf4cc0f42bfb3cd3c1a66e9b8c550e3fcd1385916cf2784a18",
+    "crop_pixel_sha256": "73bb155b951ec3daed596223919172fe34c61542134c6dba296bf90ed25bcb38"
+  },
+  "axis_calibration": {
+    "x_HBW": {
+      "scale": "piecewise_linear",
+      "anchors_crop_px": [
+        [
+          390,
+          100
+        ],
+        [
+          684,
+          150
+        ],
+        [
+          974,
+          200
+        ],
+        [
+          1266,
+          250
+        ]
+      ]
+    },
+    "y_sigma_Hlim_MPa": {
+      "scale": "piecewise_linear",
+      "anchors_crop_px": [
+        [
+          472,
+          600
+        ],
+        [
+          812,
+          500
+        ],
+        [
+          1154,
+          400
+        ],
+        [
+          1490,
+          300
+        ],
+        [
+          1840,
+          200
+        ]
+      ]
+    }
+  },
+  "extraction": {
+    "software": "OpenCV 4.13.0",
+    "threshold_grayscale": 175,
+    "grid_removal": "morphological opening with 120x1 and 1x120 kernels; subtract horizontal and vertical grid lines",
+    "centerline_pick": "seven fixed x samples per branch; at each x use a 9-pixel-wide column and a +/-14-pixel seed corridor derived from prior endpoint-fit geometry, then take the median residual ink y within +/-4 pixels of the local median",
+    "curve_count": 4,
+    "total_samples": 28,
+    "points_per_curve": 7,
+    "line_width_half_assumption_px": 3,
+    "axis_calibration_allowance_px": 2,
+    "uncertainty": "RSS(sqrt(3^2+2^2))=3.606 px propagated independently through local piecewise HBW and sigma_Hlim axis sensitivities.",
+    "curves": [
+      {
+        "curve_id": "normalizing_steel_ME",
+        "material": "正火处理钢",
+        "quality_grade": "ME",
+        "line_style": "thick_solid",
+        "sample_count": 7
+      },
+      {
+        "curve_id": "cast_steel_ME",
+        "material": "铸钢",
+        "quality_grade": "ME",
+        "line_style": "thin_solid",
+        "sample_count": 7
+      },
+      {
+        "curve_id": "normalizing_steel_ML_MQ",
+        "material": "正火处理钢",
+        "quality_grade": "ML=MQ",
+        "line_style": "thick_solid",
+        "sample_count": 7
+      },
+      {
+        "curve_id": "cast_steel_ML_MQ",
+        "material": "铸钢",
+        "quality_grade": "ML=MQ",
+        "line_style": "thin_solid",
+        "sample_count": 7
+      }
+    ],
+    "seed_corridors_are_not_source_truth": true
+  },
+  "legend_mapping": {
+    "thick_solid": "正火低碳钢",
+    "thin_solid": "铸钢",
+    "source_printed_page": 221,
+    "status": "transcribed_from_original_figure_legend"
+  },
+  "cross_check_against_v2_endpoint_fits": {
+    "mean_absolute_pixel_residual": 3.026,
+    "maximum_absolute_pixel_residual": 6.366,
+    "fits": [
+      {
+        "curve_id": "normalizing_steel_ME",
+        "slope": -0.8650793650793651,
+        "intercept": 737.6428571428571
+      },
+      {
+        "curve_id": "cast_steel_ME",
+        "slope": -0.6782178217821783,
+        "intercept": 789.8217821782179
+      },
+      {
+        "curve_id": "normalizing_steel_ML_MQ",
+        "slope": -0.5936395759717314,
+        "intercept": 878.8162544169611
+      },
+      {
+        "curve_id": "cast_steel_ML_MQ",
+        "slope": -0.42081447963800905,
+        "intercept": 937.8190045248869
+      }
+    ],
+    "note": "The previous v2 endpoint fits were used only to locate local search corridors. The v3 y coordinates are newly sampled from grid-suppressed source-raster ink, not copied from those linear fits. This is a same-image alignment check, not independent experimental validation."
+  },
+  "applicability": {
+    "quantity": "sigma_Hlim_MPa",
+    "must_pair_with": "图10-19 KHN",
+    "formula": "[sigma_H]=K_HN*sigma_Hlim/S_H",
+    "formula_source": "《机械设计》第十一版，印刷页218/PDF221，式(10-14)",
+    "not_for": "齿根弯曲疲劳σ_Flim or K_FN"
+  },
+  "limits": [
+    "All 28 values are image-derived estimates, not approved design-release data.",
+    "ME and ML=MQ are the literal source quality labels; ML=MQ is one shared curve and must not be split.",
+    "Pixel residual comparison to v2 fits uses the same source image and is not independent truth.",
+    "The line-width and axis-calibration allowances represent image-reading uncertainty only, not material-test scatter.",
+    "No extrapolation outside each observed line segment is permitted."
+  ]
+}
