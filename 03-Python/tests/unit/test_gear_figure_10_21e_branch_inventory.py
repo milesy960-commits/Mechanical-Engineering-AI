@@ -42,7 +42,7 @@ class Figure1021EBranchInventoryTests(unittest.TestCase):
         self.assertTrue(all(row["source_printed_page"] == "222" for row in data))
         self.assertTrue(all(row["source_pdf_page"] == "225" for row in data))
         self.assertTrue(all(row["source_pdf_sha256"] == "961199b5931f3f4c09fe6387b295ab814ad7a5a26489eafdc4e54343f686dd00" for row in data))
-        self.assertTrue(all(row["verification_status"] == "branch_inventory_only_numeric_digitization_pending_not_design_release" for row in data))
+        self.assertTrue(all(row["verification_status"] == "source_image_centerline_trace_75_points_six_branches_dual_axis_estimate_only_not_design_release" for row in data))
 
 
 if __name__ == "__main__":
