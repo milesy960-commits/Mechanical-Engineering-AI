@@ -102,8 +102,9 @@ class Chapter10TextbookExample10_1Tests(unittest.TestCase):
 
     def test_example_10_1_cycles_are_in_the_post_nc_empirical_regions(self):
         # Example 10-1 selects KFN/KHN from the hatched N>Nc regions.
-        # Those values are experience-based selections, not points to extrapolate
-        # from the digitized N<=Nc centerline datasets.
+        # Compare against current v3 source-trace endpoints; v2 endpoints are
+        # retained only as historical evidence and are not the current Nc basis.
+        # Those values are experience-based selections, not curve extrapolations.
         life_hours = 15 * 250 * 2 * 8
         pinion_cycles = calculate_spur_gear_stress_cycles(970.0, 1.0, life_hours)
         actual_ratio = 77.0 / 24.0
@@ -113,7 +114,7 @@ class Chapter10TextbookExample10_1Tests(unittest.TestCase):
         root = Path(__file__).resolve().parents[3]
         endpoint_path = (
             root / "07-Mechanical-Knowledge" / "03-公式数据库"
-            / "齿轮图10-18_10-19原图组号端点复核_v2.csv"
+            / "齿轮图10-18_10-19原图组号端点复核_v3.csv"
         )
         with endpoint_path.open(encoding="utf-8-sig", newline="") as stream:
             endpoints = list(csv.DictReader(stream))

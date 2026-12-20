@@ -51,6 +51,27 @@ class Chapter10SourceCorrectionTests(unittest.TestCase):
         self.assertGreater(k["图10-19", "1", "N0"], k["图10-19", "2", "N0"])
         self.assertGreater(k["图10-19", "1", "Nc"], k["图10-19", "2", "Nc"])
         self.assertEqual(k["图10-19", "3", "Nc"], k["图10-19", "4", "Nc"])
+        # v2 remains historical evidence; current Nc values come from v3 trace endpoints.
+        v3 = read("齿轮图10-18_10-19原图组号端点复核_v3.csv")
+        self.assertEqual(len(v3), 16)
+        traces = {
+            "图10-18": read("齿轮图10-18_KFN原图中心线追踪_v3_估读.csv"),
+            "图10-19": read("齿轮图10-19_KHN原图中心线追踪_v3_估读.csv"),
+        }
+        for endpoint in v3:
+            points = [row for row in traces[endpoint["figure_id"]]
+                      if row["curve_group"] == endpoint["curve_group"]]
+            points.sort(key=lambda row: int(row["point_index"]))
+            point = points[0] if endpoint["anchor_type"] == "N0" else points[-1]
+            factor_key = "K_FN_estimate" if endpoint["figure_id"] == "图10-18" else "K_HN_estimate"
+            uncertainty_key = "K_FN_uncertainty_estimate" if endpoint["figure_id"] == "图10-18" else "K_HN_uncertainty_estimate"
+            self.assertAlmostEqual(float(endpoint["N_cycles_estimate"]), float(point["N_cycles_estimate"]), places=5)
+            self.assertAlmostEqual(float(endpoint["K_at_printed_level"]), float(point[factor_key]), places=6)
+            self.assertEqual(float(endpoint["pixel_x"]), float(point["pixel_x_crop"]))
+            self.assertEqual(float(endpoint["pixel_y"]), float(point["pixel_y_crop"]))
+            self.assertAlmostEqual(float(endpoint["K_uncertainty_estimate"]), float(point[uncertainty_key]), places=6)
+            self.assertEqual(endpoint["source_crop_sha256"], point["source_crop_sha256"])
+            self.assertEqual(endpoint["verification_status"], "source_trace_endpoint_estimate_not_design_release")
 
     def test_endpoint_coordinates_reproduce_cycles_and_remain_estimates(self):
         meta = json.loads((DATA / "齿轮图10-18_10-19原图组号端点复核_v2.json").read_text(encoding="utf-8"))
