@@ -5,11 +5,11 @@ from pathlib import Path
 from mechcalc.machine_elements.gear_figure_10_13_kfbeta import (
     estimate_spur_gear_face_load_factor_from_figure_10_13,
 )
-from mechcalc.machine_elements.gear_figure_10_13_kfbeta_data import FIGURE_10_13_KFBETA_SAMPLES
+from mechcalc.machine_elements.gear_figure_10_13_kfbeta_data import (\n    FIGURE_10_13_KFBETA_SAMPLES, FIGURE_10_13_SCAN_DISTORTION_BOUNDS\n)
 
 
 ROOT = next(parent for parent in Path(__file__).resolve().parents if (parent / "07-Mechanical-Knowledge").is_dir())
-SOURCE_CSV = ROOT / "07-Mechanical-Knowledge" / "03-公式数据库" / "齿轮图10-13_KFbeta_KHbeta原尺寸中心线复核_v3.csv"
+SOURCE_CSV = ROOT / "07-Mechanical-Knowledge" / "03-公式数据库" / "齿轮图10-13_KFbeta_KHbeta原尺寸中心线复核_v4_含扫描畸变保守误差.csv"
 
 
 class Figure1013KFbetaInverseLookupTests(unittest.TestCase):
@@ -30,10 +30,29 @@ class Figure1013KFbetaInverseLookupTests(unittest.TestCase):
         source = {
             ("inf" if row["b_over_h"] == "inf" else row["b_over_h"],
              float(row["KFbeta"]), float(row["KHbeta_estimate"]),
-             float(row["KFbeta_reading_halfwidth"]), float(row["KHbeta_reading_halfwidth"]))
+             float(row["KFbeta_total_reading_halfwidth"]), float(row["KHbeta_total_reading_halfwidth"]))
             for row in self.rows
         }
         self.assertEqual(embedded, source)
+
+
+    def test_scan_distortion_bounds_are_included_by_linear_worst_case_addition(self):
+        self.assertEqual(FIGURE_10_13_SCAN_DISTORTION_BOUNDS["KFbeta_pixel_halfwidth"], 10.0)
+        self.assertEqual(FIGURE_10_13_SCAN_DISTORTION_BOUNDS["KHbeta_pixel_halfwidth"], 7.0)
+        self.assertEqual(FIGURE_10_13_SCAN_DISTORTION_BOUNDS["combination"], "linear_worst_case_addition")
+        for row in self.rows:
+            self.assertGreater(float(row["KFbeta_total_reading_halfwidth"]), float(row["KFbeta_reading_halfwidth"]))
+            self.assertGreater(float(row["KHbeta_total_reading_halfwidth"]), float(row["KHbeta_reading_halfwidth"]))
+            self.assertAlmostEqual(
+                float(row["KFbeta_total_reading_halfwidth"]),
+                float(row["KFbeta_reading_halfwidth"]) + float(row["KFbeta_scan_distortion_halfwidth"]),
+                places=8,
+            )
+            self.assertAlmostEqual(
+                float(row["KHbeta_total_reading_halfwidth"]),
+                float(row["KHbeta_reading_halfwidth"]) + float(row["KHbeta_scan_distortion_halfwidth"]),
+                places=8,
+            )
 
     def test_exact_source_sample_is_reproduced_and_never_released(self):
         point = FIGURE_10_13_KFBETA_SAMPLES["6"][5]
