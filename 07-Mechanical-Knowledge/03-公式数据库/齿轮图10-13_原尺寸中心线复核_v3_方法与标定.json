@@ -119,5 +119,79 @@
   "method": "600dpi原尺寸；灰度阈值165；80像素横纵形态学剔除网格；在x±1像素竖条取连通墨迹段中点，人工按原图连续线条顺序确认。避开引线、箭头、交点；超出图框不补点。",
   "samples": 67,
   "limits": "读数半宽仅按横轴±2px及纵轴墨迹半宽+2px局部刻度传播；未计扫描畸变、曲线形状、插值与教材适用不确定度，非工程容差；暂不用于设计。",
-  "supersedes": "齿轮图10-13_KFbeta_KHbeta局部Hough非线性中心线_v2.csv"
+  "supersedes": "齿轮图10-13_KFbeta_KHbeta局部Hough非线性中心线_v2.csv",
+  "independent_rerender_review": {
+    "date": "2026-12-20",
+    "source_pdf_sha256": "961199b5931f3f4c09fe6387b295ab814ad7a5a26489eafdc4e54343f686dd00",
+    "renderer": "PyMuPDF 1.26.7 / MuPDF 1.26.12",
+    "note": "The PDF bytes match the canonical source hash. PNG hashes differ from the earlier canonical raster because this review used a different renderer version; do not overwrite the canonical raster hashes.",
+    "render_300dpi": {
+      "page_size_px": [
+        2124,
+        3003
+      ],
+      "page_png_sha256": "42d8f77eaccea2645c928bcfcd996abb11ea0594dee376305dd8d958599969de",
+      "crop_rect_page_px": [
+        650,
+        450,
+        1550,
+        1500
+      ],
+      "crop_size_px": [
+        900,
+        1050
+      ],
+      "crop_png_sha256": "90e5596011b339c27686011b2597355cba082783115b4ebc14a5e0767035dde2",
+      "crop_rgb_sha256": "1948a9ca8d41cd2c56416a24f698e101d96e151bb79196b4ca1cc6444005f46b"
+    },
+    "render_600dpi": {
+      "page_size_px": [
+        4248,
+        6006
+      ],
+      "page_png_sha256": "0dcea977225bc32dacc571af19a04e02db40020e39f0b7511cf803e23440de0e",
+      "crop_rect_page_px": [
+        1300,
+        900,
+        3100,
+        3000
+      ],
+      "crop_size_px": [
+        1800,
+        2100
+      ],
+      "crop_png_sha256": "8bf902b7bca7a4ec7d4466996b0d6b2fd92ef921479e54bf48349b59168ec70f",
+      "crop_rgb_sha256": "60ef3f915e9ad1cbabea8aaa936a9458f406774a05c73aba36650c751df5ca08"
+    },
+    "cross_resolution_overlay": {
+      "sample_count": 67,
+      "samples_300dpi_within_0_5px_of_grid_suppressed_curve_ink": 67,
+      "max_vertical_ink_offset_300dpi_px": 0.5,
+      "samples_600dpi_within_0_5px_of_grid_suppressed_curve_ink": 67,
+      "max_vertical_ink_offset_600dpi_px": 0.5,
+      "method": "Scale the stored 600-dpi pixel coordinates by 0.5 for the 300-dpi crop; remove long horizontal/vertical grid components with morphology; search local vertical strips around each point. This is a same-PDF cross-resolution raster reproduction check, not independent material-test validation or a signed normal-residual confidence interval."
+    },
+    "grid_geometry_review": {
+      "render_basis": "300-dpi crop; plot region approximately 900 px wide by 1050 px high",
+      "horizontal_gridline_slope_dy_dx_range": [
+        -0.0027601,
+        0.0034352
+      ],
+      "max_horizontal_gridline_drift_over_plot_width_px": 3.1,
+      "max_horizontal_gridline_residual_from_linear_fit_px": 0.79,
+      "vertical_gridline_slope_dx_dy_range": [
+        -0.0005067,
+        0.0042009
+      ],
+      "max_vertical_gridline_drift_over_plot_height_px": 4.5,
+      "max_vertical_gridline_residual_from_linear_fit_px": 1.27,
+      "interpretation": "The source raster has measurable grid-line skew/non-orthogonality. At 600 dpi the corresponding full-span drift is approximately twice these pixel values. A one-dimensional axis calibration does not explicitly correct this two-dimensional geometry."
+    },
+    "uncertainty_gate": {
+      "current_v3_reading_halfwidths_updated": false,
+      "unmodelled_systematic_component": "scan/grid skew and the unknown reference x/y location used for the one-dimensional axis anchors",
+      "required_before_design_release": "Apply a documented two-dimensional grid correction or propagate a conservative position-dependent systematic component into both axes, then independently review the revised values.",
+      "release_eligible": false
+    }
+  }
 }
