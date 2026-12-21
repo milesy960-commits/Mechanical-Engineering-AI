@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "project_id": "",
+  "design_type": "",
+  "model": {
+    "type": "",
+    "path": "",
+    "deliverable": "",
+    "drawing_path": ""
+  },
+  "drawing_method": {
+    "mode": "",
+    "cad_app": "",
+    "cad_version": "",
+    "macros": []
+  },
+  "popup_log": {
+    "all_events_recorded": false,
+    "events": []
+  },
+  "bom": {
+    "source": "",
+    "source_model": "",
+    "evidence_format": "",
+    "evidence": [],
+    "all_instances_reconciled": false,
+    "objects": [],
+    "gear_stages": []
+  },
+  "critical_dimensions": [],
+  "assembly": {
+    "interference_count": null,
+    "unconstrained_count": null,
+    "floating_count": null,
+    "mates_verified": false
+  },
+  "parameter_update": {
+    "copy_path": "",
+    "copy_isolated": false,
+    "original_unchanged": false,
+    "parameter": "",
+    "unit": "",
+    "before": null,
+    "changed": null,
+    "restored": null,
+    "rebuild_changed": "",
+    "rebuild_restored": ""
+  },
+  "engineering_drawing": {
+    "dimension_chain_closed": false,
+    "title_block_matches": false,
+    "parts_list_matches": false,
+    "critical_dimensions_marked": false
+  },
+  "checks": {
+    "drawing_method": {"result": "", "reason": "", "evidence": []},
+    "popup_log": {"result": "", "reason": "", "evidence": []},
+    "critical_dimensions": {"result": "", "reason": "", "evidence": []},
+    "assembly": {"result": "", "reason": "", "evidence": []},
+    "parameter_update": {"result": "", "reason": "", "evidence": []},
+    "engineering_drawing": {"result": "", "reason": "", "evidence": []},
+    "calculation_coverage": {"result": "", "reason": "", "evidence": []}
+  }
+}
