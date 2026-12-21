@@ -2,3 +2,9 @@
 **/__pycache__/
 .pytest_cache/
 *.py[cod]
+
+# Python package metadata
+*.egg-info/
+
+# SolidWorks temporary lock files
+~$*
