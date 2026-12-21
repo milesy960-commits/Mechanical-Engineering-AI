@@ -1,0 +1,45 @@
+{
+  "overall": "整体通过",
+  "tolerance_percent": 0.1,
+  "default_tolerance_source": "项目数值复算策略：0.1%，依据《机械设计》第十一版例题10-1 p.223 显示精度及《机械设计课程设计》第6版 p.17 式(2-13)的9550换算；不是教材规定的制造公差或设计目标误差",
+  "scope": "仅本次声明的验算项；不代表完整设计或制造放行",
+  "items": [
+    {
+      "id": "D001-SHAFT::shaft_torsion_min_diameter",
+      "field": "diameter_mm",
+      "status": "满足",
+      "submitted": 55,
+      "minimum_required": 52.07634339016275,
+      "unit": "mm",
+      "margin_percent": 5.6141741518463295,
+      "safety_risk": false,
+      "source": "濮良贵等《机械设计》第十一版，表15-3、式15-2/15-3，p.386–387/PDF389–390",
+      "coefficient_a0": 112,
+      "allowable_torsional_shear_mpa": null,
+      "base_minimum_diameter_mm": 52.07634339016275,
+      "keyway_allowance_percent": 0.0,
+      "selection_basis": "表15-3 p.386；45钢调质，例题低速轴单向运转、载荷平稳，原书取A0=112",
+      "input_source": "濮良贵等《机械设计》第十一版，例题15-1，p.394–395/PDF397–398，第3步；初选时尚未计键槽",
+      "kind": "shaft_torsion_min_diameter",
+      "scope": "扭转初估；按输入键槽数量作经验增量；不覆盖弯扭、应力集中、疲劳、轴向载荷、变载荷及刚度。"
+    },
+    {
+      "id": "D001-SHAFT::shaft_bending_torsion",
+      "field": "diameter_mm",
+      "status": "满足",
+      "submitted": 70,
+      "minimum_required": 47.63120395279675,
+      "unit": "mm",
+      "margin_percent": 46.962482975175405,
+      "safety_risk": false,
+      "source": "濮良贵等《机械设计》第十一版，表15-1 p.378–379/PDF381–382；式15-5 p.388–389/PDF391–392",
+      "equivalent_stress_mpa": 18.90304671902722,
+      "allowable_bending_stress_mpa": 60,
+      "alpha": 0.6,
+      "selection_basis": "表15-1 p.378：45钢调质毛坯≤200mm，许用60MPa；例题未给实际毛坯，200为该行上界，仅条件性复演，不是实际毛坯记录；p.397取α=0.6",
+      "input_source": "濮良贵等《机械设计》第十一版，例题15-1，p.397/PDF400，第6步与载荷表",
+      "kind": "shaft_bending_torsion",
+      "scope": "对称弯曲、指定扭转载荷循环的实心圆轴名义截面；不扣键槽、不计应力集中、轴向应力、变载荷谱、精确疲劳及刚度。"
+    }
+  ]
+}

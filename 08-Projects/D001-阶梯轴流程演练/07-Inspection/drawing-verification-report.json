@@ -1,0 +1,220 @@
+{
+  "overall": "未完成",
+  "说明": "仅表示检查记录齐全,不代表设计正确",
+  "blockers": [
+    {
+      "category": "未核验项",
+      "location": "checks.critical_dimensions",
+      "reason": "检查未通过或未填写；B段无报告提交值；所有对象尚缺正式BOM绑定。"
+    },
+    {
+      "category": "未核验项",
+      "location": "checks.calculation_coverage",
+      "reason": "检查未通过或未填写；未获取正式BOM以核对必验矩阵；B段无提交值。"
+    },
+    {
+      "category": "缺证据",
+      "location": "bom.evidence",
+      "reason": "必须提供非空证据文件路径列表"
+    },
+    {
+      "category": "缺证据",
+      "location": "bom.evidence_format",
+      "reason": "必须附BOM截图或导出文件"
+    },
+    {
+      "category": "未核验项",
+      "location": "bom",
+      "reason": "需以模型零件表/BOM为源并确认所有实例已逐项转录"
+    },
+    {
+      "category": "未核验项",
+      "location": "design_type/BOM",
+      "reason": "未知设计类型或空BOM；不得从验算报告反推"
+    },
+    {
+      "category": "缺必验项",
+      "location": "bom.roles.shaft",
+      "reason": "该设计类型至少需要 1 个此类实例"
+    },
+    {
+      "category": "未核验项",
+      "location": "critical_dimensions[0]",
+      "reason": "尺寸读回缺有效BOM对象、kind、字段或单位"
+    },
+    {
+      "category": "未核验项",
+      "location": "critical_dimensions[1]",
+      "reason": "尺寸读回缺有效BOM对象、kind、字段或单位"
+    },
+    {
+      "category": "未核验项",
+      "location": "critical_dimensions[2]",
+      "reason": "尺寸读回缺有效BOM对象、kind、字段或单位"
+    },
+    {
+      "category": "未核验项",
+      "location": "critical_dimensions",
+      "reason": "不可用空尺寸列表代替读回"
+    }
+  ],
+  "未声明的必验项": [],
+  "evidence_files": [
+    {
+      "location": "checks.drawing_method.evidence[0]",
+      "path": "07-Inspection/evidence/drawing-method.log",
+      "sha256": "d29dc19a3905c472818d01e4de903ff9732758765a344a0e752782b840dfbf4a",
+      "size_bytes": 430
+    },
+    {
+      "location": "checks.popup_log.evidence[0]",
+      "path": "07-Inspection/evidence/popup-log.log",
+      "sha256": "e8c4936173212d15093fc001f7ba82417d11b251172e9c0313960107d611a1bd",
+      "size_bytes": 457
+    },
+    {
+      "location": "checks.critical_dimensions.evidence[0]",
+      "path": "07-Inspection/evidence/dimensions-summary.log",
+      "sha256": "cbb516759ec23a93b3f0d76f0c5da03f26b7c63ee8ef04ef0301990b5e4d2e3b",
+      "size_bytes": 341
+    },
+    {
+      "location": "checks.assembly.evidence[0]",
+      "path": "07-Inspection/evidence/assembly-scope.log",
+      "sha256": "f1c408c809fd20c5f968e4aaacc2691abc10a6a6fe5807a2f11a684b039e3244",
+      "size_bytes": 162
+    },
+    {
+      "location": "checks.parameter_update.evidence[0]",
+      "path": "07-Inspection/evidence/param-before-55.png",
+      "sha256": "8821cd3dd4b52c3ef1f4e3af92b591600f58f666e527ca0418c033977c5fa0ea",
+      "size_bytes": 1023511
+    },
+    {
+      "location": "checks.parameter_update.evidence[1]",
+      "path": "07-Inspection/evidence/param-changed-60.png",
+      "sha256": "7abcb2c2e4592ddaace57f88138e4349f8aebc39365ba173b865ff02cae81aa3",
+      "size_bytes": 1014616
+    },
+    {
+      "location": "checks.parameter_update.evidence[2]",
+      "path": "07-Inspection/evidence/param-restored-55.png",
+      "sha256": "2b1abda4f09bcd973d79cfc3fec68d5a905dda0dfd40494160ba7d57c9880476",
+      "size_bytes": 1012168
+    },
+    {
+      "location": "checks.parameter_update.evidence[3]",
+      "path": "07-Inspection/evidence/parameter-copy-hash.log",
+      "sha256": "69978dccb2d734d97f3e48d15abd3d1c76fc309a5f8801c1c593805f4e45b2a3",
+      "size_bytes": 463
+    },
+    {
+      "location": "checks.engineering_drawing.evidence[0]",
+      "path": "07-Inspection/evidence/drawing-scope.log",
+      "sha256": "298a0739f90b6571078fa12d81f4fcfe4df24ad5b546cce68c83e66299e48029",
+      "size_bytes": 136
+    },
+    {
+      "location": "checks.calculation_coverage.evidence[0]",
+      "path": "07-Inspection/evidence/coverage.log",
+      "sha256": "9459922b258c23c8bc26d4dc8acd760eb1668050da4d8b00f0924e528e7e1ddb",
+      "size_bytes": 295
+    },
+    {
+      "location": "checks.calculation_coverage.evidence[1]",
+      "path": "07-Inspection/evidence/model-tree.png",
+      "sha256": "171ebaf6d2d40e756e5dcc75797864a45c53173a354c23b15d92dfe9007ac4c8",
+      "size_bytes": 1018726
+    },
+    {
+      "location": "popup_log.events[0].evidence[0]",
+      "path": "07-Inspection/evidence/popup-01.log",
+      "sha256": "cd033da9f0c2caa6de59e50ffcd97a6e4cdd194032ec910880c8eb30caf25e01",
+      "size_bytes": 195
+    },
+    {
+      "location": "popup_log.events[1].evidence[0]",
+      "path": "07-Inspection/evidence/popup-02.log",
+      "sha256": "c36b0b3687c8c43951e93ff0d4acee0c5899a5a4c74c8edc3676276372bbf6eb",
+      "size_bytes": 204
+    },
+    {
+      "location": "popup_log.events[2].evidence[0]",
+      "path": "07-Inspection/evidence/popup-03.log",
+      "sha256": "ed88a0306b383707b140532473f42d9465402cc9cd34e4984cac9c336ae57329",
+      "size_bytes": 204
+    },
+    {
+      "location": "popup_log.events[3].evidence[0]",
+      "path": "07-Inspection/evidence/popup-04.log",
+      "sha256": "86e22eb52021b71329f8cbd58c82d965b86fd46f51fa74b7e33c7459b770d35f",
+      "size_bytes": 204
+    },
+    {
+      "location": "popup_log.events[4].evidence[0]",
+      "path": "07-Inspection/evidence/popup-05.log",
+      "sha256": "06311289f26c5563d46f0f7a66f081320d974f9f6b5996164385e1d459113888",
+      "size_bytes": 208
+    },
+    {
+      "location": "popup_log.events[5].evidence[0]",
+      "path": "07-Inspection/evidence/popup-06.log",
+      "sha256": "49af85558c46f105d9beab89adc7834fb40686f23812c74284b37d32760e14e9",
+      "size_bytes": 198
+    },
+    {
+      "location": "popup_log.events[6].evidence[0]",
+      "path": "07-Inspection/evidence/popup-07.log",
+      "sha256": "963f90bd7f5b2fb8f49032893df689c46fb957aea91923a17fd5ac470b4521c0",
+      "size_bytes": 249
+    },
+    {
+      "location": "popup_log.events[7].evidence[0]",
+      "path": "07-Inspection/evidence/popup-08.log",
+      "sha256": "504d66dd3b7d531018d17cada10936724343b62ff5b0f8b1ca7afb3ff5dcd1f1",
+      "size_bytes": 224
+    },
+    {
+      "location": "popup_log.events[8].evidence[0]",
+      "path": "07-Inspection/evidence/popup-09.log",
+      "sha256": "32df586016f5b9e4803f5eac410bcb40646000f2ac9b367af42e4b020ec513ed",
+      "size_bytes": 220
+    },
+    {
+      "location": "popup_log.events[9].evidence[0]",
+      "path": "07-Inspection/evidence/popup-10.log",
+      "sha256": "70a7192f7088c0d3f90d56bf16adc807eb101e4b74dc7b7a2f84baf9723d66b2",
+      "size_bytes": 227
+    },
+    {
+      "location": "popup_log.events[10].evidence[0]",
+      "path": "07-Inspection/evidence/popup-11.log",
+      "sha256": "e6792326c29c2d72210d5402c71ca679664e17ede7d648e4adf8d658aad3143d",
+      "size_bytes": 223
+    },
+    {
+      "location": "popup_log.events[11].evidence[0]",
+      "path": "07-Inspection/evidence/popup-12.log",
+      "sha256": "19fd07a63484f38d791ec7da26650c5859b62adcec6cf8d1cd0d1c8aff52dac6",
+      "size_bytes": 227
+    },
+    {
+      "location": "critical_dimensions[0].evidence[0]",
+      "path": "07-Inspection/evidence/diameter-A-55.png",
+      "sha256": "462423c148064c8a67bd3ed65752e7c17ad823651231f93801b0be9d3ec7cbeb",
+      "size_bytes": 1009103
+    },
+    {
+      "location": "critical_dimensions[1].evidence[0]",
+      "path": "07-Inspection/evidence/diameter-B-65.png",
+      "sha256": "d7468f11c583567c6f69dbe6348a2328e781842135cc2a09a6e5345cc354ae38",
+      "size_bytes": 1017505
+    },
+    {
+      "location": "critical_dimensions[2].evidence[0]",
+      "path": "07-Inspection/evidence/diameter-C-70.png",
+      "sha256": "62b7602376f05398853f4901c45371453c3bef62e265625520678e0bd26fa350",
+      "size_bytes": 1013930
+    }
+  ]
+}

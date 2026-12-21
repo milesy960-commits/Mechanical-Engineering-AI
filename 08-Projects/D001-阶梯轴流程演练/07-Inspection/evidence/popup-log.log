@@ -1,0 +1,1 @@
+现场观察：未见含规定警告关键词的 CAD 弹窗；常规对话框逐次转录见 popup-01 至 popup-12。记录并非自动事件审计，不保证后台未弹出窗口。屏幕输入曾出现中文输入法候选框，Esc 取消；截图遮罩使坐标操作工具返回 point (2560, 1300) is over explorer.exe "", not target window SLDWORKS.exe，重新截图后恢复。MCP 初始连接错误另见 drawing-method.log，不是 CAD 弹窗。

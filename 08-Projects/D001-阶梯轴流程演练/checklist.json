@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "project_id": "D001",
+  "design_type": "transmission_shaft",
+  "model": {
+    "type": "part",
+    "path": "04-Models/D001-SHAFT-R00.SLDPRT",
+    "deliverable": "model_only",
+    "drawing_path": ""
+  },
+  "drawing_method": {
+    "mode": "screen",
+    "cad_app": "SolidWorks Premium",
+    "cad_version": "2023 SP5.0",
+    "macros": []
+  },
+  "popup_log": {
+    "all_events_recorded": true,
+    "events": [
+      {
+        "original_text": "新建 SOLIDWORKS 文件",
+        "cause": "新建零件",
+        "action": "选择零件",
+        "status": "已处理",
+        "reported_before_dismissal": false,
+        "user_decision": "",
+        "evidence": [
+          "07-Inspection/evidence/popup-01.log"
+        ]
+      },
+      {
+        "original_text": "修改；D1@草图1",
+        "cause": "智能尺寸输入",
+        "action": "输入70 mm后确认",
+        "status": "已处理",
+        "reported_before_dismissal": false,
+        "user_decision": "",
+        "evidence": [
+          "07-Inspection/evidence/popup-02.log"
+        ]
+      },
+      {
+        "original_text": "修改；D1@草图2",
+        "cause": "智能尺寸输入",
+        "action": "输入65 mm后确认",
+        "status": "已处理",
+        "reported_before_dismissal": false,
+        "user_decision": "",
+        "evidence": [
+          "07-Inspection/evidence/popup-03.log"
+        ]
+      },
+      {
+        "original_text": "修改；D1@草图3",
+        "cause": "智能尺寸输入",
+        "action": "输入55 mm后确认",
+        "status": "已处理",
+        "reported_before_dismissal": false,
+        "user_decision": "",
+        "evidence": [
+          "07-Inspection/evidence/popup-04.log"
+        ]
+      },
+      {
+        "original_text": "另存为",
+        "cause": "首次保存原生零件",
+        "action": "保存 D001-SHAFT-R00.SLDPRT",
+        "status": "已处理",
+        "reported_before_dismissal": false,
+        "user_decision": "",
+        "evidence": [
+          "07-Inspection/evidence/popup-05.log"
+        ]
+      },
+      {
+        "original_text": "打开",
+        "cause": "关闭原件后重新打开",
+        "action": "选择原件文件",
+        "status": "已处理",
+        "reported_before_dismissal": false,
+        "user_decision": "",
+        "evidence": [
+          "07-Inspection/evidence/popup-06.log"
+        ]
+      },
+      {
+        "original_text": "测量",
+        "cause": "原件的三个圆柱面读回",
+        "action": "选择各段圆柱面并读取55、65、70 mm，正常关闭测量",
+        "status": "已处理",
+        "reported_before_dismissal": false,
+        "user_decision": "",
+        "evidence": [
+          "07-Inspection/evidence/popup-07.log"
+        ]
+      },
+      {
+        "original_text": "打开",
+        "cause": "复制后单独打开测试副本",
+        "action": "选择 D001-SHAFT-ParamTest-R00.SLDPRT",
+        "status": "已处理",
+        "reported_before_dismissal": false,
+        "user_decision": "",
+        "evidence": [
+          "07-Inspection/evidence/popup-08.log"
+        ]
+      },
+      {
+        "original_text": "修改；D1@草图3；55.00mm",
+        "cause": "副本参数修改",
+        "action": "输入60，确认，Ctrl+Q",
+        "status": "已处理",
+        "reported_before_dismissal": false,
+        "user_decision": "",
+        "evidence": [
+          "07-Inspection/evidence/popup-09.log"
+        ]
+      },
+      {
+        "original_text": "测量",
+        "cause": "副本修改后读回",
+        "action": "选择末段圆柱面，读60 mm，正常关闭测量",
+        "status": "已处理",
+        "reported_before_dismissal": false,
+        "user_decision": "",
+        "evidence": [
+          "07-Inspection/evidence/popup-10.log"
+        ]
+      },
+      {
+        "original_text": "修改；D1@草图3；60.00mm",
+        "cause": "副本恢复",
+        "action": "输入55，确认，Ctrl+Q、Ctrl+S",
+        "status": "已处理",
+        "reported_before_dismissal": false,
+        "user_decision": "",
+        "evidence": [
+          "07-Inspection/evidence/popup-11.log"
+        ]
+      },
+      {
+        "original_text": "测量",
+        "cause": "副本恢复后读回",
+        "action": "选择末段圆柱面，读55 mm，正常关闭测量",
+        "status": "已处理",
+        "reported_before_dismissal": false,
+        "user_decision": "",
+        "evidence": [
+          "07-Inspection/evidence/popup-12.log"
+        ]
+      }
+    ]
+  },
+  "bom": {
+    "source": "",
+    "source_model": "04-Models/D001-SHAFT-R00.SLDPRT",
+    "evidence_format": "",
+    "evidence": [],
+    "all_instances_reconciled": false,
+    "objects": [],
+    "gear_stages": []
+  },
+  "critical_dimensions": [
+    {
+      "object_id": "D001-SHAFT",
+      "kind": "shaft_torsion_min_diameter",
+      "field": "diameter_mm",
+      "unit": "mm",
+      "model_value": 55,
+      "report_value": 55,
+      "comparison_tolerance": 0,
+      "tolerance_basis": "本次名义CAD显示数字直接对照，非制造公差",
+      "result": "通过",
+      "evidence": [
+        "07-Inspection/evidence/diameter-A-55.png"
+      ],
+      "segment": "A",
+      "object_identity_note": "临时标识；未取得正式BOM，非已核实对象"
+    },
+    {
+      "object_id": "D001-SHAFT",
+      "kind": "segment_diameter",
+      "field": "diameter_mm",
+      "unit": "mm",
+      "model_value": 65,
+      "report_value": null,
+      "comparison_tolerance": 0,
+      "tolerance_basis": "本次名义CAD显示数字直接对照，非制造公差",
+      "result": "不通过",
+      "evidence": [
+        "07-Inspection/evidence/diameter-B-65.png"
+      ],
+      "segment": "B",
+      "object_identity_note": "临时标识；未取得正式BOM，非已核实对象"
+    },
+    {
+      "object_id": "D001-SHAFT",
+      "kind": "shaft_bending_torsion",
+      "field": "diameter_mm",
+      "unit": "mm",
+      "model_value": 70,
+      "report_value": 70,
+      "comparison_tolerance": 0,
+      "tolerance_basis": "本次名义CAD显示数字直接对照，非制造公差",
+      "result": "通过",
+      "evidence": [
+        "07-Inspection/evidence/diameter-C-70.png"
+      ],
+      "segment": "C",
+      "object_identity_note": "临时标识；未取得正式BOM，非已核实对象"
+    }
+  ],
+  "assembly": {
+    "interference_count": null,
+    "unconstrained_count": null,
+    "floating_count": null,
+    "mates_verified": false
+  },
+  "parameter_update": {
+    "copy_path": "04-Models/D001-SHAFT-ParamTest-R00.SLDPRT",
+    "copy_isolated": true,
+    "original_unchanged": true,
+    "parameter": "D1@草图3",
+    "unit": "mm",
+    "before": 55,
+    "changed": 60,
+    "restored": 55,
+    "rebuild_changed": "通过",
+    "rebuild_restored": "通过"
+  },
+  "engineering_drawing": {
+    "dimension_chain_closed": false,
+    "title_block_matches": false,
+    "parts_list_matches": false,
+    "critical_dimensions_marked": false
+  },
+  "checks": {
+    "drawing_method": {
+      "result": "通过",
+      "reason": "纯屏幕建模，MCP只启动。",
+      "evidence": [
+        "07-Inspection/evidence/drawing-method.log"
+      ]
+    },
+    "popup_log": {
+      "result": "通过",
+      "reason": "未观察到警告类CAD弹窗；常规窗口现场转录。",
+      "evidence": [
+        "07-Inspection/evidence/popup-log.log"
+      ]
+    },
+    "critical_dimensions": {
+      "result": "不通过",
+      "reason": "B段无报告提交值；所有对象尚缺正式BOM绑定。",
+      "evidence": [
+        "07-Inspection/evidence/dimensions-summary.log"
+      ]
+    },
+    "assembly": {
+      "result": "不适用",
+      "reason": "仅单零件没有装配体。",
+      "evidence": [
+        "07-Inspection/evidence/assembly-scope.log"
+      ]
+    },
+    "parameter_update": {
+      "result": "通过",
+      "reason": "副本修改及恢复重建、读回、原件哈希核验。",
+      "evidence": [
+        "07-Inspection/evidence/param-before-55.png",
+        "07-Inspection/evidence/param-changed-60.png",
+        "07-Inspection/evidence/param-restored-55.png",
+        "07-Inspection/evidence/parameter-copy-hash.log"
+      ]
+    },
+    "engineering_drawing": {
+      "result": "不适用",
+      "reason": "用户明确只交付模型。",
+      "evidence": [
+        "07-Inspection/evidence/drawing-scope.log"
+      ]
+    },
+    "calculation_coverage": {
+      "result": "不通过",
+      "reason": "未获取正式BOM以核对必验矩阵；B段无提交值。",
+      "evidence": [
+        "07-Inspection/evidence/coverage.log",
+        "07-Inspection/evidence/model-tree.png"
+      ]
+    }
+  }
+}

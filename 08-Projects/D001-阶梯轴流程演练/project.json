@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "project_id": "D001",
+  "project_name": "阶梯轴流程演练",
+  "design_type": "transmission_shaft",
+  "created_at_utc": "2026-12-21T17:05:27+08:00",
+  "revision": "R00",
+  "status": "未完成",
+  "verification_status": "未验证",
+  "owner": "",
+  "reviewer": "",
+  "requirements_source": "用户2026-12-21流程演练指令；01-Inputs/project-brief.md",
+  "deliverables": [
+    "model_only"
+  ],
+  "artifact_index": [
+    {
+      "path": "04-Models/D001-SHAFT-R00.SLDPRT",
+      "sha256": "62458a04f89ea4f52c24aa214500f17a8fa370648537f40d491eb85b2fbc290d",
+      "size_bytes": 111222,
+      "type": "待放行原生零件",
+      "revision": "R00",
+      "in_repository": false
+    },
+    {
+      "path": "04-Models/D001-SHAFT-ParamTest-R00.SLDPRT",
+      "sha256": "dfc59a37733f87b62d384b00c53f38a3fdb6990b090bddeafa35194f7fe030a8",
+      "size_bytes": 111772,
+      "type": "隔离参数更新测试副本",
+      "revision": "R00",
+      "in_repository": false
+    }
+  ]
+}

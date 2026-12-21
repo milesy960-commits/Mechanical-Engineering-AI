@@ -1,0 +1,44 @@
+{
+  "checks": [
+    {
+      "id": "D001-SHAFT::shaft_torsion_min_diameter",
+      "kind": "shaft_torsion_min_diameter",
+      "input_source": "濮良贵等《机械设计》第十一版，例题15-1，p.394–395/PDF397–398，第3步；初选时尚未计键槽",
+      "source_quality": "verified",
+      "inputs": {
+        "material_group": "45",
+        "power_kw": 9.41,
+        "speed_rpm": 93.61,
+        "hollow_ratio": 0,
+        "keyway_count": 0,
+        "keyway_allowance_percent": 0,
+        "sizing_basis": "table_a0",
+        "coefficient_value": 112,
+        "selection_basis": "表15-3 p.386；45钢调质，例题低速轴单向运转、载荷平稳，原书取A0=112"
+      },
+      "submitted": {
+        "diameter_mm": 55
+      }
+    },
+    {
+      "id": "D001-SHAFT::shaft_bending_torsion",
+      "kind": "shaft_bending_torsion",
+      "input_source": "濮良贵等《机械设计》第十一版，例题15-1，p.397/PDF400，第6步与载荷表",
+      "source_quality": "verified",
+      "inputs": {
+        "material_grade": "45",
+        "heat_treatment": "quenching_and_tempering",
+        "blank_diameter_mm": 200,
+        "bending_moment_nm": 270.938,
+        "torque_nm": 960,
+        "torque_load_case": "pulsating",
+        "section_model": "nominal_solid_round",
+        "bending_cycle": "symmetric",
+        "selection_basis": "表15-1 p.378：45钢调质毛坯≤200mm，许用60MPa；例题未给实际毛坯，200为该行上界，仅条件性复演，不是实际毛坯记录；p.397取α=0.6"
+      },
+      "submitted": {
+        "diameter_mm": 70
+      }
+    }
+  ]
+}

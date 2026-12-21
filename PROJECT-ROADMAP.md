@@ -10,8 +10,8 @@
 - [x] P2 通用归档模板与初始化命令，已验收；[eda4d33](https://github.com/milesy960-commits/Mechanical-Engineering-AI/commit/eda4d335e362746335fdcb58c284c4a94b49a260)。详见[归档规范](08-Projects/PROJECT-ARCHIVE-STANDARD.md)。
 - [x] P3 路线图与 AGENTS 必读入口更新（纯文档，待用户审阅）。
 - 软件回归：P0 第二批 561 项、P1 补丁 591 项、P2 及 P3 Windows Python 3.12 全量 601/601 通过；P2 [CI 成功](https://github.com/milesy960-commits/Mechanical-Engineering-AI/actions/runs/50737528218)。
-- **未验证**：仓库流程的 CAD 真机使用、完整真实项目交付、ChatGPT Work/Codex 分别独立验收；共享实现存在不等于能力对等已验收。
-- **下一项**：第一次单根轴流程演练，确认后执行；[下一阶段计划](#下一阶段计划) · [已知缺口](#已知缺口) · [暂缓](#暂缓)。
+- **未验证**：完整真实项目交付、ChatGPT Work/Codex 分别独立验收；D001 已有 SolidWorks 真机零件建模/读回/重建证据，未通过完整核对；其他CAD真机仍未验证。共享实现存在不等于能力对等已验收。
+- **当前演练**：D001 单根轴已执行真实建模、读回与副本重建，P1 返回未完成（退出1，11条阻塞）；未放行。详见 [D001 操作记录](08-Projects/D001-阶梯轴流程演练/07-Inspection/operation-log.md) 与 [经验记录](08-Projects/D001-阶梯轴流程演练/09-Lessons-Learned/lessons-learned.md)。下一步待用户确认通用缺口处理；[下一阶段计划](#下一阶段计划) · [已知缺口](#已知缺口) · [暂缓](#暂缓)。
 - 共同入口：[AGENTS](AGENTS.md) · [双入口使用指南](10-Documentation/DUAL-ENTRYPOINT-GUIDE.md) · [工程质量门](ENGINEERING-QUALITY-GATES.md) · [知识库最新进度](07-Mechanical-Knowledge/06-进度/建库进度-v1.103.md)。
 
 ## 项目原则与硬规则
@@ -40,7 +40,7 @@
 - 验算报告尚未输出模数、齿数、键宽、键高等提交值，相关关键尺寸对照仍受阻。
 - BOM 与证据只能检查格式、完整性及记录一致性，不能识别内容真伪。不识别图片内容，空白图片、同义词命名等仍可能绕过 P1，须人工逐项核对真实来源。
 - 二进制文件体积无自动拦截，目前依赖归档规范与提交前检查。
-- CAD 真机使用及 ChatGPT Work、Codex 双入口独立验收均未验证；CAXA CAD 2023、完整版 AutoCAD 2023、SolidWorks 2023 SP5.0 为用户确认环境，不代表兼容已验证。
+- D001 在 SolidWorks 2023 SP5.0 已实际建立单零件、读回并完成副本重建；但正式单件 BOM 未取得、多截面直径与验算字段不完整，P1 未通过。完整交付、其他CAD真机以及 ChatGPT Work/Codex 双入口独立验收均未验证。
 - 用户电脑 Codex 工作目录已有曾在真机运行成功的 SolidWorks 宏（用户确认）；尚未纳入仓库，未经仓库测试，仓库内独立复现未验证。
 - 当前 P1 设计类型覆盖有限；归档允许 `other`，但该类型目前不能通过 P1。
 
