@@ -1,8 +1,8 @@
-# 画图后强制核对与证据规范（P1）
+# 画图后强制核对与证据规范（P1.1）
 
 适用于 ChatGPT Work 与 Codex 的共同项目；屏幕操作、宏或混合方式均执行。同一项目保存原始模型、图纸、BOM、计算书、P0 验算输入/报告、填写后的清单及证据。**没有逐项检查证据，不得宣称绘图完成。**
 
-状态：共享规范、模板与本地校验实现；CAD 真机与双入口独立端到端使用未验证。本规范不修改 CAD 接口、宏或 P0 计算引擎。校验器只读文件、检查记录完整性及记录之间的一致性；不执行 CAD、不判断实际干涉或强度、不认证证据内容、不替代《ENGINEERING-QUALITY-GATES.md》的工程放行。即使输出记录完整，也不代表设计正确。
+状态：共享规范、模板与本地校验实现；CAD 真机与双入口独立端到端使用未验证。本修订不修改 CAD 接口、宏或 P0 计算公式；P0 仅扩展计划编号与几何字段记录契约。校验器只读文件、检查记录完整性及记录之间的一致性；不执行 CAD、不判断实际干涉或强度、不认证证据内容、不替代《ENGINEERING-QUALITY-GATES.md》的工程放行。即使输出记录完整，也不代表设计正确。
 
 ## 1. 验收步骤与证据
 
@@ -14,7 +14,7 @@
 | `assembly` | 运行干涉检查并记录干涉数；检查配合关系、自由度，排除悬空/浮动件。未约束数为0；设计要求的运动自由度需在证据中说明并验明约束符合预期。 | 干涉报告、配合/自由度检查记录 |
 | `parameter_update` | **先另存独立副本，禁止修改原始文件**（装配体需隔离所有可能被修改的引用零件，不仅另存装配文件）。在副本上改变一个关键参数，重建并回读，再恢复、重建、回读。记录副本路径、参数、单位、前/后/恢复值、两次重建结果；确认原文件未改动。 | 副本、路径及引用隔离记录、前后截图/重建日志；建议记录原文件前后SHA-256 |
 | `engineering_drawing` | 检查视图/剖视、关键尺寸完整性、尺寸链闭合、公差配合、基准、标题栏及明细栏与模型、BOM、计算书一致；无漏标关键尺寸。 | 图纸及尺寸链、标题栏、明细栏核对记录 |
-| `calculation_coverage` | 以 BOM 对象为源，检查下节必验项逐对象是否声明、是否满足。 | BOM截图/导出、验算报告、对照记录 |
+| `calculation_coverage` | 以 BOM 或正式单零件对象清单为源，检查下节必验项逐对象是否声明、是否满足。 | BOM截图/导出、验算报告、对照记录 |
 
 每个检查项填写 `result=通过/不通过/不适用`、`reason`（不通过/不适用必说明）、`evidence`（非空路径数组）。证据只能用实际文件，必须存在且大小>0，不能用空目录/空文件/文本占位。相对路径以清单 JSON 所在目录为基准；本机绝对路径也必须解析到同一目录或其子目录内，`..`、符号链接等导致越界一律判缺证据；模型、工程图、BOM来源模型及测试副本路径同样受目录限制。即使不适用也需要理由及证明适用范围的证据。仅零件可豁免装配检查、任务明确只交付模型且未附图纸可豁免工程图检查；绘图方式、弹窗、尺寸读回、参数更新、验算完整性不得豁免。纯二维无模型流程当前未覆盖，不能以此模板宣告记录完整。
 
@@ -32,7 +32,18 @@
 {"original_text":"<原文>","cause":"<已确认原因>","action":"<实际处置>","status":"已处理","evidence":["<截图或日志>"],"reported_before_dismissal":true,"user_decision":"<用户实际决定>","user_report_evidence":["<报告及决定记录>"]}
 ```
 
-## 2. BOM 决定必验对象，不允许反向生成
+## 2. 模型证据决定必验对象，不允许反向生成
+
+### P1.1 单零件替代清单
+
+仅当 `model.type=part`、`deliverable=model_only` 且无图纸时，允许 `part_objects` 代替 BOM；带图纸或装配体仍必须提交 BOM。已有合法模型零件表仍可使用。模型保存、关闭、重新打开后独立截图：特征树及展开后的实体文件夹（两张独立截图，不与其他检查重复使用）；按截图真实名称逐个转录实体，记录实际实体总数 `body_count`。模型文件 `model.sha256` 及清单 `model_sha256` 应与校验器重新计算的原始文件 SHA-256 一致；模型缺失或无法读取为无法复核，哈希不符阻塞。原件与清单来源路径必须指向同一文件。实体数、清单对象数、不同实体名称必须一致；多余、重复或缺失实体一律未核验。只有实际核对完成才填写 `all_instances_reconciled=true`，不得从验算报告反推实体、名称或数量。
+
+```json
+{"source":"part_feature_tree","source_model":"04-Models/<原生文件>","model_sha256":"<真实SHA-256>","all_instances_reconciled":false,"feature_tree_evidence":[],"body_folder_evidence":[],"body_count":null,"objects":[{"id":"<实际对象ID>","planned_id":"<P0计划编号>","body_name":"<CAD实体实际名称>","name":"<零件名称>","quantity":1,"roles":["shaft"]}],"gear_stages":[]}
+```
+
+BOM 或单零件清单缺失、不完整或证据无效时，输出 `未声明的必验项: "范围未确定"`，不得以空数组表示已覆盖。机器仅能校验登记数量与证据文件，不能读取图片内容或自动识别 CAD 实体，必须人工核对截图所示数量和名称。
+
 
 在模型完成且重开后，从模型零件表（单零件）或装配体 BOM 导出/截图，保留原始文件；逐个实例核对并转录 `bom.objects`，重复型号按数量展开，**每个实例都有独立ID且 quantity=1**，不能把三个轴合并为一个“轴类”。保留 BOM 行号、原始名称、实例ID及角色；一体齿轮轴兼具 `shaft` 与 `gear`；无法分类不得任意标 other，必须核对原模型及其功能。`other` 需 `classification_basis` 解释为何不在本批必验范围，例如紧固件；该分类不免除其他工程质量门。`all_instances_reconciled=true` 只能在逐行核对截图/导出数量后填写。不得从验算报告反推 BOM 或删去未验算实例。
 
@@ -54,17 +65,22 @@
 
 ### 报告对照契约
 
-生成 P0 验算输入时，依据已经固定的 BOM 实例/传动级 ID，使用 `id=<对象ID>::<kind>`，P0 正常产生的报告原样保存。不得事后将无关计算改名以充数。`kind` 为现有 `shaft_torsion_min_diameter`、`shaft_bending_torsion`、`parallel_key`、`rolling_bearing_life`、`gear_ratio`、`speed_ratio`、`spur_center_distance` 等；每级动力状态须有完整 `stage` 三字段，各轴可使用其完整 `stage` 三字段或三个 `shaft_power/shaft_speed/shaft_torque`。逐行状态必须为一致/满足且报告总体通过，必验字段须有提交值、复算或最低需求值及来源。报告中其他已声明的不满足、无法核验、不一致或标注估读/非核验来源的行亦阻塞。
+生成 P0 验算输入时，依据设计时独立登记的计划编号，使用 `id=<planned_id>::<kind>`；P0可显式声明顶层 `planned_ids`（含不需强度验算的对象、传动级），旧报告已有的编号前缀作为历史计划编号；P1实际对象/传动级须分别填写唯一 `planned_id`，与P0计划集合一一对应，不得用实际ID无条件替代，P0 正常产生的报告原样保存。不得事后将无关计算改名以充数。`kind` 为现有 `shaft_torsion_min_diameter`、`shaft_bending_torsion`、`parallel_key`、`rolling_bearing_life`、`gear_ratio`、`speed_ratio`、`spur_center_distance` 等；每级动力状态须有完整 `stage` 三字段，各轴可使用其完整 `stage` 三字段或三个 `shaft_power/shaft_speed/shaft_torque`。逐行状态必须为一致/满足且报告总体通过，必验字段须有提交值、复算或最低需求值及来源。报告中其他已声明的不满足、无法核验、不一致或标注估读/非核验来源的行亦阻塞。
 
-齿轮强度 (`spur_gear_strength`) 是必验项，但 P0 CLI 尚未接入，现阶段列为未核验，**即使人为填入满足也不能通过**。现有报告也未输出齿数、模数、键宽/键高提交字段：缺这些可追溯提交值时相应尺寸未核验，本项不修改 P0 输出契约；不能伪造值或放宽要求。因此含齿轮/普通平键的项目可能仍被阻塞，这是已知缺口而非脚本错误。后续经批准扩展 P0 才可解除。其他设计类型/强度、疲劳、刚度等按真实任务质量门增加，本规范不是完整工程校核。
+齿轮强度 (`spur_gear_strength`) 是必验项，但 P0 CLI 尚未接入，现阶段列为未核验，**即使人为填入满足也不能通过**。P1.1 新报告将已验算输入/提交中的成品与配合几何字段（mm、齿数）按原值登记为 geometry_values（不视为新的强度计算；毛坯直径是材料查表条件而非成品尺寸）。缺少这些可追溯字段的历史报告仍阻塞对应尺寸，不得伪造值。未实现齿轮强度仍阻塞。其他设计类型/强度、疲劳、刚度等按真实任务质量门增加，本规范不是完整工程校核。
 
 `critical_dimensions` 每条记录：
 
 ```json
-{"object_id":"<BOM实例或传动级ID>","kind":"shaft_bending_torsion","field":"diameter_mm","unit":"mm","model_value":null,"report_value":null,"comparison_tolerance":null,"tolerance_basis":"<设计允许的对照误差依据>","result":"","evidence":[]}
+{"object_id":"<实际实例或传动级ID>","category":"verified","kind":"shaft_bending_torsion","field":"diameter_mm","unit":"mm","model_value":null,"report_value":null,"comparison_tolerance":null,"tolerance_basis":"<设计允许的对照误差依据>","result":"","evidence":[]}
 ```
 
-`report_value` 从对应验算行的 `submitted` 直接取值（不是 minimum_required 或 calculated）；轴径按两类验算逐条记录，键记录长度/宽/高，齿轮级记录中心距、模数、两个齿数。轴承型号使用 `field=model, unit=型号`，与对应 `rolling_bearing_life` 行的 `model` 比较完全相等（不是与教材推荐型号比较）。数值对照必须明确单位和合理的对照容差及依据；记录一致性检查只验证读回值、报告值及所声明容差之间是否自洽，不决定工程上容差是否合理。其他关键尺寸也应逐项录入；P0 暂无对应字段时应阻塞，而非自行补填伪造的报告字段。
+`report_value` 从对应验算行的 `submitted` 直接取值（不是 minimum_required 或 calculated）；轴径按两类验算逐条记录，键记录长度/宽/高，齿轮级记录中心距、模数、两个齿数。轴承型号使用 `field=model, unit=型号`，与对应 `rolling_bearing_life` 行的 `model` 比较完全相等（不是与教材推荐型号比较）。数值对照必须明确单位和合理的对照容差及依据；记录一致性检查只验证读回值、报告值及所声明容差之间是否自洽，不决定工程上容差是否合理。每条必须声明 category。P0已提交或必验矩阵内的尺寸必须为 verified，且以真实提交值/geometry_values对照；换单位、改类别或删除必验记录均不能通过。P0没有对应字段且不属于必验矩阵的独立设计取值可为 design_choice，必须明确 CAD 定位、design_basis、design_value、实际 model_value、单位、对照容差及依据，report_value 为 null，逐条附独立读回证据。报告另列“未经强度验算的设计取值”，不可据此认定强度已核验。未读回或不一致仍阻塞。
+
+```json
+{"object_id":"<实际实例ID>","category":"design_choice","kind":"segment_length","field":"length_mm","unit":"mm","model_locator":"<实际特征/截面>","design_basis":"<真实设计依据>","design_value":null,"model_value":null,"report_value":null,"comparison_tolerance":null,"tolerance_basis":"<依据>","result":"","evidence":[]}
+```
+
 
 ## 3. 执行、阻塞与限制
 

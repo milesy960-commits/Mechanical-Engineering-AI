@@ -6,7 +6,8 @@
     "type": "part",
     "path": "04-Models/D001-SHAFT-R00.SLDPRT",
     "deliverable": "model_only",
-    "drawing_path": ""
+    "drawing_path": "",
+    "sha256": "62458a04f89ea4f52c24aa214500f17a8fa370648537f40d491eb85b2fbc290d"
   },
   "drawing_method": {
     "mode": "screen",
@@ -151,15 +152,7 @@
       }
     ]
   },
-  "bom": {
-    "source": "",
-    "source_model": "04-Models/D001-SHAFT-R00.SLDPRT",
-    "evidence_format": "",
-    "evidence": [],
-    "all_instances_reconciled": false,
-    "objects": [],
-    "gear_stages": []
-  },
+  "bom": {},
   "critical_dimensions": [
     {
       "object_id": "D001-SHAFT",
@@ -175,7 +168,8 @@
         "07-Inspection/evidence/diameter-A-55.png"
       ],
       "segment": "A",
-      "object_identity_note": "临时标识；未取得正式BOM，非已核实对象"
+      "object_identity_note": "计划编号D001-SHAFT；对象清单暂登记，待用户独立截图核实。",
+      "category": "verified"
     },
     {
       "object_id": "D001-SHAFT",
@@ -186,12 +180,16 @@
       "report_value": null,
       "comparison_tolerance": 0,
       "tolerance_basis": "本次名义CAD显示数字直接对照，非制造公差",
-      "result": "不通过",
+      "result": "通过",
       "evidence": [
         "07-Inspection/evidence/diameter-B-65.png"
       ],
       "segment": "B",
-      "object_identity_note": "临时标识；未取得正式BOM，非已核实对象"
+      "object_identity_note": "计划编号D001-SHAFT；对象清单暂登记，待用户独立截图核实。",
+      "category": "design_choice",
+      "design_value": 65,
+      "model_locator": "B段圆柱面",
+      "design_basis": "selected-geometry.md；例题15-1 p.396/PDF399，III–IV轴承段名义直径；未经独立强度验算"
     },
     {
       "object_id": "D001-SHAFT",
@@ -207,7 +205,80 @@
         "07-Inspection/evidence/diameter-C-70.png"
       ],
       "segment": "C",
-      "object_identity_note": "临时标识；未取得正式BOM，非已核实对象"
+      "object_identity_note": "计划编号D001-SHAFT；对象清单暂登记，待用户独立截图核实。",
+      "category": "verified"
+    },
+    {
+      "object_id": "D001-SHAFT",
+      "category": "design_choice",
+      "kind": "segment_length",
+      "field": "A_length_mm",
+      "unit": "mm",
+      "model_value": null,
+      "design_value": 82,
+      "report_value": null,
+      "comparison_tolerance": 0,
+      "tolerance_basis": "名义CAD尺寸显示数字对照，非制造公差",
+      "model_locator": "A轴向长度",
+      "design_basis": "02-Calculations/selected-geometry.md；简化几何设计长度，非P0强度验算字段",
+      "result": "不通过",
+      "evidence": [
+        "07-Inspection/evidence/p11-length-A.png"
+      ]
+    },
+    {
+      "object_id": "D001-SHAFT",
+      "category": "design_choice",
+      "kind": "segment_length",
+      "field": "B_length_mm",
+      "unit": "mm",
+      "model_value": null,
+      "design_value": 64,
+      "report_value": null,
+      "comparison_tolerance": 0,
+      "tolerance_basis": "名义CAD尺寸显示数字对照，非制造公差",
+      "model_locator": "B轴向长度",
+      "design_basis": "02-Calculations/selected-geometry.md；简化几何设计长度，非P0强度验算字段",
+      "result": "不通过",
+      "evidence": [
+        "07-Inspection/evidence/p11-length-B.png"
+      ]
+    },
+    {
+      "object_id": "D001-SHAFT",
+      "category": "design_choice",
+      "kind": "segment_length",
+      "field": "C_length_mm",
+      "unit": "mm",
+      "model_value": null,
+      "design_value": 76,
+      "report_value": null,
+      "comparison_tolerance": 0,
+      "tolerance_basis": "名义CAD尺寸显示数字对照，非制造公差",
+      "model_locator": "C轴向长度",
+      "design_basis": "02-Calculations/selected-geometry.md；简化几何设计长度，非P0强度验算字段",
+      "result": "不通过",
+      "evidence": [
+        "07-Inspection/evidence/p11-length-C.png"
+      ]
+    },
+    {
+      "object_id": "D001-SHAFT",
+      "category": "design_choice",
+      "kind": "overall_length",
+      "field": "total_length_mm",
+      "unit": "mm",
+      "model_value": null,
+      "design_value": 222,
+      "report_value": null,
+      "comparison_tolerance": 0,
+      "tolerance_basis": "名义CAD尺寸显示数字对照，非制造公差",
+      "model_locator": "total轴向长度",
+      "design_basis": "02-Calculations/selected-geometry.md；简化几何设计长度，非P0强度验算字段",
+      "result": "不通过",
+      "evidence": [
+        "07-Inspection/evidence/p11-length-total.png"
+      ]
     }
   ],
   "assembly": {
@@ -251,7 +322,7 @@
     },
     "critical_dimensions": {
       "result": "不通过",
-      "reason": "B段无报告提交值；所有对象尚缺正式BOM绑定。",
+      "reason": "A/C原P0直径已读回，B为独立设计取值；A/B/C段长及总长尚缺实际读回证据。",
       "evidence": [
         "07-Inspection/evidence/dimensions-summary.log"
       ]
@@ -282,11 +353,38 @@
     },
     "calculation_coverage": {
       "result": "不通过",
-      "reason": "未获取正式BOM以核对必验矩阵；B段无提交值。",
+      "reason": "P0两类强度仅复演教材条件；模型材料/实际毛坯未确认，三段简化轴未复现教材七段及实际载荷几何，待独立对象清单截图。不得制造放行。",
       "evidence": [
         "07-Inspection/evidence/coverage.log",
         "07-Inspection/evidence/model-tree.png"
       ]
     }
+  },
+  "part_objects": {
+    "source": "part_feature_tree",
+    "source_model": "04-Models/D001-SHAFT-R00.SLDPRT",
+    "model_sha256": "62458a04f89ea4f52c24aa214500f17a8fa370648537f40d491eb85b2fbc290d",
+    "all_instances_reconciled": false,
+    "feature_tree_evidence": [
+      "07-Inspection/evidence/p11-part-feature-tree.png"
+    ],
+    "body_folder_evidence": [
+      "07-Inspection/evidence/p11-part-body-folder.png"
+    ],
+    "body_count": 1,
+    "objects": [
+      {
+        "id": "D001-SHAFT",
+        "planned_id": "D001-SHAFT",
+        "name": "D001-SHAFT-R00",
+        "body_name": "待用户核对实体名称（暂登记实体1，既有coverage.log）",
+        "quantity": 1,
+        "roles": [
+          "shaft"
+        ]
+      }
+    ],
+    "gear_stages": [],
+    "note": "仅根据既有CAD操作记录暂登记实体1；不是从P0反推；实际名称、数量及一一对应待独立截图确认。"
   }
 }

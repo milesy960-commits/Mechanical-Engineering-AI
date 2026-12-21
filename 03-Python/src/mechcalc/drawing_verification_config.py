@@ -18,8 +18,8 @@ CHECKS = (
     "parameter_update", "engineering_drawing", "calculation_coverage",
 )
 
-# Minimum BOM role counts for the supported policy profiles. Other roles present
-# in the BOM also trigger their respective checks; the report never defines scope.
+# Minimum role counts from an independently evidenced BOM or part object list.
+# All actual roles trigger checks; the report never defines model scope.
 DESIGN_PROFILES = {
     "transmission_shaft": {"shaft": 1},
     "parallel_key_connection": {"key": 1},
@@ -44,8 +44,8 @@ REQUIRED_FIELDS = {
 
 UNIMPLEMENTED_KINDS = frozenset({"spur_gear_strength"})
 
-# Required model readbacks. Some are not yet in P0 report output; the checklist
-# deliberately blocks those cases rather than treating undocumented values as checked.
+# Required model readbacks. Historical reports may omit geometry fields; those
+# cases remain blocked. New P0 reports attach actual geometry_values.
 ROLE_DIMENSIONS = {
     "shaft": (("shaft_torsion_min_diameter", "diameter_mm", "mm"),
               ("shaft_bending_torsion", "diameter_mm", "mm")),

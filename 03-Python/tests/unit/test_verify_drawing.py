@@ -30,16 +30,17 @@ class DrawingRecordTests(unittest.TestCase):
         claims = json.loads(example.read_text(encoding="utf-8"))
         for claim in claims["checks"]:
             claim["id"] = "S1::" + claim["kind"]
+        claims["planned_ids"] = ["S1"]
         self.report = verify_design(claims)
         assert self.report["overall"] == "整体通过"
         self.doc = {
             "schema_version": 1, "project_id": "record-test", "design_type": "transmission_shaft",
-            "model": {"type": "part", "path": "original.sldprt", "deliverable": "model_only", "drawing_path": ""},
+            "model": {"type": "part", "path": "original.sldprt", "sha256": hashlib.sha256((self.base / "original.sldprt").read_bytes()).hexdigest(), "deliverable": "model_only", "drawing_path": ""},
             "drawing_method": {"mode": "screen", "cad_app": "SolidWorks", "cad_version": "2023 SP5.0", "macros": []},
             "popup_log": {"all_events_recorded": True, "events": []},
             "bom": {"source": "model_part_table", "source_model": "original.sldprt", "evidence_format": "export",
                     "evidence": ["bom.csv"], "all_instances_reconciled": True,
-                    "objects": [{"id": "S1", "name": "shaft", "bom_row": "1", "quantity": 1, "roles": ["shaft"]}],
+                    "objects": [{"id": "S1", "planned_id": "S1", "name": "shaft", "bom_row": "1", "quantity": 1, "roles": ["shaft"]}],
                     "gear_stages": []},
             "critical_dimensions": [],
             "parameter_update": {"copy_path": "copy.sldprt", "copy_isolated": True, "original_unchanged": True,
@@ -52,7 +53,7 @@ class DrawingRecordTests(unittest.TestCase):
         for row in self.report["items"]:
             dimension_log = f"dimension-{row['kind']}.log"
             (self.base / dimension_log).write_text(f"test-only readback: {row['kind']}", encoding="utf-8")
-            self.doc["critical_dimensions"].append({"object_id": "S1", "kind": row["kind"], "field": row["field"],
+            self.doc["critical_dimensions"].append({"object_id": "S1", "category": "verified", "kind": row["kind"], "field": row["field"],
                 "unit": "mm", "model_value": row["submitted"], "report_value": row["submitted"], "comparison_tolerance": 0,
                 "tolerance_basis": "Exact comparison in tests", "result": "通过", "evidence": [dimension_log]})
 
@@ -72,9 +73,10 @@ class DrawingRecordTests(unittest.TestCase):
         self.assertEqual(result["blockers"], [])
 
     def test_other_role_name_disguise(self):
-        disguised = {"id": "OTHER1", "name": "cover", "bom_row": "2", "quantity": 1,
+        disguised = {"id": "OTHER1", "planned_id": "OTHER1", "name": "cover", "bom_row": "2", "quantity": 1,
                      "roles": ["other"], "classification_basis": "test declared non-transmitting cover"}
         self.doc["bom"]["objects"].append(disguised)
+        self.report["planned_ids"].append("OTHER1")
         self.assertEqual(self.result()["overall"], "记录完整")
         for keyword in OTHER_FORBIDDEN_NAME_KEYWORDS:
             with self.subTest(keyword=keyword):
@@ -180,7 +182,8 @@ class DrawingRecordTests(unittest.TestCase):
         self.assertEqual(result["未声明的必验项"][0]["object_id"], "S1")
 
     def test_BOM_second_shaft_never_inferred_from_report(self):
-        self.doc["bom"]["objects"].append({"id": "S2", "name": "shaft2", "bom_row": "2", "quantity": 1, "roles": ["shaft"]})
+        self.doc["bom"]["objects"].append({"id": "S2", "planned_id": "S2", "name": "shaft2", "bom_row": "2", "quantity": 1, "roles": ["shaft"]})
+        self.report["planned_ids"].append("S2")
         result = self.blocked("缺必验项")
         self.assertEqual({x["object_id"] for x in result["未声明的必验项"]}, {"S2"})
         self.assertEqual(len(result["未声明的必验项"]), 2)
@@ -303,6 +306,119 @@ class DrawingRecordTests(unittest.TestCase):
         self.assertEqual(self.result()["overall"], "记录完整")
         self.doc["engineering_drawing"]["critical_dimensions_marked"] = False
         self.blocked("未核验项")
+
+    def use_part_list(self):
+        self.doc["bom"] = {}
+        for name in ("tree.png", "bodies.png"):
+            (self.base / name).write_bytes(b"\x89PNG\r\n\x1a\n" + name.encode())
+        self.doc["part_objects"] = {
+            "source": "part_feature_tree", "source_model": "original.sldprt",
+            "model_sha256": self.doc["model"]["sha256"], "all_instances_reconciled": True,
+            "feature_tree_evidence": ["tree.png"], "body_folder_evidence": ["bodies.png"],
+            "body_count": 1,
+            "objects": [{"id": "S1", "planned_id": "S1", "name": "shaft", "body_name": "Body1",
+                         "quantity": 1, "roles": ["shaft"]}], "gear_stages": []}
+        self.assertEqual(self.result()["overall"], "记录完整", self.result())
+
+    def test_p11_single_part_alternative_and_actual_id_mapping(self):
+        self.use_part_list()
+        self.doc["part_objects"]["objects"][0]["id"] = "actual-body"
+        for entry in self.doc["critical_dimensions"]:
+            entry["object_id"] = "actual-body"
+        self.assertEqual(self.result()["overall"], "记录完整", self.result())
+
+    def test_p11_required_dimension_reclassified(self):
+        self.use_part_list()
+        entry = self.doc["critical_dimensions"][0]
+        entry.update(category="design_choice", report_value=None, design_value=entry["model_value"], model_locator="segment A", design_basis="test")
+        self.assertTrue(any("design_choice" in b["reason"] for b in self.blocked("未核验项")["blockers"]))
+
+    def test_p11_design_choice_separate(self):
+        self.use_part_list()
+        (self.base / "extra.log").write_text("test-only design choice", encoding="utf-8")
+        self.doc["critical_dimensions"].append({"object_id":"S1", "category":"design_choice",
+            "kind":"segment_diameter", "field":"diameter_mm", "unit":"mm", "model_value":65,
+            "report_value":None, "design_value":65, "comparison_tolerance":0, "tolerance_basis":"test exact", "model_locator":"segment B", "design_basis":"test choice",
+            "result":"通过", "evidence":["extra.log"]})
+        result = self.result()
+        self.assertEqual(result["overall"], "记录完整", result)
+        self.assertEqual(len(result["未经强度验算的设计取值"]), 1)
+
+    def test_p11_part_list_missing_or_reused_evidence(self):
+        self.use_part_list()
+        scope = self.doc["part_objects"]
+        scope["body_folder_evidence"] = []
+        self.assertEqual(self.blocked("缺证据")["未声明的必验项"], "范围未确定")
+        scope["body_folder_evidence"] = scope["feature_tree_evidence"]
+        self.blocked("缺证据")
+
+    def test_p11_planned_mismatch_and_duplicate(self):
+        self.use_part_list()
+        scope = self.doc["part_objects"]
+        scope["objects"][0]["planned_id"] = "WRONG"
+        self.blocked("未核验项")
+        scope["objects"][0]["planned_id"] = "S1"
+        scope["objects"].append(dict(scope["objects"][0], id="extra", body_name="Body2"))
+        scope["body_count"] = 2
+        self.blocked("未核验项")
+
+    def test_p11_unlisted_body(self):
+        self.use_part_list()
+        self.doc["part_objects"]["body_count"] = 2
+        self.assertTrue(any("多余" in b["reason"] for b in self.blocked("未核验项")["blockers"]))
+
+    def test_p11_hash_mismatch_missing_model(self):
+        self.use_part_list()
+        model = self.base / "original.sldprt"
+        model.write_text("changed bytes", encoding="utf-8")
+        self.blocked("未核验项")
+        model.unlink()
+        self.assertTrue(any("无法复核" in b["reason"] for b in self.blocked("未核验项")["blockers"]))
+
+    def test_p11_assembly_and_drawing_cannot_use_part_list(self):
+        self.use_part_list()
+        self.doc["model"]["type"] = "assembly"
+        self.blocked("缺证据")
+        self.doc["model"].update(type="part", deliverable="model_and_drawing", drawing_path="record.log")
+        self.blocked("缺证据")
+
+    def test_p11_explicit_plan_rejected_if_wrong_id(self):
+        example = Path(__file__).resolve().parents[2] / "examples/verification-shaft-textbook.json"
+        claims = json.loads(example.read_text(encoding="utf-8"))
+        claims["planned_ids"] = ["S1"]
+        self.assertEqual(verify_design(claims)["overall"], "整体未通过")
+        for claim in claims["checks"]:
+            claim["id"] = "S1::" + claim["kind"]
+        self.assertEqual(verify_design(claims)["planned_ids"], ["S1"])
+        with self.assertRaises(ValueError):
+            verify_design(dict(claims, planned_ids=["S1", "S1"]))
+
+    def test_p11_p0_geometry_field_cannot_be_reclassified(self):
+        self.use_part_list()
+        self.report["items"][0]["geometry_values"] = {"length_mm": {"value": 82, "unit": "mm"}}
+        (self.base / "len.log").write_text("test-only length", encoding="utf-8")
+        item = {"object_id":"S1", "kind":self.report["items"][0]["kind"], "field":"length_mm", "unit":"mm",
+                "category":"design_choice", "model_value":82, "design_value":82, "report_value":None,
+                "comparison_tolerance":0, "tolerance_basis":"exact", "model_locator":"A",
+                "design_basis":"test", "result":"通过", "evidence":["len.log"]}
+        self.doc["critical_dimensions"].append(item)
+        self.blocked("未核验项")
+        item.update(category="verified", report_value=82)
+        self.assertEqual(self.result()["overall"], "记录完整", self.result())
+
+    def test_p11_p0_geometry_metadata_from_existing_examples(self):
+        example = Path(__file__).resolve().parents[2] / "examples/verification-textbook-pass.json"
+        report = verify_design(json.loads(example.read_text(encoding="utf-8")))
+        self.assertEqual(report["overall"], "整体通过")
+        rows = {r["kind"]: r for r in report["items"]}
+        self.assertEqual(rows["spur_center_distance"]["geometry_values"]["module_mm"], {"value":2, "unit":"mm"})
+        self.assertEqual(rows["gear_ratio"]["geometry_values"]["pinion_teeth"], {"value":35, "unit":"齿"})
+        key_row = next(r for r in report["items"] if r["kind"] == "parallel_key")
+        self.assertEqual(key_row["geometry_values"]["width_b_mm"], {"value":20, "unit":"mm"})
+
+    def test_p11_missing_bom_scope_unknown(self):
+        self.doc["bom"] = {}
+        self.assertEqual(self.blocked("缺证据")["未声明的必验项"], "范围未确定")
 
     def test_cli_exit_and_malformed_json(self):
         checklist, report = self.base / "checklist.json", self.base / "report.json"

@@ -206,7 +206,13 @@ def verify_design(document, *, tolerance_percent=DEFAULT_RELATIVE_TOLERANCE_PERC
     tolerance = _finite(tolerance_percent, "tolerance_percent")
     if not 0 <= tolerance < 100:
         raise ValueError("tolerance_percent must satisfy 0 <= value < 100")
-    _fields(document, ("checks",))
+    _fields(document, ("checks", "planned_ids") if "planned_ids" in document else ("checks",))
+    planned_ids = document.get("planned_ids")
+    if "planned_ids" in document:
+        if (not isinstance(planned_ids, list) or not planned_ids or
+                not all(isinstance(v, str) and v.strip() and "::" not in v for v in planned_ids) or
+                len(set(planned_ids)) != len(planned_ids)):
+            raise ValueError("planned_ids must be a nonempty list of unique planned IDs")
     checks = document["checks"]
     if not isinstance(checks, list) or not checks:
         raise ValueError("checks must be a nonempty list")
@@ -220,10 +226,29 @@ def verify_design(document, *, tolerance_percent=DEFAULT_RELATIVE_TOLERANCE_PERC
         ids.add(name)
         start = len(rows)
         try:
+            if planned_ids is not None and (name != f"{name.split('::', 1)[0]}::{item.get('kind')}" or
+                                             name.split("::", 1)[0] not in planned_ids):
+                raise ValueError("check id must be planned_id::kind and refer to a declared planned ID")
             result = _evaluate(item, tolerance)
             for row in result:
                 row["input_source"] = item["input_source"]
                 row["kind"] = item["kind"]
+            if result:
+                geom = {}
+                for values in (item["inputs"], item["submitted"]):
+                    for field, value in values.items():
+                        if field.endswith("_mm") and field != "blank_diameter_mm":
+                            geom[field] = {"value": value, "unit": "mm"}
+                        elif field in ("pinion_teeth", "gear_teeth"):
+                            geom[field] = {"value": value, "unit": "齿"}
+                # The existing minimum/compare row is authoritative for submitted values.
+                # Do not duplicate its field (e.g. shaft diameter).
+                for row in result:
+                    geom.pop(row["field"], None)
+                if item["kind"] == "parallel_key":
+                    geom.pop("nominal_length_mm", None)  # existing strength-row field includes suffix
+                if geom:
+                    result[0]["geometry_values"] = geom
             rows.extend(result)
         except (ValueError, TypeError, KeyError, OverflowError) as exc:
             rows.append(_row(name, str(item.get("kind", "input")), "无法核验", reason=str(exc)))
@@ -235,4 +260,4 @@ def verify_design(document, *, tolerance_percent=DEFAULT_RELATIVE_TOLERANCE_PERC
     return {"overall": "整体通过" if passed else "整体未通过",
             "tolerance_percent": tolerance, "default_tolerance_source": TOLERANCE_SOURCE,
             "scope": "仅本次声明的验算项；不代表完整设计或制造放行",
-            "items": rows}
+            "items": rows, **({"planned_ids": planned_ids} if planned_ids is not None else {})}

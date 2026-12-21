@@ -150,6 +150,15 @@ def verify_records(checklist, report, *, base_dir):
     model_type = model.get("type")
     need(model_type in ("part", "assembly"), "model.type", "本规范仅支持含零件或装配模型的交付")
     original = file_path(model.get("path"), "model.path")
+    model_hash = None
+    if original is not None:
+        try:
+            model_hash = hashlib.sha256(original.read_bytes()).hexdigest()
+        except OSError:
+            pass
+    need(model_hash is not None, "model.sha256", "无法复核原始模型文件")
+    need(model_hash is not None and model.get("sha256") == model_hash,
+         "model.sha256", "登记SHA-256与实际模型文件不一致或未登记")
     deliverable = model.get("deliverable")
     need(deliverable in ("model_only", "model_and_drawing"), "model.deliverable", "交付范围未声明")
     if deliverable == "model_and_drawing":
@@ -226,31 +235,50 @@ def verify_records(checklist, report, *, base_dir):
         for field in ("dimension_chain_closed", "title_block_matches", "parts_list_matches", "critical_dimensions_marked"):
             need(drawing.get(field) is True, f"engineering_drawing.{field}", "缺通过记录")
 
-    # Scope comes from the captured BOM, not from any rows in the report.
-    bom = _dict(doc.get("bom"))
-    source_model = file_path(bom.get("source_model"), "bom.source_model")
-    evidence(bom.get("evidence"), "bom.evidence")
-    formats = {"screenshot": IMAGE_EVIDENCE_SUFFIXES, "export": EVIDENCE_EXPORT_SUFFIXES}
-    fmt = bom.get("evidence_format")
-    need(isinstance(fmt, str) and fmt in formats and any(
-        _text(p) and Path(p).suffix.lower() in formats[fmt] for p in _list(bom.get("evidence"))),
-        "bom.evidence_format", "必须附BOM截图或导出文件", "缺证据")
+    # Model evidence determines scope; P0 only supplies the planned identities.
+    part_list = _dict(doc.get("part_objects"))
+    use_part_list = model_type == "part" and deliverable == "model_only" and bool(part_list.get("source"))
+    scope_start = len(blocks)
+    scope_name = "part_objects" if use_part_list else "bom"
+    bom = part_list if use_part_list else _dict(doc.get("bom"))
+    source_model = file_path(bom.get("source_model"), scope_name + ".source_model")
     need(original is not None and source_model is not None and _same_file(original, source_model),
-         "bom.source_model", "BOM 必须来自本次原始模型")
-    need(bom.get("source") == ("assembly_bom" if model_type == "assembly" else "model_part_table") and
-         bom.get("all_instances_reconciled") is True,
-         "bom", "需以模型零件表/BOM为源并确认所有实例已逐项转录")
+         scope_name + ".source_model", "清单必须来自本次原始模型")
+    if use_part_list:
+        need(bom.get("source") == "part_feature_tree" and bom.get("all_instances_reconciled") is True,
+             scope_name, "须从重开后的特征树及实体文件夹逐项核对")
+        for field in ("feature_tree_evidence", "body_folder_evidence"):
+            refs = bom.get(field)
+            evidence(refs, scope_name + "." + field)
+            need(bool(_list(refs)) and all(_text(r) and Path(r).suffix.lower() in IMAGE_EVIDENCE_SUFFIXES
+                 for r in _list(refs)), scope_name + "." + field, "必须提供独立截图", "缺证据")
+        need(type(bom.get("body_count")) is int and bom["body_count"] > 0,
+             scope_name + ".body_count", "无法核验实际实体数量")
+        need(bom.get("model_sha256") == model_hash and model_hash is not None,
+             scope_name + ".model_sha256", "对象清单须绑定实际模型SHA-256")
+    else:
+        evidence(bom.get("evidence"), "bom.evidence")
+        formats = {"screenshot": IMAGE_EVIDENCE_SUFFIXES, "export": EVIDENCE_EXPORT_SUFFIXES}
+        fmt = bom.get("evidence_format")
+        need(isinstance(fmt, str) and fmt in formats and any(
+            _text(p) and Path(p).suffix.lower() in formats[fmt] for p in _list(bom.get("evidence"))),
+            "bom.evidence_format", "必须附BOM截图或导出文件", "缺证据")
+        need(bom.get("source") == ("assembly_bom" if model_type == "assembly" else "model_part_table") and
+             bom.get("all_instances_reconciled") is True,
+             "bom", "需以模型零件表/BOM为源并确认所有实例已逐项转录")
+    if not use_part_list and part_list.get("source"):
+        block("未核验项", "part_objects", "装配或带图纸的交付必须使用BOM，不得以单零件清单代替")
     objects = {}
     roles = {k: [] for k in ("shaft", "key", "gear", "bearing", "other")}
     for i, raw in enumerate(_list(bom.get("objects"))):
-        obj, loc = _dict(raw), f"bom.objects[{i}]"
+        obj, loc = _dict(raw), f"{scope_name}.objects[{i}]"
         oid, codes = obj.get("id"), obj.get("roles")
         if codes == ["other"] and _text(obj.get("name")) and any(
                 word.casefold() in obj["name"].casefold() for word in OTHER_FORBIDDEN_NAME_KEYWORDS):
             block("未核验项", loc, "名称显示为承载或传动件,不得归为other")
             continue
         valid = (_text(oid) and "::" not in oid and oid not in objects and
-                 _text(obj.get("bom_row")) and _text(obj.get("name")) and
+                 (_text(obj.get("body_name")) if use_part_list else _text(obj.get("bom_row"))) and _text(obj.get("name")) and
                  type(obj.get("quantity")) is int and obj["quantity"] == 1 and
                  isinstance(codes, list) and bool(codes) and
                  all(isinstance(r, str) and r in roles for r in codes) and len(set(codes)) == len(codes) and
@@ -261,6 +289,11 @@ def verify_records(checklist, report, *, base_dir):
         objects[oid] = obj
         for role in codes:
             roles[role].append(oid)
+    if use_part_list:
+        body_names = [obj.get("body_name") for obj in objects.values()]
+        need(len(set(body_names)) == len(body_names) and bom.get("body_count") == len(objects),
+             scope_name + ".body_count", "实体数量与零件清单登记不一致；多余、重复或缺失实体未核验")
+    scope_known = len(blocks) == scope_start and bool(objects)
     profile = doc.get("design_type")
     minimum = DESIGN_PROFILES.get(profile) if isinstance(profile, str) else None
     need(minimum is not None and bool(objects), "design_type/BOM", "未知设计类型或空BOM；不得从验算报告反推")
@@ -312,6 +345,31 @@ def verify_records(checklist, report, *, base_dir):
     need(report.get("overall") == "整体通过", "report.overall", "验算报告未整体通过",
          "验算不满足" if any(_dict(x).get("status") in ("不满足", "不一致") for x in items) else "未核验项")
 
+    plans = report.get("planned_ids")
+    if plans is None:
+        # Legacy P0 id=planned_id::kind is an existing pre-CAD declaration.
+        plans = sorted({rid.split("::", 1)[0] for rid in rows if "::" in rid})
+    valid_plans = isinstance(plans, list) and all(_text(v) and "::" not in v for v in plans)
+    need(valid_plans and bool(plans) and len(set(plans)) == len(plans), "report.planned_ids", "缺有效且唯一的P0计划编号")
+    planned = set(plans) if valid_plans else set()
+    mappings = {}
+    for oid, obj in {**objects, **stages}.items():
+        pid = obj.get("planned_id")
+        if not (_text(pid) and pid in planned and pid not in mappings.values()):
+            block("未核验项", f"{scope_name}.objects/{oid}/planned_id", "计划编号缺失、未知或重复")
+        else:
+            mappings[oid] = pid
+    need(set(mappings.values()) == planned, scope_name + ".planned_id", "计划编号与实际对象/传动级未一一对应")
+    for rid, (kind, _) in rows.items():
+        if "::" in rid:
+            need(rid == f"{rid.split('::', 1)[0]}::{kind}" and rid.split("::", 1)[0] in planned,
+                 "report.items/" + rid, "P0验算编号未关联计划对象")
+        else:
+            need(False, "report.items/" + rid, "P1要求P0验算编号为planned_id::kind")
+
+    def report_id(oid, kind):
+        return f"{mappings.get(oid, oid)}::{kind}"
+
     required, dims = set(), set()
     def add(oid, *kinds):
         required.update((oid, kind) for kind in kinds)
@@ -319,7 +377,7 @@ def verify_records(checklist, report, *, base_dir):
         add(oid, "shaft_torsion_min_diameter", "shaft_bending_torsion")
         if profile in ("spur_gear_drive", "two_stage_spur_reducer"):
             # One stage result may supply a complete shaft state, or three independent rows.
-            if f"{oid}::stage" in rows:
+            if report_id(oid, "stage") in rows:
                 add(oid, "stage")
             else:
                 add(oid, "shaft_power", "shaft_speed", "shaft_torque")
@@ -335,7 +393,7 @@ def verify_records(checklist, report, *, base_dir):
             dims.update((oid, kind, field, unit) for kind, field, unit in spec)
     missing = []
     for oid, kind in sorted(required):
-        rid = f"{oid}::{kind}"
+        rid = report_id(oid, kind)
         group = rows.get(rid)
         if group is None or group[0] != kind:
             missing.append({"object_id": oid, "kind": kind, "report_id": rid})
@@ -356,26 +414,69 @@ def verify_records(checklist, report, *, base_dir):
         if kind in UNIMPLEMENTED_KINDS:
             block("未核验项", rid, "现有独立验算CLI尚不支持该必验项")
 
+    # Extra verified dimension declarations from P0 are mandatory as well.
+    for oid, pid in mappings.items():
+        for rid, (kind, group) in rows.items():
+            if rid != f"{pid}::{kind}":
+                continue
+            for row in group.values():
+                for field, spec in _dict(row.get("geometry_values")).items():
+                    spec = _dict(spec)
+                    if _text(field) and _text(spec.get("unit")):
+                        dims.add((oid, kind, field, spec["unit"]))
     readbacks = {}
+    choices = []
     for i, raw in enumerate(_list(doc.get("critical_dimensions"))):
         entry, loc = _dict(raw), f"critical_dimensions[{i}]"
         oid, kind, field, unit = (entry.get(k) for k in ("object_id", "kind", "field", "unit"))
-        evidence(entry.get("evidence"), loc + ".evidence")
+        readback_evidence = evidence(entry.get("evidence"), loc + ".evidence")
         if not all(_text(v) for v in (oid, kind, field, unit)) or oid not in set(objects) | set(stages):
             block("未核验项", loc, "尺寸读回缺有效BOM对象、kind、字段或单位")
             continue
         key = (oid, kind, field, unit)
         if key in readbacks:
             block("未核验项", loc, "重复尺寸记录")
-        readbacks[key] = entry
-        rid = f"{oid}::{kind}"
+        category = entry.get("category")
+        rid = report_id(oid, kind)
         group = rows.get(rid)
         row = group[1].get(field) if group is not None and group[0] == kind else None
+        geometry = {}
+        if group is not None and group[0] == kind:
+            for report_row in group[1].values():
+                geometry.update(_dict(report_row.get("geometry_values")))
+        required_dimension = any((oid, kind, field) == d[:3] for d in dims)
+        if category == "design_choice":
+            # Cannot reclassify a P0 or required dimension (even with another unit).
+            eligible = not required_dimension and row is None and field not in geometry
+            need(eligible, loc, "design_choice不得替代P0/必验尺寸")
+            ok = (eligible and readback_evidence and entry.get("report_value") is None and
+                  all(_number(entry.get(k)) for k in ("model_value", "design_value", "comparison_tolerance")) and
+                  entry["comparison_tolerance"] >= 0 and
+                  abs(entry["model_value"] - entry["design_value"]) <= entry["comparison_tolerance"] and
+                  _text(entry.get("tolerance_basis")) and _text(entry.get("model_locator")) and _text(entry.get("design_basis")) and
+                  entry.get("result") == "通过")
+            need(ok, loc, "design_choice须有独立证据、实测值、设计值、定位与依据且对照一致")
+            if ok:
+                choices.append({"object_id": oid, "kind": kind, "field": field, "unit": unit,
+                                "model_value": entry["model_value"], "design_value": entry["design_value"], "model_locator": entry["model_locator"],
+                                "说明": "未经强度验算的设计取值"})
+            readbacks[key] = entry
+            continue
+        need(category == "verified", loc, "尺寸类别须为verified或design_choice")
+        if category == "verified":
+            readbacks[key] = entry
         if field == "model" and kind == "rolling_bearing_life" and group is not None and group[0] == kind:
             row = group[1].get("basic_dynamic_capacity_n")
             reference = row.get("model") if row else None
+        elif field in geometry:
+            spec = _dict(geometry[field])
+            reference = spec.get("value")
+            row = next((r for r in group[1].values() if field in _dict(r.get("geometry_values"))), None)
+            need(spec.get("unit") == unit, loc, "P0几何字段单位不一致")
         else:
             reference = row.get("submitted") if row else None
+            if row and row.get("unit") is not None:
+                need(row["unit"] == unit, loc, "P0提交值单位不一致")
         stated, actual = entry.get("report_value"), entry.get("model_value")
         if field == "model":
             consistent = _text(reference) and reference == stated == actual
@@ -386,12 +487,14 @@ def verify_records(checklist, report, *, base_dir):
                           _text(entry.get("tolerance_basis")))
         need(consistent and entry.get("result") == "通过" and row is not None and _good(row.get("status")),
              loc, "读回值、报告提交值、单位/容差依据或对照结果不完整/不一致")
-    for oid, kind, field, unit in sorted(dims - set(readbacks)):
+    verified_keys = {key for key, entry in readbacks.items() if entry.get("category") == "verified"}
+    for oid, kind, field, unit in sorted(dims - verified_keys):
         block("未核验项", f"{oid}::{kind}/{field}", f"缺关键尺寸读回（{unit}）")
     need(bool(readbacks), "critical_dimensions", "不可用空尺寸列表代替读回")
 
     return {"overall": "未完成" if blocks else "记录完整", "说明": DISCLAIMER,
-            "blockers": blocks, "未声明的必验项": missing, "evidence_files": evidence_files}
+            "blockers": blocks, "未声明的必验项": missing if scope_known else "范围未确定",
+            "未经强度验算的设计取值": choices, "model_sha256": model_hash, "evidence_files": evidence_files}
 
 
 def main(argv=None):
@@ -406,7 +509,7 @@ def main(argv=None):
     except (OSError, ValueError, TypeError, OverflowError, RuntimeError) as exc:
         result = {"overall": "未完成", "说明": DISCLAIMER,
                   "blockers": [{"category": "未核验项", "location": "input", "reason": str(exc)}],
-                  "未声明的必验项": [], "evidence_files": []}
+                  "未声明的必验项": "范围未确定", "evidence_files": []}
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))

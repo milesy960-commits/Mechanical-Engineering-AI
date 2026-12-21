@@ -6,7 +6,8 @@
     "type": "",
     "path": "",
     "deliverable": "",
-    "drawing_path": ""
+    "drawing_path": "",
+    "sha256": ""
   },
   "drawing_method": {
     "mode": "",
@@ -53,12 +54,51 @@
     "critical_dimensions_marked": false
   },
   "checks": {
-    "drawing_method": {"result": "", "reason": "", "evidence": []},
-    "popup_log": {"result": "", "reason": "", "evidence": []},
-    "critical_dimensions": {"result": "", "reason": "", "evidence": []},
-    "assembly": {"result": "", "reason": "", "evidence": []},
-    "parameter_update": {"result": "", "reason": "", "evidence": []},
-    "engineering_drawing": {"result": "", "reason": "", "evidence": []},
-    "calculation_coverage": {"result": "", "reason": "", "evidence": []}
+    "drawing_method": {
+      "result": "",
+      "reason": "",
+      "evidence": []
+    },
+    "popup_log": {
+      "result": "",
+      "reason": "",
+      "evidence": []
+    },
+    "critical_dimensions": {
+      "result": "",
+      "reason": "",
+      "evidence": []
+    },
+    "assembly": {
+      "result": "",
+      "reason": "",
+      "evidence": []
+    },
+    "parameter_update": {
+      "result": "",
+      "reason": "",
+      "evidence": []
+    },
+    "engineering_drawing": {
+      "result": "",
+      "reason": "",
+      "evidence": []
+    },
+    "calculation_coverage": {
+      "result": "",
+      "reason": "",
+      "evidence": []
+    }
+  },
+  "part_objects": {
+    "source": "",
+    "source_model": "",
+    "model_sha256": "",
+    "all_instances_reconciled": false,
+    "feature_tree_evidence": [],
+    "body_folder_evidence": [],
+    "body_count": null,
+    "objects": [],
+    "gear_stages": []
   }
 }
