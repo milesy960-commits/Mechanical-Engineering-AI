@@ -1,0 +1,56 @@
+{
+  "checks": [
+    {
+      "id": "MD11-13-3-7209AC-pair",
+      "kind": "rolling_bearing_life", "source_quality": "verified",
+      "input_source": "濮良贵等《机械设计》第十一版，例题13-3，p.357–358/PDF360–361，支点2面对面成对轴承",
+      "inputs": {
+        "radial_load_n": 2800, "axial_load_n": 9000, "speed_rpm": 30, "required_life_hours": 36000,
+        "load_regime": "constant_rotating", "reliability_percent": 90,
+        "temperature_condition": "standard_le_120_c", "temperature_basis": "例题13-3直接使用C，无温度修正；复演ft=1，不代表实测温度",
+        "load_condition": "no_or_light_impact", "load_factor_fd": 1,
+        "load_factor_basis": "p.357工作平稳取fd=1，表13-6 p.337"
+      },
+      "submitted": {
+        "model": "7209AC", "bearing_type": "paired_70000AC_25deg", "rating_arrangement": "face_or_back_to_back_pair",
+        "basic_dynamic_capacity_n": 59500, "capacity_source_type": "verified_textbook",
+        "capacity_input_source": "濮良贵等《机械设计》第十一版，例题13-3，p.358/PDF361，7209AC面对面成对额定动载荷59.5kN（单个36.8kN）"
+      }
+    },
+    {
+      "id": "MD11-13-3-7009AC-pair",
+      "kind": "rolling_bearing_life", "source_quality": "verified",
+      "input_source": "濮良贵等《机械设计》第十一版，例题13-3，p.357–358/PDF360–361，改用原书列出的较小容量候选",
+      "inputs": {
+        "radial_load_n": 2800, "axial_load_n": 9000, "speed_rpm": 30, "required_life_hours": 36000,
+        "load_regime": "constant_rotating", "reliability_percent": 90,
+        "temperature_condition": "standard_le_120_c", "temperature_basis": "例题13-3直接使用C，无温度修正；复演ft=1，不代表实测温度",
+        "load_condition": "no_or_light_impact", "load_factor_fd": 1,
+        "load_factor_basis": "p.357工作平稳取fd=1，表13-6 p.337"
+      },
+      "submitted": {
+        "model": "7009AC", "bearing_type": "paired_70000AC_25deg", "rating_arrangement": "face_or_back_to_back_pair",
+        "basic_dynamic_capacity_n": 41800, "capacity_source_type": "verified_textbook",
+        "capacity_input_source": "濮良贵等《机械设计》第十一版，例题13-3，p.358/PDF361，7009AC面对面成对额定动载荷41.8kN（单个25.8kN）"
+      }
+    },
+    {
+      "id": "MD11-13-1-6310",
+      "kind": "rolling_bearing_life", "source_quality": "verified",
+      "input_source": "濮良贵等《机械设计》第十一版，例题13-1，p.355/PDF358，6310验算",
+      "inputs": {
+        "radial_load_n": 5500, "axial_load_n": 2700, "speed_rpm": 1250, "required_life_hours": 5000,
+        "load_regime": "constant_rotating", "reliability_percent": 90,
+        "temperature_condition": "standard_le_120_c", "temperature_basis": "例题13-1直接使用C，无温度修正；复演ft=1，不代表实测温度",
+        "load_condition": "no_or_light_impact", "load_factor_fd": 1.2,
+        "load_factor_basis": "p.355轻微冲击取fd=1.2，表13-6 p.337"
+      },
+      "submitted": {
+        "model": "6310", "bearing_type": "deep_groove_ball_60000", "rating_arrangement": "single",
+        "basic_dynamic_capacity_n": 61800, "basic_static_capacity_n": 38000,
+        "capacity_source_type": "verified_textbook",
+        "capacity_input_source": "濮良贵等《机械设计》第十一版，例题13-1，p.355/PDF358，6310：C=61.8kN、C0=38kN"
+      }
+    }
+  ]
+}

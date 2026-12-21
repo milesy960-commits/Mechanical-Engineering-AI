@@ -44,11 +44,13 @@ def _row(item, field, status, **details):
 _SCOPES = {
     "shaft_torsion_min_diameter": "扭转初估；按输入键槽数量作经验增量；不覆盖弯扭、应力集中、疲劳、轴向载荷、变载荷及刚度。",
     "shaft_bending_torsion": "对称弯曲、指定扭转载荷循环的实心圆轴名义截面；不扣键槽、不计应力集中、轴向应力、变载荷谱、精确疲劳及刚度。",
+    "rolling_bearing_life": "恒载恒速、普通温度、90%可靠度的基本额定寿命；输入为轴承/支点实际总径向及轴向载荷；不核算支承反力、派生轴向力、变载荷、静强度、限速、润滑、预紧、配合及其他失效。",
 }
 
 
 def _basis(value):
-    if not isinstance(value, str) or not value.strip() or value.strip().lower() in ("unknown", "n/a", "?", "未知", "待核验"):
+    if (not isinstance(value, str) or not value.strip() or value.strip().lower() in ("unknown", "n/a", "?", "未知")
+            or any(token in value.lower() for token in ("待核验", "未验证", "unverified", "not verified", "unknown source"))):
         raise ValueError("documented source and selection rationale required")
     return value
 
@@ -145,12 +147,18 @@ def _evaluate(item, tolerance):
     name, kind, inputs, submitted = (item[k] for k in ("id", "kind", "inputs", "submitted"))
     if _has_estimate(item):
         return [_row(name, kind, "无法核验", source_quality="估读值", reason="估读值或非放行依据不得用于整体通过")]
+    if not isinstance(kind, str):
+        raise ValueError("kind must be a string")
     if kind in _SCOPES or "source_quality" in item:
+        _basis(item["input_source"])
         if item.get("source_quality") != "verified":
             raise ValueError("source_quality must be verified; estimate_only is not accepted for pass")
     if kind in ("shaft_torsion_min_diameter", "shaft_bending_torsion"):
         from mechcalc.verification_shaft import torsion, bending
         return (torsion if kind == "shaft_torsion_min_diameter" else bending)(name, inputs, submitted)
+    if kind == "rolling_bearing_life":
+        from mechcalc.verification_bearing import bearing_life
+        return bearing_life(name, inputs, submitted)
     if kind == "parallel_key":
         return _key(name, inputs, submitted)
     operations = {
@@ -210,6 +218,7 @@ def verify_design(document, *, tolerance_percent=DEFAULT_RELATIVE_TOLERANCE_PERC
             rows.append(_row(f"checks[{index}]", "input", "无法核验", reason="missing or duplicate check id"))
             continue
         ids.add(name)
+        start = len(rows)
         try:
             result = _evaluate(item, tolerance)
             for row in result:
@@ -218,9 +227,10 @@ def verify_design(document, *, tolerance_percent=DEFAULT_RELATIVE_TOLERANCE_PERC
             rows.extend(result)
         except (ValueError, TypeError, KeyError, OverflowError) as exc:
             rows.append(_row(name, str(item.get("kind", "input")), "无法核验", reason=str(exc)))
-        for row in rows:
-            if row["id"] == name and item.get("kind") in _SCOPES:
-                row["scope"] = _SCOPES[item["kind"]]
+        kind = item.get("kind")
+        if isinstance(kind, str) and kind in _SCOPES:
+            for row in rows[start:]:
+                row.update(scope=_SCOPES[kind], kind=kind)
     passed = bool(rows) and all(row["status"] in ("一致", "满足") for row in rows)
     return {"overall": "整体通过" if passed else "整体未通过",
             "tolerance_percent": tolerance, "default_tolerance_source": TOLERANCE_SOURCE,

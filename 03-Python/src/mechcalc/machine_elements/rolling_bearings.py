@@ -316,6 +316,15 @@ def select_angular_contact_ball_dynamic_factors(
     )
 
 
+def select_paired_ac_ball_dynamic_factors(radial_load_n: float, axial_load_n: float) -> tuple[float, float]:
+    """MD11 example 13-3, p.357/PDF360: 70000AC back-to-back or face-to-face
+    pair at ONE support; the rating C must be for that pair, not one bearing.
+    """
+    _validate_positive("radial_load_n", radial_load_n)
+    _validate_nonnegative("axial_load_n", axial_load_n)
+    return (1.0, 0.92) if axial_load_n / radial_load_n <= 0.68 else (0.67, 1.41)
+
+
 def select_tapered_roller_dynamic_factors(
     radial_load_n: float,
     axial_load_n: float,

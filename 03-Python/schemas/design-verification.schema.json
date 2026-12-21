@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Mechanical design verification input (shaft batch)",
+  "title": "Mechanical design verification input (batch 2)",
   "type": "object",
   "required": [
     "checks"
@@ -797,6 +797,275 @@
                     "exclusiveMinimum": 0
                   }
                 }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "kind",
+              "input_source",
+              "source_quality",
+              "inputs",
+              "submitted"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "const": "rolling_bearing_life"
+              },
+              "input_source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_quality": {
+                "enum": [
+                  "verified",
+                  "estimate_only",
+                  "unverified"
+                ]
+              },
+              "inputs": {
+                "type": "object",
+                "required": [
+                  "radial_load_n",
+                  "axial_load_n",
+                  "speed_rpm",
+                  "required_life_hours",
+                  "load_regime",
+                  "reliability_percent",
+                  "temperature_condition",
+                  "temperature_basis",
+                  "load_condition",
+                  "load_factor_fd",
+                  "load_factor_basis"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "radial_load_n": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "axial_load_n": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "speed_rpm": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "required_life_hours": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "load_regime": {
+                    "const": "constant_rotating"
+                  },
+                  "reliability_percent": {
+                    "const": 90
+                  },
+                  "temperature_condition": {
+                    "const": "standard_le_120_c"
+                  },
+                  "temperature_basis": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "load_condition": {
+                    "enum": [
+                      "no_or_light_impact",
+                      "medium_impact_or_inertia",
+                      "heavy_impact"
+                    ]
+                  },
+                  "load_factor_fd": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "load_factor_basis": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "submitted": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "required": [
+                      "model",
+                      "basic_dynamic_capacity_n",
+                      "capacity_input_source",
+                      "capacity_source_type",
+                      "bearing_type",
+                      "rating_arrangement"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "model": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "basic_dynamic_capacity_n": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "capacity_input_source": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "capacity_source_type": {
+                        "enum": [
+                          "verified_catalog",
+                          "verified_textbook"
+                        ]
+                      },
+                      "bearing_type": {
+                        "const": "paired_70000AC_25deg"
+                      },
+                      "rating_arrangement": {
+                        "const": "face_or_back_to_back_pair"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "model",
+                      "basic_dynamic_capacity_n",
+                      "capacity_input_source",
+                      "capacity_source_type",
+                      "bearing_type",
+                      "rating_arrangement",
+                      "basic_static_capacity_n"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "model": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "basic_dynamic_capacity_n": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "capacity_input_source": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "capacity_source_type": {
+                        "enum": [
+                          "verified_catalog",
+                          "verified_textbook"
+                        ]
+                      },
+                      "bearing_type": {
+                        "const": "deep_groove_ball_60000"
+                      },
+                      "rating_arrangement": {
+                        "const": "single"
+                      },
+                      "basic_static_capacity_n": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "model",
+                      "basic_dynamic_capacity_n",
+                      "capacity_input_source",
+                      "capacity_source_type",
+                      "bearing_type",
+                      "rating_arrangement"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "model": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "basic_dynamic_capacity_n": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "capacity_input_source": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "capacity_source_type": {
+                        "enum": [
+                          "verified_catalog",
+                          "verified_textbook"
+                        ]
+                      },
+                      "bearing_type": {
+                        "enum": [
+                          "70000AC_25deg",
+                          "70000B_40deg"
+                        ]
+                      },
+                      "rating_arrangement": {
+                        "const": "single"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "model",
+                      "basic_dynamic_capacity_n",
+                      "capacity_input_source",
+                      "capacity_source_type",
+                      "bearing_type",
+                      "rating_arrangement",
+                      "e_limit_from_catalog",
+                      "Y_factor_from_catalog"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "model": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "basic_dynamic_capacity_n": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "capacity_input_source": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "capacity_source_type": {
+                        "enum": [
+                          "verified_catalog",
+                          "verified_textbook"
+                        ]
+                      },
+                      "bearing_type": {
+                        "const": "tapered_roller_30000"
+                      },
+                      "rating_arrangement": {
+                        "const": "single"
+                      },
+                      "e_limit_from_catalog": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "Y_factor_from_catalog": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      }
+                    }
+                  }
+                ]
               }
             }
           }
