@@ -5,6 +5,14 @@ POPUP_WARNING_KEYWORDS = (
     "Error", "Warning", "Cannot", "Failed", "Over defined", "Over-defined", "Overdefined", "Rebuild",
 )
 
+OTHER_FORBIDDEN_NAME_KEYWORDS = (
+    "轴", "齿轮", "齿", "键", "轴承", "shaft", "gear", "key", "bearing", "pinion",
+)
+
+IMAGE_EVIDENCE_SUFFIXES = frozenset({".png", ".jpg", ".jpeg", ".webp", ".bmp"})
+TEXT_EVIDENCE_SUFFIXES = frozenset({".csv", ".txt", ".json", ".xml", ".tsv", ".log", ".md"})
+EVIDENCE_EXPORT_SUFFIXES = frozenset({".csv", ".xlsx", ".pdf", ".json", ".xml", ".txt", ".tsv"})
+
 CHECKS = (
     "drawing_method", "popup_log", "critical_dimensions", "assembly",
     "parameter_update", "engineering_drawing", "calculation_coverage",

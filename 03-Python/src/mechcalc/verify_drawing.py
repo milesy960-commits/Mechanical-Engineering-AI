@@ -1,13 +1,19 @@
 """Read-only drawing-record gate. Does not open CAD or certify a design."""
 import argparse
+import hashlib
+import io
 import json
 import math
 from pathlib import Path
 import sys
+import zipfile
+import zlib
 
 from mechcalc.drawing_verification_config import (
     CHECKS, DESIGN_PROFILES, POPUP_WARNING_KEYWORDS, REQUIRED_FIELDS,
     ROLE_DIMENSIONS, STAGE_DIMENSIONS, UNIMPLEMENTED_KINDS,
+    OTHER_FORBIDDEN_NAME_KEYWORDS, IMAGE_EVIDENCE_SUFFIXES,
+    TEXT_EVIDENCE_SUFFIXES, EVIDENCE_EXPORT_SUFFIXES,
 )
 
 DISCLAIMER = "仅表示检查记录齐全,不代表设计正确"
@@ -41,16 +47,59 @@ def _same_file(a, b):
         return False
 
 
+def _invalid_json_constant(value):
+    raise ValueError(f"invalid JSON constant: {value}")
+
+
+def _valid_evidence_format(data, suffix):
+    """Lightweight signature/encoding checks, not content authenticity checks."""
+    if not data:
+        return False
+    if suffix == ".png":
+        return data.startswith(b"\x89PNG\r\n\x1a\n")
+    if suffix in (".jpg", ".jpeg"):
+        return data.startswith(b"\xff\xd8\xff")
+    if suffix == ".webp":
+        return len(data) >= 12 and data[:4] == b"RIFF" and data[8:12] == b"WEBP"
+    if suffix == ".bmp":
+        return data.startswith(b"BM")
+    if suffix == ".pdf":
+        return data.startswith(b"%PDF")
+    if suffix in TEXT_EVIDENCE_SUFFIXES:
+        try:
+            content = data.decode("utf-8-sig")
+            if not content.strip() or "\x00" in content:
+                return False
+            if suffix == ".json":
+                json.loads(content, parse_constant=_invalid_json_constant)
+            return True
+        except (UnicodeError, ValueError, RecursionError):
+            return False
+    if suffix == ".xlsx":
+        try:
+            with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                return bool(archive.namelist()) and archive.testzip() is None
+        except (zipfile.BadZipFile, OSError, ValueError, RuntimeError, EOFError, zlib.error):
+            return False
+    return False  # Unknown or legacy binary formats are not silently accepted.
+
+
 def verify_records(checklist, report, *, base_dir):
-    """Check declarations/file existence and cross-record consistency only."""
+    """Check declarations, evidence bytes and cross-record consistency only."""
     blocks = []
+    root = Path(base_dir).resolve()
+    evidence_files = []
+    seen_hashes = {}
     def block(category, location, reason):
         blocks.append({"category": category, "location": location, "reason": reason})
 
     def file_path(value, location):
         try:
             if _text(value):
-                path = (Path(base_dir) / value).resolve()
+                path = (root / value).resolve()
+                if not path.is_relative_to(root):
+                    block("缺证据", location, "解析后的路径位于清单所在项目目录之外")
+                    return None
                 if path.is_file() and path.stat().st_size > 0:
                     return path
         except (OSError, ValueError, RuntimeError):
@@ -62,8 +111,32 @@ def verify_records(checklist, report, *, base_dir):
         if not isinstance(value, list) or not value:
             block("缺证据", location, "必须提供非空证据文件路径列表")
             return False
-        paths = [file_path(path, f"{location}[{i}]") for i, path in enumerate(value)]
-        return all(p is not None for p in paths)
+        valid = True
+        for i, reference in enumerate(value):
+            loc = f"{location}[{i}]"
+            path = file_path(reference, loc)
+            if path is None:
+                valid = False
+                continue
+            try:
+                data = path.read_bytes()
+                # Validate the declared extension, not a symlink target's suffix.
+                if not _valid_evidence_format(data, Path(reference).suffix.lower()):
+                    block("缺证据", loc, "证据格式不符、内容为空、无法解析或格式不受支持")
+                    valid = False
+                    continue
+                digest = hashlib.sha256(data).hexdigest()
+                if digest in seen_hashes:
+                    block("缺证据", loc, f"证据SHA-256重复，已用于 {seen_hashes[digest]}")
+                    valid = False
+                    continue
+                seen_hashes[digest] = loc
+                evidence_files.append({"location": loc, "path": path.relative_to(root).as_posix(),
+                                       "sha256": digest, "size_bytes": len(data)})
+            except (OSError, ValueError, RuntimeError):
+                block("缺证据", loc, "无法读取或验证证据文件")
+                valid = False
+        return valid
 
     def need(condition, location, reason, category="未核验项"):
         if not condition:
@@ -157,8 +230,7 @@ def verify_records(checklist, report, *, base_dir):
     bom = _dict(doc.get("bom"))
     source_model = file_path(bom.get("source_model"), "bom.source_model")
     evidence(bom.get("evidence"), "bom.evidence")
-    formats = {"screenshot": {".png", ".jpg", ".jpeg", ".webp", ".bmp"},
-               "export": {".csv", ".xlsx", ".xls", ".pdf", ".json", ".xml", ".txt", ".tsv"}}
+    formats = {"screenshot": IMAGE_EVIDENCE_SUFFIXES, "export": EVIDENCE_EXPORT_SUFFIXES}
     fmt = bom.get("evidence_format")
     need(isinstance(fmt, str) and fmt in formats and any(
         _text(p) and Path(p).suffix.lower() in formats[fmt] for p in _list(bom.get("evidence"))),
@@ -173,6 +245,10 @@ def verify_records(checklist, report, *, base_dir):
     for i, raw in enumerate(_list(bom.get("objects"))):
         obj, loc = _dict(raw), f"bom.objects[{i}]"
         oid, codes = obj.get("id"), obj.get("roles")
+        if codes == ["other"] and _text(obj.get("name")) and any(
+                word.casefold() in obj["name"].casefold() for word in OTHER_FORBIDDEN_NAME_KEYWORDS):
+            block("未核验项", loc, "名称显示为承载或传动件,不得归为other")
+            continue
         valid = (_text(oid) and "::" not in oid and oid not in objects and
                  _text(obj.get("bom_row")) and _text(obj.get("name")) and
                  type(obj.get("quantity")) is int and obj["quantity"] == 1 and
@@ -315,7 +391,7 @@ def verify_records(checklist, report, *, base_dir):
     need(bool(readbacks), "critical_dimensions", "不可用空尺寸列表代替读回")
 
     return {"overall": "未完成" if blocks else "记录完整", "说明": DISCLAIMER,
-            "blockers": blocks, "未声明的必验项": missing}
+            "blockers": blocks, "未声明的必验项": missing, "evidence_files": evidence_files}
 
 
 def main(argv=None):
@@ -330,7 +406,7 @@ def main(argv=None):
     except (OSError, ValueError, TypeError, OverflowError, RuntimeError) as exc:
         result = {"overall": "未完成", "说明": DISCLAIMER,
                   "blockers": [{"category": "未核验项", "location": "input", "reason": str(exc)}],
-                  "未声明的必验项": []}
+                  "未声明的必验项": [], "evidence_files": []}
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
