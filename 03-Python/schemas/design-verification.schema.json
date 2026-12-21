@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Mechanical design verification input, batch 1",
+  "title": "Mechanical design verification input (shaft batch)",
   "type": "object",
   "required": [
     "checks"
@@ -63,6 +63,13 @@
                     "type": "number"
                   }
                 }
+              },
+              "source_quality": {
+                "enum": [
+                  "verified",
+                  "estimate_only",
+                  "unverified"
+                ]
               }
             }
           },
@@ -117,6 +124,13 @@
                     "type": "number"
                   }
                 }
+              },
+              "source_quality": {
+                "enum": [
+                  "verified",
+                  "estimate_only",
+                  "unverified"
+                ]
               }
             }
           },
@@ -171,6 +185,13 @@
                     "type": "number"
                   }
                 }
+              },
+              "source_quality": {
+                "enum": [
+                  "verified",
+                  "estimate_only",
+                  "unverified"
+                ]
               }
             }
           },
@@ -225,6 +246,13 @@
                     "type": "number"
                   }
                 }
+              },
+              "source_quality": {
+                "enum": [
+                  "verified",
+                  "estimate_only",
+                  "unverified"
+                ]
               }
             }
           },
@@ -279,6 +307,13 @@
                     "type": "number"
                   }
                 }
+              },
+              "source_quality": {
+                "enum": [
+                  "verified",
+                  "estimate_only",
+                  "unverified"
+                ]
               }
             }
           },
@@ -342,6 +377,13 @@
                     "type": "number"
                   }
                 }
+              },
+              "source_quality": {
+                "enum": [
+                  "verified",
+                  "estimate_only",
+                  "unverified"
+                ]
               }
             }
           },
@@ -415,6 +457,13 @@
                     "type": "number"
                   }
                 }
+              },
+              "source_quality": {
+                "enum": [
+                  "verified",
+                  "estimate_only",
+                  "unverified"
+                ]
               }
             }
           },
@@ -525,6 +574,225 @@
                     "exclusiveMinimum": 0
                   },
                   "nominal_length_mm": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                }
+              },
+              "source_quality": {
+                "enum": [
+                  "verified",
+                  "estimate_only",
+                  "unverified"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "kind",
+              "input_source",
+              "source_quality",
+              "inputs",
+              "submitted"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "const": "shaft_torsion_min_diameter"
+              },
+              "input_source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_quality": {
+                "enum": [
+                  "verified",
+                  "estimate_only",
+                  "unverified"
+                ]
+              },
+              "inputs": {
+                "type": "object",
+                "required": [
+                  "material_group",
+                  "power_kw",
+                  "speed_rpm",
+                  "hollow_ratio",
+                  "keyway_count",
+                  "keyway_allowance_percent",
+                  "sizing_basis",
+                  "coefficient_value",
+                  "selection_basis"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "material_group": {
+                    "enum": [
+                      "Q235A_20",
+                      "Q275_35",
+                      "45",
+                      "40Cr_35SiMn_38SiMnMo_30Cr13"
+                    ]
+                  },
+                  "power_kw": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "speed_rpm": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "hollow_ratio": {
+                    "oneOf": [
+                      {
+                        "const": 0
+                      },
+                      {
+                        "type": "number",
+                        "minimum": 0.5,
+                        "maximum": 0.6
+                      }
+                    ]
+                  },
+                  "keyway_count": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2
+                  },
+                  "keyway_allowance_percent": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "sizing_basis": {
+                    "enum": [
+                      "table_a0",
+                      "table_allowable_shear_mpa"
+                    ]
+                  },
+                  "coefficient_value": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "selection_basis": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "submitted": {
+                "type": "object",
+                "required": [
+                  "diameter_mm"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "diameter_mm": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "kind",
+              "input_source",
+              "source_quality",
+              "inputs",
+              "submitted"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "const": "shaft_bending_torsion"
+              },
+              "input_source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_quality": {
+                "enum": [
+                  "verified",
+                  "estimate_only",
+                  "unverified"
+                ]
+              },
+              "inputs": {
+                "type": "object",
+                "required": [
+                  "material_grade",
+                  "heat_treatment",
+                  "blank_diameter_mm",
+                  "bending_moment_nm",
+                  "torque_nm",
+                  "torque_load_case",
+                  "section_model",
+                  "bending_cycle",
+                  "selection_basis"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "material_grade": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "heat_treatment": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "blank_diameter_mm": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "bending_moment_nm": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "torque_nm": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "torque_load_case": {
+                    "enum": [
+                      "steady",
+                      "pulsating",
+                      "alternating"
+                    ]
+                  },
+                  "section_model": {
+                    "const": "nominal_solid_round"
+                  },
+                  "bending_cycle": {
+                    "const": "symmetric"
+                  },
+                  "selection_basis": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "submitted": {
+                "type": "object",
+                "required": [
+                  "diameter_mm"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "diameter_mm": {
                     "type": "number",
                     "exclusiveMinimum": 0
                   }

@@ -11,7 +11,7 @@ from math import isfinite
 @dataclass(frozen=True)
 class ShaftTorsionSizingResult:
     material_group: str
-    allowable_torsional_shear_mpa: float
+    allowable_torsional_shear_mpa: float | None
     coefficient_a0: float
     power_kw: float
     speed_rpm: float
@@ -32,16 +32,22 @@ _TABLE_15_3 = {
     "40Cr_35SiMn_38SiMnMo_30Cr13": (35.0, 55.0, 386, 389),
 }
 
+_TABLE_15_3_A0 = {
+    "Q235A_20": (126, 149), "Q275_35": (112, 135), "45": (103, 126),
+    "40Cr_35SiMn_38SiMnMo_30Cr13": (97, 112),
+}
+
 
 def calculate_preliminary_shaft_diameter(
     material_group: str,
-    allowable_torsional_shear_mpa: float,
+    allowable_torsional_shear_mpa: float | None,
     power_kw: float,
     speed_rpm: float,
     *,
     hollow_ratio: float = 0.0,
     keyway_count: int = 0,
     keyway_allowance_percent: float = 0.0,
+    coefficient_a0: float | None = None,
 ) -> ShaftTorsionSizingResult:
     """Calculate minimum shaft diameter by textbook Eqs. (15-2)/(15-3).
 
@@ -56,7 +62,11 @@ def calculate_preliminary_shaft_diameter(
     if material_group not in _TABLE_15_3:
         raise ValueError("unsupported Table 15-3 material group")
     tau_min, tau_max, _, _ = _TABLE_15_3[material_group]
-    if not isfinite(allowable_torsional_shear_mpa) or not tau_min <= allowable_torsional_shear_mpa <= tau_max:
+    if coefficient_a0 is not None:
+        lo, hi = _TABLE_15_3_A0[material_group]
+        if allowable_torsional_shear_mpa is not None or not isfinite(coefficient_a0) or not lo <= coefficient_a0 <= hi:
+            raise ValueError(f"select only one basis; Table 15-3 A0 must be within {lo}–{hi}")
+    elif allowable_torsional_shear_mpa is None or not isfinite(allowable_torsional_shear_mpa) or not tau_min <= allowable_torsional_shear_mpa <= tau_max:
         raise ValueError(
             f"allowable_torsional_shear_mpa must be within {tau_min}–{tau_max} MPa "
             "for the selected Table 15-3 material group"
@@ -77,7 +87,7 @@ def calculate_preliminary_shaft_diameter(
         if not isfinite(keyway_allowance_percent):
             raise ValueError("keyway_allowance_percent must be finite")
         # The applicable range depends on the unadjusted diameter. Validate below.
-    a0 = (9_550_000.0 / (0.2 * allowable_torsional_shear_mpa)) ** (1.0 / 3.0)
+    a0 = coefficient_a0 if coefficient_a0 is not None else (9_550_000.0 / (0.2 * allowable_torsional_shear_mpa)) ** (1.0 / 3.0)
     beta_factor = 1.0 - hollow_ratio**4
     base_diameter = a0 * (power_kw / (speed_rpm * beta_factor)) ** (1.0 / 3.0)
 
