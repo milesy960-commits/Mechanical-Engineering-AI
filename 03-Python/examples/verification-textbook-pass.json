@@ -1,0 +1,66 @@
+{
+  "checks": [
+    {
+      "id": "example10-1-torque",
+      "kind": "shaft_torque",
+      "inputs": {"power_kw": 11, "speed_rpm": 970},
+      "submitted": {"torque_nm": 108.3},
+      "input_source": "濮良贵等《机械设计》第十一版，例题10-1，印刷页222–223/PDF225–226；原题11 kW、970 r/min，原书转矩1.083×10^5 N·mm换算为108.3 N·m"
+    },
+    {
+      "id": "example10-1-power-inverse",
+      "kind": "shaft_power",
+      "inputs": {"torque_nm": 108.3, "speed_rpm": 970},
+      "submitted": {"power_kw": 11},
+      "input_source": "濮良贵等《机械设计》第十一版，例题10-1，印刷页222–223/PDF225–226；将教材给定值和已刊转矩反向检验功率，非新的原题工况"
+    },
+    {
+      "id": "example10-1-speed-inverse",
+      "kind": "shaft_speed",
+      "inputs": {"power_kw": 11, "torque_nm": 108.3},
+      "submitted": {"speed_rpm": 970},
+      "input_source": "濮良贵等《机械设计》第十一版，例题10-1，印刷页222–223/PDF225–226；将教材给定值和已刊转矩反向检验转速，非新的原题工况"
+    },
+    {
+      "id": "example10-1-ratio",
+      "kind": "gear_ratio",
+      "inputs": {"pinion_teeth": 35, "gear_teeth": 112},
+      "submitted": {"ratio": 3.2},
+      "input_source": "濮良贵等《机械设计》第十一版，例题10-1，印刷页226/PDF229；最终齿数35、112，齿数比3.2"
+    },
+    {
+      "id": "example10-1-center",
+      "kind": "spur_center_distance",
+      "inputs": {"geometry": "standard_external_spur", "module_mm": 2, "pinion_teeth": 35, "gear_teeth": 112},
+      "submitted": {"center_distance_mm": 147},
+      "input_source": "濮良贵等《机械设计》第十一版，例题10-1，印刷页222、226/PDF225、229；标准直齿外啮合，模数2，最终中心距147 mm"
+    },
+    {
+      "id": "example11-1-stage",
+      "kind": "stage",
+      "inputs": {"power_kw": 9, "speed_rpm": 1450, "ratio": 20, "efficiency": 0.8},
+      "submitted": {"power_kw": 7.2, "speed_rpm": 72.5, "torque_nm": 948.4},
+      "input_source": "濮良贵等《机械设计》第十一版，例题11-1，印刷页282–283/PDF285–286；原书转矩式明确代入9×0.8 kW、1450/20 r/min（展开为7.2及72.5），转矩948400 N·mm；0.8为本例初估效率，仅作算术回归，不用于其他设计"
+    },
+    {
+      "id": "example11-1-speed-ratio",
+      "kind": "speed_ratio",
+      "inputs": {"input_speed_rpm": 1450, "output_speed_rpm": 72.5},
+      "submitted": {"ratio": 20},
+      "input_source": "濮良贵等《机械设计》第十一版，例题11-1，印刷页282–283/PDF285–286；原书给出i=20及1450/20 r/min，展开为72.5"
+    },
+    {
+      "id": "example6-1-double-key",
+      "kind": "parallel_key",
+      "inputs": {
+        "torque_nm": 2200, "shaft_diameter_mm": 70, "hub_length_mm": 100,
+        "connection": "static_parallel_key", "key_type": "A", "layout": "two_opposed_180",
+        "weakest_material": "forged_steel", "load_condition": "light_impact",
+        "allowable_pressure_mpa": 110,
+        "allowable_basis": "《机械设计》第十一版 p.118/PDF122 例题6-1，按表6-2取100–120 MPa平均值"
+      },
+      "submitted": {"width_b_mm": 20, "height_h_mm": 12, "nominal_length_mm": 90},
+      "input_source": "濮良贵等《机械设计》第十一版，例题6-1，印刷页118/PDF122；两个相隔180°的同规格普通平键，教材应力99.8 MPa"
+    }
+  ]
+}

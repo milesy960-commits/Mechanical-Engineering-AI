@@ -1,0 +1,17 @@
+{
+  "checks": [
+    {
+      "id": "example6-1-single-key",
+      "kind": "parallel_key",
+      "inputs": {
+        "torque_nm": 2200, "shaft_diameter_mm": 70, "hub_length_mm": 100,
+        "connection": "static_parallel_key", "key_type": "A", "layout": "single",
+        "weakest_material": "forged_steel", "load_condition": "light_impact",
+        "allowable_pressure_mpa": 110,
+        "allowable_basis": "《机械设计》第十一版 p.118/PDF122 例题6-1，按表6-2取100–120 MPa平均值"
+      },
+      "submitted": {"width_b_mm": 20, "height_h_mm": 12, "nominal_length_mm": 90},
+      "input_source": "濮良贵等《机械设计》第十一版，例题6-1，印刷页118/PDF122；初选单键，教材应力149.7 MPa，挤压强度不足"
+    }
+  ]
+}

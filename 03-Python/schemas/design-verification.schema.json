@@ -1,0 +1,539 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mechanical design verification input, batch 1",
+  "type": "object",
+  "required": [
+    "checks"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "kind",
+              "input_source",
+              "inputs",
+              "submitted"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "const": "shaft_torque"
+              },
+              "input_source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "inputs": {
+                "type": "object",
+                "required": [
+                  "power_kw",
+                  "speed_rpm"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "power_kw": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "speed_rpm": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                }
+              },
+              "submitted": {
+                "type": "object",
+                "required": [
+                  "torque_nm"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "torque_nm": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "kind",
+              "input_source",
+              "inputs",
+              "submitted"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "const": "shaft_power"
+              },
+              "input_source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "inputs": {
+                "type": "object",
+                "required": [
+                  "torque_nm",
+                  "speed_rpm"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "torque_nm": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "speed_rpm": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                }
+              },
+              "submitted": {
+                "type": "object",
+                "required": [
+                  "power_kw"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "power_kw": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "kind",
+              "input_source",
+              "inputs",
+              "submitted"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "const": "shaft_speed"
+              },
+              "input_source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "inputs": {
+                "type": "object",
+                "required": [
+                  "power_kw",
+                  "torque_nm"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "power_kw": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "torque_nm": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                }
+              },
+              "submitted": {
+                "type": "object",
+                "required": [
+                  "speed_rpm"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "speed_rpm": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "kind",
+              "input_source",
+              "inputs",
+              "submitted"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "const": "speed_ratio"
+              },
+              "input_source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "inputs": {
+                "type": "object",
+                "required": [
+                  "input_speed_rpm",
+                  "output_speed_rpm"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "input_speed_rpm": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "output_speed_rpm": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                }
+              },
+              "submitted": {
+                "type": "object",
+                "required": [
+                  "ratio"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "ratio": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "kind",
+              "input_source",
+              "inputs",
+              "submitted"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "const": "gear_ratio"
+              },
+              "input_source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "inputs": {
+                "type": "object",
+                "required": [
+                  "pinion_teeth",
+                  "gear_teeth"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "pinion_teeth": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "gear_teeth": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              },
+              "submitted": {
+                "type": "object",
+                "required": [
+                  "ratio"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "ratio": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "kind",
+              "input_source",
+              "inputs",
+              "submitted"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "const": "spur_center_distance"
+              },
+              "input_source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "inputs": {
+                "type": "object",
+                "required": [
+                  "geometry",
+                  "module_mm",
+                  "pinion_teeth",
+                  "gear_teeth"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "geometry": {
+                    "const": "standard_external_spur"
+                  },
+                  "module_mm": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "pinion_teeth": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "gear_teeth": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              },
+              "submitted": {
+                "type": "object",
+                "required": [
+                  "center_distance_mm"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "center_distance_mm": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "kind",
+              "input_source",
+              "inputs",
+              "submitted"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "const": "stage"
+              },
+              "input_source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "inputs": {
+                "type": "object",
+                "required": [
+                  "power_kw",
+                  "speed_rpm",
+                  "ratio",
+                  "efficiency"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "power_kw": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "speed_rpm": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "ratio": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "efficiency": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1
+                  }
+                }
+              },
+              "submitted": {
+                "type": "object",
+                "required": [
+                  "power_kw",
+                  "speed_rpm",
+                  "torque_nm"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "power_kw": {
+                    "type": "number"
+                  },
+                  "speed_rpm": {
+                    "type": "number"
+                  },
+                  "torque_nm": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "kind",
+              "input_source",
+              "inputs",
+              "submitted"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "const": "parallel_key"
+              },
+              "input_source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "inputs": {
+                "type": "object",
+                "required": [
+                  "torque_nm",
+                  "shaft_diameter_mm",
+                  "hub_length_mm",
+                  "connection",
+                  "key_type",
+                  "layout",
+                  "weakest_material",
+                  "load_condition",
+                  "allowable_pressure_mpa",
+                  "allowable_basis"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "torque_nm": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "shaft_diameter_mm": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "hub_length_mm": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "connection": {
+                    "const": "static_parallel_key"
+                  },
+                  "key_type": {
+                    "enum": [
+                      "A",
+                      "B",
+                      "C"
+                    ]
+                  },
+                  "layout": {
+                    "enum": [
+                      "single",
+                      "two_opposed_180"
+                    ]
+                  },
+                  "weakest_material": {
+                    "enum": [
+                      "forged_steel",
+                      "cast_iron"
+                    ]
+                  },
+                  "load_condition": {
+                    "enum": [
+                      "static",
+                      "light_impact",
+                      "impact"
+                    ]
+                  },
+                  "allowable_pressure_mpa": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "allowable_basis": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "submitted": {
+                "type": "object",
+                "required": [
+                  "width_b_mm",
+                  "height_h_mm",
+                  "nominal_length_mm"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "width_b_mm": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "height_h_mm": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "nominal_length_mm": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
