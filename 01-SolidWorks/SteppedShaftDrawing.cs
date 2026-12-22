@@ -27,6 +27,8 @@ public sealed class SteppedShaftDrawingReading
     public string sheet_format { get; set; }
     public bool first_angle { get; set; }
     public string material { get; set; }
+    public string drawing_name { get; set; }
+    public string drawing_number { get; set; }
     public string notice { get; set; }
     public double[] sheet_size_m { get; set; }
     public double[] view_bounds_m { get; set; }
@@ -38,8 +40,6 @@ public static class SteppedShaftDrawing
 {
     private const string ProgId = "SldWorks.Application.31";
     private const string DiameterSymbol = "<MOD-DIAM>";
-    private const string Material = "\u672a\u6307\u5b9a";
-    private const string Notice = "\u6d41\u7a0b\u9a8c\u8bc1\uff0c\u4e0d\u7528\u4e8e\u5236\u9020";
     private const double Epsilon = 1e-7;
 
     private sealed class OutlinePair
@@ -277,6 +277,7 @@ public static class SteppedShaftDrawing
                 IEdge rim = FindRim(view, pair.Left, pair.Radius) ?? FindRim(view, pair.Right, pair.Radius);
                 Require(rim != null && view.SelectEntity(rim, false), "Cannot select rim for diameter " + (i + 1));
                 diameter = DimensionRim(doc, view, rim, pair.Radius, midpoint[0], midpoint[1] + 0.007, log);
+                diameter.WitnessVisibility = (int)swWitnessLineVisibility_e.swWitnessLineNone;
             }
             Name(diameter, "D" + (i + 1), true, log);
             if (i == pairs.Count - 1) continue;
@@ -317,6 +318,7 @@ public static class SteppedShaftDrawing
             sketch.AddToDB = true;
             ISketchSegment axis = sketch.CreateLine(left[0] - 0.004, left[1], 0, right[0] + 0.004, right[1], 0);
             Require(axis != null, "Cannot draw the full shaft axis.");
+            axis.Width = (int)swLineWeights_e.swLW_THIN;
             axis.Style = (int)swLineStyles_e.swLineCENTER;
             Require(axis.Style == (int)swLineStyles_e.swLineCENTER, "Cannot set the centerline style.");
         }
@@ -324,7 +326,7 @@ public static class SteppedShaftDrawing
         doc.ClearSelection2(true);
     }
 
-    private static void SetNotes(IModelDoc2 doc, IDrawingDoc drawing, ISheet sheet, TextWriter log)
+    private static void SetNotes(IModelDoc2 doc, IDrawingDoc drawing, ISheet sheet, string[] title, TextWriter log)
     {
         IView sheetView = (IView)drawing.GetFirstView();
         Array notes = sheetView.GetNotes() as Array;
@@ -352,22 +354,22 @@ public static class SteppedShaftDrawing
         drawing.EditTemplate();
         try
         {
-            Require(material.SetText(Material), "Cannot fill the template material field.");
+            Require(material.SetText(title[2]), "Cannot fill the template material field.");
             Require(weight != null && weight.SetText(" "), "Cannot clear the weight field.");
-            Require(drawingName != null && drawingName.SetText("\u9636\u68af\u8f74"), "Cannot fill the drawing name.");
+            Require(drawingName != null && drawingName.SetText(title[0]), "Cannot fill the drawing name.");
             Require(drawingNumbers.Count > 0, "Drawing number field is missing.");
-            foreach (INote number in drawingNumbers) Require(number.SetText("D002"), "Cannot fill the drawing number.");
+            foreach (INote number in drawingNumbers) Require(number.SetText(title[1]), "Cannot fill the drawing number.");
         }
         finally { drawing.EditSheet(); }
         drawing.ActivateView("");
-        INote notice = (INote)doc.InsertNote(Notice);
+        INote notice = (INote)doc.InsertNote(title[3]);
         Require(notice != null, "Cannot add the process-validation notice.");
         double[] props = (double[])sheet.GetProperties2();
         Require(((IAnnotation)notice.GetAnnotation()).SetPosition2(0.035, props[6] - 0.055, 0),
             "Cannot position the process-validation notice.");
     }
 
-    private static SteppedShaftDrawingReading ReadDrawing(IModelDoc2 doc, string template, string model, string revision)
+    private static SteppedShaftDrawingReading ReadDrawing(IModelDoc2 doc, string template, string model, string revision, string[] title)
     {
         IDrawingDoc drawing = (IDrawingDoc)doc;
         ISheet sheet = drawing.IGetCurrentSheet();
@@ -400,8 +402,11 @@ public static class SteppedShaftDrawing
         };
         foreach (INote note in (Array)((IView)drawing.GetFirstView()).GetNotes())
         {
-            if (note.GetText() == Material) result.material = Material;
-            if (note.GetText() == Notice) result.notice = Notice;
+            string content = note.GetText();
+            if (content == title[0]) result.drawing_name = content;
+            if (content == title[1]) result.drawing_number = content;
+            if (content == title[2]) result.material = content;
+            if (content == title[3]) result.notice = content;
         }
         return result;
     }
@@ -417,13 +422,15 @@ public static class SteppedShaftDrawing
     }
 
     public static SteppedShaftDrawingReading Run(string model, string template, string target,
-        Dictionary<string, double> expected, TextWriter log)
+        Dictionary<string, double> expected, string[] title, TextWriter log)
     {
         ISldWorks app = Connect();
         string revision = app.RevisionNumber();
         Require(revision.Split('.')[0] == "31", "SolidWorks 2023 is required.");
         int inputToggle = (int)swUserPreferenceToggle_e.swInputDimValOnCreate;
         bool oldToggle = app.GetUserPreferenceToggle(inputToggle);
+        int pdfWeights = (int)swUserPreferenceToggle_e.swPDFExportUseCurrentPrintLineWeights;
+        bool oldPdfWeights = app.GetUserPreferenceToggle(pdfWeights);
         IModelDoc2 owned = null;
         IModelDoc2 ownedPart = null;
         try
@@ -452,7 +459,14 @@ public static class SteppedShaftDrawing
             Require(view.ReferencedDocument != null && SamePath(view.ReferencedDocument.GetPathName(), model),
                 "The front view points at an unexpected document.");
             app.SetUserPreferenceToggle(inputToggle, false);
-            SetNotes(owned, drawing, sheet, log);
+            const int opt = (int)swUserPreferenceOption_e.swDetailingNoOptionSpecified;
+            var extension = owned.Extension;
+            Require(extension.SetUserPreferenceDouble((int)swUserPreferenceDoubleValue_e.swPageSetupPrinterThinLineWeight, opt, 0.00025) &&
+                extension.SetUserPreferenceDouble((int)swUserPreferenceDoubleValue_e.swPageSetupPrinterNormalLineWeight, opt, 0.00050) &&
+                extension.SetUserPreferenceInteger((int)swUserPreferenceIntegerValue_e.swLineFontVisibleEdgesThickness, opt, (int)swLineWeights_e.swLW_NORMAL) &&
+                extension.SetUserPreferenceInteger((int)swUserPreferenceIntegerValue_e.swLineFontDimensionsThickness, opt, (int)swLineWeights_e.swLW_THIN),
+                "Could not set GB drawing line weights.");
+            SetNotes(owned, drawing, sheet, title, log);
             AddDimensions(app, owned, drawing, view, log);
             Require(owned.ForceRebuild3(false), "Cannot rebuild the drawing.");
             string native = target + ".SLDDRW";
@@ -466,8 +480,8 @@ public static class SteppedShaftDrawing
                 (int)swOpenDocOptions_e.swOpenDocOptions_Silent, "", ref errors, ref warnings);
             if (reopened != null && SamePath(reopened.GetPathName(), native)) owned = reopened;
             Require(owned != null && errors == 0, "Cannot reopen the native drawing. Error: " + errors);
-            var read = ReadDrawing(owned, template, model, revision);
-            Require(read.first_angle && read.material == Material && read.notice == Notice, "Projection or title block verification failed.");
+            var read = ReadDrawing(owned, template, model, revision, title);
+            Require(read.first_angle && read.drawing_name == title[0] && read.drawing_number == title[1] && read.material == title[2] && read.notice == title[3], "Projection or title block verification failed.");
             Require(read.dimensions.Count == expected.Count, "Wrong count of dimensions after reopen.");
             var seen = new HashSet<string>();
             foreach (var dimension in read.dimensions)
@@ -484,6 +498,7 @@ public static class SteppedShaftDrawing
             }
             var pdf = (IExportPdfData)app.GetExportFileData((int)swExportDataFileType_e.swExportPdfData);
             pdf.ViewPdfAfterSaving = false;
+            app.SetUserPreferenceToggle(pdfWeights, true);
             Save(owned, target + ".pdf", pdf, log);
             Save(owned, target + ".dwg", null, log);
             return read;
@@ -491,6 +506,7 @@ public static class SteppedShaftDrawing
         finally
         {
             app.SetUserPreferenceToggle(inputToggle, oldToggle);
+            app.SetUserPreferenceToggle(pdfWeights, oldPdfWeights);
             try { if (owned != null) CloseOwned(app, owned); }
             finally
             {

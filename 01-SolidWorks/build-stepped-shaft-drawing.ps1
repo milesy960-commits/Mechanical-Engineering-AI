@@ -4,6 +4,7 @@ param(
     [Parameter(Mandatory)][string]$Part,
     [Parameter(Mandatory)][string]$ExpectedJson,
     [Parameter(Mandatory)][string]$Template,
+    [Parameter(Mandatory)][string]$TitleJson,
     [Parameter(Mandatory)][string]$OutputDirectory
 )
 $ErrorActionPreference = 'Stop'
@@ -37,6 +38,16 @@ try {
         }
     }
     $result.expected_mm = $expected
+    $title = Get-Content -Raw -Encoding UTF8 -LiteralPath $TitleJson | ConvertFrom-Json
+    $fields = 'drawing_name','drawing_number','material','notice'
+    foreach ($field in $fields) {
+        if ($title.$field -isnot [string] -or [string]::IsNullOrWhiteSpace($title.$field)) {
+            throw "Missing title field: $field"
+        }
+    }
+    $result.expected_title = $title
+    $result.title_input_sha256 = (Get-FileHash -LiteralPath $TitleJson).Hash
+    [string[]]$titleValues = foreach ($field in $fields) { $title.$field }
 
     $classId = (Get-Item 'Registry::HKEY_CLASSES_ROOT\SldWorks.Application.31\CLSID').GetValue('')
     $server = (Get-Item "Registry::HKEY_CLASSES_ROOT\CLSID\$classId\LocalServer32").GetValue('').Trim('"')
@@ -50,7 +61,7 @@ try {
     $stem = Join-Path $out ('SteppedShaft-' + (Split-Path -Leaf $out))
     $model = $stem + '.SLDPRT'
     Copy-Item -LiteralPath $source -Destination $model
-    $result.drawing = [SteppedShaftDrawing]::Run($model, $templatePath, $stem, $expected, $log)
+    $result.drawing = [SteppedShaftDrawing]::Run($model, $templatePath, $stem, $expected, $titleValues, $log)
     if ((Get-FileHash -LiteralPath $source).Hash -ne $result.source_sha256 -or
         (Get-FileHash -LiteralPath $model).Hash -ne $result.source_sha256) {
         throw 'Source or copied model bytes changed.'
