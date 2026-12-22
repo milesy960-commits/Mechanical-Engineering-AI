@@ -1,19 +1,19 @@
 # AI Mechanical Engineer — Project Roadmap
 
-## 当前状态摘要（2026-12-21）
+## 当前状态摘要（2026-12-22）
 
 - **方向**：ChatGPT Work 与 Codex 是能力对等的独立设计入口，共用知识库、计算引擎、规范与工具。AI 负责设计与画图，仓库负责算得对、画得对、查得出来。
 - **主线**：独立验算 → 画图后核对 → 项目归档；屏幕操作、宏或混合方式均适用，不以接口接通为绘图前提。CAD 接口为限时副线。
 - [x] P0 第一批：功率/转速/转矩、传动比、标准齿轮中心距、普通平键强度，已验收；[bd421a8](https://github.com/milesy960-commits/Mechanical-Engineering-AI/commit/bd421a839132a527f95e5fdf22761cbdd00fa8f6)。
 - [x] P0 第二批：轴扭转初估、弯扭合成校核、滚动轴承寿命，已验收；[16bc4d9](https://github.com/milesy960-commits/Mechanical-Engineering-AI/commit/16bc4d9745b3746bb91ad9a97d9baaf6c054d338)、[f31dee8](https://github.com/milesy960-commits/Mechanical-Engineering-AI/commit/f31dee8b632bb2977bb5b329e0101e7dfe645049)。详见[验算规范](10-Documentation/DESIGN-CALCULATION-VERIFICATION.md)。
 - [x] P1 核对清单、记录校验及补丁，已验收；[ee34adf](https://github.com/milesy960-commits/Mechanical-Engineering-AI/commit/ee34adf86fcce65cfddf8fcfed28e42588217ace)、[1824bd8](https://github.com/milesy960-commits/Mechanical-Engineering-AI/commit/1824bd812458ea79db7f6f5f5208f78848a81d04)。详见[核对规范](10-Documentation/DRAWING-VERIFICATION-STANDARD.md)。
-- [ ] P1.1 通用结构缺口修订：用户基本验收软件修订，Windows 613/613 通过（新增12项），[CI 成功](https://github.com/milesy960-commits/Mechanical-Engineering-AI/actions/runs/50779511887)；待用户补充 D001 独立证据，非工程放行。
-- [ ] P1.1 容差防绕过小补丁（2026-12-22）：统一配置上限、非法容差及空依据阻塞；Windows 618/618 通过（新增5项），CI 待核验；本次不改 P0 verification.py、不改 D001 名称占位，待补证后据实填写；见[核对规范](10-Documentation/DRAWING-VERIFICATION-STANDARD.md)。
+- [ ] P1.1 通用结构缺口修订：用户基本验收软件修订，Windows 613/613 通过（新增12项），[CI 成功](https://github.com/milesy960-commits/Mechanical-Engineering-AI/actions/runs/50779511887)；D001 独立补证已复核，13条阻塞降至1条真实工程覆盖不足，非工程放行。
+- [ ] P1.1 容差防绕过小补丁（2026-12-22）：统一配置上限、非法容差及空依据阻塞；Windows 618/618 通过（新增5项），[CI 成功](https://github.com/milesy960-commits/Mechanical-Engineering-AI/actions/runs/50976034353)；小补丁不改 P0 verification.py；D001 名称已按独立截图据实填写；见[核对规范](10-Documentation/DRAWING-VERIFICATION-STANDARD.md)。
 - [x] P2 通用归档模板与初始化命令，已验收；[eda4d33](https://github.com/milesy960-commits/Mechanical-Engineering-AI/commit/eda4d335e362746335fdcb58c284c4a94b49a260)。详见[归档规范](08-Projects/PROJECT-ARCHIVE-STANDARD.md)。
 - [x] P3 路线图与 AGENTS 必读入口更新（纯文档，待用户审阅）。
 - 软件回归：P0 第二批 561 项、P1 补丁 591 项、P2 及 P3 Windows Python 3.12 全量 601/601 通过；P2 [CI 成功](https://github.com/milesy960-commits/Mechanical-Engineering-AI/actions/runs/50737528218)。
 - **未验证**：完整真实项目交付、ChatGPT Work/Codex 分别独立验收；D001 已有 SolidWorks 真机零件建模/读回/重建证据，未通过完整核对；其他CAD真机仍未验证。共享实现存在不等于能力对等已验收。
-- **当前演练**：D001 单根轴已执行真实建模、读回与副本重建，P1 返回未完成（退出1，11条阻塞）；未放行。详见 [D001 操作记录](08-Projects/D001-阶梯轴流程演练/07-Inspection/operation-log.md) 与 [经验记录](08-Projects/D001-阶梯轴流程演练/09-Lessons-Learned/lessons-learned.md)。P1.1 经用户批准实施；保留原 P1 报告，新增 [P1.1 回归及补证清单](08-Projects/D001-阶梯轴流程演练/07-Inspection/p11-regression.md)；[下一阶段计划](#下一阶段计划) · [已知缺口](#已知缺口) · [暂缓](#暂缓)。
+- **当前演练**：D001 单根轴已执行真实建模、读回与副本重建，原 P1 返回未完成（退出1，11条阻塞）；最新 P1.1 补证回归仍未完成（1条真实工程覆盖阻塞）；未放行。详见 [D001 操作记录](08-Projects/D001-阶梯轴流程演练/07-Inspection/operation-log.md) 与 [经验记录](08-Projects/D001-阶梯轴流程演练/09-Lessons-Learned/lessons-learned.md)。P1.1 经用户批准实施；保留原 P1 报告，新增 [P1.1 回归及补证清单](08-Projects/D001-阶梯轴流程演练/07-Inspection/p11-regression.md)；[用户补证复核](08-Projects/D001-阶梯轴流程演练/07-Inspection/p11-user-evidence-review.md)；[下一阶段计划](#下一阶段计划) · [已知缺口](#已知缺口) · [暂缓](#暂缓)。
 - 共同入口：[AGENTS](AGENTS.md) · [双入口使用指南](10-Documentation/DUAL-ENTRYPOINT-GUIDE.md) · [工程质量门](ENGINEERING-QUALITY-GATES.md) · [知识库最新进度](07-Mechanical-Knowledge/06-进度/建库进度-v1.103.md)。
 
 ## 项目原则与硬规则
@@ -42,7 +42,7 @@
 - 历史验算报告未输出模数、齿数、键宽、键高等几何值，仍不得放行；P1.1 新报告保留实际几何输入与提交字段，仍需独立读回。
 - BOM 与证据只能检查格式、完整性及记录一致性，不能识别内容真伪。不识别图片内容，空白图片、同义词命名等仍可能绕过 P1，须人工逐项核对真实来源。
 - 二进制文件体积无自动拦截，目前依赖归档规范与提交前检查。
-- D001 在 SolidWorks 2023 SP5.0 已实际建立单零件、读回并完成副本重建；P1.1 已支持正式单零件对象清单且区分55/70验算直径与65设计取值；独立对象截图、轴向长度读回及材料/七段真实几何仍未核验，P1 未通过。完整交付、其他CAD真机以及 ChatGPT Work/Codex 双入口独立验收均未验证。
+- D001 在 SolidWorks 2023 SP5.0 已实际建立单零件、读回并完成副本重建；P1.1 已支持正式单零件对象清单且区分55/70验算直径与65设计取值；独立对象截图和轴向长度读回已核实；材料/毛坯、教材七段及真实载荷几何仍未核验，P1 未通过。完整交付、其他CAD真机以及 ChatGPT Work/Codex 双入口独立验收均未验证。
 - 用户电脑 Codex 工作目录已有曾在真机运行成功的 SolidWorks 宏（用户确认）；尚未纳入仓库，未经仓库测试，仓库内独立复现未验证。
 - 当前 P1 设计类型覆盖有限；归档允许 `other`，但该类型目前不能通过 P1。
 
@@ -50,7 +50,7 @@
 
 按通用性与使用频率排序，逐项获得用户确认；案例仅作流程验证，不新增案例专用逻辑。
 
-1. [ ] **第一次流程演练及 P1.1 补证**：单根轴案例。建项目 → 填输入 → 调用独立验算 → 实际画图并读回尺寸 → 填根目录 checklist.json → 运行 P1 校验 → 最终归档。需要用户配合真机读数与截图，保留独立证据，演练发现的问题写入项目 `09-Lessons-Learned/lessons-learned.md`。禁止编造输入、证据或放行状态；两入口分别独立验收。
+1. [ ] **第一次流程演练及 P1.1 补证**：单根轴案例。建项目 → 填输入 → 调用独立验算 → 实际画图并读回尺寸 → 填根目录 checklist.json → 运行 P1 校验 → 最终归档。用户已补齐本轮六张真机截图，保留独立证据，演练发现的问题写入项目 `09-Lessons-Learned/lessons-learned.md`。禁止编造输入、证据或放行状态；两入口分别独立验收。
 2. [ ] **补通用计算模块**：按顺序一次一个；先复用已有模块，再补缺失能力、来源、单位、适用范围、回归测试及 P1 必验矩阵登记。
    - [ ] 材料与许用应力 → 公差配合 → 标准件数据
    - [ ] 螺栓连接 → 弹簧 → 梁与压杆
