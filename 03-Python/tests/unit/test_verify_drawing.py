@@ -416,6 +416,90 @@ class DrawingRecordTests(unittest.TestCase):
         key_row = next(r for r in report["items"] if r["kind"] == "parallel_key")
         self.assertEqual(key_row["geometry_values"]["width_b_mm"], {"value":20, "unit":"mm"})
 
+    def tolerance_choice(self):
+        (self.base / "tolerance-choice.log").write_text("test-only geometry readback", encoding="utf-8")
+        entry = {"object_id":"S1", "category":"design_choice", "kind":"segment_diameter",
+                 "field":"diameter_mm", "unit":"mm", "model_value":55, "design_value":55,
+                 "report_value":None, "comparison_tolerance":0, "tolerance_basis":"test policy",
+                 "model_locator":"segment B", "design_basis":"test choice",
+                 "result":"通过", "evidence":["tolerance-choice.log"]}
+        self.doc["critical_dimensions"].append(entry)
+        return entry
+
+    def test_tolerance_extreme_negative_empty_basis_both_categories(self):
+        choice = self.tolerance_choice()
+        verified = self.doc["critical_dimensions"][0]
+        for entry in (verified, choice):
+            original = entry.copy()
+            for change in ({"model_value":10,"comparison_tolerance":1000},
+                           {"comparison_tolerance":1000},
+                           {"comparison_tolerance":-0.001},
+                           {"tolerance_basis":""}, {"tolerance_basis":"  "},
+                           {"comparison_tolerance":True}, {"comparison_tolerance":float("inf")}):
+                with self.subTest(category=entry["category"], change=change):
+                    entry.update(change)
+                    result = self.blocked("未核验项")
+                    self.assertTrue(any(x["location"].endswith(".comparison_tolerance") for x in result["blockers"]))
+                    entry.clear()
+                    entry.update(original)
+
+    def test_tolerance_normal_and_absolute_boundary_both_categories(self):
+        choice = self.tolerance_choice()
+        for entry in (self.doc["critical_dimensions"][0], choice):
+            nominal = entry.get("design_value", entry.get("report_value"))
+            entry.update(model_value=nominal+0.05, comparison_tolerance=0.1)
+            self.assertEqual(self.result()["overall"], "记录完整", self.result())
+            entry.update(model_value=nominal+0.5, comparison_tolerance=0.5)
+            self.assertEqual(self.result()["overall"], "记录完整", self.result())
+            entry["comparison_tolerance"] = 0.500001
+            self.blocked("未核验项")
+            entry.update(model_value=nominal, comparison_tolerance=0)
+
+    def test_tolerance_relative_cap_uses_smaller_reading(self):
+        choice = self.tolerance_choice()
+        choice.update(design_value=10, model_value=9.95, comparison_tolerance=0.0995)
+        self.assertEqual(self.result()["overall"], "记录完整", self.result())
+        choice["comparison_tolerance"] = 0.1
+        self.blocked("未核验项")
+        choice.update(design_value=0.1, model_value=0.1001, comparison_tolerance=0.001)
+        self.assertEqual(self.result()["overall"], "记录完整", self.result())
+        choice["comparison_tolerance"] = 0.002
+        self.blocked("未核验项")
+
+    def test_tolerance_angular_count_ratio_and_unknown_units(self):
+        choice = self.tolerance_choice()
+        for unit, intended, actual, allowed, invalid in (
+            ("deg", 90, 90.05, 0.1, 0.1001),
+            ("rad", 1, 1.001, 0.0017, 0.002),
+            ("cm", 5.5, 5.51, 0.05, 0.051),
+            ("齿", 35, 35, 0, 0.001),
+            ("1", 3.2, 3.2005, 0.001, 0.0011),
+        ):
+            with self.subTest(unit=unit):
+                choice.update(unit=unit, design_value=intended, model_value=actual, comparison_tolerance=allowed)
+                self.assertEqual(self.result()["overall"], "记录完整", self.result())
+                choice["comparison_tolerance"] = invalid
+                self.blocked("未核验项")
+        choice.update(unit="齿", model_value=35.5, design_value=35.5, comparison_tolerance=0)
+        self.blocked("未核验项")
+        choice.update(unit="unknown-unit", design_value=55, model_value=55, comparison_tolerance=0)
+        self.blocked("未核验项")
+
+    def test_tolerance_exact_model_number_requires_zero_and_basis(self):
+        (self.base / "model-id.log").write_text("test-only model number", encoding="utf-8")
+        kind = self.report["items"][0]["kind"]
+        self.report["items"].append({"id":"S1::"+kind, "kind":kind, "field":"model",
+                                     "submitted":"TEST-123", "status":"一致", "unit":"型号"})
+        item = {"object_id":"S1","category":"verified","kind":kind,"field":"model","unit":"型号",
+                "model_value":"TEST-123","report_value":"TEST-123","comparison_tolerance":0,
+                "tolerance_basis":"exact model identifier", "result":"通过","evidence":["model-id.log"]}
+        self.doc["critical_dimensions"].append(item)
+        self.assertEqual(self.result()["overall"], "记录完整", self.result())
+        item["comparison_tolerance"] = 1
+        self.blocked("未核验项")
+        item.update(comparison_tolerance=0,tolerance_basis="")
+        self.blocked("未核验项")
+
     def test_p11_missing_bom_scope_unknown(self):
         self.doc["bom"] = {}
         self.assertEqual(self.blocked("缺证据")["未声明的必验项"], "范围未确定")

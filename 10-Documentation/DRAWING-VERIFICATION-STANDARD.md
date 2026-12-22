@@ -75,12 +75,27 @@ BOM 或单零件清单缺失、不完整或证据无效时，输出 `未声明�
 {"object_id":"<实际实例或传动级ID>","category":"verified","kind":"shaft_bending_torsion","field":"diameter_mm","unit":"mm","model_value":null,"report_value":null,"comparison_tolerance":null,"tolerance_basis":"<设计允许的对照误差依据>","result":"","evidence":[]}
 ```
 
-`report_value` 从对应验算行的 `submitted` 直接取值（不是 minimum_required 或 calculated）；轴径按两类验算逐条记录，键记录长度/宽/高，齿轮级记录中心距、模数、两个齿数。轴承型号使用 `field=model, unit=型号`，与对应 `rolling_bearing_life` 行的 `model` 比较完全相等（不是与教材推荐型号比较）。数值对照必须明确单位和合理的对照容差及依据；记录一致性检查只验证读回值、报告值及所声明容差之间是否自洽，不决定工程上容差是否合理。每条必须声明 category。P0已提交或必验矩阵内的尺寸必须为 verified，且以真实提交值/geometry_values对照；换单位、改类别或删除必验记录均不能通过。P0没有对应字段且不属于必验矩阵的独立设计取值可为 design_choice，必须明确 CAD 定位、design_basis、design_value、实际 model_value、单位、对照容差及依据，report_value 为 null，逐条附独立读回证据。报告另列“未经强度验算的设计取值”，不可据此认定强度已核验。未读回或不一致仍阻塞。
+`report_value` 从对应验算行的 `submitted` 直接取值（不是 minimum_required 或 calculated）；轴径按两类验算逐条记录，键记录长度/宽/高，齿轮级记录中心距、模数、两个齿数。轴承型号使用 `field=model, unit=型号`，与对应 `rolling_bearing_life` 行的 `model` 比较完全相等（不是与教材推荐型号比较）。数值对照必须明确单位和合理的对照容差及依据；记录一致性检查除验证读回值与报告值一致性外，还强制执行下述项目对照容差上限，但不决定制造公差是否合理。每条必须声明 category。P0已提交或必验矩阵内的尺寸必须为 verified，且以真实提交值/geometry_values对照；换单位、改类别或删除必验记录均不能通过。P0没有对应字段且不属于必验矩阵的独立设计取值可为 design_choice，必须明确 CAD 定位、design_basis、design_value、实际 model_value、单位、对照容差及依据，report_value 为 null，逐条附独立读回证据。报告另列“未经强度验算的设计取值”，不可据此认定强度已核验。未读回或不一致仍阻塞。
 
 ```json
 {"object_id":"<实际实例ID>","category":"design_choice","kind":"segment_length","field":"length_mm","unit":"mm","model_locator":"<实际特征/截面>","design_basis":"<真实设计依据>","design_value":null,"model_value":null,"report_value":null,"comparison_tolerance":null,"tolerance_basis":"<依据>","result":"","evidence":[]}
 ```
 
+
+### P1.1 容差防绕过补丁（2026-12-22）
+
+两种尺寸类别共用配置 `COMPARISON_TOLERANCE_LIMITS`；`comparison_tolerance` 必须是有限的非负数，`tolerance_basis` 必须非空（空白亦拒绝）。声明容差不得超过以下门限，即使当前两值相等也不能超限，实际差值仍必须不超过声明容差。长度相对上限以实测和验算提交/设计名义值两者绝对值中较小者为基准，防止用偏大的读回值抬高容差；用十进制比较避免浮点边界误拒。
+
+| 单位 | 声明容差上限 | 依据 |
+|---|---|---|
+| mm、cm、m、um/µm/μm、in | 0.5 mm 的等值与较小读数绝对值的1%，取较小者 | 用户批准的 CAD 读回防绕过原则，单位等值换算 |
+| °/deg、rad | 0.1° 或对应弧度 | 名义角度读回项目保守限值，不引用制造标准 |
+| 齿、个、件、count | 0，且读数必须为非负整数 | 离散数量不能近似匹配 |
+| 1、无量纲 | 0.001 与较小读数绝对值的1%，取较小者 | 比值记录一致性项目保守限值 |
+| 型号 | 0，型号字符串完全一致且有依据 | 型号身份不能近似匹配 |
+| 未登记单位 | 阻塞 | 待明确适用量纲及合理门限再登记 |
+
+这些是项目记录一致性安全上限，不是 GB/ISO 制造公差、加工验收规则或工程放行依据。工程实际要求更严格时必须采用更严格值。P0 的工程验算数值容差和公式不变。
 
 ## 3. 执行、阻塞与限制
 

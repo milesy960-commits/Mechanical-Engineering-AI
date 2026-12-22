@@ -7,7 +7,8 @@
 - [x] P0 第一批：功率/转速/转矩、传动比、标准齿轮中心距、普通平键强度，已验收；[bd421a8](https://github.com/milesy960-commits/Mechanical-Engineering-AI/commit/bd421a839132a527f95e5fdf22761cbdd00fa8f6)。
 - [x] P0 第二批：轴扭转初估、弯扭合成校核、滚动轴承寿命，已验收；[16bc4d9](https://github.com/milesy960-commits/Mechanical-Engineering-AI/commit/16bc4d9745b3746bb91ad9a97d9baaf6c054d338)、[f31dee8](https://github.com/milesy960-commits/Mechanical-Engineering-AI/commit/f31dee8b632bb2977bb5b329e0101e7dfe645049)。详见[验算规范](10-Documentation/DESIGN-CALCULATION-VERIFICATION.md)。
 - [x] P1 核对清单、记录校验及补丁，已验收；[ee34adf](https://github.com/milesy960-commits/Mechanical-Engineering-AI/commit/ee34adf86fcce65cfddf8fcfed28e42588217ace)、[1824bd8](https://github.com/milesy960-commits/Mechanical-Engineering-AI/commit/1824bd812458ea79db7f6f5f5208f78848a81d04)。详见[核对规范](10-Documentation/DRAWING-VERIFICATION-STANDARD.md)。
-- [ ] P1.1 通用结构缺口修订：共享代码与回归已实施，Windows 613/613 通过（新增12项），待用户补充 D001 独立证据及审阅；CI 待核验，非工程放行。
+- [ ] P1.1 通用结构缺口修订：用户基本验收软件修订，Windows 613/613 通过（新增12项），[CI 成功](https://github.com/milesy960-commits/Mechanical-Engineering-AI/actions/runs/50779511887)；待用户补充 D001 独立证据，非工程放行。
+- [ ] P1.1 容差防绕过小补丁（2026-12-22）：统一配置上限、非法容差及空依据阻塞；Windows 618/618 通过（新增5项），CI 待核验；本次不改 P0 verification.py、不改 D001 名称占位，待补证后据实填写；见[核对规范](10-Documentation/DRAWING-VERIFICATION-STANDARD.md)。
 - [x] P2 通用归档模板与初始化命令，已验收；[eda4d33](https://github.com/milesy960-commits/Mechanical-Engineering-AI/commit/eda4d335e362746335fdcb58c284c4a94b49a260)。详见[归档规范](08-Projects/PROJECT-ARCHIVE-STANDARD.md)。
 - [x] P3 路线图与 AGENTS 必读入口更新（纯文档，待用户审阅）。
 - 软件回归：P0 第二批 561 项、P1 补丁 591 项、P2 及 P3 Windows Python 3.12 全量 601/601 通过；P2 [CI 成功](https://github.com/milesy960-commits/Mechanical-Engineering-AI/actions/runs/50737528218)。

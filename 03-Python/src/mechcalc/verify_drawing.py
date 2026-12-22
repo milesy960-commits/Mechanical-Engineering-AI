@@ -1,5 +1,6 @@
 """Read-only drawing-record gate. Does not open CAD or certify a design."""
 import argparse
+from decimal import Decimal
 import hashlib
 import io
 import json
@@ -14,6 +15,7 @@ from mechcalc.drawing_verification_config import (
     ROLE_DIMENSIONS, STAGE_DIMENSIONS, UNIMPLEMENTED_KINDS,
     OTHER_FORBIDDEN_NAME_KEYWORDS, IMAGE_EVIDENCE_SUFFIXES,
     TEXT_EVIDENCE_SUFFIXES, EVIDENCE_EXPORT_SUFFIXES,
+    COMPARISON_TOLERANCE_LIMITS, EXACT_COUNT_UNITS,
 )
 
 DISCLAIMER = "仅表示检查记录齐全,不代表设计正确"
@@ -26,6 +28,25 @@ def _text(value):
 
 def _number(value):
     return type(value) in (int, float) and math.isfinite(value)
+
+
+def _comparison_tolerance_ok(unit, actual, reference, tolerance, basis):
+    """Bound declared CAD comparison tolerance before comparing the values."""
+    if (unit not in COMPARISON_TOLERANCE_LIMITS or not _text(basis) or
+            not all(_number(v) for v in (actual, reference, tolerance)) or tolerance < 0):
+        return False
+    if unit in EXACT_COUNT_UNITS and any(v < 0 or v % 1 != 0 for v in (actual, reference)):
+        return False
+    absolute, relative = COMPARISON_TOLERANCE_LIMITS[unit]
+    # Compare decimal CAD readings without binary rounding at exact boundaries.
+    cap = Decimal(str(absolute))
+    if relative is not None:
+        cap = min(cap, Decimal(str(relative)) * min(abs(Decimal(str(actual))), abs(Decimal(str(reference)))))
+    return Decimal(str(tolerance)) <= cap
+
+
+def _comparison_delta_ok(actual, reference, tolerance):
+    return abs(Decimal(str(actual)) - Decimal(str(reference))) <= Decimal(str(tolerance))
 
 
 def _dict(value):
@@ -449,11 +470,13 @@ def verify_records(checklist, report, *, base_dir):
             # Cannot reclassify a P0 or required dimension (even with another unit).
             eligible = not required_dimension and row is None and field not in geometry
             need(eligible, loc, "design_choice不得替代P0/必验尺寸")
+            tolerance_ok = _comparison_tolerance_ok(unit, entry.get("model_value"), entry.get("design_value"),
+                                                    entry.get("comparison_tolerance"), entry.get("tolerance_basis"))
+            need(tolerance_ok, loc + ".comparison_tolerance", "容差超上限、为负、非有限值、单位未登记或依据为空")
             ok = (eligible and readback_evidence and entry.get("report_value") is None and
-                  all(_number(entry.get(k)) for k in ("model_value", "design_value", "comparison_tolerance")) and
-                  entry["comparison_tolerance"] >= 0 and
-                  abs(entry["model_value"] - entry["design_value"]) <= entry["comparison_tolerance"] and
-                  _text(entry.get("tolerance_basis")) and _text(entry.get("model_locator")) and _text(entry.get("design_basis")) and
+                  tolerance_ok and
+                  _comparison_delta_ok(entry["model_value"], entry["design_value"], entry["comparison_tolerance"]) and
+                  _text(entry.get("model_locator")) and _text(entry.get("design_basis")) and
                   entry.get("result") == "通过")
             need(ok, loc, "design_choice须有独立证据、实测值、设计值、定位与依据且对照一致")
             if ok:
@@ -478,13 +501,14 @@ def verify_records(checklist, report, *, base_dir):
             if row and row.get("unit") is not None:
                 need(row["unit"] == unit, loc, "P0提交值单位不一致")
         stated, actual = entry.get("report_value"), entry.get("model_value")
+        tol = entry.get("comparison_tolerance")
         if field == "model":
-            consistent = _text(reference) and reference == stated == actual
+            tolerance_ok = unit == "型号" and _number(tol) and tol == 0 and _text(entry.get("tolerance_basis"))
+            consistent = tolerance_ok and _text(reference) and reference == stated == actual
         else:
-            tol = entry.get("comparison_tolerance")
-            consistent = (all(_number(v) for v in (reference, stated, actual, tol)) and
-                          reference == stated and tol >= 0 and abs(actual - stated) <= tol and
-                          _text(entry.get("tolerance_basis")))
+            tolerance_ok = _comparison_tolerance_ok(unit, actual, reference, tol, entry.get("tolerance_basis"))
+            consistent = (tolerance_ok and _number(stated) and reference == stated and _comparison_delta_ok(actual, stated, tol))
+        need(tolerance_ok, loc + ".comparison_tolerance", "容差超上限、为负、非有限值、单位未登记或依据为空")
         need(consistent and entry.get("result") == "通过" and row is not None and _good(row.get("status")),
              loc, "读回值、报告提交值、单位/容差依据或对照结果不完整/不一致")
     verified_keys = {key for key, entry in readbacks.items() if entry.get("category") == "verified"}

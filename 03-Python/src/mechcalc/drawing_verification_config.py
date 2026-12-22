@@ -13,6 +13,24 @@ IMAGE_EVIDENCE_SUFFIXES = frozenset({".png", ".jpg", ".jpeg", ".webp", ".bmp"})
 TEXT_EVIDENCE_SUFFIXES = frozenset({".csv", ".txt", ".json", ".xml", ".tsv", ".log", ".md"})
 EVIDENCE_EXPORT_SUFFIXES = frozenset({".csv", ".xlsx", ".pdf", ".json", ".xml", ".txt", ".tsv"})
 
+# Record-comparison caps, NOT manufacturing tolerances or a standard fit.
+# Length: 0.5 mm absolute and 1% of the smaller magnitude of the two readings.
+# Angles: 0.1 degree absolute (nominal CAD readback, not angular machining tolerance).
+# Dimensionless ratios: 0.001 absolute and 1% relative; counts are exact integers.
+# Unregistered units fail closed until a project-supported policy is reviewed.
+COMPARISON_TOLERANCE_LIMITS = {
+    "mm": (0.5, 0.01),
+    "cm": (0.05, 0.01),
+    "m": (0.0005, 0.01),
+    "um": (500.0, 0.01), "µm": (500.0, 0.01), "μm": (500.0, 0.01),
+    "in": (0.5 / 25.4, 0.01),
+    "°": (0.1, None), "deg": (0.1, None),
+    "rad": (0.1 * 3.141592653589793 / 180.0, None),
+    "1": (0.001, 0.01), "无量纲": (0.001, 0.01),
+    "齿": (0, None), "个": (0, None), "件": (0, None), "count": (0, None),
+}
+EXACT_COUNT_UNITS = frozenset({"齿", "个", "件", "count"})
+
 CHECKS = (
     "drawing_method", "popup_log", "critical_dimensions", "assembly",
     "parameter_update", "engineering_drawing", "calculation_coverage",
