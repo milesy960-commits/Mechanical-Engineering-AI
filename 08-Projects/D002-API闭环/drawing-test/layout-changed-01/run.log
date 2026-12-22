@@ -1,0 +1,273 @@
+Opened model copy: errors=0, warnings=0
+View reference: D:\AI-Projects\Mechanical-Engineering-AI-cad-loop-01\08-Projects\D002-API闭环\drawing-test\layout-changed-01\SteppedShaft-layout-changed-01.SLDPRT; requested: D:\AI-Projects\Mechanical-Engineering-AI-cad-loop-01\08-Projects\D002-API闭环\drawing-test\layout-changed-01\SteppedShaft-layout-changed-01.SLDPRT
+Template note: “图样代号” | $PRPSHEET:"代号"
+Template note:   | $PRPSHEET:"版本"
+Template note: 1:1 | $PRP:"SW-图纸比例(Sheet Scale)"
+Template note: 1 | $PRPSHEET:"共X张"
+Template note: 1 | $PRPSHEET:"第X张"
+Template note: 0.145 | $PRPSHEET:"质量"
+Template note: “图样名称” | $PRPSHEET:"名称"
+Template note: “图样代号” | $PRPSHEET:"代号"
+Template note:   | $PRPSHEET:"替代"
+Template note:    | $PRPSHEET:"零件号"
+Template note:   | $PRPSHEET:"阶段标记A"
+Template note:   | $PRPSHEET:"阶段标记B"
+Template note:   | $PRPSHEET:"阶段标记S"
+Template note:     | $PRPSHEET:"设计"
+Template note: 材质 <未指定> | $PRPSHEET:"材料"
+Template note:   | $PRPSHEET:"标准审查"
+Template note:   | $PRPSHEET:"工艺审查"
+Template note:   | $PRPSHEET:"审核"
+Template note:   | $PRPSHEET:"批准"
+Template note:   | $PRPSHEET:"校核"
+Template note:   | $PRPSHEET:"主管设计"
+Template note:  | $PRPSHEET:"设计日期"
+Template note:  | $PRPSHEET:"校核日期"
+Template note:  | $PRPSHEET:"主管设计日期"
+Template note:  | $PRPSHEET:"标准日期"
+Template note:  | $PRPSHEET:"工艺日期"
+Template note:  | $PRPSHEET:"审查日期"
+Template note:  | $PRPSHEET:"批准日期"
+Silhouette: 0.065,-0.02,0 to 0.115,-0.02,0
+Silhouette: 0.115,0.02,0 to 0.065,0.02,0
+Silhouette: 0.03,-0.016,0 to 0.065,-0.016,0
+Silhouette: 0.065,0.016,0 to 0.03,0.016,0
+Silhouette: 0.15,0.015,0 to 0.115,0.015,0
+Silhouette: 0,-0.0125,0 to 0.03,-0.0125,0
+Silhouette: 0.03,0.0125,0 to 0,0.0125,0
+Silhouette: 0.18,0.0125,0 to 0.15,0.0125,0
+Added D1: 25
+Added L1: 30
+Added D2: 32
+Added L2: 35
+Added D3: 40
+Added L3: 50
+Rim dimension candidate before=30, after=30, actual diameter=30
+Added D4: 30
+Added L4: 35
+Rim dimension candidate before=25, after=25, actual diameter=25
+Added D5: 25
+Added Total: 180
+SaveAs SteppedShaft-layout-changed-01.SLDDRW: errors=0, warnings=0
+Readback D1: 25 mm, attachments=2
+Readback L1: 30 mm, attachments=1
+Readback D2: 32 mm, attachments=2
+Readback L2: 35 mm, attachments=1
+Readback D3: 40 mm, attachments=2
+Readback L3: 50 mm, attachments=1
+Readback D4: 30 mm, attachments=1
+Readback L4: 35 mm, attachments=1
+Readback D5: 25 mm, attachments=1
+Readback Total: 180 mm, attachments=2
+SaveAs SteppedShaft-layout-changed-01.pdf: errors=0, warnings=0
+SaveAs SteppedShaft-layout-changed-01.dwg: errors=0, warnings=0
+{
+    "status":  "passed",
+    "drawing":  {
+                    "revision":  "31.5.0",
+                    "template":  "C:\\ProgramData\\SOLIDWORKS\\SOLIDWORKS 2023\\templates\\gb_a3.drwdot",
+                    "sheet_format":  "v:\\updated cs\\a3 - gb.slddrt",
+                    "first_angle":  true,
+                    "material":  "未指定",
+                    "notice":  "流程验证，不用于制造",
+                    "sheet_size_m":  [
+                                         0.42,
+                                         0.297
+                                     ],
+                    "view_bounds_m":  [
+                                          0.11406,
+                                          0.14038,
+                                          0.30594,
+                                          0.19226
+                                      ],
+                    "referenced_model":  "D:\\AI-Projects\\Mechanical-Engineering-AI-cad-loop-01\\08-Projects\\D002-API闭环\\drawing-test\\layout-changed-01\\SteppedShaft-layout-changed-01.SLDPRT",
+                    "dimensions":  [
+                                       {
+                                           "id":  "D1",
+                                           "millimeters":  25,
+                                           "dangling":  false,
+                                           "numeric_override":  false,
+                                           "shows_value":  true,
+                                           "prefix":  "\u003cMOD-DIAM\u003e",
+                                           "suffix":  "",
+                                           "above":  "",
+                                           "below":  "",
+                                           "attached_entities":  2,
+                                           "position_m":  [
+                                                              0.135,
+                                                              0.17332,
+                                                              0
+                                                          ]
+                                       },
+                                       {
+                                           "id":  "L1",
+                                           "millimeters":  30,
+                                           "dangling":  false,
+                                           "numeric_override":  false,
+                                           "shows_value":  true,
+                                           "prefix":  "",
+                                           "suffix":  "",
+                                           "above":  "",
+                                           "below":  "",
+                                           "attached_entities":  1,
+                                           "position_m":  [
+                                                              0.135,
+                                                              0.20926,
+                                                              0
+                                                          ]
+                                       },
+                                       {
+                                           "id":  "D2",
+                                           "millimeters":  32,
+                                           "dangling":  false,
+                                           "numeric_override":  false,
+                                           "shows_value":  true,
+                                           "prefix":  "\u003cMOD-DIAM\u003e",
+                                           "suffix":  "",
+                                           "above":  "",
+                                           "below":  "",
+                                           "attached_entities":  2,
+                                           "position_m":  [
+                                                              0.16749999999999998,
+                                                              0.17332,
+                                                              0
+                                                          ]
+                                       },
+                                       {
+                                           "id":  "L2",
+                                           "millimeters":  35,
+                                           "dangling":  false,
+                                           "numeric_override":  false,
+                                           "shows_value":  true,
+                                           "prefix":  "",
+                                           "suffix":  "",
+                                           "above":  "",
+                                           "below":  "",
+                                           "attached_entities":  1,
+                                           "position_m":  [
+                                                              0.16749999999999998,
+                                                              0.20926,
+                                                              0
+                                                          ]
+                                       },
+                                       {
+                                           "id":  "D3",
+                                           "millimeters":  40,
+                                           "dangling":  false,
+                                           "numeric_override":  false,
+                                           "shows_value":  true,
+                                           "prefix":  "\u003cMOD-DIAM\u003e",
+                                           "suffix":  "",
+                                           "above":  "",
+                                           "below":  "",
+                                           "attached_entities":  2,
+                                           "position_m":  [
+                                                              0.21,
+                                                              0.17332,
+                                                              0
+                                                          ]
+                                       },
+                                       {
+                                           "id":  "L3",
+                                           "millimeters":  49.999999999999986,
+                                           "dangling":  false,
+                                           "numeric_override":  false,
+                                           "shows_value":  true,
+                                           "prefix":  "",
+                                           "suffix":  "",
+                                           "above":  "",
+                                           "below":  "",
+                                           "attached_entities":  1,
+                                           "position_m":  [
+                                                              0.21,
+                                                              0.20926,
+                                                              0
+                                                          ]
+                                       },
+                                       {
+                                           "id":  "D4",
+                                           "millimeters":  30,
+                                           "dangling":  false,
+                                           "numeric_override":  false,
+                                           "shows_value":  true,
+                                           "prefix":  "\u003cMOD-DIAM\u003e",
+                                           "suffix":  "",
+                                           "above":  "",
+                                           "below":  "",
+                                           "attached_entities":  1,
+                                           "position_m":  [
+                                                              0.25249999999999995,
+                                                              0.17332,
+                                                              0
+                                                          ]
+                                       },
+                                       {
+                                           "id":  "L4",
+                                           "millimeters":  34.999999999999979,
+                                           "dangling":  false,
+                                           "numeric_override":  false,
+                                           "shows_value":  true,
+                                           "prefix":  "",
+                                           "suffix":  "",
+                                           "above":  "",
+                                           "below":  "",
+                                           "attached_entities":  1,
+                                           "position_m":  [
+                                                              0.25249999999999995,
+                                                              0.20926,
+                                                              0
+                                                          ]
+                                       },
+                                       {
+                                           "id":  "D5",
+                                           "millimeters":  25,
+                                           "dangling":  false,
+                                           "numeric_override":  false,
+                                           "shows_value":  true,
+                                           "prefix":  "\u003cMOD-DIAM\u003e",
+                                           "suffix":  "",
+                                           "above":  "",
+                                           "below":  "",
+                                           "attached_entities":  1,
+                                           "position_m":  [
+                                                              0.285,
+                                                              0.17332,
+                                                              0
+                                                          ]
+                                       },
+                                       {
+                                           "id":  "Total",
+                                           "millimeters":  180,
+                                           "dangling":  false,
+                                           "numeric_override":  false,
+                                           "shows_value":  true,
+                                           "prefix":  "",
+                                           "suffix":  "",
+                                           "above":  "",
+                                           "below":  "",
+                                           "attached_entities":  2,
+                                           "position_m":  [
+                                                              0.21,
+                                                              0.22225999999999999,
+                                                              0
+                                                          ]
+                                       }
+                                   ]
+                },
+    "source_sha256":  "3A028AACB80DB1F72F162C547FD4DCED84297FD8745589E39764A5E9AEEE27A6",
+    "expected_sha256":  "A2ED389F0FC6B9BB6F14B59709C7164225FA38F305DDAD9075E664F3602D7485",
+    "expected_mm":  {
+                        "Total":  180,
+                        "D1":  25,
+                        "L1":  30,
+                        "D2":  32,
+                        "L2":  35,
+                        "D3":  40,
+                        "L3":  50,
+                        "D4":  30,
+                        "L4":  35,
+                        "D5":  25
+                    },
+    "pdf_sha256":  "5CDAFD09B115CB93685BD8CCB3B637CE02B2E2BEFF94B97ABD7F552ED2BFAFE7",
+    "dwg_sha256":  "126019BA674726111F7586A2E4A3D140C27BFD2086ACCCC18F971E209498D5D2"
+}

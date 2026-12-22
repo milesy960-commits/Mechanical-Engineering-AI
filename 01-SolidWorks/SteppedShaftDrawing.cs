@@ -270,13 +270,13 @@ public static class SteppedShaftDrawing
             {
                 SelectOutline(doc, view, pair, true, false);
                 SelectOutline(doc, view, pair, false, true);
-                diameter = doc.AddVerticalDimension2(midpoint[0], midpoint[1], 0) as IDisplayDimension;
+                diameter = doc.AddVerticalDimension2(midpoint[0], midpoint[1] + 0.007, 0) as IDisplayDimension;
             }
             else
             {
                 IEdge rim = FindRim(view, pair.Left, pair.Radius) ?? FindRim(view, pair.Right, pair.Radius);
                 Require(rim != null && view.SelectEntity(rim, false), "Cannot select rim for diameter " + (i + 1));
-                diameter = DimensionRim(doc, view, rim, pair.Radius, midpoint[0], bounds[1] - 0.020, log);
+                diameter = DimensionRim(doc, view, rim, pair.Radius, midpoint[0], midpoint[1] + 0.007, log);
             }
             Name(diameter, "D" + (i + 1), true, log);
             if (i == pairs.Count - 1) continue;
@@ -307,17 +307,20 @@ public static class SteppedShaftDrawing
         Name((IDisplayDimension)doc.AddHorizontalDimension2((bounds[0] + bounds[2]) / 2, bounds[3] + 0.030, 0),
             "Total", false, log);
         doc.ClearSelection2(true);
-        SelectSilhouette(doc, view, pairs[0].Upper, false);
-        SelectSilhouette(doc, view, pairs[0].Lower, true);
-        if (drawing.InsertCenterLine2() == null)
+        drawing.ActivateView("");
+        double[] left = Project(math, view, pairs[0].Left, 0);
+        double[] right = Project(math, view, pairs[pairs.Count - 1].Right, 0);
+        ISketchManager sketch = doc.SketchManager;
+        bool previous = sketch.AddToDB;
+        try
         {
-            doc.ClearSelection2(true);
-            drawing.ActivateView("");
-            double[] left = Project(math, view, pairs[0].Left, 0);
-            double[] right = Project(math, view, pairs[pairs.Count - 1].Right, 0);
-            Require(doc.SketchManager.CreateCenterLine(left[0] - 0.004, left[1], 0, right[0] + 0.004, right[1], 0) != null,
-                "Cannot add the shaft centerline.");
+            sketch.AddToDB = true;
+            ISketchSegment axis = sketch.CreateLine(left[0] - 0.004, left[1], 0, right[0] + 0.004, right[1], 0);
+            Require(axis != null, "Cannot draw the full shaft axis.");
+            axis.Style = (int)swLineStyles_e.swLineCENTER;
+            Require(axis.Style == (int)swLineStyles_e.swLineCENTER, "Cannot set the centerline style.");
         }
+        finally { sketch.AddToDB = previous; }
         doc.ClearSelection2(true);
     }
 
@@ -326,6 +329,9 @@ public static class SteppedShaftDrawing
         IView sheetView = (IView)drawing.GetFirstView();
         Array notes = sheetView.GetNotes() as Array;
         INote material = null;
+        INote weight = null;
+        INote drawingName = null;
+        var drawingNumbers = new List<INote>();
         if (notes != null)
         {
             foreach (INote note in notes)
@@ -336,6 +342,9 @@ public static class SteppedShaftDrawing
                     Require(material == null, "Multiple material fields in the template.");
                     material = note;
                 }
+                if (link == "$PRPSHEET:\"\u8d28\u91cf\"") weight = note;
+                if (link == "$PRPSHEET:\"\u540d\u79f0\"") drawingName = note;
+                if (link == "$PRPSHEET:\"\u4ee3\u53f7\"") drawingNumbers.Add(note);
                 if (link.StartsWith("$PRP", StringComparison.Ordinal)) log.WriteLine("Template note: " + note.GetText() + " | " + link);
             }
         }
@@ -344,6 +353,10 @@ public static class SteppedShaftDrawing
         try
         {
             Require(material.SetText(Material), "Cannot fill the template material field.");
+            Require(weight != null && weight.SetText(" "), "Cannot clear the weight field.");
+            Require(drawingName != null && drawingName.SetText("\u9636\u68af\u8f74"), "Cannot fill the drawing name.");
+            Require(drawingNumbers.Count > 0, "Drawing number field is missing.");
+            foreach (INote number in drawingNumbers) Require(number.SetText("D002"), "Cannot fill the drawing number.");
         }
         finally { drawing.EditSheet(); }
         drawing.ActivateView("");

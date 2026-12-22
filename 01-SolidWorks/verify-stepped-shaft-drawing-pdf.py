@@ -11,6 +11,63 @@ import fitz
 POINTS_PER_METER = 72 / 0.0254
 
 
+def check_centerline(page, drawing, expected):
+    bounds = drawing["view_bounds_m"]
+    axis_y = page.rect.height - (bounds[1] + bounds[3]) / 2 * POINTS_PER_METER
+    axis_mid = (bounds[0] + bounds[2]) / 2 * POINTS_PER_METER
+    shaft_half = expected["Total"] / 2000 * POINTS_PER_METER
+    segments = []
+    for path in page.get_drawings():
+        for item in path["items"]:
+            if (item[0] == "l" and abs(item[1].y - axis_y) < 0.7
+                    and abs(item[2].y - axis_y) < 0.7):
+                left, right = sorted((item[1].x, item[2].x))
+                if right >= axis_mid - shaft_half - 20 and left <= axis_mid + shaft_half + 20:
+                    segments.append((left, right, path.get("dashes", "[] 0")))
+    if not segments:
+        raise ValueError("No stroked shaft centerline in PDF.")
+    segments.sort()
+    left, right = segments[0][0], max(segment[1] for segment in segments)
+    overhang = ((axis_mid - shaft_half - left) / POINTS_PER_METER * 1000,
+                (right - axis_mid - shaft_half) / POINTS_PER_METER * 1000)
+    if any(not 2.95 <= value <= 5.05 for value in overhang):
+        raise ValueError(f"Shaft centerline extensions outside 3–5 mm: {overhang}")
+    if not any(not dash.startswith("[]") for _, _, dash in segments):
+        if len(segments) < 5 or max(b[0] - a[1] for a, b in zip(segments, segments[1:])) > 20:
+            raise ValueError("Cannot confirm dash-dot centerline coverage.")
+        lengths = [end - start for start, end, _ in segments]
+        if max(lengths) < 2 * min(lengths):
+            raise ValueError("Cannot distinguish long and short centerline strokes.")
+    return overhang
+
+
+def crosses_box(start, end, box):
+    # Clip the segment against the interior, rejecting glyph strokes and arrow tips
+    # that are wholly inside the text bounds or only enter at one end.
+    low, high = 0.0, 1.0
+    for origin, delta, minimum, maximum in (
+        (start.x, end.x - start.x, box.x0, box.x1),
+        (start.y, end.y - start.y, box.y0, box.y1),
+    ):
+        if not delta:
+            if not minimum < origin < maximum:
+                return False
+            continue
+        enter, leave = sorted(((minimum - origin) / delta, (maximum - origin) / delta))
+        low, high = max(low, enter), min(high, leave)
+    return 0 < low < high < 1
+
+
+def check_line_clearance(page, matches):
+    strokes = [item[1:] for path in page.get_drawings() if path["type"] in {"s", "fs"}
+               for item in path["items"] if item[0] == "l"]
+    for row in matches:
+        x0, y0, x1, y1 = row["bounds_pt"]
+        box = fitz.Rect(x0 + 0.6, y0 + 0.6, x1 - 0.6, y1 - 0.6)
+        if any(crosses_box(start, end, box) for start, end in strokes):
+            raise ValueError(f"Drawing line crosses PDF dimension {row['id']}.")
+
+
 def check_pdf(pdf_path: Path, native_report: Path):
     report = json.loads(native_report.read_text(encoding="utf-8"))
     if report["status"] != "passed":
@@ -30,7 +87,17 @@ def check_pdf(pdf_path: Path, native_report: Path):
         text = page.get_text()
         if any(label not in text for label in (drawing["material"], drawing["notice"])):
             raise ValueError("Missing material or validation notice in PDF.")
+        if any(placeholder in text for placeholder in ("\u56fe\u6837\u540d\u79f0", "\u56fe\u6837\u4ee3\u53f7", "$PRPSHEET", "$PRP:")):
+            raise ValueError("Unresolved drawing title block placeholder.")
+        if any(value not in text for value in ("\u9636\u68af\u8f74", "D002")):
+            raise ValueError("Missing drawing identification.")
+        # Value cell of the installed GB A3 title block, below the weight label.
+        weight_cell = fitz.Rect(page.rect.width * 0.813, page.rect.height * 0.892,
+                                page.rect.width * 0.839, page.rect.height * 0.922)
+        if page.get_text(clip=weight_cell).strip():
+            raise ValueError("Weight value cell must be empty.")
         words = page.get_text("words")
+        overhang = check_centerline(page, drawing, report["expected_mm"])
 
         matches = []
         used = set()
@@ -64,7 +131,12 @@ def check_pdf(pdf_path: Path, native_report: Path):
                 "bounds_pt": tuple(box),
                 "distance_pt": distance,
             })
-        return {"status": "passed", "page_count": 1,
+        diameter_rows = [row["bounds_pt"][1] for row in matches if row["id"].startswith("D")]
+        if max(diameter_rows) - min(diameter_rows) > 1:
+            raise ValueError("Diameter labels are not aligned.")
+        check_line_clearance(page, matches)
+        return {"centerline_overhang_mm": overhang, "line_clearance": "passed",
+                "title_block_placeholders": 0, "weight_cell_empty": True, "status": "passed", "page_count": 1,
                 "size_pt": (page.rect.width, page.rect.height), "dimensions": matches}
 
 

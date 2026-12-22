@@ -5,7 +5,7 @@
 - **方向**：ChatGPT Work 与 Codex 是能力对等的独立设计入口，共用知识库、计算引擎、规范与工具。AI 负责设计与画图，仓库负责算得对、画得对、查得出来。
 - **主线**：SolidWorks API／宏自动化。优先完成共享命令行建模、原生文件保存重开、实际几何回读和双入口复现。记录校验加固与新增计算模块暂停，既有工程质量门继续生效。
 - **D002**：Codex 已在 SolidWorks 2023 SP5.0 通过圆柱及五段阶梯轴零件回读，反向测试按实际几何正确拒绝。Work 待独立复现，整体 **PARTIAL — ENTRYPOINT PARITY PENDING**。见 [操作记录](08-Projects/D002-API闭环/shaft-test/operation-log.md)。
-- **D002 工程图**：Codex 实机出图并重开回读 10 个关联尺寸，原图及改径图 PDF／DWG 已核对。中心线长度和版面待复核，Work 待独立执行。详见 [出图记录](08-Projects/D002-API闭环/drawing-test/operation-log.md)。
+- **D002 工程图**：Codex 实机出图并重开回读 10 个关联尺寸，原图及改径图 PDF／DWG 已核对。已复核版面修订后的全轴点画线、尺寸文字及标题栏。Work 待独立执行。详见 [版面修订记录](08-Projects/D002-API闭环/drawing-test/layout-revision.md)。
 - [x] P0 第一批：功率/转速/转矩、传动比、标准齿轮中心距、普通平键强度，已验收；[bd421a8](https://github.com/milesy960-commits/Mechanical-Engineering-AI/commit/bd421a839132a527f95e5fdf22761cbdd00fa8f6)。
 - [x] P0 第二批：轴扭转初估、弯扭合成校核、滚动轴承寿命，已验收；[16bc4d9](https://github.com/milesy960-commits/Mechanical-Engineering-AI/commit/16bc4d9745b3746bb91ad9a97d9baaf6c054d338)、[f31dee8](https://github.com/milesy960-commits/Mechanical-Engineering-AI/commit/f31dee8b632bb2977bb5b329e0101e7dfe645049)。详见[验算规范](10-Documentation/DESIGN-CALCULATION-VERIFICATION.md)。
 - [x] P1 核对清单、记录校验及补丁，已验收；[ee34adf](https://github.com/milesy960-commits/Mechanical-Engineering-AI/commit/ee34adf86fcce65cfddf8fcfed28e42588217ace)、[1824bd8](https://github.com/milesy960-commits/Mechanical-Engineering-AI/commit/1824bd812458ea79db7f6f5f5208f78848a81d04)。详见[核对规范](10-Documentation/DRAWING-VERIFICATION-STANDARD.md)。
