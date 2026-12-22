@@ -1,0 +1,11 @@
+{
+    "status":  "error",
+    "actual":  null,
+    "mismatches":  [
+
+                   ],
+    "input_sha256":  "A3816B86BD83AD54F9B659DFED307168DC3E60C917CB5AFC1DDA3538FD9DCB05",
+    "expected_sha256":  "A3816B86BD83AD54F9B659DFED307168DC3E60C917CB5AFC1DDA3538FD9DCB05",
+    "error":  "System.Management.Automation.RuntimeException: Expected a JSON number, got \u002712.5\u0027.",
+    "error_record":  "Expected a JSON number, got \u002712.5\u0027.\r\nAt C:\\Users\\Lenovo\\AppData\\Local\\Temp\\Mechanical-Engineering-AI-cad-loop-01-0a34fad0\\01-SolidWorks\\build-stepped-shaft.\r\nps1:34 char:9\r\n+         throw \"Expected a JSON number, got \u0027$Value\u0027.\"\r\n+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : OperationStopped: (Expected a JSON number, got \u002712.5\u0027.:String) [], RuntimeException\r\n    + FullyQualifiedErrorId : Expected a JSON number, got \u002712.5\u0027.\r\n \r\n"
+}

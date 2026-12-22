@@ -1,8 +1,8 @@
-"""Experimental SolidWorks 2023 VBA macro generator for stepped-shaft payloads.
+"""Deprecated legacy VBA generator. Use 01-SolidWorks/build-stepped-shaft.ps1.
 
-This emits a self-contained VBA macro from the model-neutral JSON contract.
-It does not claim runtime compatibility until executed against the target
-SolidWorks 2023 installation and validated by reopen/measurement.
+The emitted VBA has known revolve argument and axis-selection issues. The
+legacy Python functions remain available for existing callers during migration.
+See 01-SolidWorks/STEPPED-SHAFT-RUN.md for the supported workflow.
 """
 from __future__ import annotations
 

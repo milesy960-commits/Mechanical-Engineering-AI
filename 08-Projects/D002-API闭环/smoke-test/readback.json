@@ -1,0 +1,19 @@
+{
+  "status": "failed",
+  "stage": "PowerShell host authorization before script body",
+  "command": "powershell.exe -NoProfile -STA -File '.\\08-Projects\\D002-API闭环\\smoke-test\\smoke-cylinder.ps1'",
+  "exit_code": 1,
+  "error": "AuthorizationManager check failed.\n    + CategoryInfo          : SecurityError: (:) [], ParentContainsErrorRecordException\n    + FullyQualifiedErrorId : UnauthorizedAccess\n",
+  "model_created": false,
+  "api_connected": false,
+  "body_count": null,
+  "volume_mm3": null,
+  "expected_bodies": 1,
+  "expected_volume_mm3": 62831.85307179586,
+  "execution_policy_diagnostic": "Requested registry access is not allowed.",
+  "model_path": null,
+  "script_sha256": "40b2a3c9815cb6fe449fe8ac8a76ec1788ba0a1c4d1b20a8aaf21e57d4664043",
+  "screen操作": false,
+  "git_commit": false,
+  "recorded_at": "2026-12-22T15:50:12.892356+08:00"
+}

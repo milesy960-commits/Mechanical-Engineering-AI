@@ -1,0 +1,15 @@
+Command: powershell.exe -NoProfile -STA -File '.\08-Projects\D002-API闭环\smoke-test\smoke-cylinder.ps1'
+Exit code: 1
+AuthorizationManager check failed.
+    + CategoryInfo          : SecurityError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : UnauthorizedAccess
+
+Read-only diagnostic:
+Get-ExecutionPolicy : Requested registry access is not allowed.
+At line:1 char:1
++ Get-ExecutionPolicy -List | Format-Table -AutoSize; $ExecutionContext ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Get-ExecutionPolicy], SecurityException
+    + FullyQualifiedErrorId : System.Security.SecurityException,Microsoft.PowerShell.Commands.GetExecutionPolicyCommand
+FullLanguage
+MachinePolicy: Undefined; UserPolicy: Undefined; Process: Undefined; remaining scopes not readable.
