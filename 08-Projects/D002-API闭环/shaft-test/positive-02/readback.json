@@ -1,0 +1,13 @@
+{
+    "status":  "error",
+    "actual":  null,
+    "mismatches":  [
+
+                   ],
+    "input_sha256":  "A3816B86BD83AD54F9B659DFED307168DC3E60C917CB5AFC1DDA3538FD9DCB05",
+    "expected_sha256":  "A3816B86BD83AD54F9B659DFED307168DC3E60C917CB5AFC1DDA3538FD9DCB05",
+    "dimension_tolerance_mm":  0.001,
+    "volume_tolerance_mm3":  0.001,
+    "error":  "System.Exception: c:\\Users\\Lenovo\\AppData\\Local\\Temp\\Mechanical-Engineering-AI-cad-loop-01-0a34fad0\\01-SolidWorks\\SteppedShaft.cs(100) : 与“SolidWorks.Interop.sldworks.ISketchSegment.Select4(bool, SolidWorks.Interop.sldworks.SelectData)”最匹配的重载方法具有一些无效参数\n\nc:\\Users\\Lenovo\\AppData\\Local\\Temp\\Mechanical-Engineering-AI-cad-loop-01-0a34fad0\\01-SolidWorks\\SteppedShaft.cs(99) :         axisSelection.Mark = 16;\n\nc:\\Users\\Lenovo\\AppData\\Local\\Temp\\Mechanical-Engineering-AI-cad-loop-01-0a34fad0\\01-SolidWorks\\SteppedShaft.cs(100) : \u003e\u003e\u003e         Require(axis.Select4(true, axisSelection), \"Cannot select the revolve axis with mark 16.\");\n\nc:\\Users\\Lenovo\\AppData\\Local\\Temp\\Mechanical-Engineering-AI-cad-loop-01-0a34fad0\\01-SolidWorks\\SteppedShaft.cs(101) :         int blind = (int)swEndConditions_e.swEndCondBlind;\n",
+    "error_record":  "Add-Type : c:\\Users\\Lenovo\\AppData\\Local\\Temp\\Mechanical-Engineering-AI-cad-loop-01-0a34fad0\\01-SolidWorks\\SteppedShaft\r\n.cs(100) : 与“SolidWorks.Interop.sldworks.ISketchSegment.Select4(bool, SolidWorks.Interop.sldworks.SelectData)”最匹配的重载方法具\r\n有一些无效参数\r\n\r\nc:\\Users\\Lenovo\\AppData\\Local\\Temp\\Mechanical-Engineering-AI-cad-loop-01-0a34fad0\\01-SolidWorks\\SteppedShaft.cs(99) :  \r\n       axisSelection.Mark = 16;\r\n\r\nc:\\Users\\Lenovo\\AppData\\Local\\Temp\\Mechanical-Engineering-AI-cad-loop-01-0a34fad0\\01-SolidWorks\\SteppedShaft.cs(100) : \r\n\u003e\u003e\u003e         Require(axis.Select4(true, axisSelection), \"Cannot select the revolve axis with mark 16.\");\r\n\r\nc:\\Users\\Lenovo\\AppData\\Local\\Temp\\Mechanical-Engineering-AI-cad-loop-01-0a34fad0\\01-SolidWorks\\SteppedShaft.cs(101) : \r\n        int blind = (int)swEndConditions_e.swEndCondBlind;\r\n\r\nAt C:\\Users\\Lenovo\\AppData\\Local\\Temp\\Mechanical-Engineering-AI-cad-loop-01-0a34fad0\\01-SolidWorks\\build-stepped-shaft.\r\nps1:129 char:5\r\n+     Add-Type -Path (Join-Path $PSScriptRoot \u0027SteppedShaft.cs\u0027) -Refer ...\r\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : InvalidData: (Microsoft.Power...peCompilerError:AddTypeCompilerError) [Add-Type], Except \r\n   ion\r\n    + FullyQualifiedErrorId : SOURCE_CODE_ERROR,Microsoft.PowerShell.Commands.AddTypeCommand\r\n \r\n"
+}

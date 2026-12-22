@@ -1,0 +1,105 @@
+# 原工作区与 origin/main 的只读比对
+
+远程基准 `33e34ede62eae1670c2c788bcdf886d703b41f2e`，本地旧 `main` 为 `948695e11ea6a7e0896e4065c4a1bb89d34d26e2`。使用 `git status --porcelain=v1 -z --untracked-files=all` 列文件，以 `git hash-object --path` 计算 Git 会提交的内容（纳入行尾转换），与远程树中同路径的 blob 比较。范围为 Git 报告的改动与未跟踪文件。未写入原工作区、索引或对象库存储。
+
+## 内容一致（33）
+
+- `.gitignore`
+- `03-Python/src/mechcalc/machine_elements/rolling_bearings.py`
+- `03-Python/src/mechcalc/machine_elements/shaft_preliminary_sizing.py`
+- `03-Python/examples/verification-bearing-textbook.json`
+- `03-Python/examples/verification-shaft-textbook.json`
+- `03-Python/examples/verification-textbook-fail.json`
+- `03-Python/examples/verification-textbook-pass.json`
+- `03-Python/src/mechcalc/init_project.py`
+- `03-Python/src/mechcalc/transmission/verification_geometry.py`
+- `03-Python/src/mechcalc/verification_bearing.py`
+- `03-Python/src/mechcalc/verification_config.py`
+- `03-Python/src/mechcalc/verification_shaft.py`
+- `03-Python/src/mechcalc/verify.py`
+- `03-Python/tests/unit/test_init_project.py`
+- `03-Python/tests/unit/test_verification.py`
+- `03-Python/tests/unit/test_verification_bearing.py`
+- `03-Python/tests/unit/test_verification_shaft.py`
+- `08-Projects/D001-阶梯轴流程演练/01-Inputs/textbook-example-15-1.json`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/evidence/diameter-A-55.png`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/evidence/diameter-B-65.png`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/evidence/diameter-C-70.png`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/evidence/model-tree.png`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/evidence/p11-length-A.png`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/evidence/p11-length-B.png`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/evidence/p11-length-C.png`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/evidence/p11-length-total.png`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/evidence/p11-part-body-folder.png`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/evidence/p11-part-feature-tree.png`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/evidence/param-before-55.png`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/evidence/param-changed-60.png`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/evidence/param-restored-55.png`
+- `08-Projects/templates/lessons-learned.md`
+- `08-Projects/templates/project.json`
+
+## 同路径但内容不同（44）
+
+- `AGENTS.md`
+- `PROJECT-ROADMAP.md`
+- `03-Python/schemas/design-verification.schema.json`
+- `03-Python/src/mechcalc/drawing_verification_config.py`
+- `03-Python/src/mechcalc/verification.py`
+- `03-Python/src/mechcalc/verify_drawing.py`
+- `03-Python/tests/unit/test_verify_drawing.py`
+- `08-Projects/D001-阶梯轴流程演练/01-Inputs/project-brief.md`
+- `08-Projects/D001-阶梯轴流程演练/02-Calculations/selected-geometry.md`
+- `08-Projects/D001-阶梯轴流程演练/03-Verification/verification-input.json`
+- `08-Projects/D001-阶梯轴流程演练/03-Verification/verification-report.json`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/drawing-verification-report-p11-user-evidence.json`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/drawing-verification-report-p11.json`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/drawing-verification-report.json`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/evidence/assembly-scope.log`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/evidence/coverage.log`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/evidence/dimensions-summary.log`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/evidence/drawing-method.log`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/evidence/drawing-scope.log`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/evidence/p11-dimensions-review.log`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/evidence/parameter-copy-hash.log`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/evidence/popup-01.log`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/evidence/popup-02.log`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/evidence/popup-03.log`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/evidence/popup-04.log`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/evidence/popup-05.log`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/evidence/popup-06.log`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/evidence/popup-07.log`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/evidence/popup-08.log`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/evidence/popup-09.log`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/evidence/popup-10.log`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/evidence/popup-11.log`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/evidence/popup-12.log`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/evidence/popup-log.log`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/operation-log.md`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/p11-regression.md`
+- `08-Projects/D001-阶梯轴流程演练/07-Inspection/p11-user-evidence-review.md`
+- `08-Projects/D001-阶梯轴流程演练/09-Lessons-Learned/lessons-learned.md`
+- `08-Projects/D001-阶梯轴流程演练/checklist.json`
+- `08-Projects/D001-阶梯轴流程演练/project.json`
+- `08-Projects/PROJECT-ARCHIVE-STANDARD.md`
+- `10-Documentation/DESIGN-CALCULATION-VERIFICATION.md`
+- `10-Documentation/DRAWING-VERIFICATION-STANDARD.md`
+- `10-Documentation/templates/drawing-verification-checklist.json`
+
+## 仅原工作区存在（16）
+
+- `08-Projects/D001-阶梯轴流程演练/04-Models/D001-SHAFT-ParamTest-R00.SLDPRT`
+- `08-Projects/D001-阶梯轴流程演练/04-Models/D001-SHAFT-R00.SLDPRT`
+- `08-Projects/D002-API闭环/smoke-test/readback.json`
+- `08-Projects/D002-API闭环/smoke-test/run-02/readback.json`
+- `08-Projects/D002-API闭环/smoke-test/run-02/run.log`
+- `08-Projects/D002-API闭环/smoke-test/run-02/smoke-cylinder.ps1`
+- `08-Projects/D002-API闭环/smoke-test/run-03/D002-Cylinder-D40-L50.SLDPRT`
+- `08-Projects/D002-API闭环/smoke-test/run-03/readback.json`
+- `08-Projects/D002-API闭环/smoke-test/run-03/run.log`
+- `08-Projects/D002-API闭环/smoke-test/run-03/smoke-cylinder.ps1`
+- `08-Projects/D002-API闭环/smoke-test/run-04/D002-Cylinder-D40-L50-run-04.SLDPRT`
+- `08-Projects/D002-API闭环/smoke-test/run-04/readback.json`
+- `08-Projects/D002-API闭环/smoke-test/run-04/run.log`
+- `08-Projects/D002-API闭环/smoke-test/run-04/smoke-cylinder.ps1`
+- `08-Projects/D002-API闭环/smoke-test/run.log`
+- `08-Projects/D002-API闭环/smoke-test/smoke-cylinder.ps1`

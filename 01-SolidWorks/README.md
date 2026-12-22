@@ -1,6 +1,6 @@
-# SolidWorks 2023 参数化建模接口（阶段 0）
+# SolidWorks 2023 参数化建模接口
 
-本目录已定义计算引擎到 CAD 自动化之间的第一版稳定数据契约；03-Python中已有实验性SolidWorks 2023 VBA宏生成器，但尚未在用户Windows/SolidWorks 2023中执行验收。当前不能声称已启动软件或生成真实零件。
+共享阶梯轴命令行入口为 [build-stepped-shaft.ps1](build-stepped-shaft.ps1)。运行参数、金样及反向测试见 [一页复现说明](STEPPED-SHAFT-RUN.md)。Codex 已在 SolidWorks 2023 SP5.0 完成零件保存、关闭、重开及实际几何读回，Work 待独立运行。
 
 ## 1. 当前已实现的连接层
 
@@ -29,39 +29,13 @@ Python 包 `mechcalc.machine_elements.shaft_cad_parameters` 提供：
 - 五段阶梯轴样例：`examples/stepped-shaft-5-step.json`。
 - 样例理论体积为141764.368493 mm³，适用于不含倒角/圆角的基础阶梯圆柱几何。
 
-## 4. 验收边界
+## 4. 验收范围
 
-第一阶段只验收：
-1. 计算几何到 CAD 参数的单位转换正确；
-2. 各段连续、总长和直径一致；
-3. 半剖面闭合且每个台阶位置正确；
-4. 输出可被 JSON 序列化；
-5. 缺失材料、公差、粗糙度、圆角/倒角、键槽等信息明确暴露，不允许 CAD 宏擅自补值。
+检查实体数、轴向原点和方向、总长、最大直径、各段直径与端面位置、体积。记录示例见 [D002 实机运行](../08-Projects/D002-API闭环/shaft-test/operation-log.md)。
 
-后续 SolidWorks 适配器必须另行验证：
-- 创建单实体旋转凸台；
-- 保存 SLDPRT 并重新打开；
-- 测量包络尺寸和体积，与独立几何计算对照；
-- 输出关键视图截图；
-- 自动生成工程图后检查视图、尺寸、标题栏；
-- 记录 SolidWorks 版本、模板、宏版本和运行日志。
+## 5. 历史宏
 
-## 5. 实验性SolidWorks 2023宏生成器
-
-实现位置：03-Python/src/mechcalc/cad/solidworks_2023_shaft_macro.py
-
-当前生成器能力：
-- 对输入payload执行单位、分段连续性、总长、最大直径、独立体积和闭合轮廓校验；
-- 进一步逐点重建预期旋转轮廓，拒绝与分段几何不一致的草图轮廓；
-- 生成SolidWorks VBA旋转凸台宏，重建模型并保存为指定SLDPRT；
-- 运行前要求活动文档为零件且不含已有实体；运行后要求恰好一个实体；
-- 对空实体集合、非数组返回和多实体结果进行错误处理。
-
-运行边界：
-- 当前宏要求用户先在SolidWorks中打开一个空白零件文档；尚未实现自动定位模板、自动启动SW或自动连接MCP。
-- 代码生成测试不等于SolidWorks VBA编译/运行测试。
-- 尚未完成真实模型保存、关闭重开、包络/体积测量和截图验收。
-- 在Windows端完成真实运行之前，状态只能标记为实验性，不得作为生产建模接口。
+`03-Python/src/mechcalc/cad/solidworks_2023_shaft_macro.py` 中的 VBA 生成器已废弃。保留原函数签名供既有调用者迁移，旧旋转参数和轴选择曾有错误；建模使用 [共享命令行入口](STEPPED-SHAFT-RUN.md)。另可查阅 [2026-12-18 实机运行宏源码](macros/README.md)。
 
 ## 6. 当前不支持
 
