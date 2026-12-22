@@ -1,0 +1,22 @@
+{
+    "status":  "passed",
+    "stage":  "readback complete",
+    "expected_bodies":  1,
+    "expected_volume_mm3":  62831.853071795864,
+    "model_path":  "D:\\AI-Projects\\Mechanical-Engineering-AI\\08-Projects\\D002-API闭环\\smoke-test\\run-04\\D002-Cylinder-D40-L50-run-04.SLDPRT",
+    "started":  "2026-12-22T16:00:33.9386969+08:00",
+    "body_count":  1,
+    "volume_mm3":  62831.853071795871,
+    "connection":  "COM activation",
+    "solidworks_revision":  "31.5.0",
+    "template":  "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2023\\templates\\gb_part.prtdot",
+    "volume_delta_mm3":  7.2759576141834259E-12,
+    "acceptance_tolerance_mm3":  0.001,
+    "save_errors":  0,
+    "save_warnings":  0,
+    "open_errors":  0,
+    "open_warnings":  0,
+    "reopened_path":  "D:\\AI-Projects\\Mechanical-Engineering-AI\\08-Projects\\D002-API闭环\\smoke-test\\run-04\\D002-Cylinder-D40-L50-run-04.SLDPRT",
+    "model_sha256":  "33e76b2baf9f2febc96dbebad6385231833f360689d91b756f0f2e3eb9526df2",
+    "finished":  "2026-12-22T16:00:40.1111333+08:00"
+}

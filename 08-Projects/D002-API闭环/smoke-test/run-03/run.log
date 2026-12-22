@@ -1,0 +1,67 @@
+Interop: D:\PROGRA~2\SOLIDW~1\SOLIDW~1\SolidWorks.Interop.sldworks.dll
+STAGE: COM connect/launch
+ROT not running: System.Runtime.InteropServices.COMException (0x800401E3): Operation unavailable (Exception from HRESULT: 0x800401E3 (MK_E_UNAVAILABLE))
+   at System.Runtime.InteropServices.Marshal.GetActiveObject(Guid& rclsid, IntPtr reserved, Object& ppunk)
+   at System.Runtime.InteropServices.Marshal.GetActiveObject(String progID)
+   at D002CylinderSmoke.Run(String output, TextWriter log)
+Connected: COM activation; revision=31.5.0
+STAGE: new part; template=C:\ProgramData\SolidWorks\SOLIDWORKS 2023\templates\gb_part.prtdot
+New part=零件1
+STAGE: sketch circle on 前视基准面
+STAGE: blind extrusion depth 0.050 m
+STAGE: SaveAs D:\AI-Projects\Mechanical-Engineering-AI\08-Projects\D002-API闭环\smoke-test\run-03\D002-Cylinder-D40-L50.SLDPRT
+SaveAs result=True; errors=0; warnings=0
+STAGE: CloseDoc D002-Cylinder-D40-L50.SLDPRT
+Close verified by GetOpenDocumentByName
+STAGE: OpenDoc6
+OpenDoc6 errors=0; warnings=0
+STAGE: readback GetBodies2 and CreateMassProperty
+Body count=1; volume_mm3=62831.853071795871
+Expected_mm3=62831.853071795864
+Microsoft.PowerShell.Commands.WriteErrorException: The file 'D:\AI-Projects\Mechanical-Engineering-AI\08-Projects\D002-API闭环\smoke-test\run-03\D002-Cylinder-D40-L50.SLDPRT' cannot be read: The process cannot access the file 'D:\AI-Projects\Mechanical-Engineering-AI\08-Projects\D002-API闭环\smoke-test\run-03\D002-Cylinder-D40-L50.SLDPRT' because it is being used by another process.
+
+
+PSMessageDetails      : 
+Exception             : Microsoft.PowerShell.Commands.WriteErrorException: The file 'D:\AI-Projects\Mechanical-Engineer
+                        ing-AI\08-Projects\D002-API闭环\smoke-test\run-03\D002-Cylinder-D40-L50.SLDPRT' cannot be read: T
+                        he process cannot access the file 'D:\AI-Projects\Mechanical-Engineering-AI\08-Projects\D002-AP
+                        I闭环\smoke-test\run-03\D002-Cylinder-D40-L50.SLDPRT' because it is being used by another process
+                        .
+TargetObject          : D:\AI-Projects\Mechanical-Engineering-AI\08-Projects\D002-API闭环\smoke-test\run-03\D002-Cylinder
+                        -D40-L50.SLDPRT
+CategoryInfo          : ReadError: (D:\AI-Projects\...-D40-L50.SLDPRT:PSObject) [Write-Error], WriteErrorException
+FullyQualifiedErrorId : FileReadError,Get-FileHash
+ErrorDetails          : 
+InvocationInfo        : System.Management.Automation.InvocationInfo
+ScriptStackTrace      : at Get-FileHash<Process>, C:\WINDOWS\system32\WindowsPowerShell\v1.0\Modules\Microsoft.PowerShe
+                        ll.Utility\Microsoft.PowerShell.Utility.psm1: line 129
+                        at <ScriptBlock>, D:\AI-Projects\Mechanical-Engineering-AI\08-Projects\D002-API闭环\smoke-test\ru
+                        n-03\smoke-cylinder.ps1: line 127
+PipelineIterationInfo : {}
+
+
+
+
+{
+    "status":  "failed",
+    "stage":  "COM execution",
+    "expected_bodies":  1,
+    "expected_volume_mm3":  62831.853071795864,
+    "model_path":  "D:\\AI-Projects\\Mechanical-Engineering-AI\\08-Projects\\D002-API闭环\\smoke-test\\run-03\\D002-Cylinder-D40-L50.SLDPRT",
+    "started":  "2026-12-22T15:59:16.4750424+08:00",
+    "body_count":  1,
+    "volume_mm3":  62831.853071795871,
+    "connection":  "COM activation",
+    "solidworks_revision":  "31.5.0",
+    "template":  "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2023\\templates\\gb_part.prtdot",
+    "volume_delta_mm3":  7.2759576141834259E-12,
+    "acceptance_tolerance_mm3":  0.001,
+    "save_errors":  0,
+    "save_warnings":  0,
+    "open_errors":  0,
+    "open_warnings":  0,
+    "reopened_path":  "D:\\AI-Projects\\Mechanical-Engineering-AI\\08-Projects\\D002-API闭环\\smoke-test\\run-03\\D002-Cylinder-D40-L50.SLDPRT",
+    "error":  "Microsoft.PowerShell.Commands.WriteErrorException: The file \u0027D:\\AI-Projects\\Mechanical-Engineering-AI\\08-Projects\\D002-API闭环\\smoke-test\\run-03\\D002-Cylinder-D40-L50.SLDPRT\u0027 cannot be read: The process cannot access the file \u0027D:\\AI-Projects\\Mechanical-Engineering-AI\\08-Projects\\D002-API闭环\\smoke-test\\run-03\\D002-Cylinder-D40-L50.SLDPRT\u0027 because it is being used by another process.",
+    "error_record":  "\r\n\r\nPSMessageDetails      : \r\nException             : Microsoft.PowerShell.Commands.WriteErrorException: The file \u0027D:\\AI-Projects\\Mechanical-Engineer\r\n                        ing-AI\\08-Projects\\D002-API闭环\\smoke-test\\run-03\\D002-Cylinder-D40-L50.SLDPRT\u0027 cannot be read: T\r\n                        he process cannot access the file \u0027D:\\AI-Projects\\Mechanical-Engineering-AI\\08-Projects\\D002-AP\r\n                        I闭环\\smoke-test\\run-03\\D002-Cylinder-D40-L50.SLDPRT\u0027 because it is being used by another process\r\n                        .\r\nTargetObject          : D:\\AI-Projects\\Mechanical-Engineering-AI\\08-Projects\\D002-API闭环\\smoke-test\\run-03\\D002-Cylinder\r\n                        -D40-L50.SLDPRT\r\nCategoryInfo          : ReadError: (D:\\AI-Projects\\...-D40-L50.SLDPRT:PSObject) [Write-Error], WriteErrorException\r\nFullyQualifiedErrorId : FileReadError,Get-FileHash\r\nErrorDetails          : \r\nInvocationInfo        : System.Management.Automation.InvocationInfo\r\nScriptStackTrace      : at Get-FileHash\u003cProcess\u003e, C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\Microsoft.PowerShe\r\n                        ll.Utility\\Microsoft.PowerShell.Utility.psm1: line 129\r\n                        at \u003cScriptBlock\u003e, D:\\AI-Projects\\Mechanical-Engineering-AI\\08-Projects\\D002-API闭环\\smoke-test\\ru\r\n                        n-03\\smoke-cylinder.ps1: line 127\r\nPipelineIterationInfo : {}\r\n\r\n\r\n\r\n",
+    "finished":  "2026-12-22T16:00:05.6853286+08:00"
+}
