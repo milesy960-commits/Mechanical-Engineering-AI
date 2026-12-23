@@ -282,7 +282,33 @@ public static class FeaturedShaft
         return readings;
     }
 
-    public static object Run(double[] profile, double[][] slots, double[][] fillets, double[][] chamfers, string thread, double[][] holes, string output, string template, TextWriter log)
+    private static void CaptureView(IModelDoc2 doc, swStandardViews_e view, string file)
+    {
+        doc.ShowNamedView2("", (int)view);
+        doc.ViewZoomtofit2();
+        doc.GraphicsRedraw2();
+        Require(doc.SaveBMP(file, 1600, 1000) && File.Exists(file), "Could not export " + file);
+    }
+
+    private static void Capture(IModelDoc2 doc, string directory)
+    {
+        doc.ClearSelection2(true);
+        CaptureView(doc, swStandardViews_e.swIsometricView, Path.Combine(directory, "shaft-overall.bmp"));
+        CaptureView(doc, swStandardViews_e.swLeftView, Path.Combine(directory, "shaft-left-end.bmp"));
+
+        var manager = doc.ModelViewManager;
+        var section = (SectionViewData)manager.CreateSectionViewData();
+        section.FirstPlane = Plane(doc, 2);
+        section.FirstColor = 0x00AA44;
+        section.Redraw = true;
+        section.ShowSectionCap = true;
+        section.KeepCapColor = true;
+        section.GraphicsOnlySection = true;
+        Require(manager.CreateSectionView(section), "Could not display the keyway section.");
+        CaptureView(doc, swStandardViews_e.swIsometricView, Path.Combine(directory, "shaft-keyway-section.bmp"));
+    }
+
+    public static object Run(double[] profile, double[][] slots, double[][] fillets, double[][] chamfers, string thread, double[][] holes, string output, string template, TextWriter log, bool capture)
     {
         return SteppedShaft.RunWithFeatures<object>(profile, output, template, log,
             doc => {
@@ -328,8 +354,11 @@ public static class FeaturedShaft
                     readings.Add(new { start_x_mm = min * 1000, end_x_mm = max * 1000,
                         width_mm = width * 1000, depth_mm = depth * 1000 });
                 }
+                var finishes = ReadFinishes(doc, fillets, chamfers);
+                var holeReadings = ReadHoles(doc, thread, holes);
+                if (capture) Capture(doc, Path.GetDirectoryName(output));
                 return new { body_count = bodies.Length, total_length_mm = (xMax - xMin) * 1000,
-                    revision, rebuild_passed = true, keyways = readings, finishes = ReadFinishes(doc, fillets, chamfers), holes = ReadHoles(doc, thread, holes) };
+                    revision, rebuild_passed = true, keyways = readings, finishes, holes = holeReadings };
             });
     }
 }

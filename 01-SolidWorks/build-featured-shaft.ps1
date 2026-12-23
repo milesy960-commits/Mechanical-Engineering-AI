@@ -4,7 +4,8 @@ param(
     [Parameter(Mandatory)][string]$OutputDirectory,
     [string]$TemplatePath,
     [switch]$IncludeFinishes,
-    [switch]$IncludeHoles
+    [switch]$IncludeHoles,
+    [switch]$CaptureViews
 )
 $ErrorActionPreference = 'Stop'
 $inputPath = (Resolve-Path -LiteralPath $InputJson).Path
@@ -76,7 +77,7 @@ try {
         $file
     })
     Add-Type -Path @((Join-Path $PSScriptRoot 'SteppedShaft.cs'),(Join-Path $PSScriptRoot 'FeaturedShaft.cs')) -ReferencedAssemblies ($dlls + 'System.dll')
-    $reading = [FeaturedShaft]::Run($profile, $slots.ToArray(), $fillets.ToArray(), $chamfers.ToArray(), $thread, $holes.ToArray(), (Join-Path $output ('FeaturedShaft-' + (Split-Path -Leaf $output) + '.SLDPRT')), $TemplatePath, $log)
+    $reading = [FeaturedShaft]::Run($profile, $slots.ToArray(), $fillets.ToArray(), $chamfers.ToArray(), $thread, $holes.ToArray(), (Join-Path $output ('FeaturedShaft-' + (Split-Path -Leaf $output) + '.SLDPRT')), $TemplatePath, $log, [bool]$CaptureViews)
     if ([Math]::Abs($reading.total_length_mm - $base.total_length_mm) -gt 0.001) { throw 'Shaft length differs after reopen.' }
     $reading | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $output 'readback.json') -Encoding UTF8
 } catch {
