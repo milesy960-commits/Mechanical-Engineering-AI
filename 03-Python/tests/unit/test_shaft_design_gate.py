@@ -51,3 +51,25 @@ class ShaftDesignGateTests(unittest.TestCase):
         self.assertFalse(point["cad_called"])
         self.assertAlmostEqual(point["dimensions"][0]["M_nm"], 900)
         self.assertAlmostEqual(point["reactions"]["reaction_a_y_n"], 1800)
+
+
+class TestDetailedKeyway(unittest.TestCase):
+    def test_textbook_keyways_and_rejection(self):
+        from mechcalc.shaft_design_gate import calculate
+
+        repository = Path(__file__).resolve().parents[3]
+        fixture = repository / "08-Projects/D002-API闭环/design-gate/example-15-1/keyway-review-input.json"
+        data = json.loads(fixture.read_text(encoding="utf-8"))
+        result = calculate(data)
+        first = result["dimensions"][0]["keyway_check"]
+        fourth = result["dimensions"][3]["keyway_check"]
+        self.assertAlmostEqual(first["bearing_pressure_mpa"], 96.969697, places=5)
+        self.assertAlmostEqual(fourth["bearing_pressure_mpa"], 91.428571, places=5)
+        self.assertLess(first["net_w_mm3"], first["gross_w_mm3"])
+        self.assertEqual(result["status"], "calculation_passed")
+        data["segments"][0]["keyway"]["allowable_mpa"] = 90
+        data["segments"][3]["keyway"].update(width_mm=60, depth_mm=11, length_mm=70)
+        self.assertEqual(calculate(data)["status"], "rejected")
+        data["segments"][0]["keyway"]["unknown"] = True
+        with self.assertRaisesRegex(ValueError, "unknown fields"):
+            calculate(data)

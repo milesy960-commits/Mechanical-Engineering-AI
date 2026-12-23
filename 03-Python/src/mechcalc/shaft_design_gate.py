@@ -5,6 +5,7 @@ import json
 import math
 from pathlib import Path
 
+from mechcalc.machine_elements.parallel_keys import calculate_parallel_key_working_length
 from mechcalc.machine_elements.shaft_cad_parameters import build_shaft_cad_parameter_payload, shaft_cad_payload_to_dict
 from mechcalc.machine_elements.shaft_geometry import ShaftGeometrySegment, create_stepped_shaft_geometry
 from mechcalc.machine_elements.shaft_preliminary_sizing import calculate_preliminary_shaft_diameter
@@ -42,7 +43,9 @@ def validate_fields(data):
             fields(row, "applied_couple", "x_mm moment_y_nm moment_z_nm")
     for segment in data["segments"]:
         fields(segment, "segment", "id diameter_mm length_mm interval_x_mm interval_basis "
-               "moment_basis bending_moment_nm keyway_count keyway_allowance_percent keyway_basis")
+               "moment_basis bending_moment_nm keyway_count keyway_allowance_percent keyway_basis keyway")
+        if "keyway" in segment:
+            fields(segment["keyway"], "keyway", "form width_mm height_mm depth_mm length_mm allowable_mpa basis")
         if data.get("statics") is not None and ("moment_basis" in segment or "bending_moment_nm" in segment):
             raise ValueError("section moment overrides are incompatible with statics")
         for key in ("diameter_mm", "length_mm"):
@@ -116,6 +119,35 @@ def section_moment(segment, support, statics, stations, missing):
                if statics.min_x_m <= x <= statics.max_x_m else 0.0 for x, side in points)
 
 
+def check_keyway(keyway, diameter_mm, segment_length_mm, moment_nm, torque_nm, alpha, shaft_allowable_mpa):
+    """Check key bearing pressure and nominal shaft stress with reduced W."""
+    provenance = basis(keyway["basis"], "keyway.basis")
+    form = keyway["form"]
+    if form not in ("A", "C"):
+        raise ValueError("keyway.form: expected A or C")
+    width, height, depth, length, allowable = (
+        number(keyway[field], f"keyway.{field}", 0)
+        for field in ("width_mm", "height_mm", "depth_mm", "length_mm", "allowable_mpa")
+    )
+    effective_length = calculate_parallel_key_working_length(form, length, width)
+    if not (0 < width <= length <= segment_length_mm and 0 < depth < height
+            and depth < diameter_mm and width < diameter_mm and effective_length > 0 and allowable > 0):
+        raise ValueError("invalid key or keyway geometry or allowable pressure")
+    gross_w = math.pi * diameter_mm**3 / 32
+    net_w = gross_w - width * depth * (diameter_mm - depth)**2 / (2 * diameter_mm)
+    if net_w <= 0:
+        raise ValueError("keyway leaves no positive bending section modulus")
+    pressure = 4000 * torque_nm / (height * effective_length * diameter_mm)
+    equivalent = 1000 * math.hypot(moment_nm, alpha * torque_nm) / net_w
+    return {
+        "basis": provenance, "effective_length_mm": effective_length,
+        "gross_w_mm3": gross_w, "net_w_mm3": net_w,
+        "bearing_pressure_mpa": pressure, "bearing_allowable_mpa": allowable,
+        "equivalent_stress_mpa": equivalent, "shaft_allowable_mpa": shaft_allowable_mpa,
+        "bearing_passes": pressure <= allowable, "shaft_passes": equivalent <= shaft_allowable_mpa,
+    }
+
+
 def calculate(data):
     validate_fields(data)
     material = data["material"]
@@ -149,6 +181,8 @@ def calculate(data):
         allowance = number(segment["keyway_allowance_percent"], "keyway_allowance_percent", 0)
         if type(keyways) is not int:
             raise ValueError("keyway_count must be an integer")
+        if "keyway" in segment and keyways != 1:
+            raise ValueError("detailed keyway check requires exactly one keyway")
         if keyways:
             keyed = True
             basis(segment["keyway_basis"], "keyway_basis")
@@ -185,6 +219,16 @@ def calculate(data):
                               "allowable_source": asdict(result.allowable_stress)}
             if not result.passes:
                 failures.append({"segment": name, "check": "nominal_bending_torsion"})
+            if "keyway" in segment and length:
+                reduced = check_keyway(
+                    segment["keyway"], d, length["value"], moment, magnitude, alpha,
+                    row["bending"]["allowable_mpa"],
+                )
+                row["keyway_check"] = reduced
+                if not reduced["bearing_passes"]:
+                    failures.append({"segment": name, "check": "key_bearing_pressure"})
+                if not reduced["shaft_passes"]:
+                    failures.append({"segment": name, "check": "keyway_bending_torsion"})
         rows.append(row)
     for left, right in zip(rows, rows[1:]):
         if left["interval_x_mm"] and right["interval_x_mm"] and not math.isclose(

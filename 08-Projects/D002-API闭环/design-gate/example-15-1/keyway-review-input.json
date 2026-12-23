@@ -1,0 +1,204 @@
+{
+  "material": {
+    "grade": "45",
+    "heat_treatment": "quenching_and_tempering",
+    "blank_diameter_mm": 200,
+    "basis": "教材例题条件性回归，表15-1 p.378 的毛坯行上界；非实际选材"
+  },
+  "drive": {
+    "material_group": "45",
+    "power_kw": 9.41,
+    "speed_rpm": 93.61,
+    "coefficient_a0": 112,
+    "coefficient_basis": "《机械设计》第十一版例15-1 p.394–395，表15-3 p.386"
+  },
+  "torque": {
+    "nature": "pulsating",
+    "alpha": 0.6,
+    "alpha_basis": "《机械设计》第十一版例15-1 p.397，脉动扭矩",
+    "magnitude_nm": 960,
+    "magnitude_basis": "MD11 p.397, 960 Nm conservative envelope for all segments. Figure 15-24 transmits torque left of gear."
+  },
+  "segments": [
+    {
+      "id": "1",
+      "diameter_mm": {
+        "value": 55,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "length_mm": {
+        "value": 82,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "interval_x_mm": [
+        0,
+        82
+      ],
+      "interval_basis": "MD11 Figure 15-26 with confirmed left-end origin",
+      "keyway_count": 1,
+      "keyway_allowance_percent": 5,
+      "keyway_basis": "User selects 5% from MD11 printed p.387.",
+      "keyway": {
+        "form": "C",
+        "width_mm": 16,
+        "height_mm": 10,
+        "depth_mm": 6,
+        "length_mm": 80,
+        "allowable_mpa": 100,
+        "basis": "《机械设计》第十一版 p.116 表6-2，钢（假设轮毂为钢）、轻微冲击，取 100～120 MPa 下限；键几何按已确认来源表。"
+      }
+    },
+    {
+      "id": "2",
+      "diameter_mm": {
+        "value": 62,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "length_mm": {
+        "value": 50,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "interval_x_mm": [
+        82,
+        132
+      ],
+      "interval_basis": "MD11 Figure 15-26 with confirmed left-end origin",
+      "keyway_count": 0,
+      "keyway_allowance_percent": 0
+    },
+    {
+      "id": "3",
+      "diameter_mm": {
+        "value": 65,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "length_mm": {
+        "value": 64,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "interval_x_mm": [
+        132,
+        196
+      ],
+      "interval_basis": "MD11 Figure 15-26 with confirmed left-end origin",
+      "keyway_count": 0,
+      "keyway_allowance_percent": 0
+    },
+    {
+      "id": "4",
+      "diameter_mm": {
+        "value": 70,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "length_mm": {
+        "value": 76,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "interval_x_mm": [
+        196,
+        272
+      ],
+      "interval_basis": "MD11 Figure 15-26 with confirmed left-end origin",
+      "keyway_count": 1,
+      "keyway_allowance_percent": 5,
+      "keyway_basis": "User selects 5% from MD11 printed p.387.",
+      "keyway": {
+        "form": "A",
+        "width_mm": 20,
+        "height_mm": 12,
+        "depth_mm": 7.5,
+        "length_mm": 70,
+        "allowable_mpa": 100,
+        "basis": "《机械设计》第十一版 p.116 表6-2，钢（假设轮毂为钢）、轻微冲击，取 100～120 MPa 下限；键几何按已确认来源表。"
+      }
+    },
+    {
+      "id": "5",
+      "diameter_mm": {
+        "value": 82,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "length_mm": {
+        "value": 12,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "interval_x_mm": [
+        272,
+        284
+      ],
+      "interval_basis": "MD11 Figure 15-26 with confirmed left-end origin",
+      "keyway_count": 0,
+      "keyway_allowance_percent": 0
+    },
+    {
+      "id": "6",
+      "diameter_mm": {
+        "value": 77,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "length_mm": {
+        "value": 82,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "interval_x_mm": [
+        284,
+        366
+      ],
+      "interval_basis": "MD11 Figure 15-26 with confirmed left-end origin",
+      "keyway_count": 0,
+      "keyway_allowance_percent": 0
+    },
+    {
+      "id": "7",
+      "diameter_mm": {
+        "value": 65,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "length_mm": {
+        "value": 36,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "interval_x_mm": [
+        366,
+        402
+      ],
+      "interval_basis": "MD11 Figure 15-26 with confirmed left-end origin",
+      "keyway_count": 0,
+      "keyway_allowance_percent": 0
+    }
+  ],
+  "statics": {
+    "support_x_mm": [
+      161,
+      373
+    ],
+    "point_loads": [
+      {
+        "x_mm": 232,
+        "force_y_n": -1839,
+        "force_z_n": -5002
+      }
+    ],
+    "applied_couples": [
+      {
+        "x_mm": 232,
+        "moment_y_nm": 0,
+        "moment_z_nm": 136.83896
+      }
+    ]
+  }
+}
