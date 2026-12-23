@@ -1,0 +1,24 @@
+{
+  "base": "shaft.json",
+  "keyways": [
+    {"segment": 1, "form": "C", "width_mm": 16, "depth_mm": 6, "start_x_mm": 0, "end_x_mm": 80},
+    {"segment": 4, "form": "A", "width_mm": 20, "depth_mm": 7.5, "start_x_mm": 199, "end_x_mm": 269}
+  ],
+  "keyway_radial_direction_yz": [1, 0],
+  "shoulder_fillets": [
+    {"x_mm": 82, "radius_mm": 1.6},
+    {"x_mm": 132, "radius_mm": 1.6},
+    {"x_mm": 196, "radius_mm": 2},
+    {"x_mm": 272, "radius_mm": 2},
+    {"x_mm": 284, "radius_mm": 2},
+    {"x_mm": 366, "radius_mm": 2}
+  ],
+  "end_chamfers": [
+    {"end": "left", "distance_mm": 2, "angle_deg": 45},
+    {"end": "right", "distance_mm": 2, "angle_deg": 45}
+  ],
+  "left_end_holes": [
+    {"kind": "threaded", "thread": "M8", "location_yz_mm": [0, 0], "tap_drill_mm": 6.8, "thread_depth_mm": 18, "drill_total_depth_mm": 23},
+    {"kind": "pin", "location_yz_mm": [-16, 0], "diameter_mm": 4, "diameter_upper_mm": 0.012, "diameter_lower_mm": 0, "depth_mm": 10}
+  ]
+}

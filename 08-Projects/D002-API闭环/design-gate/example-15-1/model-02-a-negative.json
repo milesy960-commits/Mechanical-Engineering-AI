@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "invalid_input": {
+    "end_x_mm": 83,
+    "segment": 1
+  },
+  "rejected_before_output": true,
+  "error": "Keyway exceeds its shaft segment or has invalid form, width, or depth (segment 1)."
+}
