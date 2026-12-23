@@ -308,6 +308,91 @@ public static class FeaturedShaft
         CaptureView(doc, swStandardViews_e.swIsometricView, Path.Combine(directory, "shaft-keyway-section.bmp"));
     }
 
+    private static double RadiusAt(List<double[]> cylinders, double x)
+    {
+        double radius = 0;
+        foreach (var cylinder in cylinders)
+            if (x >= cylinder[0] && x <= cylinder[1]) radius = Math.Max(radius, cylinder[2]);
+        return radius;
+    }
+
+    private static object ReadEnvelope(IBody2 body, double[] profile, double left, double right)
+    {
+        var cylinders = new List<double[]>();
+        var shoulders = new List<double>();
+        var blends = new List<double[]>();
+        foreach (IFace2 face in (Array)body.GetFaces())
+        {
+            var surface = (ISurface)face.GetSurface();
+            if (surface.IsPlane())
+            {
+                var p = (double[])surface.PlaneParams;
+                if (Math.Abs(Math.Abs(p[0]) - 1) < Tol) shoulders.Add(p[3]);
+            }
+            if (surface.IsTorus())
+            {
+                var t = (double[])surface.TorusParams;
+                if (Math.Abs(Math.Abs(t[3]) - 1) < Tol && Math.Abs(t[1]) < Tol && Math.Abs(t[2]) < Tol)
+                {
+                    blends.Add(t);
+                }
+            }
+            if (surface.IsCylinder())
+            {
+                var c = (double[])surface.CylinderParams;
+                if (Math.Abs(Math.Abs(c[3]) - 1) >= Tol || Math.Abs(c[1]) >= Tol || Math.Abs(c[2]) >= Tol) continue;
+                var bounds = (double[])face.GetBox();
+                cylinders.Add(new[] { bounds[0], bounds[3], c[6] });
+            }
+        }
+        var readings = new List<object>();
+        double start = left;
+        for (int i = 2; i < profile.Length - 4; i += 4)
+        {
+            double targetEnd = profile[i + 2] * 0.001;
+            bool last = i + 4 == profile.Length - 4;
+            double end = last ? right : shoulders.Find(x => Math.Abs(x - targetEnd) < Tol);
+            string endSource = last ? "body_end" : "shoulder_plane";
+            if (!last && end == 0)
+            {
+                double nextMiddle = (targetEnd + profile[i + 6] * 0.001) / 2;
+                double currentMiddle = (start + targetEnd) / 2;
+                foreach (var t in blends)
+                {
+                    if (Math.Abs(t[0] - targetEnd) > t[7] + Tol) continue;
+                    double rLeft = RadiusAt(cylinders, currentMiddle);
+                    double rRight = RadiusAt(cylinders, nextMiddle);
+                    double radicand = t[7] * t[7] - Math.Pow(t[6] - Math.Max(rLeft, rRight), 2);
+                    if (radicand < 0) continue;
+                    double candidate = t[0] + Math.Sign(rRight - rLeft) * Math.Sqrt(radicand);
+                    if (Math.Abs(candidate - targetEnd) < Tol) { end = candidate; break; }
+                }
+                endSource = "torus_virtual_shoulder";
+            }
+            Require(end > start && Math.Abs(end - targetEnd) < Tol, "Missing axial shoulder geometry at " + targetEnd + "; planes: " + String.Join(",", shoulders));
+            Require(Math.Abs(start - profile[i] * 0.001) < Tol, "Shaft segment start differs.");
+            double middle = (start + end) / 2;
+            double diameter = 0;
+            foreach (var cylinder in cylinders)
+                if (middle >= cylinder[0] && middle <= cylinder[1]) diameter = Math.Max(diameter, cylinder[2] * 2000);
+            Require(diameter > 0 && Math.Abs(diameter - 2 * profile[i + 1]) < Tol * 1000, "Shaft segment diameter differs.");
+            readings.Add(new { start_x_mm = start * 1000, end_x_mm = end * 1000,
+                length_mm = (end - start) * 1000, diameter_mm = diameter, end_source = endSource });
+            start = end;
+        }
+        return readings;
+    }
+
+    private static void HideReferencePlanes(IModelDoc2 doc)
+    {
+        doc.ClearSelection2(true);
+        for (IFeature f = doc.FirstFeature() as IFeature; f != null; f = f.GetNextFeature() as IFeature)
+            if (f.GetTypeName2() == "RefPlane")
+                Require(f.Select2(true, 0), "Cannot select reference plane for hiding.");
+        doc.BlankRefGeom();
+        doc.ClearSelection2(true);
+    }
+
     public static object Run(double[] profile, double[][] slots, double[][] fillets, double[][] chamfers, string thread, double[][] holes, string output, string template, TextWriter log, bool capture)
     {
         return SteppedShaft.RunWithFeatures<object>(profile, output, template, log,
@@ -315,6 +400,7 @@ public static class FeaturedShaft
                 for (int i = 0; i < slots.Length; i++) AddSlot(doc, slots[i], i + 1);
                 AddFinishes(doc, fillets, chamfers);
                 AddHoles(doc, thread, holes);
+                HideReferencePlanes(doc);
             },
             (doc, revision, path) => {
                 Require(doc.ForceRebuild3(false), "Rebuild after reopen failed.");
@@ -357,7 +443,12 @@ public static class FeaturedShaft
                 var finishes = ReadFinishes(doc, fillets, chamfers);
                 var holeReadings = ReadHoles(doc, thread, holes);
                 if (capture) Capture(doc, Path.GetDirectoryName(output));
-                return new { body_count = bodies.Length, total_length_mm = (xMax - xMin) * 1000,
+                var mass = (IMassProperty2)doc.Extension.CreateMassProperty2();
+                Require(mass != null, "No mass properties after reopening.");
+                mass.UseSystemUnits = true;
+                mass.AccuracyLevel = (int)swMassPropertyAccuracyLevel_e.swMassPropertyAccuracyLevel_Higher;
+                return new { segments = ReadEnvelope(body, profile, xMin, xMax),
+                    volume_mm3 = mass.Volume * 1e9, body_count = bodies.Length, total_length_mm = (xMax - xMin) * 1000,
                     revision, rebuild_passed = true, keyways = readings, finishes, holes = holeReadings };
             });
     }
