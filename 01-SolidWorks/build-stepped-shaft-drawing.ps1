@@ -6,14 +6,15 @@ param(
     [string]$Template,
     [string]$TemplateDirectory,
     [Parameter(Mandatory)][string]$TitleJson,
-    [Parameter(Mandatory)][string]$OutputDirectory
+    [Parameter(Mandatory)][string]$OutputDirectory,
+    [string]$AxialChainJson
 )
 $ErrorActionPreference = 'Stop'
 $out = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDirectory)
 if (Test-Path -LiteralPath $out) { throw "Choose a new output directory: $out" }
 New-Item -ItemType Directory -Path $out | Out-Null
 $utf8 = [Text.UTF8Encoding]::new($false)
-$log = [IO.StreamWriter]::new([IO.File]::Open((Join-Path $out 'run.log'),[IO.FileMode]::CreateNew),$utf8)
+$log = [IO.StreamWriter]::new([IO.File]::Open((Join-Path $out 'run.log'),[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::Read),$utf8)
 $log.AutoFlush = $true
 $result = [ordered]@{ status = 'failed'; drawing = $null }
 $exitCode = 1
@@ -64,6 +65,26 @@ try {
             $expected.Add(('L'+($i+1)),[double]$golden.segments[$i].length_mm)
         }
     }
+    $featured = $null
+    $chain = $null
+    if ($AxialChainJson) {
+        $featured = [Collections.Generic.List[double[]]]::new()
+        foreach ($segment in $golden.segments) {
+            $featured.Add([double[]]@(($segment.start_x_mm / 1000), ($segment.end_x_mm / 1000), ($segment.diameter_mm / 1000)))
+        }
+        foreach ($name in @($expected.Keys)) {
+            if ($name -notlike 'D*') { [void]$expected.Remove($name) }
+        }
+        $chain = [Collections.Generic.List[double[]]]::new()
+        $rows = Get-Content -LiteralPath $AxialChainJson -Raw -Encoding UTF8 | ConvertFrom-Json
+        foreach ($row in $rows) {
+            if ($row.end_mm -le $row.start_mm -or $row.offset_mm -le 0) { throw 'Invalid axial dimension.' }
+            $chain.Add([double[]]@(($row.start_mm/1000), ($row.end_mm/1000), ($row.offset_mm/1000), [int][bool]$row.reference))
+            $expected.Add(('A'+$chain.Count),($row.end_mm-$row.start_mm))
+        }
+        $featured = $featured.ToArray()
+        $chain = $chain.ToArray()
+    }
     $result.expected_mm = $expected
     $title = Get-Content -Raw -Encoding UTF8 -LiteralPath $TitleJson | ConvertFrom-Json
     $fields = 'drawing_name','drawing_number','material','notice'
@@ -88,7 +109,7 @@ try {
     $stem = Join-Path $out ('SteppedShaft-' + (Split-Path -Leaf $out))
     $model = $stem + '.SLDPRT'
     Copy-Item -LiteralPath $source -Destination $model
-    $result.drawing = [SteppedShaftDrawing]::Run($model, $templatePath, $stem, $expected, $titleValues, $denominator, $log)
+    $result.drawing = [SteppedShaftDrawing]::Run($model, $templatePath, $stem, $expected, $titleValues, $denominator, $log, $featured, $chain)
     if ((Get-FileHash -LiteralPath $source).Hash -ne $result.source_sha256 -or
         (Get-FileHash -LiteralPath $model).Hash -ne $result.source_sha256) {
         throw 'Source or copied model bytes changed.'

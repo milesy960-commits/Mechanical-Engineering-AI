@@ -1,0 +1,10 @@
+[
+  {"start_mm":196,"end_mm":272,"offset_mm":16},
+  {"start_mm":132,"end_mm":272,"offset_mm":30},
+  {"start_mm":0,"end_mm":82,"offset_mm":16},
+  {"start_mm":272,"end_mm":284,"offset_mm":16},
+  {"start_mm":272,"end_mm":366,"offset_mm":30},
+  {"start_mm":366,"end_mm":402,"offset_mm":16},
+  {"start_mm":0,"end_mm":402,"offset_mm":43},
+  {"start_mm":82,"end_mm":132,"offset_mm":16,"reference":true}
+]
