@@ -3,7 +3,8 @@
 param(
     [Parameter(Mandatory)][string]$Part,
     [Parameter(Mandatory)][string]$ExpectedJson,
-    [Parameter(Mandatory)][string]$Template,
+    [string]$Template,
+    [string]$TemplateDirectory,
     [Parameter(Mandatory)][string]$TitleJson,
     [Parameter(Mandatory)][string]$OutputDirectory
 )
@@ -22,13 +23,39 @@ try {
         throw 'Use Windows PowerShell 5.1 x64 with -STA.'
     }
     $source = (Resolve-Path -LiteralPath $Part).Path
-    $templatePath = (Resolve-Path -LiteralPath $Template).Path
     $result.source_sha256 = (Get-FileHash -LiteralPath $source).Hash
     $result.expected_sha256 = (Get-FileHash -LiteralPath $ExpectedJson).Hash
     $golden = Get-Content -LiteralPath $ExpectedJson -Raw -Encoding UTF8 | ConvertFrom-Json
     if ($golden.units -cne 'mm' -or $golden.part_type -cne 'stepped_shaft' -or $golden.segments.Count -lt 2) {
         throw 'Expected a stepped-shaft payload in mm.'
     }
+    if ([bool]$Template -eq [bool]$TemplateDirectory) { throw 'Choose Template or TemplateDirectory.' }
+    $denominator = 1
+    if ($TemplateDirectory) {
+        $sheets = @(
+            @{name='a3';width=420;height=297},
+            @{name='a2';width=594;height=420},
+            @{name='a1';width=841;height=594},
+            @{name='a0';width=1189;height=841}
+        )
+        $templatePath = $null
+        foreach ($scale in 1,2,5,10) {
+            foreach ($sheet in $sheets) {
+                $candidate = Join-Path $TemplateDirectory ("gb_"+$sheet.name+".drwdot")
+                if ($golden.total_length_mm/$scale + 50 -le $sheet.width -and
+                    $golden.max_diameter_mm/$scale + 100 -le $sheet.height -and (Test-Path -LiteralPath $candidate)) {
+                    $denominator = $scale
+                    $templatePath = (Resolve-Path -LiteralPath $candidate).Path
+                    break
+                }
+            }
+            if ($templatePath) { break }
+        }
+        if (-not $templatePath) { throw 'No installed standard GB sheet and scale can accommodate the shaft.' }
+    } else {
+        $templatePath = (Resolve-Path -LiteralPath $Template).Path
+    }
+    $result.selected_scale = "1:$denominator"
     $expected = [Collections.Generic.Dictionary[string,double]]::new()
     $expected.Add('Total',[double]$golden.total_length_mm)
     for ($i = 0; $i -lt $golden.segments.Count; $i++) {
@@ -61,7 +88,7 @@ try {
     $stem = Join-Path $out ('SteppedShaft-' + (Split-Path -Leaf $out))
     $model = $stem + '.SLDPRT'
     Copy-Item -LiteralPath $source -Destination $model
-    $result.drawing = [SteppedShaftDrawing]::Run($model, $templatePath, $stem, $expected, $titleValues, $log)
+    $result.drawing = [SteppedShaftDrawing]::Run($model, $templatePath, $stem, $expected, $titleValues, $denominator, $log)
     if ((Get-FileHash -LiteralPath $source).Hash -ne $result.source_sha256 -or
         (Get-FileHash -LiteralPath $model).Hash -ne $result.source_sha256) {
         throw 'Source or copied model bytes changed.'

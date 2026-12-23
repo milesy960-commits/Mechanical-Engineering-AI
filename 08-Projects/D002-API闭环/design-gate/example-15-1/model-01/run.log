@@ -1,0 +1,73 @@
+Compiling with installed interop: D:\PROGRA~2\SOLIDW~1\SOLIDW~1
+SolidWorks revision 31.5.0
+Template: C:\ProgramData\SolidWorks\SOLIDWORKS 2023\templates\gb_part.prtdot
+SketchManager.AddToDB restored: False
+SaveAs errors=0; warnings=0
+Saved part closed. Reopening from disk.
+OpenDoc6 errors=0; warnings=0
+Closed the part owned by this run.
+{
+    "status":  "passed",
+    "actual":  {
+                   "solidworks_revision":  "31.5.0",
+                   "template":  "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2023\\templates\\gb_part.prtdot",
+                   "reopened_path":  "D:\\AI-Projects\\Mechanical-Engineering-AI-design-01\\08-Projects\\D002-API闭环\\design-gate\\example-15-1\\model-01\\SteppedShaft-model-01.SLDPRT",
+                   "body_count":  1,
+                   "left_x_mm":  0,
+                   "total_length_mm":  402,
+                   "max_diameter_mm":  82,
+                   "volume_mm3":  1415300.0568128161,
+                   "segments":  [
+                                    {
+                                        "start_x_mm":  0,
+                                        "end_x_mm":  82,
+                                        "length_mm":  82,
+                                        "diameter_mm":  55
+                                    },
+                                    {
+                                        "start_x_mm":  82,
+                                        "end_x_mm":  132,
+                                        "length_mm":  50,
+                                        "diameter_mm":  62
+                                    },
+                                    {
+                                        "start_x_mm":  132,
+                                        "end_x_mm":  196,
+                                        "length_mm":  64,
+                                        "diameter_mm":  65
+                                    },
+                                    {
+                                        "start_x_mm":  196,
+                                        "end_x_mm":  272,
+                                        "length_mm":  76.000000000000014,
+                                        "diameter_mm":  70
+                                    },
+                                    {
+                                        "start_x_mm":  272,
+                                        "end_x_mm":  284.00000000000006,
+                                        "length_mm":  12.000000000000011,
+                                        "diameter_mm":  82
+                                    },
+                                    {
+                                        "start_x_mm":  284.00000000000006,
+                                        "end_x_mm":  366,
+                                        "length_mm":  81.999999999999957,
+                                        "diameter_mm":  77
+                                    },
+                                    {
+                                        "start_x_mm":  366,
+                                        "end_x_mm":  402,
+                                        "length_mm":  36.000000000000028,
+                                        "diameter_mm":  65
+                                    }
+                                ]
+               },
+    "mismatches":  [
+
+                   ],
+    "input_sha256":  "0BD1E91FEADD8BFA2B21635DC523DECA2449A73548C0704FA8A683D54E7211F9",
+    "expected_sha256":  "0BD1E91FEADD8BFA2B21635DC523DECA2449A73548C0704FA8A683D54E7211F9",
+    "dimension_tolerance_mm":  0.001,
+    "volume_tolerance_mm3":  0.001,
+    "model_sha256":  "407A2484DD77CD7B31B886FFBF87AC918D6BCCF230C2E550570AEB8734554E5D"
+}

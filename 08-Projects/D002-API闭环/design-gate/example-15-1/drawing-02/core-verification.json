@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "page_count": 1,
+  "line_weights_mm": {
+    "D1_top_outline": 0.508,
+    "D1_bottom_outline": 0.508,
+    "D1_dimension": 0.254,
+    "D2_top_outline": 0.508,
+    "D2_bottom_outline": 0.508,
+    "D2_dimension": 0.254,
+    "D3_top_outline": 0.508,
+    "D3_bottom_outline": 0.508,
+    "D3_dimension": 0.254,
+    "D4_top_outline": 0.508,
+    "D4_bottom_outline": 0.508,
+    "D4_dimension": 0.254,
+    "D5_top_outline": 0.508,
+    "D5_bottom_outline": 0.508,
+    "D5_dimension": 0.254,
+    "D6_top_outline": 0.508,
+    "D6_bottom_outline": 0.508,
+    "D6_dimension": 0.254,
+    "D7_top_outline": 0.508,
+    "D7_bottom_outline": 0.508,
+    "D7_dimension": 0.254,
+    "total_dimension": 0.254,
+    "total_extension": 0.254,
+    "centerline": 0.253999989065859
+  },
+  "rim_witness_overlaps": {
+    "D1": 0,
+    "D2": 0,
+    "D3": 0,
+    "D4": 0,
+    "D5": 0,
+    "D6": 0,
+    "D7": 0
+  }
+}

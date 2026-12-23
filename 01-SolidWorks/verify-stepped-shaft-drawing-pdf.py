@@ -15,7 +15,7 @@ def check_centerline(page, drawing, expected):
     bounds = drawing["view_bounds_m"]
     axis_y = page.rect.height - (bounds[1] + bounds[3]) / 2 * POINTS_PER_METER
     axis_mid = (bounds[0] + bounds[2]) / 2 * POINTS_PER_METER
-    shaft_half = expected["Total"] / 2000 * POINTS_PER_METER
+    shaft_half = expected["Total"] / 2000 * POINTS_PER_METER * drawing.get("view_scale", 1)
     segments = []
     for path in page.get_drawings():
         for item in path["items"]:
@@ -91,12 +91,12 @@ def check_weights(page, drawing):
 
     total = dimensions["Total"]
     center_x, total_y, _ = total["position_m"]
-    left = (center_x - total["millimeters"] / 2000) * POINTS_PER_METER
+    left = (center_x - total["millimeters"] / 2000 * drawing.get("view_scale", 1)) * POINTS_PER_METER
     measurements = {}
     for key, row in dimensions.items():
         if key.startswith("D"):
             center = row["position_m"][0] * POINTS_PER_METER
-            radius = row["millimeters"] / 2000 * POINTS_PER_METER
+            radius = row["millimeters"] / 2000 * POINTS_PER_METER * drawing.get("view_scale", 1)
             for side, y in (("top", axis - radius), ("bottom", axis + radius)):
                 measurements[f"{key}_{side}_outline"] = require_weight(
                     key, widths_at(center - 5, y, True), 0.5)
@@ -124,7 +124,7 @@ def rim_witness_overlaps(page, drawing):
         if not row["id"].startswith("D"):
             continue
         x = row["position_m"][0] * POINTS_PER_METER
-        radius = row["millimeters"] / 2000 * POINTS_PER_METER
+        radius = row["millimeters"] / 2000 * POINTS_PER_METER * drawing.get("view_scale", 1)
         overlaps[row["id"]] = sum(
             abs(a.x - b.x) > 8 and min(a.x, b.x) - 1 < x < max(a.x, b.x) + 1
             and any(abs(a.y - y) < 0.65 and abs(b.y - y) < 0.65
@@ -165,7 +165,7 @@ def check_pdf(pdf_path: Path, native_report: Path, core_plot=False):
         # Value cell of the installed GB A3 title block, below the weight label.
         weight_cell = fitz.Rect(page.rect.width * 0.813, page.rect.height * 0.892,
                                 page.rect.width * 0.839, page.rect.height * 0.922)
-        if page.get_text(clip=weight_cell).strip():
+        if math.isclose(sheet[0], 0.420, abs_tol=0.001) and page.get_text(clip=weight_cell).strip():
             raise ValueError("Weight value cell must be empty.")
         words = page.get_text("words")
         overhang = check_centerline(page, drawing, report["expected_mm"])
