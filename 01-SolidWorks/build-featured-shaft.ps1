@@ -3,7 +3,8 @@ param(
     [Parameter(Mandatory)][string]$InputJson,
     [Parameter(Mandatory)][string]$OutputDirectory,
     [string]$TemplatePath,
-    [switch]$IncludeFinishes
+    [switch]$IncludeFinishes,
+    [switch]$IncludeHoles
 )
 $ErrorActionPreference = 'Stop'
 $inputPath = (Resolve-Path -LiteralPath $InputJson).Path
@@ -45,6 +46,22 @@ if ($IncludeFinishes) {
         $chamfers.Add([double[]]@(($x / 1000), ($c.distance_mm / 1000), ($c.angle_deg * [Math]::PI / 180)))
     }
 }
+$holes = [Collections.Generic.List[double[]]]::new()
+$thread = ''
+if ($IncludeHoles) {
+    $tap = @($spec.left_end_holes | Where-Object kind -ceq 'threaded')
+    $pin = @($spec.left_end_holes | Where-Object kind -ceq 'pin')
+    if (-not $IncludeFinishes -or $tap.Count -ne 1 -or $pin.Count -ne 1) { throw 'Provide one tapped hole and one pin hole after finishes.' }
+    $tap, $pin = $tap[0], $pin[0]
+    if ($tap.thread -cnotmatch '^M[0-9]+(?:\.[0-9]+)?$' -or $tap.tap_drill_mm -le 0 -or $tap.thread_depth_mm -le 0 -or
+        $tap.drill_total_depth_mm -le $tap.thread_depth_mm -or $pin.diameter_mm -le 0 -or $pin.depth_mm -le 0 -or
+        $tap.location_yz_mm.Count -ne 2 -or $pin.location_yz_mm.Count -ne 2) { throw 'Invalid end hole parameters.' }
+    $thread = $tap.thread
+    $holes.Add([double[]]@(($tap.location_yz_mm[0]/1000),($tap.location_yz_mm[1]/1000),($tap.tap_drill_mm/1000),
+        ($tap.drill_total_depth_mm/1000),($tap.thread_depth_mm/1000)))
+    $holes.Add([double[]]@(($pin.location_yz_mm[0]/1000),($pin.location_yz_mm[1]/1000),($pin.diameter_mm/1000),
+        ($pin.depth_mm/1000),($pin.diameter_upper_mm/1000),($pin.diameter_lower_mm/1000)))
+}
 $profile = [double[]]($base.revolve_profile_points_mm | ForEach-Object { $_[0]; $_[1] })
 $output = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDirectory)
 if (Test-Path -LiteralPath $output) { throw 'Choose a new output directory.' }
@@ -59,7 +76,7 @@ try {
         $file
     })
     Add-Type -Path @((Join-Path $PSScriptRoot 'SteppedShaft.cs'),(Join-Path $PSScriptRoot 'FeaturedShaft.cs')) -ReferencedAssemblies ($dlls + 'System.dll')
-    $reading = [FeaturedShaft]::Run($profile, $slots.ToArray(), $fillets.ToArray(), $chamfers.ToArray(), (Join-Path $output ('FeaturedShaft-' + (Split-Path -Leaf $output) + '.SLDPRT')), $TemplatePath, $log)
+    $reading = [FeaturedShaft]::Run($profile, $slots.ToArray(), $fillets.ToArray(), $chamfers.ToArray(), $thread, $holes.ToArray(), (Join-Path $output ('FeaturedShaft-' + (Split-Path -Leaf $output) + '.SLDPRT')), $TemplatePath, $log)
     if ([Math]::Abs($reading.total_length_mm - $base.total_length_mm) -gt 0.001) { throw 'Shaft length differs after reopen.' }
     $reading | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $output 'readback.json') -Encoding UTF8
 } catch {

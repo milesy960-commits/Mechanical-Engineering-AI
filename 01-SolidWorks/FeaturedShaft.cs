@@ -191,12 +191,104 @@ public static class FeaturedShaft
         return new { fillets = rounds, chamfers = bevels };
     }
 
-    public static object Run(double[] profile, double[][] slots, double[][] fillets, double[][] chamfers, string output, string template, TextWriter log)
+    private static void SelectLeftFace(IModelDoc2 doc, double y, double z)
+    {
+        doc.ClearSelection2(true);
+        Require(doc.Extension.SelectByRay(-0.01, y, z, 1, 0, 0, 1e-6,
+            (int)swSelectType_e.swSelFACES, false, 0, 0), "Could not select the left end at hole center.");
+    }
+
+    private static void AddHoles(IModelDoc2 doc, string thread, double[][] holes)
+    {
+        if (holes.Length == 0) return;
+        var tap = holes[0];
+        SelectLeftFace(doc, tap[0], tap[1]);
+        // Hole Wizard blind depth is measured before the drill point.
+        double drillAngle = 118 * Math.PI / 180;
+        double tip = tap[2] / (2 * Math.Tan(drillAngle / 2));
+        var tapped = (IFeature)doc.FeatureManager.HoleWizard5((int)swWzdGeneralHoleTypes_e.swWzdTap,
+            (int)swWzdHoleStandards_e.swStandardGB,
+            (int)swWzdHoleStandardFastenerTypes_e.swStandardGBTappedHole, thread,
+            (int)swEndConditions_e.swEndCondBlind, tap[2], tap[3] - tip, -1,
+            tap[4], -1, -1, -1, -1, drillAngle,
+            (int)swWzdHoleCosmeticThreadTypes_e.swCosmeticThreadWithoutCallout,
+            -1, -1, -1, -1, -1, "", false, false, true, false, false, false);
+        Require(tapped != null, "Hole Wizard failed to create the tapped hole.");
+        tapped.Name = "ShaftTappedHole";
+
+        var pin = holes[1];
+        SelectLeftFace(doc, pin[0], pin[1]);
+        var sk = doc.SketchManager;
+        sk.InsertSketch(true);
+        var active = sk.ActiveSketch;
+        var t = (double[])active.ModelToSketchTransform.ArrayData;
+        var feature = (IFeature)active;
+        bool previous = sk.AddToDB;
+        try
+        {
+            sk.AddToDB = true;
+            Require(sk.CreateCircleByRadius(pin[0] * t[3] + pin[1] * t[6] + t[9],
+                pin[0] * t[4] + pin[1] * t[7] + t[10], 0, pin[2] / 2) != null, "Pin hole circle failed.");
+        }
+        finally { sk.AddToDB = previous; }
+        sk.InsertSketch(true);
+        doc.ClearSelection2(true);
+        Require(feature.Select2(false, 0), "Pin hole sketch selection failed.");
+        var cut = doc.FeatureManager.FeatureCut4(true, false, t[2] > 0, 0, 0, pin[3], 0,
+            false, false, false, false, 0, 0, false, false, false, false,
+            false, false, true, false, false, false,
+            (int)swStartConditions_e.swStartSketchPlane, 0, false, false);
+        Require(cut != null, "Pin hole cut failed.");
+        cut.Name = "ShaftPinHole";
+        var props = ((IFeature)cut).CustomPropertyManager;
+        props.Add3("DiameterTolerance", (int)swCustomInfoType_e.swCustomInfoText,
+            String.Format(System.Globalization.CultureInfo.InvariantCulture, "+{0:G}/+{1:G} mm", pin[4] * 1000, pin[5] * 1000),
+            (int)swCustomPropertyAddOption_e.swCustomPropertyReplaceValue);
+    }
+
+    private static object ReadHoles(IModelDoc2 doc, string thread, double[][] holes)
+    {
+        var readings = new List<object>();
+        if (holes.Length == 0) return readings;
+        string[] names = { "ShaftTappedHole", "ShaftPinHole" };
+        for (int i = 0; i < names.Length; i++)
+        {
+            double high = 0;
+            double[] cylinder = null;
+            foreach (IFace2 face in FeatureFaces(doc, names[i]))
+            {
+                var surface = (ISurface)face.GetSurface();
+                high = Math.Max(high, ((double[])face.GetBox())[3]);
+                if (!surface.IsCylinder()) continue;
+                var p = (double[])surface.CylinderParams;
+                if (Math.Abs(Math.Abs(p[3]) - 1) < Tol && Math.Abs(p[6] * 2 - holes[i][2]) < Tol) cylinder = p;
+            }
+            Require(cylinder != null, "Missing drilled cylinder for " + names[i]);
+            Require(Math.Abs(cylinder[1] - holes[i][0]) < Tol && Math.Abs(cylinder[2] - holes[i][1]) < Tol &&
+                Math.Abs(high - holes[i][3]) < Tol, "Hole position or depth mismatch for " + names[i] + ": " + high);
+            var feature = (IFeature)((IPartDoc)doc).FeatureByName(names[i]);
+            if (i == 0)
+            {
+                var data = (IWizardHoleFeatureData2)feature.GetDefinition();
+                Require(data.FastenerSize == thread && Math.Abs(data.ThreadDepth - holes[i][4]) < Tol,
+                    "Thread designation or depth differs: " + data.FastenerSize + ", " + data.ThreadDepth);
+                readings.Add(new { thread = data.FastenerSize, thread_depth_mm = data.ThreadDepth * 1000,
+                    diameter_mm = cylinder[6] * 2000, total_depth_mm = high * 1000,
+                    y_mm = cylinder[1] * 1000, z_mm = cylinder[2] * 1000 });
+            }
+            else readings.Add(new { diameter_mm = cylinder[6] * 2000, depth_mm = high * 1000,
+                y_mm = cylinder[1] * 1000, z_mm = cylinder[2] * 1000 });
+        }
+        return readings;
+    }
+
+    public static object Run(double[] profile, double[][] slots, double[][] fillets, double[][] chamfers, string thread, double[][] holes, string output, string template, TextWriter log)
     {
         return SteppedShaft.RunWithFeatures<object>(profile, output, template, log,
             doc => {
                 for (int i = 0; i < slots.Length; i++) AddSlot(doc, slots[i], i + 1);
                 AddFinishes(doc, fillets, chamfers);
+                AddHoles(doc, thread, holes);
             },
             (doc, revision, path) => {
                 Require(doc.ForceRebuild3(false), "Rebuild after reopen failed.");
@@ -237,7 +329,7 @@ public static class FeaturedShaft
                         width_mm = width * 1000, depth_mm = depth * 1000 });
                 }
                 return new { body_count = bodies.Length, total_length_mm = (xMax - xMin) * 1000,
-                    revision, rebuild_passed = true, keyways = readings, finishes = ReadFinishes(doc, fillets, chamfers) };
+                    revision, rebuild_passed = true, keyways = readings, finishes = ReadFinishes(doc, fillets, chamfers), holes = ReadHoles(doc, thread, holes) };
             });
     }
 }
