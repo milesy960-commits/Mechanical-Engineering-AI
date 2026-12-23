@@ -1,0 +1,65 @@
+Opened model copy: errors=0, warnings=0
+View reference: D:\AI-Projects\Mechanical-Engineering-AI-cad-loop-01\08-Projects\D002-API闭环\drawing-test\weight-original-01\SteppedShaft-weight-original-01.SLDPRT; requested: D:\AI-Projects\Mechanical-Engineering-AI-cad-loop-01\08-Projects\D002-API闭环\drawing-test\weight-original-01\SteppedShaft-weight-original-01.SLDPRT
+Template note: “图样代号” | $PRPSHEET:"代号"
+Template note:   | $PRPSHEET:"版本"
+Template note: 1:1 | $PRP:"SW-图纸比例(Sheet Scale)"
+Template note: 1 | $PRPSHEET:"共X张"
+Template note: 1 | $PRPSHEET:"第X张"
+Template note: 0.142 | $PRPSHEET:"质量"
+Template note: “图样名称” | $PRPSHEET:"名称"
+Template note: “图样代号” | $PRPSHEET:"代号"
+Template note:   | $PRPSHEET:"替代"
+Template note:    | $PRPSHEET:"零件号"
+Template note:   | $PRPSHEET:"阶段标记A"
+Template note:   | $PRPSHEET:"阶段标记B"
+Template note:   | $PRPSHEET:"阶段标记S"
+Template note:     | $PRPSHEET:"设计"
+Template note: 材质 <未指定> | $PRPSHEET:"材料"
+Template note:   | $PRPSHEET:"标准审查"
+Template note:   | $PRPSHEET:"工艺审查"
+Template note:   | $PRPSHEET:"审核"
+Template note:   | $PRPSHEET:"批准"
+Template note:   | $PRPSHEET:"校核"
+Template note:   | $PRPSHEET:"主管设计"
+Template note:  | $PRPSHEET:"设计日期"
+Template note:  | $PRPSHEET:"校核日期"
+Template note:  | $PRPSHEET:"主管设计日期"
+Template note:  | $PRPSHEET:"标准日期"
+Template note:  | $PRPSHEET:"工艺日期"
+Template note:  | $PRPSHEET:"审查日期"
+Template note:  | $PRPSHEET:"批准日期"
+Silhouette: 0.065,-0.02,0 to 0.115,-0.02,0
+Silhouette: 0.115,0.02,0 to 0.065,0.02,0
+Silhouette: 0.03,-0.015,0 to 0.065,-0.015,0
+Silhouette: 0.065,0.015,0 to 0.03,0.015,0
+Silhouette: 0.15,0.015,0 to 0.115,0.015,0
+Silhouette: 0,-0.0125,0 to 0.03,-0.0125,0
+Silhouette: 0.03,0.0125,0 to 0,0.0125,0
+Silhouette: 0.18,0.0125,0 to 0.15,0.0125,0
+{
+    "status":  "failed",
+    "drawing":  null,
+    "source_sha256":  "0ED612752482B855F6CD4DA59F41DA57FE806BD26FD9071183D20BCAE9A8B98C",
+    "expected_sha256":  "A3816B86BD83AD54F9B659DFED307168DC3E60C917CB5AFC1DDA3538FD9DCB05",
+    "expected_mm":  {
+                        "Total":  180,
+                        "D1":  25,
+                        "L1":  30,
+                        "D2":  30,
+                        "L2":  35,
+                        "D3":  40,
+                        "L3":  50,
+                        "D4":  30,
+                        "L4":  35,
+                        "D5":  25
+                    },
+    "expected_title":  {
+                           "drawing_name":  "阶梯轴",
+                           "drawing_number":  "D002",
+                           "material":  "未指定",
+                           "notice":  "流程验证，不用于制造"
+                       },
+    "title_input_sha256":  "24B971B978E8DE4E81A3E92EA206A2F5C98B16696434F4B211582576EED3BE8F",
+    "error":  "System.Management.Automation.MethodInvocationException: Exception calling \"Run\" with \"6\" argument(s): \"Cannot set dimension line weights.\" ---\u003e System.InvalidOperationException: Cannot set dimension line weights.\r\n   at SteppedShaftDrawing.Name(IDisplayDimension display, String id, Boolean diameter, TextWriter log)\r\n   at SteppedShaftDrawing.AddDimensions(ISldWorks app, IModelDoc2 doc, IDrawingDoc drawing, IView view, TextWriter log)\r\n   at SteppedShaftDrawing.Run(String model, String template, String target, Dictionary`2 expected, String[] title, TextWriter log)\r\n   at CallSite.Target(Closure , CallSite , Type , Object , Object , Object , Object , Object , Object )\r\n   --- End of inner exception stack trace ---\r\n   at System.Management.Automation.ExceptionHandlingOps.CheckActionPreference(FunctionContext funcContext, Exception exception)\r\n   at System.Management.Automation.Interpreter.ActionCallInstruction`2.Run(InterpretedFrame frame)\r\n   at System.Management.Automation.Interpreter.EnterTryCatchFinallyInstruction.Run(InterpretedFrame frame)\r\n   at System.Management.Automation.Interpreter.EnterTryCatchFinallyInstruction.Run(InterpretedFrame frame)",
+    "error_record":  "Exception calling \"Run\" with \"6\" argument(s): \"Cannot set dimension line weights.\"\r\nAt D:\\AI-Projects\\Mechanical-Engineering-AI-cad-loop-01\\01-SolidWorks\\build-stepped-shaft-drawing.ps1:64 char:5\r\n+     $result.drawing = [SteppedShaftDrawing]::Run($model, $templatePat ...\r\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException\r\n    + FullyQualifiedErrorId : InvalidOperationException\r\n \r\n"
+}

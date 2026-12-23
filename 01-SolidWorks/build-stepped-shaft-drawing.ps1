@@ -1,0 +1,84 @@
+# Windows PowerShell 5.1 x64, STA. SolidWorks 2023 COM.
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory)][string]$Part,
+    [Parameter(Mandatory)][string]$ExpectedJson,
+    [Parameter(Mandatory)][string]$Template,
+    [Parameter(Mandatory)][string]$TitleJson,
+    [Parameter(Mandatory)][string]$OutputDirectory
+)
+$ErrorActionPreference = 'Stop'
+$out = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDirectory)
+if (Test-Path -LiteralPath $out) { throw "Choose a new output directory: $out" }
+New-Item -ItemType Directory -Path $out | Out-Null
+$utf8 = [Text.UTF8Encoding]::new($false)
+$log = [IO.StreamWriter]::new([IO.File]::Open((Join-Path $out 'run.log'),[IO.FileMode]::CreateNew),$utf8)
+$log.AutoFlush = $true
+$result = [ordered]@{ status = 'failed'; drawing = $null }
+$exitCode = 1
+try {
+    if ($PSVersionTable.PSEdition -ne 'Desktop' -or -not [Environment]::Is64BitProcess -or
+        [Threading.Thread]::CurrentThread.GetApartmentState() -ne 'STA') {
+        throw 'Use Windows PowerShell 5.1 x64 with -STA.'
+    }
+    $source = (Resolve-Path -LiteralPath $Part).Path
+    $templatePath = (Resolve-Path -LiteralPath $Template).Path
+    $result.source_sha256 = (Get-FileHash -LiteralPath $source).Hash
+    $result.expected_sha256 = (Get-FileHash -LiteralPath $ExpectedJson).Hash
+    $golden = Get-Content -LiteralPath $ExpectedJson -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($golden.units -cne 'mm' -or $golden.part_type -cne 'stepped_shaft' -or $golden.segments.Count -lt 2) {
+        throw 'Expected a stepped-shaft payload in mm.'
+    }
+    $expected = [Collections.Generic.Dictionary[string,double]]::new()
+    $expected.Add('Total',[double]$golden.total_length_mm)
+    for ($i = 0; $i -lt $golden.segments.Count; $i++) {
+        $expected.Add(('D'+($i+1)),[double]$golden.segments[$i].diameter_mm)
+        if ($i -lt $golden.segments.Count - 1) {
+            $expected.Add(('L'+($i+1)),[double]$golden.segments[$i].length_mm)
+        }
+    }
+    $result.expected_mm = $expected
+    $title = Get-Content -Raw -Encoding UTF8 -LiteralPath $TitleJson | ConvertFrom-Json
+    $fields = 'drawing_name','drawing_number','material','notice'
+    foreach ($field in $fields) {
+        if ($title.$field -isnot [string] -or [string]::IsNullOrWhiteSpace($title.$field)) {
+            throw "Missing title field: $field"
+        }
+    }
+    $result.expected_title = $title
+    $result.title_input_sha256 = (Get-FileHash -LiteralPath $TitleJson).Hash
+    [string[]]$titleValues = foreach ($field in $fields) { $title.$field }
+
+    $classId = (Get-Item 'Registry::HKEY_CLASSES_ROOT\SldWorks.Application.31\CLSID').GetValue('')
+    $server = (Get-Item "Registry::HKEY_CLASSES_ROOT\CLSID\$classId\LocalServer32").GetValue('').Trim('"')
+    $root = Split-Path -Parent $server
+    $assemblies = foreach ($name in 'SolidWorks.Interop.sldworks.dll','SolidWorks.Interop.swconst.dll') {
+        $assembly = Join-Path $root $name
+        [void][Reflection.Assembly]::LoadFrom($assembly)
+        $assembly
+    }
+    Add-Type -Path (Join-Path $PSScriptRoot 'SteppedShaftDrawing.cs') -ReferencedAssemblies ($assemblies + 'System.dll')
+    $stem = Join-Path $out ('SteppedShaft-' + (Split-Path -Leaf $out))
+    $model = $stem + '.SLDPRT'
+    Copy-Item -LiteralPath $source -Destination $model
+    $result.drawing = [SteppedShaftDrawing]::Run($model, $templatePath, $stem, $expected, $titleValues, $log)
+    if ((Get-FileHash -LiteralPath $source).Hash -ne $result.source_sha256 -or
+        (Get-FileHash -LiteralPath $model).Hash -ne $result.source_sha256) {
+        throw 'Source or copied model bytes changed.'
+    }
+    $result.pdf_sha256 = (Get-FileHash -LiteralPath ($stem + '.pdf')).Hash
+    $result.dwg_sha256 = (Get-FileHash -LiteralPath ($stem + '.dwg')).Hash
+    $result.status = 'passed'
+    $exitCode = 0
+} catch {
+    $result.error = $_.Exception.ToString()
+    $result.error_record = $_ | Out-String
+    [Console]::Error.WriteLine($result.error)
+    [Console]::Error.WriteLine($result.error_record)
+} finally {
+    $json = $result | ConvertTo-Json -Depth 10
+    [IO.File]::WriteAllText((Join-Path $out 'readback.json'),$json + [Environment]::NewLine,$utf8)
+    $log.WriteLine($json)
+    $log.Dispose()
+}
+exit $exitCode

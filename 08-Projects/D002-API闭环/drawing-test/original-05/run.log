@@ -1,0 +1,130 @@
+Opened model copy: errors=0, warnings=0
+View reference: D:\AI-Projects\Mechanical-Engineering-AI-cad-loop-01\08-Projects\D002-API闭环\drawing-test\original-05\SteppedShaft-original-05.SLDPRT; requested: D:\AI-Projects\Mechanical-Engineering-AI-cad-loop-01\08-Projects\D002-API闭环\drawing-test\original-05\SteppedShaft-original-05.SLDPRT
+Template note: 审核 | 审核
+Template note: 校核 | 校核
+Template note: 设计 | 设计
+Template note: 标记 | 标记
+Template note: 处数 | 处数
+Template note: 分区 | 分区
+Template note: 更改文件号 | 更改文件号
+Template note: 签名 | 签名
+Template note: 年 月 日 | 年 月 日
+Template note: 工艺 | 工艺
+Template note: 标准化 | 标准化
+Template note: 批准 | 批准
+Template note: 阶 段 标 记 | 阶 段 标 记
+Template note: 共  张  | 共  张 
+Template note: 第  张 | 第  张
+Template note: 重量 | 重量
+Template note: 比例 | 比例
+Template note:   日期 |   日期
+Template note:   签字 |   签字
+Template note: 底图总号 | 底图总号
+Template note: 旧底图总号 | 旧底图总号
+Template note: 描校 | 描校
+Template note: 描图 | 描图
+Template note: 借(通)用件登记 | 借(通)用件登记
+Template note: 零 件 代 号 | 零 件 代 号
+Template note: 版本 | 版本
+Template note: 主管设计 | 主管设计
+Template note: 替代 | 替代
+Template note: “图样代号” | $PRPSHEET:"代号"
+Template note:   | $PRPSHEET:"版本"
+Template note: 1:1 | $PRP:"SW-图纸比例(Sheet Scale)"
+Template note: 1 | $PRPSHEET:"共X张"
+Template note: 1 | $PRPSHEET:"第X张"
+Template note: 0.142 | $PRPSHEET:"质量"
+Template note: “图样名称” | $PRPSHEET:"名称"
+Template note: “图样代号” | $PRPSHEET:"代号"
+Template note:   | $PRPSHEET:"替代"
+Template note:    | $PRPSHEET:"零件号"
+Template note:   | $PRPSHEET:"阶段标记A"
+Template note:   | $PRPSHEET:"阶段标记B"
+Template note:   | $PRPSHEET:"阶段标记S"
+Template note:     | $PRPSHEET:"设计"
+Template note: 材质 <未指定> | $PRPSHEET:"材料"
+Template note:   | $PRPSHEET:"标准审查"
+Template note:   | $PRPSHEET:"工艺审查"
+Template note:   | $PRPSHEET:"审核"
+Template note:   | $PRPSHEET:"批准"
+Template note:   | $PRPSHEET:"校核"
+Template note:   | $PRPSHEET:"主管设计"
+Template note:  | $PRPSHEET:"设计日期"
+Template note:  | $PRPSHEET:"校核日期"
+Template note:  | $PRPSHEET:"主管设计日期"
+Template note:  | $PRPSHEET:"标准日期"
+Template note:  | $PRPSHEET:"工艺日期"
+Template note:  | $PRPSHEET:"审查日期"
+Template note:  | $PRPSHEET:"批准日期"
+Template note: 1 | <ZONEC>
+Template note: 2 | <ZONEC>
+Template note: 7 | <ZONEC>
+Template note: 6 | <ZONEC>
+Template note: 5 | <ZONEC>
+Template note: 4 | <ZONEC>
+Template note: 3 | <ZONEC>
+Template note: 8 | <ZONEC>
+Template note: 8 | <ZONEC>
+Template note: 7 | <ZONEC>
+Template note: 4 | <ZONEC>
+Template note: 5 | <ZONEC>
+Template note: 3 | <ZONEC>
+Template note: 6 | <ZONEC>
+Template note: 2 | <ZONEC>
+Template note: 1 | <ZONEC>
+Template note: F | <ZONER>
+Template note: E | <ZONER>
+Template note: D | <ZONER>
+Template note: C | <ZONER>
+Template note: B | <ZONER>
+Template note: A | <ZONER>
+Template note: A | <ZONER>
+Template note: B | <ZONER>
+Template note: C | <ZONER>
+Template note: D | <ZONER>
+Silhouette: 0.065,-0.02,0 to 0.115,-0.02,0
+Silhouette: 0.115,0.02,0 to 0.065,0.02,0
+Silhouette: 0.03,-0.015,0 to 0.065,-0.015,0
+Silhouette: 0.065,0.015,0 to 0.03,0.015,0
+Silhouette: 0.15,0.015,0 to 0.115,0.015,0
+Silhouette: 0,-0.0125,0 to 0.03,-0.0125,0
+Silhouette: 0.03,0.0125,0 to 0,0.0125,0
+Silhouette: 0.18,0.0125,0 to 0.15,0.0125,0
+Added D1: 25
+Added L1: 30
+Added D2: 30
+Added L2: 35
+Added D3: 40
+Added L3: 50
+Added D4: 60
+Added L4: 35
+Added D5: 50
+Added Total: 180
+SaveAs SteppedShaft-original-05.SLDDRW: errors=0, warnings=0
+Readback D1: 25 mm, attachments=2
+Readback L1: 30 mm, attachments=1
+Readback D2: 30 mm, attachments=2
+Readback L2: 35 mm, attachments=1
+Readback D3: 40 mm, attachments=2
+Readback L3: 50 mm, attachments=1
+Readback D4: 60 mm, attachments=1
+{
+    "status":  "failed",
+    "drawing":  null,
+    "source_sha256":  "0ED612752482B855F6CD4DA59F41DA57FE806BD26FD9071183D20BCAE9A8B98C",
+    "expected_sha256":  "A3816B86BD83AD54F9B659DFED307168DC3E60C917CB5AFC1DDA3538FD9DCB05",
+    "expected_mm":  {
+                        "Total":  180,
+                        "D1":  25,
+                        "L1":  30,
+                        "D2":  30,
+                        "L2":  35,
+                        "D3":  40,
+                        "L3":  50,
+                        "D4":  30,
+                        "L4":  35,
+                        "D5":  25
+                    },
+    "error":  "System.Management.Automation.MethodInvocationException: Exception calling \"Run\" with \"5\" argument(s): \"Unexpected dimension: D4\" ---\u003e System.InvalidOperationException: Unexpected dimension: D4\r\n   at SteppedShaftDrawing.Run(String model, String template, String target, Dictionary`2 expected, TextWriter log)\r\n   at CallSite.Target(Closure , CallSite , Type , Object , Object , Object , Object , Object )\r\n   --- End of inner exception stack trace ---\r\n   at System.Management.Automation.ExceptionHandlingOps.CheckActionPreference(FunctionContext funcContext, Exception exception)\r\n   at System.Management.Automation.Interpreter.ActionCallInstruction`2.Run(InterpretedFrame frame)\r\n   at System.Management.Automation.Interpreter.EnterTryCatchFinallyInstruction.Run(InterpretedFrame frame)\r\n   at System.Management.Automation.Interpreter.EnterTryCatchFinallyInstruction.Run(InterpretedFrame frame)",
+    "error_record":  "Exception calling \"Run\" with \"5\" argument(s): \"Unexpected dimension: D4\"\r\nAt D:\\AI-Projects\\Mechanical-Engineering-AI-cad-loop-01\\01-SolidWorks\\build-stepped-shaft-drawing.ps1:53 char:5\r\n+     $result.drawing = [SteppedShaftDrawing]::Run($model, $templatePat ...\r\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException\r\n    + FullyQualifiedErrorId : InvalidOperationException\r\n \r\n"
+}

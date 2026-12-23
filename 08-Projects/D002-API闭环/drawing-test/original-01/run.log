@@ -1,0 +1,20 @@
+{
+    "status":  "failed",
+    "drawing":  null,
+    "source_sha256":  "0ED612752482B855F6CD4DA59F41DA57FE806BD26FD9071183D20BCAE9A8B98C",
+    "expected_sha256":  "A3816B86BD83AD54F9B659DFED307168DC3E60C917CB5AFC1DDA3538FD9DCB05",
+    "expected_mm":  {
+                        "Total":  180,
+                        "D1":  25,
+                        "L1":  30,
+                        "D2":  30,
+                        "L2":  35,
+                        "D3":  40,
+                        "L3":  50,
+                        "D4":  30,
+                        "L4":  35,
+                        "D5":  25
+                    },
+    "error":  "System.Exception: d:\\AI-Projects\\Mechanical-Engineering-AI-cad-loop-01\\01-SolidWorks\\SteppedShaftDrawing.cs(98) : “object”不包含“ArrayData”的定义，并且找不到可接受类型为“object”的第一个参数的扩展方法“ArrayData”(是否缺少 using 指令或程序集引用?)\n\nd:\\AI-Projects\\Mechanical-Engineering-AI-cad-loop-01\\01-SolidWorks\\SteppedShaftDrawing.cs(97) :         IMathPoint point = (IMathPoint)math.CreatePoint(new double[] { x, y, 0 });\n\nd:\\AI-Projects\\Mechanical-Engineering-AI-cad-loop-01\\01-SolidWorks\\SteppedShaftDrawing.cs(98) : \u003e\u003e\u003e         return (double[])point.MultiplyTransform(view.ModelToViewTransform).ArrayData;\n\nd:\\AI-Projects\\Mechanical-Engineering-AI-cad-loop-01\\01-SolidWorks\\SteppedShaftDrawing.cs(99) :     }\n",
+    "error_record":  "Add-Type : d:\\AI-Projects\\Mechanical-Engineering-AI-cad-loop-01\\01-SolidWorks\\SteppedShaftDrawing.cs(98) : “object”不包含“\r\nArrayData”的定义，并且找不到可接受类型为“object”的第一个参数的扩展方法“ArrayData”(是否缺少 using 指令或程序集引用?)\r\n\r\nd:\\AI-Projects\\Mechanical-Engineering-AI-cad-loop-01\\01-SolidWorks\\SteppedShaftDrawing.cs(97) :         IMathPoint poin\r\nt = (IMathPoint)math.CreatePoint(new double[] { x, y, 0 });\r\n\r\nd:\\AI-Projects\\Mechanical-Engineering-AI-cad-loop-01\\01-SolidWorks\\SteppedShaftDrawing.cs(98) : \u003e\u003e\u003e         return (dou\r\nble[])point.MultiplyTransform(view.ModelToViewTransform).ArrayData;\r\n\r\nd:\\AI-Projects\\Mechanical-Engineering-AI-cad-loop-01\\01-SolidWorks\\SteppedShaftDrawing.cs(99) :     }\r\n\r\nAt D:\\AI-Projects\\Mechanical-Engineering-AI-cad-loop-01\\01-SolidWorks\\build-stepped-shaft-drawing.ps1:49 char:5\r\n+     Add-Type -Path (Join-Path $PSScriptRoot \u0027SteppedShaftDrawing.cs\u0027) ...\r\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : InvalidData: (Microsoft.Power...peCompilerError:AddTypeCompilerError) [Add-Type], Except \r\n   ion\r\n    + FullyQualifiedErrorId : SOURCE_CODE_ERROR,Microsoft.PowerShell.Commands.AddTypeCommand\r\n \r\n"
+}
