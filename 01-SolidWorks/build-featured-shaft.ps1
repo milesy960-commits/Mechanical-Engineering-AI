@@ -2,7 +2,8 @@
 param(
     [Parameter(Mandatory)][string]$InputJson,
     [Parameter(Mandatory)][string]$OutputDirectory,
-    [string]$TemplatePath
+    [string]$TemplatePath,
+    [switch]$IncludeFinishes
 )
 $ErrorActionPreference = 'Stop'
 $inputPath = (Resolve-Path -LiteralPath $InputJson).Path
@@ -28,6 +29,22 @@ foreach ($slot in $spec.keyways) {
     $slots.Add([double[]]@(($slot.start_x_mm / 1000), ($slot.end_x_mm / 1000), ($slot.width_mm / 1000), ($slot.depth_mm / 1000), ($radius / 1000),
         [int]($slot.form -ceq 'A')))
 }
+$fillets = [Collections.Generic.List[double[]]]::new()
+$chamfers = [Collections.Generic.List[double[]]]::new()
+if ($IncludeFinishes) {
+    foreach ($f in $spec.shoulder_fillets) {
+        if ($f.radius_mm -le 0 -or $f.x_mm -le 0 -or $f.x_mm -ge $base.total_length_mm -or
+            $f.x_mm -notin $base.segments.end_x_mm) { throw 'Invalid shoulder fillet.' }
+        $fillets.Add([double[]]@(($f.x_mm / 1000), ($f.radius_mm / 1000)))
+    }
+    foreach ($c in $spec.end_chamfers) {
+        if ($c.end -cnotin @('left','right') -or $c.angle_deg -ne 45 -or $c.distance_mm -le 0) {
+            throw 'Invalid end chamfer. This entry point requires 45 degrees.'
+        }
+        $x = if ($c.end -ceq 'left') { 0 } else { $base.total_length_mm }
+        $chamfers.Add([double[]]@(($x / 1000), ($c.distance_mm / 1000), ($c.angle_deg * [Math]::PI / 180)))
+    }
+}
 $profile = [double[]]($base.revolve_profile_points_mm | ForEach-Object { $_[0]; $_[1] })
 $output = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDirectory)
 if (Test-Path -LiteralPath $output) { throw 'Choose a new output directory.' }
@@ -42,7 +59,7 @@ try {
         $file
     })
     Add-Type -Path @((Join-Path $PSScriptRoot 'SteppedShaft.cs'),(Join-Path $PSScriptRoot 'FeaturedShaft.cs')) -ReferencedAssemblies ($dlls + 'System.dll')
-    $reading = [FeaturedShaft]::Run($profile, $slots.ToArray(), (Join-Path $output ('FeaturedShaft-' + (Split-Path -Leaf $output) + '.SLDPRT')), $TemplatePath, $log)
+    $reading = [FeaturedShaft]::Run($profile, $slots.ToArray(), $fillets.ToArray(), $chamfers.ToArray(), (Join-Path $output ('FeaturedShaft-' + (Split-Path -Leaf $output) + '.SLDPRT')), $TemplatePath, $log)
     if ([Math]::Abs($reading.total_length_mm - $base.total_length_mm) -gt 0.001) { throw 'Shaft length differs after reopen.' }
     $reading | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $output 'readback.json') -Encoding UTF8
 } catch {

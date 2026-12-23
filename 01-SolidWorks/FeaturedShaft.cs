@@ -89,11 +89,114 @@ public static class FeaturedShaft
         cut.Name = "ShaftKeyway-" + index;
     }
 
-    public static object Run(double[] profile, double[][] slots, string output, string template, TextWriter log)
+    private static IBody2 Solid(IModelDoc2 doc)
+    {
+        var bodies = (Array)((IPartDoc)doc).GetBodies2((int)swBodyType_e.swSolidBody, false);
+        Require(bodies != null && bodies.Length == 1, "Expected one solid.");
+        return (IBody2)bodies.GetValue(0);
+    }
+
+    private static void SelectCircularEdges(IModelDoc2 doc, double x, bool smallest)
+    {
+        var edges = new List<IEdge>();
+        double chosen = smallest ? double.PositiveInfinity : double.NegativeInfinity;
+        foreach (IEdge edge in (Array)Solid(doc).GetEdges())
+        {
+            var curve = (ICurve)edge.GetCurve();
+            if (!curve.IsCircle()) continue;
+            var p = (double[])curve.CircleParams;
+            if (Math.Abs(p[0] - x) > Tol || Math.Abs(p[1]) > Tol ||
+                Math.Abs(p[2]) > Tol || Math.Abs(Math.Abs(p[3]) - 1) > Tol) continue;
+            if (smallest ? p[6] < chosen - Tol : p[6] > chosen + Tol)
+            {
+                edges.Clear();
+                chosen = p[6];
+            }
+            if (Math.Abs(p[6] - chosen) < Tol) edges.Add(edge);
+        }
+        Require(edges.Count > 0, "No circular edge at x=" + x);
+        doc.ClearSelection2(true);
+        var data = ((ISelectionMgr)doc.SelectionManager).CreateSelectData();
+        data.Mark = 1;
+        foreach (IEdge edge in edges)
+            Require(((IEntity)edge).Select4(true, data), "Cannot select edge at x=" + x);
+    }
+
+    private static void AddFinishes(IModelDoc2 doc, double[][] fillets, double[][] chamfers)
+    {
+        for (int i = 0; i < fillets.Length; i++)
+        {
+            SelectCircularEdges(doc, fillets[i][0], true);
+            var f = doc.FeatureManager.FeatureFillet(
+                (int)swFeatureFilletOptions_e.swFeatureFilletUniformRadius, fillets[i][1],
+                (int)swFeatureFilletType_e.swFeatureFilletType_Simple,
+                (int)swFilletOverFlowType_e.swFilletOverFlowType_Default, null, null, null);
+            Require(f != null, "Fillet failed at x=" + fillets[i][0]);
+            ((IFeature)f).Name = "ShaftFillet-" + (i + 1);
+        }
+        for (int i = 0; i < chamfers.Length; i++)
+        {
+            SelectCircularEdges(doc, chamfers[i][0], false);
+            var f = doc.FeatureManager.InsertFeatureChamfer(0, (int)swChamferType_e.swChamferAngleDistance,
+                chamfers[i][1], chamfers[i][2], 0, 0, 0, 0);
+            Require(f != null, "Chamfer failed at x=" + chamfers[i][0]);
+            f.Name = "ShaftChamfer-" + (i + 1);
+        }
+    }
+
+    private static Array FeatureFaces(IModelDoc2 doc, string name)
+    {
+        var feature = (IFeature)((IPartDoc)doc).FeatureByName(name);
+        bool warning;
+        Require(feature != null && feature.GetErrorCode2(out warning) == 0, "Missing or failed feature: " + name);
+        var faces = (Array)feature.GetFaces();
+        Require(faces != null && faces.Length > 0, "Feature has no faces: " + name);
+        return faces;
+    }
+
+    private static object ReadFinishes(IModelDoc2 doc, double[][] fillets, double[][] chamfers)
+    {
+        var rounds = new List<object>();
+        var bevels = new List<object>();
+        for (int i = 0; i < fillets.Length; i++)
+        {
+            double radius = double.NaN;
+            foreach (IFace2 face in FeatureFaces(doc, "ShaftFillet-" + (i + 1)))
+            {
+                var surface = (ISurface)face.GetSurface();
+                if (!surface.IsTorus()) continue;
+                radius = ((double[])surface.TorusParams)[7];
+                Require(Math.Abs(radius - fillets[i][1]) < Tol, "Fillet radius mismatch: " + radius);
+            }
+            Require(!double.IsNaN(radius), "No toroidal fillet surface.");
+            rounds.Add(new { shoulder_x_mm = fillets[i][0] * 1000, radius_mm = radius * 1000 });
+        }
+        for (int i = 0; i < chamfers.Length; i++)
+        {
+            double low = double.PositiveInfinity, high = double.NegativeInfinity, angle = double.NaN;
+            foreach (IFace2 face in FeatureFaces(doc, "ShaftChamfer-" + (i + 1)))
+            {
+                var surface = (ISurface)face.GetSurface();
+                if (!surface.IsCone()) continue;
+                var box = (double[])face.GetBox();
+                low = Math.Min(low, box[0]);
+                high = Math.Max(high, box[3]);
+                angle = Math.Abs(((double[])surface.ConeParams)[7]);
+            }
+            Require(Math.Abs(high - low - chamfers[i][1]) < Tol &&
+                Math.Abs(angle - chamfers[i][2]) < Tol, "Chamfer geometry mismatch: " + (high - low) + ", " + angle);
+            bevels.Add(new { min_x_mm = low * 1000, max_x_mm = high * 1000,
+                distance_mm = (high - low) * 1000, angle_deg = angle * 180 / Math.PI });
+        }
+        return new { fillets = rounds, chamfers = bevels };
+    }
+
+    public static object Run(double[] profile, double[][] slots, double[][] fillets, double[][] chamfers, string output, string template, TextWriter log)
     {
         return SteppedShaft.RunWithFeatures<object>(profile, output, template, log,
             doc => {
                 for (int i = 0; i < slots.Length; i++) AddSlot(doc, slots[i], i + 1);
+                AddFinishes(doc, fillets, chamfers);
             },
             (doc, revision, path) => {
                 Require(doc.ForceRebuild3(false), "Rebuild after reopen failed.");
@@ -134,7 +237,7 @@ public static class FeaturedShaft
                         width_mm = width * 1000, depth_mm = depth * 1000 });
                 }
                 return new { body_count = bodies.Length, total_length_mm = (xMax - xMin) * 1000,
-                    revision, rebuild_passed = true, keyways = readings };
+                    revision, rebuild_passed = true, keyways = readings, finishes = ReadFinishes(doc, fillets, chamfers) };
             });
     }
 }
