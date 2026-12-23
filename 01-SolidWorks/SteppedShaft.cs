@@ -192,6 +192,17 @@ public static class SteppedShaft
 
     public static ShaftReading Run(double[] pointsMm, string output, string template, TextWriter log)
     {
+        return RunWithFeatures(pointsMm, output, template, log, null, (doc, revision, resolvedTemplate) => {
+            ShaftReading reading = Measure(doc);
+            reading.solidworks_revision = revision;
+            reading.template = resolvedTemplate;
+            return reading;
+        });
+    }
+
+    public static T RunWithFeatures<T>(double[] pointsMm, string output, string template,
+        TextWriter log, Action<IModelDoc2> featureBuilder, Func<IModelDoc2, string, string, T> readback)
+    {
         ISldWorks app = Connect();
         string revision = app.RevisionNumber();
         Require(revision.Split('.')[0] == "31", "Expected SolidWorks 2023. Found " + revision);
@@ -209,6 +220,7 @@ public static class SteppedShaft
             Array initial = ((IPartDoc)owned).GetBodies2((int)swBodyType_e.swSolidBody, false) as Array;
             Require(initial == null || initial.Length == 0, "Part template must be empty.");
             Build(owned, pointsMm, log);
+            if (featureBuilder != null) featureBuilder(owned);
             int errors = 0, warnings = 0;
             bool saved = owned.Extension.SaveAs(output, (int)swSaveAsVersion_e.swSaveAsCurrentVersion,
                 (int)swSaveAsOptions_e.swSaveAsOptions_Silent, null, ref errors, ref warnings);
@@ -225,10 +237,7 @@ public static class SteppedShaft
             if (reopened != null && SamePath(reopened.GetPathName(), output)) owned = reopened;
             log.WriteLine("OpenDoc6 errors=" + errors + "; warnings=" + warnings);
             Require(owned != null && errors == 0, "Could not reopen the saved part.");
-            ShaftReading reading = Measure(owned);
-            reading.solidworks_revision = revision;
-            reading.template = template;
-            return reading;
+            return readback(owned, revision, template);
         }
         finally
         {
