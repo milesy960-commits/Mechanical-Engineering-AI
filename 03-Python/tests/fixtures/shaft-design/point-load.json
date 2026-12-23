@@ -1,0 +1,57 @@
+{
+  "material": {
+    "grade": "45",
+    "heat_treatment": "quenching_and_tempering",
+    "blank_diameter_mm": 200,
+    "basis": "教材例题条件性回归，表15-1 p.378 的毛坯行上界；非实际选材"
+  },
+  "drive": {
+    "material_group": "45",
+    "power_kw": 9.41,
+    "speed_rpm": 93.61,
+    "coefficient_a0": 112,
+    "coefficient_basis": "《机械设计》第十一版例15-1 p.394–395，表15-3 p.386"
+  },
+  "torque": {
+    "nature": "pulsating",
+    "alpha": 0.6,
+    "alpha_basis": "《机械设计》第十一版例15-1 p.397，脉动扭矩",
+    "magnitude_nm": 960,
+    "magnitude_basis": "例15-1 p.397 C 截面校核扭矩；用于本回归截面，不外推"
+  },
+  "segments": [
+    {
+      "id": "C",
+      "diameter_mm": {
+        "value": 70,
+        "source": "user",
+        "basis": "教材例15-1 p.397 C 截面回归数据"
+      },
+      "length_mm": {
+        "value": 1000,
+        "source": "user",
+        "basis": "合成测试几何"
+      },
+      "keyway_count": 0,
+      "keyway_allowance_percent": 0,
+      "interval_x_mm": [
+        0,
+        1000
+      ],
+      "interval_basis": "合成测试几何"
+    }
+  ],
+  "statics": {
+    "support_x_mm": [
+      0,
+      1000
+    ],
+    "point_loads": [
+      {
+        "x_mm": 500,
+        "force_y_n": -3600,
+        "force_z_n": 0
+      }
+    ]
+  }
+}
