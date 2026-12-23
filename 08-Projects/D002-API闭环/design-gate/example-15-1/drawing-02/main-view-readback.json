@@ -1,0 +1,313 @@
+{
+  "status": "passed",
+  "drawing": {
+    "revision": "31.5.0",
+    "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2023\\templates\\gb_a2.drwdot",
+    "sheet_format": "v:\\updated cs\\a2 - gb.slddrt",
+    "first_angle": true,
+    "view_scale": 1,
+    "sheet_scale": 1,
+    "material": "45钢（调质）",
+    "drawing_name": "阶梯轴",
+    "drawing_number": "D002-15-1",
+    "notice": "键槽、圆角、倒角、公差未表达，不用于制造",
+    "sheet_size_m": [
+      0.594,
+      0.42
+    ],
+    "view_bounds_m": [
+      0.08759999999999997,
+      0.18580000000000002,
+      0.5064,
+      0.2846
+    ],
+    "referenced_model": "D:\\AI-Projects\\Mechanical-Engineering-AI-parts-01\\output\\drawing-02-keyway-view-09\\SteppedShaft-drawing-02-keyway-view-09.SLDPRT",
+    "dimensions": [
+      {
+        "id": "D1",
+        "millimeters": 55,
+        "dangling": false,
+        "numeric_override": false,
+        "shows_value": true,
+        "prefix": "<MOD-DIAM>",
+        "suffix": "",
+        "above": "",
+        "below": "",
+        "attached_entities": 2,
+        "position_m": [
+          0.13699999999999998,
+          0.24720000000000003,
+          0
+        ]
+      },
+      {
+        "id": "D2",
+        "millimeters": 62,
+        "dangling": false,
+        "numeric_override": false,
+        "shows_value": true,
+        "prefix": "<MOD-DIAM>",
+        "suffix": "",
+        "above": "",
+        "below": "",
+        "attached_entities": 2,
+        "position_m": [
+          0.20299999999999999,
+          0.24720000000000003,
+          0
+        ]
+      },
+      {
+        "id": "D3",
+        "millimeters": 65,
+        "dangling": false,
+        "numeric_override": false,
+        "shows_value": true,
+        "prefix": "<MOD-DIAM>",
+        "suffix": "",
+        "above": "",
+        "below": "",
+        "attached_entities": 2,
+        "position_m": [
+          0.26,
+          0.24720000000000003,
+          0
+        ]
+      },
+      {
+        "id": "D4",
+        "millimeters": 70,
+        "dangling": false,
+        "numeric_override": false,
+        "shows_value": true,
+        "prefix": "<MOD-DIAM>",
+        "suffix": "",
+        "above": "",
+        "below": "",
+        "attached_entities": 2,
+        "position_m": [
+          0.32999999999999996,
+          0.24720000000000003,
+          0
+        ]
+      },
+      {
+        "id": "D5",
+        "millimeters": 82,
+        "dangling": false,
+        "numeric_override": false,
+        "shows_value": true,
+        "prefix": "<MOD-DIAM>",
+        "suffix": "",
+        "above": "",
+        "below": "",
+        "attached_entities": 2,
+        "position_m": [
+          0.374,
+          0.24720000000000003,
+          0
+        ]
+      },
+      {
+        "id": "D6",
+        "millimeters": 77,
+        "dangling": false,
+        "numeric_override": false,
+        "shows_value": true,
+        "prefix": "<MOD-DIAM>",
+        "suffix": "",
+        "above": "",
+        "below": "",
+        "attached_entities": 2,
+        "position_m": [
+          0.42099999999999993,
+          0.24720000000000003,
+          0
+        ]
+      },
+      {
+        "id": "D7",
+        "millimeters": 65,
+        "dangling": false,
+        "numeric_override": false,
+        "shows_value": true,
+        "prefix": "<MOD-DIAM>",
+        "suffix": "",
+        "above": "",
+        "below": "",
+        "attached_entities": 2,
+        "position_m": [
+          0.48,
+          0.24720000000000003,
+          0
+        ]
+      },
+      {
+        "id": "A1",
+        "millimeters": 75.99999999999996,
+        "dangling": false,
+        "numeric_override": false,
+        "shows_value": true,
+        "prefix": "",
+        "suffix": "",
+        "above": "",
+        "below": "",
+        "attached_entities": 2,
+        "position_m": [
+          0.32999999999999996,
+          0.30060000000000003,
+          0
+        ]
+      },
+      {
+        "id": "A2",
+        "millimeters": 140,
+        "dangling": false,
+        "numeric_override": false,
+        "shows_value": true,
+        "prefix": "",
+        "suffix": "",
+        "above": "",
+        "below": "",
+        "attached_entities": 2,
+        "position_m": [
+          0.298,
+          0.3146,
+          0
+        ]
+      },
+      {
+        "id": "A3",
+        "millimeters": 82.00000000000001,
+        "dangling": false,
+        "numeric_override": false,
+        "shows_value": true,
+        "prefix": "",
+        "suffix": "",
+        "above": "",
+        "below": "",
+        "attached_entities": 2,
+        "position_m": [
+          0.13699999999999998,
+          0.30060000000000003,
+          0
+        ]
+      },
+      {
+        "id": "A4",
+        "millimeters": 12.00000000000001,
+        "dangling": false,
+        "numeric_override": false,
+        "shows_value": true,
+        "prefix": "",
+        "suffix": "",
+        "above": "",
+        "below": "",
+        "attached_entities": 2,
+        "position_m": [
+          0.374,
+          0.30060000000000003,
+          0
+        ]
+      },
+      {
+        "id": "A5",
+        "millimeters": 93.99999999999997,
+        "dangling": false,
+        "numeric_override": false,
+        "shows_value": true,
+        "prefix": "",
+        "suffix": "",
+        "above": "",
+        "below": "",
+        "attached_entities": 2,
+        "position_m": [
+          0.415,
+          0.3146,
+          0
+        ]
+      },
+      {
+        "id": "A6",
+        "millimeters": 36.00000000000003,
+        "dangling": false,
+        "numeric_override": false,
+        "shows_value": true,
+        "prefix": "",
+        "suffix": "",
+        "above": "",
+        "below": "",
+        "attached_entities": 2,
+        "position_m": [
+          0.48,
+          0.30060000000000003,
+          0
+        ]
+      },
+      {
+        "id": "A7",
+        "millimeters": 402,
+        "dangling": false,
+        "numeric_override": false,
+        "shows_value": true,
+        "prefix": "",
+        "suffix": "",
+        "above": "",
+        "below": "",
+        "attached_entities": 2,
+        "position_m": [
+          0.297,
+          0.3276,
+          0
+        ]
+      },
+      {
+        "id": "A8",
+        "millimeters": 49.999999999999986,
+        "dangling": false,
+        "numeric_override": false,
+        "shows_value": true,
+        "prefix": "(",
+        "suffix": ")",
+        "above": "",
+        "below": "",
+        "attached_entities": 2,
+        "position_m": [
+          0.20299999999999999,
+          0.30060000000000003,
+          0
+        ]
+      }
+    ]
+  },
+  "source_sha256": "0EA58AD33B94E0FF7C9A91F638F3B13BEAB357CAB4A129FBB2C49A324589FC0C",
+  "expected_sha256": "0BD1E91FEADD8BFA2B21635DC523DECA2449A73548C0704FA8A683D54E7211F9",
+  "selected_scale": "1:1",
+  "expected_mm": {
+    "A7": 402,
+    "D1": 55,
+    "A6": 36,
+    "D2": 62,
+    "A5": 94,
+    "D3": 65,
+    "A4": 12,
+    "D4": 70,
+    "A3": 82,
+    "D5": 82,
+    "A2": 140,
+    "D6": 77,
+    "A1": 76,
+    "D7": 65,
+    "A8": 50
+  },
+  "expected_title": {
+    "drawing_name": "阶梯轴",
+    "drawing_number": "D002-15-1",
+    "material": "45钢（调质）",
+    "notice": "键槽、圆角、倒角、公差未表达，不用于制造"
+  },
+  "title_input_sha256": "5836A03CE0068BBA3413369FA8D2D5BC8E98A070E40290A4D8D4ED892BCD3DDC",
+  "pdf_sha256": "71299D5DB9577F1AA8AE2198634F124F896746C6C379A594FBFAE257B8922379",
+  "dwg_sha256": "8549A017638611435F4B86D000C43E124AF9985A770FDE6A9258069C2805BB80",
+  "scope": "Main-view dimensions only. Sections, end view, GD&T, roughness, and DWG print review remain pending."
+}
