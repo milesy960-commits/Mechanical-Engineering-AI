@@ -3,7 +3,9 @@ param(
     [Parameter(Mandatory)][string]$CoreConsole,
     [Parameter(Mandatory)][string]$Dwg,
     [Parameter(Mandatory)][string]$Media,
-    [ValidatePattern('^-[a-z0-9-]+$')][string]$Suffix = '-gb'
+    [ValidatePattern('^-[a-z0-9-]+$')][string]$Suffix = '-gb',
+    [ValidateRange(1,2000)][int]$PaperWidthMm = 420,
+    [ValidateRange(1,2000)][int]$PaperHeightMm = 297
 )
 $ErrorActionPreference = 'Stop'
 $source = (Resolve-Path -LiteralPath $Dwg).Path
@@ -42,7 +44,7 @@ $commands += @(
     '(d002-inspect)',
     '(command "_QSAVE")',
     ('(command "_-PLOT" "_Yes" "" "DWG To PDF.pc3" ' + (Get-LispString $Media) +
-    ' "_Millimeters" "_Landscape" "_No" "_Window" ''(0 0) ''(420 297) "1=1" "_Center" "_Yes" "monochrome.ctb" "_Yes" "_As" ' +
+    ' "_Millimeters" "_Landscape" "_No" "_Window" ''(0 0) ''(' + $PaperWidthMm + ' ' + $PaperHeightMm + ') "1=1" "_Center" "_Yes" "monochrome.ctb" "_Yes" "_As" ' +
     (Get-LispString $pdf) + ' "_No" "_Yes")'),
     '(princ "\nD002_PLOT_END\n")'
 )
@@ -58,7 +60,7 @@ $summary | Write-Output
 $checks = $summary | Where-Object { $_ -like 'D002_DWG_CHECK*' }
 $fonts = @($summary | Where-Object { $_ -like 'D002_FONT*' })
 if ($process.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $pdf -PathType Leaf) -or
-    $checks -notmatch 'outline50=[1-9]\d* center25=1 dims25=10' -or $fonts.Count -eq 0 -or
+    $checks -notmatch 'outline50=[1-9]\d* center25=1 dims25=[1-9]\d*' -or $fonts.Count -eq 0 -or
     ($summary | Where-Object { $_ -like 'D002_DIMSTYLE*' -and $_ -notmatch ' 25 25$' }) -or
     ($fonts | Where-Object { $_ -notmatch ' gbenor\.shx gbcbig\.shx$' })) {
     throw "Core Console checks failed. See $log"
@@ -77,7 +79,8 @@ $dimCount = @($before | Where-Object { $_ -like 'D002_AUDIT_DIM *' }).Count
 $dimTextCount = @($before | Where-Object { $_ -like 'D002_AUDIT_DIMTEXT *' }).Count
 $title = @($lines | Where-Object { $_ -match '^D002_TITLE (page|label)$' })
 $difference = @(Compare-Object -ReferenceObject $before -DifferenceObject $after -CaseSensitive)
-if ($reopened.ExitCode -ne 0 -or $textCount -lt 1 -or $dimCount -ne 10 -or $dimTextCount -lt 10 -or
+if ($reopened.ExitCode -ne 0 -or $textCount -lt 1 -or $dimCount -lt 1 -or $dimTextCount -lt $dimCount -or
+    $checks -notmatch (" dims25=" + $dimCount + "$") -or
     $title.Count -ne 4 -or ($savedLines | Where-Object { $_ -match '^D002_ALERT ' }) -or
     $difference.Count -or (Get-FileHash -LiteralPath $source).Hash -ne $sourceHash) {
     $difference | Write-Output

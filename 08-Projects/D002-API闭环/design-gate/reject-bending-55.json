@@ -1,0 +1,102 @@
+{
+  "status": "rejected",
+  "cad_called": false,
+  "material": {
+    "grade": "45",
+    "heat_treatment": "quenching_and_tempering",
+    "blank_diameter_mm": 200,
+    "basis": "\u6559\u6750\u4f8b\u9898\u6761\u4ef6\u6027\u56de\u5f52\uff0c\u886815-1 p.378 \u7684\u6bdb\u576f\u884c\u4e0a\u754c\uff1b\u975e\u5b9e\u9645\u9009\u6750"
+  },
+  "drive": {
+    "material_group": "45",
+    "power_kw": 9.41,
+    "speed_rpm": 93.61,
+    "coefficient_a0": 112,
+    "coefficient_basis": "\u300a\u673a\u68b0\u8bbe\u8ba1\u300b\u7b2c\u5341\u4e00\u7248\u4f8b15-1 p.394\u2013395\uff0c\u886815-3 p.386"
+  },
+  "torque": {
+    "nature": "pulsating",
+    "alpha": 0.6,
+    "alpha_basis": "\u300a\u673a\u68b0\u8bbe\u8ba1\u300b\u7b2c\u5341\u4e00\u7248\u4f8b15-1 p.397\uff0c\u8109\u52a8\u626d\u77e9",
+    "magnitude_nm": 960,
+    "magnitude_basis": "\u4f8b15-1 p.397 C \u622a\u9762\u6821\u6838\u626d\u77e9\uff1b\u7528\u4e8e\u672c\u56de\u5f52\u622a\u9762\uff0c\u4e0d\u5916\u63a8"
+  },
+  "reactions": null,
+  "dimensions": [
+    {
+      "id": "C",
+      "diameter_mm": {
+        "value": 55,
+        "source": "user",
+        "basis": "\u7528\u6237\u6307\u5b9a\u9a8c\u6536\u53cd\u4f8b"
+      },
+      "length_mm": null,
+      "interval_x_mm": null,
+      "interval_basis": null,
+      "moment_basis": "\u7528\u6237\u6307\u5b9a\u9a8c\u6536\u8f7d\u8377",
+      "M_nm": 900,
+      "T_nm": 960,
+      "torsion": {
+        "material_group": "45",
+        "allowable_torsional_shear_mpa": null,
+        "coefficient_a0": 112,
+        "power_kw": 9.41,
+        "speed_rpm": 93.61,
+        "hollow_ratio": 0.0,
+        "base_minimum_diameter_mm": 52.07634339016275,
+        "keyway_allowance_percent": 0.0,
+        "adjusted_minimum_diameter_mm": 52.07634339016275,
+        "source_id": "BK-MD11-1to4",
+        "table_id": "\u886815-3",
+        "printed_page": 386,
+        "pdf_page": 389
+      },
+      "torsion_source": "\u6fee\u826f\u8d35\u7b49\u300a\u673a\u68b0\u8bbe\u8ba1\u300b\u7b2c\u5341\u4e00\u7248\uff0c\u886815-3 \u5370\u5237\u9875386\uff1b\u952e\u69fd\u653e\u5927 \u5370\u5237\u9875387\uff08PDF\u9875390\uff09",
+      "keyway_selection_basis": null,
+      "section_modulus_basis": "\u5b8c\u6574\u5b9e\u5fc3\u5706\u622a\u9762\u540d\u4e49 W\u3001WT\uff0c\u672a\u6263\u9664\u952e\u69fd",
+      "bending_source": "\u6fee\u826f\u8d35\u7b49\u300a\u673a\u68b0\u8bbe\u8ba1\u300b\u7b2c\u5341\u4e00\u7248\uff0c\u886815-1 \u5370\u5237\u9875378\u2013379\uff1b\u5f0f15-5 \u5370\u5237\u9875388\u2013389",
+      "bending": {
+        "passes": false,
+        "stress_mpa": 65.41878774912823,
+        "allowable_mpa": 60,
+        "alpha": 0.6,
+        "section_moduli_and_stress": {
+          "alpha": 0.6,
+          "section_modulus_m3": 1.6333827429406307e-05,
+          "torsional_section_modulus_m3": 3.2667654858812614e-05,
+          "equivalent_stress_pa": 65418787.74912822,
+          "torque_load_case": "pulsating"
+        },
+        "allowable_source": {
+          "material_grade": "45",
+          "heat_treatment": "quenching_and_tempering",
+          "blank_diameter_mm": 200,
+          "allowable_bending_stress_mpa": 60,
+          "source_id": "BK-MD11-1to4",
+          "table_id": "\u886815-1",
+          "printed_page": 378,
+          "pdf_page": 381,
+          "notes": "\u8c03\u8d28\u5904\u7406"
+        }
+      }
+    }
+  ],
+  "missing": [
+    "statics: support locations and signed transverse loads needed for complete shaft design",
+    "C.length_mm: value and dimension source required"
+  ],
+  "failures": [
+    {
+      "segment": "C",
+      "check": "nominal_bending_torsion"
+    }
+  ],
+  "not_checked": [
+    "\u75b2\u52b3",
+    "\u521a\u5ea6",
+    "\u4e34\u754c\u8f6c\u901f",
+    "\u8f74\u627f\u5bff\u547d",
+    "\u5c40\u90e8\u5e94\u529b\u96c6\u4e2d"
+  ],
+  "required_drawing_notice": "\u6d41\u7a0b\u9a8c\u8bc1\uff0c\u4e0d\u7528\u4e8e\u5236\u9020"
+}

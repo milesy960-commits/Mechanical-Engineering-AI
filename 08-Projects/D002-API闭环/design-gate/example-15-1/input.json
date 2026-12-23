@@ -1,0 +1,186 @@
+{
+  "material": {
+    "grade": "45",
+    "heat_treatment": "quenching_and_tempering",
+    "blank_diameter_mm": 200,
+    "basis": "\u6559\u6750\u4f8b\u9898\u6761\u4ef6\u6027\u56de\u5f52\uff0c\u886815-1 p.378 \u7684\u6bdb\u576f\u884c\u4e0a\u754c\uff1b\u975e\u5b9e\u9645\u9009\u6750"
+  },
+  "drive": {
+    "material_group": "45",
+    "power_kw": 9.41,
+    "speed_rpm": 93.61,
+    "coefficient_a0": 112,
+    "coefficient_basis": "\u300a\u673a\u68b0\u8bbe\u8ba1\u300b\u7b2c\u5341\u4e00\u7248\u4f8b15-1 p.394\u2013395\uff0c\u886815-3 p.386"
+  },
+  "torque": {
+    "nature": "pulsating",
+    "alpha": 0.6,
+    "alpha_basis": "\u300a\u673a\u68b0\u8bbe\u8ba1\u300b\u7b2c\u5341\u4e00\u7248\u4f8b15-1 p.397\uff0c\u8109\u52a8\u626d\u77e9",
+    "magnitude_nm": 960,
+    "magnitude_basis": "MD11 p.397, 960 Nm conservative envelope for all segments. Figure 15-24 transmits torque left of gear."
+  },
+  "segments": [
+    {
+      "id": "1",
+      "diameter_mm": {
+        "value": 55,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "length_mm": {
+        "value": 82,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "interval_x_mm": [
+        0,
+        82
+      ],
+      "interval_basis": "MD11 Figure 15-26 with confirmed left-end origin",
+      "keyway_count": 1,
+      "keyway_allowance_percent": 5,
+      "keyway_basis": "User selects 5% from MD11 printed p.387."
+    },
+    {
+      "id": "2",
+      "diameter_mm": {
+        "value": 62,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "length_mm": {
+        "value": 50,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "interval_x_mm": [
+        82,
+        132
+      ],
+      "interval_basis": "MD11 Figure 15-26 with confirmed left-end origin",
+      "keyway_count": 0,
+      "keyway_allowance_percent": 0
+    },
+    {
+      "id": "3",
+      "diameter_mm": {
+        "value": 65,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "length_mm": {
+        "value": 64,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "interval_x_mm": [
+        132,
+        196
+      ],
+      "interval_basis": "MD11 Figure 15-26 with confirmed left-end origin",
+      "keyway_count": 0,
+      "keyway_allowance_percent": 0
+    },
+    {
+      "id": "4",
+      "diameter_mm": {
+        "value": 70,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "length_mm": {
+        "value": 76,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "interval_x_mm": [
+        196,
+        272
+      ],
+      "interval_basis": "MD11 Figure 15-26 with confirmed left-end origin",
+      "keyway_count": 1,
+      "keyway_allowance_percent": 5,
+      "keyway_basis": "User selects 5% from MD11 printed p.387."
+    },
+    {
+      "id": "5",
+      "diameter_mm": {
+        "value": 82,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "length_mm": {
+        "value": 12,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "interval_x_mm": [
+        272,
+        284
+      ],
+      "interval_basis": "MD11 Figure 15-26 with confirmed left-end origin",
+      "keyway_count": 0,
+      "keyway_allowance_percent": 0
+    },
+    {
+      "id": "6",
+      "diameter_mm": {
+        "value": 77,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "length_mm": {
+        "value": 82,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "interval_x_mm": [
+        284,
+        366
+      ],
+      "interval_basis": "MD11 Figure 15-26 with confirmed left-end origin",
+      "keyway_count": 0,
+      "keyway_allowance_percent": 0
+    },
+    {
+      "id": "7",
+      "diameter_mm": {
+        "value": 65,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "length_mm": {
+        "value": 36,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "interval_x_mm": [
+        366,
+        402
+      ],
+      "interval_basis": "MD11 Figure 15-26 with confirmed left-end origin",
+      "keyway_count": 0,
+      "keyway_allowance_percent": 0
+    }
+  ],
+  "statics": {
+    "support_x_mm": [
+      161,
+      373
+    ],
+    "point_loads": [
+      {
+        "x_mm": 232,
+        "force_y_n": -1839,
+        "force_z_n": -5002
+      }
+    ],
+    "applied_couples": [
+      {
+        "x_mm": 232,
+        "moment_y_nm": 0,
+        "moment_z_nm": 136.83896
+      }
+    ]
+  }
+}

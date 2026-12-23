@@ -1,0 +1,21 @@
+{
+  "x_mm": 232,
+  "moment_tolerance_nmm": 40,
+  "reaction_tolerance_n": 0.5,
+  "left": {
+    "moment_y_nm": 236.217,
+    "moment_z_nm": 132.699,
+    "resultant_moment_nm": 270.938
+  },
+  "right": {
+    "moment_y_nm": 236.217,
+    "moment_z_nm": -4.14,
+    "resultant_moment_nm": 236.253
+  },
+  "reactions": {
+    "reaction_a_z_n": 3327,
+    "reaction_b_z_n": 1675,
+    "reaction_a_y_n": 1869,
+    "reaction_b_y_n": -30
+  }
+}

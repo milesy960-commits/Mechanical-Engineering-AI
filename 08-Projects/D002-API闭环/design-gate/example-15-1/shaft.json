@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0.0",
+  "part_type": "stepped_shaft",
+  "units": "mm",
+  "axis": "X",
+  "origin": "left_end_face_center",
+  "total_length_mm": 402.0,
+  "max_diameter_mm": 82.0,
+  "analytic_volume_mm3": 1415300.056813,
+  "segments": [
+    {
+      "index": 1,
+      "start_x_mm": 0.0,
+      "end_x_mm": 82.0,
+      "length_mm": 82.0,
+      "diameter_mm": 55.0
+    },
+    {
+      "index": 2,
+      "start_x_mm": 82.0,
+      "end_x_mm": 132.0,
+      "length_mm": 50.0,
+      "diameter_mm": 62.0
+    },
+    {
+      "index": 3,
+      "start_x_mm": 132.0,
+      "end_x_mm": 196.0,
+      "length_mm": 64.0,
+      "diameter_mm": 65.0
+    },
+    {
+      "index": 4,
+      "start_x_mm": 196.0,
+      "end_x_mm": 272.0,
+      "length_mm": 76.0,
+      "diameter_mm": 70.0
+    },
+    {
+      "index": 5,
+      "start_x_mm": 272.0,
+      "end_x_mm": 284.0,
+      "length_mm": 12.0,
+      "diameter_mm": 82.0
+    },
+    {
+      "index": 6,
+      "start_x_mm": 284.0,
+      "end_x_mm": 366.0,
+      "length_mm": 82.0,
+      "diameter_mm": 77.0
+    },
+    {
+      "index": 7,
+      "start_x_mm": 366.0,
+      "end_x_mm": 402.0,
+      "length_mm": 36.0,
+      "diameter_mm": 65.0
+    }
+  ],
+  "revolve_profile_points_mm": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      27.5
+    ],
+    [
+      82.0,
+      27.5
+    ],
+    [
+      82.0,
+      31.0
+    ],
+    [
+      132.0,
+      31.0
+    ],
+    [
+      132.0,
+      32.5
+    ],
+    [
+      196.0,
+      32.5
+    ],
+    [
+      196.0,
+      35.0
+    ],
+    [
+      272.0,
+      35.0
+    ],
+    [
+      272.0,
+      41.0
+    ],
+    [
+      284.0,
+      41.0
+    ],
+    [
+      284.0,
+      38.5
+    ],
+    [
+      366.0,
+      38.5
+    ],
+    [
+      366.0,
+      32.5
+    ],
+    [
+      402.0,
+      32.5
+    ],
+    [
+      402.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ]
+  ],
+  "geometry_status": "validated_contiguous_solid_round_steps",
+  "unresolved_manufacturing_details": [
+    "material_and_heat_treatment",
+    "fits_and_tolerances",
+    "surface_roughness",
+    "shoulder_fillet_and_chamfer_details",
+    "keyways_grooves_and_retaining_features",
+    "drawing_datums_and_geometric_tolerances"
+  ],
+  "release_status": "geometry_only_not_for_manufacturing_release"
+}

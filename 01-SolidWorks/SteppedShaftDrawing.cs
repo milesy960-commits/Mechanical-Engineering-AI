@@ -26,6 +26,8 @@ public sealed class SteppedShaftDrawingReading
     public string template { get; set; }
     public string sheet_format { get; set; }
     public bool first_angle { get; set; }
+    public double view_scale { get; set; }
+    public double sheet_scale { get; set; }
     public string material { get; set; }
     public string drawing_name { get; set; }
     public string drawing_number { get; set; }
@@ -311,12 +313,15 @@ public static class SteppedShaftDrawing
         drawing.ActivateView("");
         double[] left = Project(math, view, pairs[0].Left, 0);
         double[] right = Project(math, view, pairs[pairs.Count - 1].Right, 0);
+        double[] sheet = (double[])drawing.IGetCurrentSheet().GetProperties2();
+        double sheetScale = sheet[2] / sheet[3];
         ISketchManager sketch = doc.SketchManager;
         bool previous = sketch.AddToDB;
         try
         {
             sketch.AddToDB = true;
-            ISketchSegment axis = sketch.CreateLine(left[0] - 0.004, left[1], 0, right[0] + 0.004, right[1], 0);
+            ISketchSegment axis = sketch.CreateLine((left[0] - 0.004) / sheetScale, left[1] / sheetScale, 0,
+                (right[0] + 0.004) / sheetScale, right[1] / sheetScale, 0);
             Require(axis != null, "Cannot draw the full shaft axis.");
             axis.Width = (int)swLineWeights_e.swLW_THIN;
             axis.Style = (int)swLineStyles_e.swLineCENTER;
@@ -397,7 +402,7 @@ public static class SteppedShaftDrawing
         }
         var result = new SteppedShaftDrawingReading {
             revision = revision, template = template, sheet_format = sheet.GetTemplateName(),
-            first_angle = props[4] != 0, sheet_size_m = new double[] {props[5], props[6]},
+            first_angle = props[4] != 0, view_scale = view.ScaleDecimal, sheet_scale = props[2] / props[3], sheet_size_m = new double[] {props[5], props[6]},
             view_bounds_m = (double[])view.GetOutline(), referenced_model = reference, dimensions = readings
         };
         foreach (INote note in (Array)((IView)drawing.GetFirstView()).GetNotes())
@@ -422,7 +427,7 @@ public static class SteppedShaftDrawing
     }
 
     public static SteppedShaftDrawingReading Run(string model, string template, string target,
-        Dictionary<string, double> expected, string[] title, TextWriter log)
+        Dictionary<string, double> expected, string[] title, int scaleDenominator, TextWriter log)
     {
         ISldWorks app = Connect();
         string revision = app.RevisionNumber();
@@ -448,13 +453,17 @@ public static class SteppedShaftDrawing
             IDrawingDoc drawing = (IDrawingDoc)owned;
             ISheet sheet = drawing.IGetCurrentSheet();
             double[] props = (double[])sheet.GetProperties2();
-            sheet.SetProperties2((int)props[0], (int)props[1], 1, 1, true, props[5], props[6], props[7] != 0);
+            sheet.SetProperties2((int)props[0], (int)props[1], 1, scaleDenominator, true, props[5], props[6], props[7] != 0);
             Require(sheet.GetTemplateName().IndexOf("gb", StringComparison.OrdinalIgnoreCase) >= 0,
                 "The template does not reference a GB sheet format.");
             IView view = drawing.CreateDrawViewFromModelView3(model, "*Front", props[5] / 2, props[6] * 0.56, 0);
             if (view == null)
                 view = drawing.CreateDrawViewFromModelView3(model, "*\u524d\u89c6", props[5] / 2, props[6] * 0.56, 0);
             Require(view != null, "Front view creation returned null.");
+            // The first view can autoscale the sheet. Restore the requested
+            // scale for the title block, sheet sketch, and model view together.
+            sheet.SetProperties2((int)props[0], (int)props[1], 1, scaleDenominator, true, props[5], props[6], props[7] != 0);
+            view.ScaleDecimal = 1.0 / scaleDenominator;
             log.WriteLine("View reference: " + view.GetReferencedModelName() + "; requested: " + model);
             Require(view.ReferencedDocument != null && SamePath(view.ReferencedDocument.GetPathName(), model),
                 "The front view points at an unexpected document.");
@@ -481,6 +490,8 @@ public static class SteppedShaftDrawing
             if (reopened != null && SamePath(reopened.GetPathName(), native)) owned = reopened;
             Require(owned != null && errors == 0, "Cannot reopen the native drawing. Error: " + errors);
             var read = ReadDrawing(owned, template, model, revision, title);
+            Require(Math.Abs(read.view_scale - 1.0 / scaleDenominator) < Epsilon &&
+                Math.Abs(read.sheet_scale - read.view_scale) < Epsilon, "Unexpected reopened sheet or view scale.");
             Require(read.first_angle && read.drawing_name == title[0] && read.drawing_number == title[1] && read.material == title[2] && read.notice == title[3], "Projection or title block verification failed.");
             Require(read.dimensions.Count == expected.Count, "Wrong count of dimensions after reopen.");
             var seen = new HashSet<string>();

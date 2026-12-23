@@ -1,0 +1,540 @@
+{
+  "moment_samples": [
+    {
+      "x_m": 0.0,
+      "moment_y_nm": 0.0,
+      "moment_z_nm": 0.0,
+      "resultant_moment_nm": 0.0,
+      "x_mm": 161.0,
+      "side": "left"
+    },
+    {
+      "x_m": 0.0,
+      "moment_y_nm": 0.0,
+      "moment_z_nm": 0.0,
+      "resultant_moment_nm": 0.0,
+      "x_mm": 161.0,
+      "side": "right"
+    },
+    {
+      "x_m": 0.071,
+      "moment_y_nm": 236.20293396226413,
+      "moment_z_nm": 132.66884509433962,
+      "resultant_moment_nm": 270.9111449738596,
+      "x_mm": 232.0,
+      "side": "left"
+    },
+    {
+      "x_m": 0.071,
+      "moment_y_nm": 236.20293396226413,
+      "moment_z_nm": -4.17011490566037,
+      "resultant_moment_nm": 236.2397423608232,
+      "x_mm": 232.0,
+      "side": "right"
+    },
+    {
+      "x_m": 0.212,
+      "moment_y_nm": 0.0,
+      "moment_z_nm": -5.684341886080802e-14,
+      "resultant_moment_nm": 5.684341886080802e-14,
+      "x_mm": 373.0,
+      "side": "left"
+    },
+    {
+      "x_m": 0.212,
+      "moment_y_nm": 0.0,
+      "moment_z_nm": -5.684341886080802e-14,
+      "resultant_moment_nm": 5.684341886080802e-14,
+      "x_mm": 373.0,
+      "side": "right"
+    }
+  ],
+  "status": "calculation_passed",
+  "cad_called": false,
+  "material": {
+    "grade": "45",
+    "heat_treatment": "quenching_and_tempering",
+    "blank_diameter_mm": 200,
+    "basis": "教材例题条件性回归，表15-1 p.378 的毛坯行上界；非实际选材"
+  },
+  "drive": {
+    "material_group": "45",
+    "power_kw": 9.41,
+    "speed_rpm": 93.61,
+    "coefficient_a0": 112,
+    "coefficient_basis": "《机械设计》第十一版例15-1 p.394–395，表15-3 p.386"
+  },
+  "torque": {
+    "nature": "pulsating",
+    "alpha": 0.6,
+    "alpha_basis": "《机械设计》第十一版例15-1 p.397，脉动扭矩",
+    "magnitude_nm": 960,
+    "magnitude_basis": "MD11 p.397, 960 Nm conservative envelope for all segments. Figure 15-24 transmits torque left of gear."
+  },
+  "reactions": {
+    "reaction_a_y_n": 1868.5752830188678,
+    "reaction_b_y_n": -29.575283018867914,
+    "reaction_a_z_n": 3326.801886792453,
+    "reaction_b_z_n": 1675.1981132075473
+  },
+  "dimensions": [
+    {
+      "id": "1",
+      "diameter_mm": {
+        "value": 55,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "length_mm": {
+        "value": 82,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "interval_x_mm": [
+        0,
+        82
+      ],
+      "interval_basis": "MD11 Figure 15-26 with confirmed left-end origin",
+      "moment_basis": null,
+      "M_nm": 0.0,
+      "T_nm": 960,
+      "torsion": {
+        "material_group": "45",
+        "allowable_torsional_shear_mpa": null,
+        "coefficient_a0": 112,
+        "power_kw": 9.41,
+        "speed_rpm": 93.61,
+        "hollow_ratio": 0.0,
+        "base_minimum_diameter_mm": 52.07634339016275,
+        "keyway_allowance_percent": 5,
+        "adjusted_minimum_diameter_mm": 54.68016055967089,
+        "source_id": "BK-MD11-1to4",
+        "table_id": "表15-3",
+        "printed_page": 386,
+        "pdf_page": 389
+      },
+      "torsion_source": "濮良贵等《机械设计》第十一版，表15-3 印刷页386；键槽放大 印刷页387（PDF页390）",
+      "keyway_selection_basis": "User selects 5% from MD11 printed p.387.",
+      "section_modulus_basis": "完整实心圆截面名义 W、WT，未扣除键槽",
+      "bending_source": "濮良贵等《机械设计》第十一版，表15-1 印刷页378–379；式15-5 印刷页388–389",
+      "bending": {
+        "passes": true,
+        "stress_mpa": 35.26423935170325,
+        "allowable_mpa": 60,
+        "alpha": 0.6,
+        "section_moduli_and_stress": {
+          "alpha": 0.6,
+          "section_modulus_m3": 1.6333827429406307e-05,
+          "torsional_section_modulus_m3": 3.2667654858812614e-05,
+          "equivalent_stress_pa": 35264239.35170326,
+          "torque_load_case": "pulsating"
+        },
+        "allowable_source": {
+          "material_grade": "45",
+          "heat_treatment": "quenching_and_tempering",
+          "blank_diameter_mm": 200,
+          "allowable_bending_stress_mpa": 60,
+          "source_id": "BK-MD11-1to4",
+          "table_id": "表15-1",
+          "printed_page": 378,
+          "pdf_page": 381,
+          "notes": "调质处理"
+        }
+      }
+    },
+    {
+      "id": "2",
+      "diameter_mm": {
+        "value": 62,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "length_mm": {
+        "value": 50,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "interval_x_mm": [
+        82,
+        132
+      ],
+      "interval_basis": "MD11 Figure 15-26 with confirmed left-end origin",
+      "moment_basis": null,
+      "M_nm": 0.0,
+      "T_nm": 960,
+      "torsion": {
+        "material_group": "45",
+        "allowable_torsional_shear_mpa": null,
+        "coefficient_a0": 112,
+        "power_kw": 9.41,
+        "speed_rpm": 93.61,
+        "hollow_ratio": 0.0,
+        "base_minimum_diameter_mm": 52.07634339016275,
+        "keyway_allowance_percent": 0.0,
+        "adjusted_minimum_diameter_mm": 52.07634339016275,
+        "source_id": "BK-MD11-1to4",
+        "table_id": "表15-3",
+        "printed_page": 386,
+        "pdf_page": 389
+      },
+      "torsion_source": "濮良贵等《机械设计》第十一版，表15-3 印刷页386；键槽放大 印刷页387（PDF页390）",
+      "keyway_selection_basis": null,
+      "section_modulus_basis": "完整实心圆截面名义 W、WT，未扣除键槽",
+      "bending_source": "濮良贵等《机械设计》第十一版，表15-1 印刷页378–379；式15-5 印刷页388–389",
+      "bending": {
+        "passes": true,
+        "stress_mpa": 24.617702586937455,
+        "allowable_mpa": 60,
+        "alpha": 0.6,
+        "section_moduli_and_stress": {
+          "alpha": 0.6,
+          "section_modulus_m3": 2.3397796685773382e-05,
+          "torsional_section_modulus_m3": 4.6795593371546764e-05,
+          "equivalent_stress_pa": 24617702.586937454,
+          "torque_load_case": "pulsating"
+        },
+        "allowable_source": {
+          "material_grade": "45",
+          "heat_treatment": "quenching_and_tempering",
+          "blank_diameter_mm": 200,
+          "allowable_bending_stress_mpa": 60,
+          "source_id": "BK-MD11-1to4",
+          "table_id": "表15-1",
+          "printed_page": 378,
+          "pdf_page": 381,
+          "notes": "调质处理"
+        }
+      }
+    },
+    {
+      "id": "3",
+      "diameter_mm": {
+        "value": 65,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "length_mm": {
+        "value": 64,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "interval_x_mm": [
+        132,
+        196
+      ],
+      "interval_basis": "MD11 Figure 15-26 with confirmed left-end origin",
+      "moment_basis": null,
+      "M_nm": 133.5477475223252,
+      "T_nm": 960,
+      "torsion": {
+        "material_group": "45",
+        "allowable_torsional_shear_mpa": null,
+        "coefficient_a0": 112,
+        "power_kw": 9.41,
+        "speed_rpm": 93.61,
+        "hollow_ratio": 0.0,
+        "base_minimum_diameter_mm": 52.07634339016275,
+        "keyway_allowance_percent": 0.0,
+        "adjusted_minimum_diameter_mm": 52.07634339016275,
+        "source_id": "BK-MD11-1to4",
+        "table_id": "表15-3",
+        "printed_page": 386,
+        "pdf_page": 389
+      },
+      "torsion_source": "濮良贵等《机械设计》第十一版，表15-3 印刷页386；键槽放大 印刷页387（PDF页390）",
+      "keyway_selection_basis": null,
+      "section_modulus_basis": "完整实心圆截面名义 W、WT，未扣除键槽",
+      "bending_source": "濮良贵等《机械设计》第十一版，表15-1 印刷页378–379；式15-5 印刷页388–389",
+      "bending": {
+        "passes": true,
+        "stress_mpa": 21.930704369079077,
+        "allowable_mpa": 60,
+        "alpha": 0.6,
+        "section_moduli_and_stress": {
+          "alpha": 0.6,
+          "section_modulus_m3": 2.6961246327878032e-05,
+          "torsional_section_modulus_m3": 5.3922492655756064e-05,
+          "equivalent_stress_pa": 21930704.369079076,
+          "torque_load_case": "pulsating"
+        },
+        "allowable_source": {
+          "material_grade": "45",
+          "heat_treatment": "quenching_and_tempering",
+          "blank_diameter_mm": 200,
+          "allowable_bending_stress_mpa": 60,
+          "source_id": "BK-MD11-1to4",
+          "table_id": "表15-1",
+          "printed_page": 378,
+          "pdf_page": 381,
+          "notes": "调质处理"
+        }
+      }
+    },
+    {
+      "id": "4",
+      "diameter_mm": {
+        "value": 70,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "length_mm": {
+        "value": 76,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "interval_x_mm": [
+        196,
+        272
+      ],
+      "interval_basis": "MD11 Figure 15-26 with confirmed left-end origin",
+      "moment_basis": null,
+      "M_nm": 270.9111449738596,
+      "T_nm": 960,
+      "torsion": {
+        "material_group": "45",
+        "allowable_torsional_shear_mpa": null,
+        "coefficient_a0": 112,
+        "power_kw": 9.41,
+        "speed_rpm": 93.61,
+        "hollow_ratio": 0.0,
+        "base_minimum_diameter_mm": 52.07634339016275,
+        "keyway_allowance_percent": 5,
+        "adjusted_minimum_diameter_mm": 54.68016055967089,
+        "source_id": "BK-MD11-1to4",
+        "table_id": "表15-3",
+        "printed_page": 386,
+        "pdf_page": 389
+      },
+      "torsion_source": "濮良贵等《机械设计》第十一版，表15-3 印刷页386；键槽放大 印刷页387（PDF页390）",
+      "keyway_selection_basis": "User selects 5% from MD11 printed p.387.",
+      "section_modulus_basis": "完整实心圆截面名义 W、WT，未扣除键槽",
+      "bending_source": "濮良贵等《机械设计》第十一版，表15-1 印刷页378–379；式15-5 印刷页388–389",
+      "bending": {
+        "passes": true,
+        "stress_mpa": 18.902707282919394,
+        "allowable_mpa": 60,
+        "alpha": 0.6,
+        "section_moduli_and_stress": {
+          "alpha": 0.6,
+          "section_modulus_m3": 3.36739462556656e-05,
+          "torsional_section_modulus_m3": 6.73478925113312e-05,
+          "equivalent_stress_pa": 18902707.282919396,
+          "torque_load_case": "pulsating"
+        },
+        "allowable_source": {
+          "material_grade": "45",
+          "heat_treatment": "quenching_and_tempering",
+          "blank_diameter_mm": 200,
+          "allowable_bending_stress_mpa": 60,
+          "source_id": "BK-MD11-1to4",
+          "table_id": "表15-1",
+          "printed_page": 378,
+          "pdf_page": 381,
+          "notes": "调质处理"
+        }
+      }
+    },
+    {
+      "id": "5",
+      "diameter_mm": {
+        "value": 82,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "length_mm": {
+        "value": 12,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "interval_x_mm": [
+        272,
+        284
+      ],
+      "interval_basis": "MD11 Figure 15-26 with confirmed left-end origin",
+      "moment_basis": null,
+      "M_nm": 169.2213757336393,
+      "T_nm": 960,
+      "torsion": {
+        "material_group": "45",
+        "allowable_torsional_shear_mpa": null,
+        "coefficient_a0": 112,
+        "power_kw": 9.41,
+        "speed_rpm": 93.61,
+        "hollow_ratio": 0.0,
+        "base_minimum_diameter_mm": 52.07634339016275,
+        "keyway_allowance_percent": 0.0,
+        "adjusted_minimum_diameter_mm": 52.07634339016275,
+        "source_id": "BK-MD11-1to4",
+        "table_id": "表15-3",
+        "printed_page": 386,
+        "pdf_page": 389
+      },
+      "torsion_source": "濮良贵等《机械设计》第十一版，表15-3 印刷页386；键槽放大 印刷页387（PDF页390）",
+      "keyway_selection_basis": null,
+      "section_modulus_basis": "完整实心圆截面名义 W、WT，未扣除键槽",
+      "bending_source": "濮良贵等《机械设计》第十一版，表15-1 印刷页378–379；式15-5 印刷页388–389",
+      "bending": {
+        "passes": true,
+        "stress_mpa": 11.09067793283911,
+        "allowable_mpa": 60,
+        "alpha": 0.6,
+        "section_moduli_and_stress": {
+          "alpha": 0.6,
+          "section_modulus_m3": 5.413042681951554e-05,
+          "torsional_section_modulus_m3": 0.00010826085363903108,
+          "equivalent_stress_pa": 11090677.93283911,
+          "torque_load_case": "pulsating"
+        },
+        "allowable_source": {
+          "material_grade": "45",
+          "heat_treatment": "quenching_and_tempering",
+          "blank_diameter_mm": 200,
+          "allowable_bending_stress_mpa": 60,
+          "source_id": "BK-MD11-1to4",
+          "table_id": "表15-1",
+          "printed_page": 378,
+          "pdf_page": 381,
+          "notes": "调质处理"
+        }
+      }
+    },
+    {
+      "id": "6",
+      "diameter_mm": {
+        "value": 77,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "length_mm": {
+        "value": 82,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "interval_x_mm": [
+        284,
+        366
+      ],
+      "interval_basis": "MD11 Figure 15-26 with confirmed left-end origin",
+      "moment_basis": null,
+      "M_nm": 149.11586574548411,
+      "T_nm": 960,
+      "torsion": {
+        "material_group": "45",
+        "allowable_torsional_shear_mpa": null,
+        "coefficient_a0": 112,
+        "power_kw": 9.41,
+        "speed_rpm": 93.61,
+        "hollow_ratio": 0.0,
+        "base_minimum_diameter_mm": 52.07634339016275,
+        "keyway_allowance_percent": 0.0,
+        "adjusted_minimum_diameter_mm": 52.07634339016275,
+        "source_id": "BK-MD11-1to4",
+        "table_id": "表15-3",
+        "printed_page": 386,
+        "pdf_page": 389
+      },
+      "torsion_source": "濮良贵等《机械设计》第十一版，表15-3 印刷页386；键槽放大 印刷页387（PDF页390）",
+      "keyway_selection_basis": null,
+      "section_modulus_basis": "完整实心圆截面名义 W、WT，未扣除键槽",
+      "bending_source": "濮良贵等《机械设计》第十一版，表15-1 印刷页378–379；式15-5 印刷页388–389",
+      "bending": {
+        "passes": true,
+        "stress_mpa": 13.275064522924074,
+        "allowable_mpa": 60,
+        "alpha": 0.6,
+        "section_moduli_and_stress": {
+          "alpha": 0.6,
+          "section_modulus_m3": 4.48200224662909e-05,
+          "torsional_section_modulus_m3": 8.96400449325818e-05,
+          "equivalent_stress_pa": 13275064.522924075,
+          "torque_load_case": "pulsating"
+        },
+        "allowable_source": {
+          "material_grade": "45",
+          "heat_treatment": "quenching_and_tempering",
+          "blank_diameter_mm": 200,
+          "allowable_bending_stress_mpa": 60,
+          "source_id": "BK-MD11-1to4",
+          "table_id": "表15-1",
+          "printed_page": 378,
+          "pdf_page": 381,
+          "notes": "调质处理"
+        }
+      }
+    },
+    {
+      "id": "7",
+      "diameter_mm": {
+        "value": 65,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "length_mm": {
+        "value": 36,
+        "source": "user",
+        "basis": "User confirmed, checked against MD11 Figure 15-26 and pp.395-397."
+      },
+      "interval_x_mm": [
+        366,
+        402
+      ],
+      "interval_basis": "MD11 Figure 15-26 with confirmed left-end origin",
+      "moment_basis": null,
+      "M_nm": 11.728214159757139,
+      "T_nm": 960,
+      "torsion": {
+        "material_group": "45",
+        "allowable_torsional_shear_mpa": null,
+        "coefficient_a0": 112,
+        "power_kw": 9.41,
+        "speed_rpm": 93.61,
+        "hollow_ratio": 0.0,
+        "base_minimum_diameter_mm": 52.07634339016275,
+        "keyway_allowance_percent": 0.0,
+        "adjusted_minimum_diameter_mm": 52.07634339016275,
+        "source_id": "BK-MD11-1to4",
+        "table_id": "表15-3",
+        "printed_page": 386,
+        "pdf_page": 389
+      },
+      "torsion_source": "濮良贵等《机械设计》第十一版，表15-3 印刷页386；键槽放大 印刷页387（PDF页390）",
+      "keyway_selection_basis": null,
+      "section_modulus_basis": "完整实心圆截面名义 W、WT，未扣除键槽",
+      "bending_source": "濮良贵等《机械设计》第十一版，表15-1 印刷页378–379；式15-5 印刷页388–389",
+      "bending": {
+        "passes": true,
+        "stress_mpa": 21.368425722488627,
+        "allowable_mpa": 60,
+        "alpha": 0.6,
+        "section_moduli_and_stress": {
+          "alpha": 0.6,
+          "section_modulus_m3": 2.6961246327878032e-05,
+          "torsional_section_modulus_m3": 5.3922492655756064e-05,
+          "equivalent_stress_pa": 21368425.722488627,
+          "torque_load_case": "pulsating"
+        },
+        "allowable_source": {
+          "material_grade": "45",
+          "heat_treatment": "quenching_and_tempering",
+          "blank_diameter_mm": 200,
+          "allowable_bending_stress_mpa": 60,
+          "source_id": "BK-MD11-1to4",
+          "table_id": "表15-1",
+          "printed_page": 378,
+          "pdf_page": 381,
+          "notes": "调质处理"
+        }
+      }
+    }
+  ],
+  "missing": [],
+  "failures": [],
+  "not_checked": [
+    "疲劳",
+    "刚度",
+    "临界转速",
+    "轴承寿命",
+    "局部应力集中"
+  ],
+  "required_drawing_notice": "键槽未建模，不用于制造"
+}
