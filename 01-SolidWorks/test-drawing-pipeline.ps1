@@ -17,5 +17,5 @@ $export = Get-Content -LiteralPath (Join-Path $shared 'ExportFinalProbe.cs') -Ra
 if ($gdt -match 'Datum\(doc,main,gear,"E"' -or $gdt -match 'left\?"D":"E"' -or $export -match 'SetEquals\(new\[\]\{"A","B","C","D","E"\}\)') { throw 'Obsolete datum E remains.' }
 $params = Get-Content -LiteralPath $ParameterJson -Raw -Encoding UTF8 | ConvertFrom-Json
 if ([string]::IsNullOrWhiteSpace([string]$params.title.notice)) { throw 'Process-validation notice is missing from JSON.' }
-if (@($params.technical_requirements).Count -lt 1) { throw 'Technical requirements are missing from JSON.' }
+if (@($params.technical_requirements).Count -ne 7) { throw 'Exactly seven technical requirements are required.' }
 [ordered]@{ status='passed'; shared_stage_count=@(Get-ChildItem $shared -Filter '*.cs').Count; datums=($gate.datums -join ','); roughness=$gate.surface_roughness; tolerances=$gate.geometric_tolerances } | ConvertTo-Json

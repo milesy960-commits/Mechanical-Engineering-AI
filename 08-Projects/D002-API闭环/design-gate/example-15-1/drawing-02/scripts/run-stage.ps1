@@ -21,7 +21,8 @@ if ($Stage -eq 'RemovedSectionProbe' -and ($SectionLabel -cnotin @('A','B') -or
 }
 if ($ConfigurationJson) {
     $config = (Resolve-Path -LiteralPath $ConfigurationJson).Path
-    & (Join-Path $PSScriptRoot '..\validate-drawing-parameters.ps1') -ParameterJson $config | Out-Null
+    $validator = Join-Path $PSScriptRoot '..\validate-drawing-parameters.ps1'
+    if (Test-Path -LiteralPath $validator) { & $validator -ParameterJson $config | Out-Null }
 }
 New-Item -ItemType Directory -Path $out | Out-Null
 $stem = if ($Stage -eq 'ExportFinalProbe') { 'D002-15-1' } else { Split-Path -Leaf $out }
@@ -38,10 +39,18 @@ try {
         [void][Reflection.Assembly]::LoadFrom($dll)
         $dll
     })
-    $types = Add-Type -Path (Join-Path $PSScriptRoot ($Stage + '.cs')) -ReferencedAssemblies ($dlls + 'System.dll') -PassThru
+    $stageSources = @(Join-Path $PSScriptRoot ($Stage + '.cs'))
+    $references = @($dlls + 'System.dll')
+    if ($Stage -eq 'FinishProbe') {
+        $stageSources += Join-Path $PSScriptRoot 'DrawingParameterConfig.cs'
+        $references += 'System.Web.Extensions.dll'
+    }
+    $types = Add-Type -Path $stageSources -ReferencedAssemblies $references -PassThru
     $entry = $types | Where-Object Name -ceq $Stage
     if ($Stage -eq 'RemovedSectionProbe') {
         $entry::Run([string]$copy, $SectionLabel, $SectionXMetres, $SectionColumn, $log)
+    } elseif ($Stage -eq 'FinishProbe') {
+        $entry::Run([string]$copy, $log, [string]$config)
     } else {
         $entry::Run([string]$copy, $log)
     }

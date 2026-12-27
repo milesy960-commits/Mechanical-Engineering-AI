@@ -364,7 +364,10 @@ public static class SteppedShaftDrawing
             var middle = Project(math, view, (a + b) / 2, 0);
             log.WriteLine("Associating D" + (i + 1));
             var pair = new OutlinePair();
-            foreach (ISilhouetteEdge edge in Visible(view, swViewEntityType_e.swViewEntityType_SilhouetteEdge))
+            Trace(log, "BEFORE Visible silhouette D" + (i + 1));
+            var silhouettes = Visible(view, swViewEntityType_e.swViewEntityType_SilhouetteEdge);
+            Trace(log, "AFTER Visible silhouette D" + (i + 1));
+            foreach (ISilhouetteEdge edge in silhouettes)
             {
                 var surface = (ISurface)edge.GetFace().GetSurface();
                 if (!surface.IsCylinder()) continue;
@@ -378,7 +381,10 @@ public static class SteppedShaftDrawing
                 if (start[2] > 0) pair.Upper = edge;
                 else pair.Lower = edge;
             }
-            foreach (IEdge edge in Visible(view, swViewEntityType_e.swViewEntityType_Edge))
+            Trace(log, "BEFORE Visible edge D" + (i + 1));
+            var edges = Visible(view, swViewEntityType_e.swViewEntityType_Edge);
+            Trace(log, "AFTER Visible edge D" + (i + 1));
+            foreach (IEdge edge in edges)
             {
                 var curve = (ICurve)edge.GetCurve();
                 if (!curve.IsLine()) continue;
@@ -398,9 +404,15 @@ public static class SteppedShaftDrawing
             if (HasOutline(pair, true) && HasOutline(pair, false))
             {
                 doc.ClearSelection2(true);
+                Trace(log, "BEFORE SelectOutline upper D" + (i + 1));
                 SelectOutline(doc, view, pair, true, false);
+                Trace(log, "AFTER SelectOutline upper D" + (i + 1));
+                Trace(log, "BEFORE SelectOutline lower D" + (i + 1));
                 SelectOutline(doc, view, pair, false, true);
+                Trace(log, "AFTER SelectOutline lower D" + (i + 1));
+                Trace(log, "BEFORE AddVerticalDimension2 D" + (i + 1));
                 diameter = (IDisplayDimension)doc.AddVerticalDimension2(middle[0], middle[1] + 0.022, 0);
+                Trace(log, "AFTER AddVerticalDimension2 D" + (i + 1));
             }
             else
             {
@@ -423,7 +435,9 @@ public static class SteppedShaftDrawing
                     }
                     Require(selected, "Missing longitudinal generator " + side + " for D" + (i + 1));
                 }
+                Trace(log, "BEFORE AddVerticalDimension2 fallback D" + (i + 1));
                 diameter = (IDisplayDimension)doc.AddVerticalDimension2(middle[0], middle[1] + 0.022, 0);
+                Trace(log, "AFTER AddVerticalDimension2 fallback D" + (i + 1));
             }
             diameter.WitnessVisibility = (int)swWitnessLineVisibility_e.swWitnessLineNone;
             Name(diameter, "D" + (i + 1), true, log);
