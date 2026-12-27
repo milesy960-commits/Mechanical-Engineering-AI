@@ -88,7 +88,12 @@ public static class SteppedShaftDrawing
             owned |= Object.ReferenceEquals(open, document);
         }
         Require(matches == 1 && owned, "Refusing to close an unrelated document: " + title);
-        app.CloseDoc(title);
+        try { app.CloseDoc(title); }
+        catch (COMException ex) when (ex.ErrorCode == unchecked((int)0x80010105))
+        {
+            System.Threading.Thread.Sleep(1000);
+            app.CloseDoc(title);
+        }
     }
 
     private static IView ModelView(IDrawingDoc drawing)
