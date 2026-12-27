@@ -3,13 +3,19 @@ param(
     [Parameter(Mandatory)][string]$WorkerScript,
     [Parameter(Mandatory)][string]$OutputDirectory,
     [int]$TimeoutSeconds = 300,
-    [Parameter(ValueFromRemainingArguments)][string[]]$WorkerArguments
+    [string[]]$WorkerArguments
 )
 $ErrorActionPreference = 'Stop'
 $worker = (Resolve-Path -LiteralPath $WorkerScript).Path
 $out = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDirectory)
 $args = @('-NoProfile','-NonInteractive','-File',$worker) + $WorkerArguments
-$proc = Start-Process -FilePath 'powershell.exe' -ArgumentList $args -PassThru -WindowStyle Hidden
+$quoted = ($args | ForEach-Object { '"' + ([string]$_).Replace('"','\"') + '"' }) -join ' '
+$parent = Split-Path -Parent $out
+if (-not (Test-Path -LiteralPath $parent)) { New-Item -ItemType Directory -Path $parent | Out-Null }
+$tag = [IO.Path]::GetFileName($out)
+$stdout = Join-Path $parent ($tag + '-watchdog-worker.stdout.log')
+$stderr = Join-Path $parent ($tag + '-watchdog-worker.stderr.log')
+$proc = Start-Process -FilePath 'powershell.exe' -ArgumentList $quoted -RedirectStandardOutput $stdout -RedirectStandardError $stderr -PassThru -WindowStyle Hidden
 $deadline = (Get-Date).AddSeconds($TimeoutSeconds)
 $last = '<no SolidWorks call has written a log entry>'
 try {
