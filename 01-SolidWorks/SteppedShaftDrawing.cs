@@ -85,7 +85,7 @@ public static class SteppedShaftDrawing
         {
             if (!String.Equals(open.GetTitle(), title, StringComparison.OrdinalIgnoreCase)) continue;
             matches++;
-            owned |= Object.ReferenceEquals(open, document);
+            owned |= Object.ReferenceEquals(open, document) || SamePath(open.GetPathName(), document.GetPathName());
         }
         Require(matches == 1 && owned, "Refusing to close an unrelated document: " + title);
         try { app.CloseDoc(title); }
