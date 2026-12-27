@@ -89,8 +89,9 @@ public static class SteppedShaftDrawing
         }
         Require(matches == 1 && owned, "Refusing to close an unrelated document: " + title);
         try { app.CloseDoc(title); }
-        catch (COMException ex) when (ex.ErrorCode == unchecked((int)0x80010105))
+        catch (COMException ex)
         {
+            if (ex.ErrorCode != unchecked((int)0x80010105)) throw;
             System.Threading.Thread.Sleep(1000);
             app.CloseDoc(title);
         }
