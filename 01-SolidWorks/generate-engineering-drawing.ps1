@@ -2,6 +2,7 @@
 param(
     [Parameter(Mandatory)][string]$Part,
     [Parameter(Mandatory)][string]$ExpectedJson,
+    [Parameter(Mandatory)][string]$FeatureJson,
     [Parameter(Mandatory)][string]$ParameterJson,
     [Parameter(Mandatory)][string]$TemplateDirectory,
     [Parameter(Mandatory)][string]$OutputDirectory,
@@ -27,6 +28,11 @@ if ($AxialChainJson) { $buildArgs.AxialChainJson = $AxialChainJson }
 & $build @buildArgs
 if ($LASTEXITCODE -ne 0) { throw "Base drawing generation failed with exit code $LASTEXITCODE" }
 $source = Join-Path $base 'SteppedShaft-00-base.SLDDRW'
+$revision = Join-Path $stageRoot '01-main-revision'
+$revise = Join-Path $PSScriptRoot 'revise-featured-shaft-main.ps1'
+& $revise -Drawing $source -FeatureJson $FeatureJson -OutputDirectory $revision
+if ($LASTEXITCODE -ne 0) { throw "Main-view revision failed with exit code $LASTEXITCODE" }
+$source = Join-Path $revision 'D002-main-review.SLDDRW'
 $runner = Join-Path $PSScriptRoot 'drawing-stages\run-stage.ps1'
 $stages = @(
     @{Name='LeftViewProbe'},
