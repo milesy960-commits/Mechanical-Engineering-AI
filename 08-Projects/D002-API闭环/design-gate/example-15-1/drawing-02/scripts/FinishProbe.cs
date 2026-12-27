@@ -65,7 +65,7 @@ public static class FinishProbe
         Require(note!=null && ((IAnnotation)note.GetAnnotation()).SetPosition2(x,y,0),"Cannot place technical note.");
     }
 
-    public static void Run(string path, TextWriter log)
+    public static void Run(string path, TextWriter log, string parameterJson)
     {
         ISldWorks app;
         try { app = Call(log, "Marshal.GetActiveObject", () => (ISldWorks)Marshal.GetActiveObject("SldWorks.Application.31")); }
@@ -148,8 +148,8 @@ public static class FinishProbe
             }
             doc.ClearSelection2(true);
             drawing.ActivateView("");
-            TechNote(doc,"\u6d41\u7a0b\u9a8c\u8bc1\uff0c\u4e0d\u7528\u4e8e\u5236\u9020",
-                0.039,props[6]-0.044);
+            var requirements = DrawingParameterConfig.TechnicalRequirements(parameterJson);
+            TechNote(doc,String.Join("\n",requirements),0.039,props[6]-0.044);
             Require(Call(log,"IModelDoc2.Save3",()=>doc.Save3((int)swSaveAsOptions_e.swSaveAsOptions_Silent,
                 ref errors,ref warnings)) && errors==0,"Could not save finish symbols.");
         }

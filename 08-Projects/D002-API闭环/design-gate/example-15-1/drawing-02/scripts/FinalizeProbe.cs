@@ -76,17 +76,9 @@ public static class FinalizeProbe
                 "R1.6 note is detached.");
             doc.ClearSelection2(true);
             drawing.ActivateView("");
-            var sheetNotes=(Array)sheetView.GetNotes();
-            bool removed=false;
-            foreach(INote n in sheetNotes)
-            {
-                if(!n.GetText().Contains("\u4e0d\u7528\u4e8e\u5236\u9020")) continue;
-                Require(((IAnnotation)n.GetAnnotation()).Select3(false,null) && doc.Extension.DeleteSelection2(0),
-                    "Could not remove outdated verification notice.");
-                removed=true;
-                break;
-            }
-            Require(removed,"Verification notice was not found.");
+            // The process-validation notice is inserted once by the base stage.
+            // It remains in the final drawing. FinishProbe owns only the seven
+            // technical-requirement lines sourced from drawing-parameters.json.
             Require(Call(log,"IModelDoc2.ForceRebuild3",()=>doc.ForceRebuild3(false)),"Final rebuild failed.");
             Require(Call(log,"IModelDoc2.Save3",()=>doc.Save3((int)swSaveAsOptions_e.swSaveAsOptions_Silent,
                 ref errors,ref warnings)) && errors==0,"Could not save final drawing copy.");
