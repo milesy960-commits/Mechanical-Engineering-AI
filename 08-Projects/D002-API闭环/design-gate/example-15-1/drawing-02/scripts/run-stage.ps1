@@ -1,0 +1,48 @@
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory)][string]$Source,
+    [Parameter(Mandatory)][string]$OutputDirectory,
+    [Parameter(Mandatory)]
+    [ValidateSet('LeftViewProbe','RemovedSectionProbe','DetailViewProbe','AnnotationProbe','HoleAnnotationProbe',
+        'GdtProbe','FinishProbe','FinalizeProbe','LayoutFinalProbe','DwgLayoutProbe','PrintLayoutFix','ExportFinalProbe')]
+    [string]$Stage,
+    [string]$SectionLabel,
+    [double]$SectionXMetres,
+    [double]$SectionColumn
+)
+$ErrorActionPreference = 'Stop'
+$original = (Resolve-Path -LiteralPath $Source).Path
+$out = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDirectory)
+if (Test-Path -LiteralPath $out) { throw "Choose a new output directory: $out" }
+if ($Stage -eq 'RemovedSectionProbe' -and ($SectionLabel -cnotin @('A','B') -or
+    $SectionXMetres -le 0 -or $SectionColumn -le 0 -or $SectionColumn -ge 1)) {
+    throw 'Provide the section label, model station in metres and fractional sheet column.'
+}
+New-Item -ItemType Directory -Path $out | Out-Null
+$stem = if ($Stage -eq 'ExportFinalProbe') { 'D002-15-1' } else { Split-Path -Leaf $out }
+$copy = Join-Path $out ($stem + '.SLDDRW')
+Copy-Item -LiteralPath $original -Destination $copy
+$log = [IO.StreamWriter]::new([IO.File]::Open((Join-Path $out 'run.log'),
+    [IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::Read))
+$log.AutoFlush = $true
+try {
+    $id = (Get-Item 'Registry::HKEY_CLASSES_ROOT\SldWorks.Application.31\CLSID').GetValue('')
+    $exe = (Get-Item "Registry::HKEY_CLASSES_ROOT\CLSID\$id\LocalServer32").GetValue('').Trim('"')
+    $dlls = @('sldworks','swconst' | ForEach-Object {
+        $dll = Join-Path (Split-Path $exe) "SolidWorks.Interop.$_.dll"
+        [void][Reflection.Assembly]::LoadFrom($dll)
+        $dll
+    })
+    $types = Add-Type -Path (Join-Path $PSScriptRoot ($Stage + '.cs')) -ReferencedAssemblies ($dlls + 'System.dll') -PassThru
+    $entry = $types | Where-Object Name -ceq $Stage
+    if ($Stage -eq 'RemovedSectionProbe') {
+        $entry::Run([string]$copy, $SectionLabel, $SectionXMetres, $SectionColumn, $log)
+    } else {
+        $entry::Run([string]$copy, $log)
+    }
+} catch {
+    $log.WriteLine($_.Exception.ToString())
+    throw
+} finally {
+    $log.Dispose()
+}

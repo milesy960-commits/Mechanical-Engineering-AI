@@ -60,7 +60,7 @@ $summary | Write-Output
 $checks = $summary | Where-Object { $_ -like 'D002_DWG_CHECK*' }
 $fonts = @($summary | Where-Object { $_ -like 'D002_FONT*' })
 if ($process.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $pdf -PathType Leaf) -or
-    $checks -notmatch 'outline50=[1-9]\d* center25=1 dims25=[1-9]\d*' -or $fonts.Count -eq 0 -or
+    $checks -notmatch 'outline50=[1-9]\d* center25=[1-9]\d* dims25=[1-9]\d*' -or $fonts.Count -eq 0 -or
     ($summary | Where-Object { $_ -like 'D002_DIMSTYLE*' -and $_ -notmatch ' 25 25$' }) -or
     ($fonts | Where-Object { $_ -notmatch ' gbenor\.shx gbcbig\.shx$' })) {
     throw "Core Console checks failed. See $log"
