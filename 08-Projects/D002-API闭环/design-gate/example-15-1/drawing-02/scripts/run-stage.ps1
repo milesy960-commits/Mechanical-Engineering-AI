@@ -8,7 +8,8 @@ param(
     [string]$Stage,
     [string]$SectionLabel,
     [double]$SectionXMetres,
-    [double]$SectionColumn
+    [double]$SectionColumn,
+    [string]$ConfigurationJson
 )
 $ErrorActionPreference = 'Stop'
 $original = (Resolve-Path -LiteralPath $Source).Path
@@ -17,6 +18,10 @@ if (Test-Path -LiteralPath $out) { throw "Choose a new output directory: $out" }
 if ($Stage -eq 'RemovedSectionProbe' -and ($SectionLabel -cnotin @('A','B') -or
     $SectionXMetres -le 0 -or $SectionColumn -le 0 -or $SectionColumn -ge 1)) {
     throw 'Provide the section label, model station in metres and fractional sheet column.'
+}
+if ($ConfigurationJson) {
+    $config = (Resolve-Path -LiteralPath $ConfigurationJson).Path
+    & (Join-Path $PSScriptRoot '..\validate-drawing-parameters.ps1') -ParameterJson $config | Out-Null
 }
 New-Item -ItemType Directory -Path $out | Out-Null
 $stem = if ($Stage -eq 'ExportFinalProbe') { 'D002-15-1' } else { Split-Path -Leaf $out }

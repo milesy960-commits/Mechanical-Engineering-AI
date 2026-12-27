@@ -1,0 +1,35 @@
+Opened model copy: errors=0, warnings=0
+Model views: *正视于,*前视,*后视,*左视,*右视,*上视,*下视,*等轴测,*上下二等角轴测,*左右二等角轴测
+Selected *上视: 1,0,0,0,0,1,0,-1,0,0.17274,0.2352,0,0.5,0,0,0
+View reference: D:\AI-Projects\Mechanical-Engineering-AI-drawing-02\08-Projects\D002-API闭环\design-gate\example-15-1\drawing-02\generated-pipeline-02\stages\00-base\SteppedShaft-00-base.SLDPRT; requested: D:\AI-Projects\Mechanical-Engineering-AI-drawing-02\08-Projects\D002-API闭环\design-gate\example-15-1\drawing-02\generated-pipeline-02\stages\00-base\SteppedShaft-00-base.SLDPRT
+Template note: “图样代号” | $PRPSHEET:"代号"
+Template note: 1:1 | $PRP:"SW-图纸比例(Sheet Scale)"
+Template note:  | $PRPSHEET:"批准日期"
+Template note:  | $PRPSHEET:"审查日期"
+Template note:  | $PRPSHEET:"工艺日期"
+Template note:  | $PRPSHEET:"标准日期"
+Template note:  | $PRPSHEET:"主管设计日期"
+Template note:  | $PRPSHEET:"校核日期"
+Template note:  | $PRPSHEET:"设计日期"
+Template note:   | $PRPSHEET:"主管设计"
+Template note:   | $PRPSHEET:"校核"
+Template note:   | $PRPSHEET:"批准"
+Template note:   | $PRPSHEET:"审核"
+Template note:   | $PRPSHEET:"工艺审查"
+Template note:   | $PRPSHEET:"标准审查"
+Template note: 材质 <未指定> | $PRPSHEET:"材料"
+Template note:     | $PRPSHEET:"设计"
+Template note:   | $PRPSHEET:"阶段标记S"
+Template note:   | $PRPSHEET:"阶段标记B"
+Template note:   | $PRPSHEET:"阶段标记A"
+Template note:    | $PRPSHEET:"零件号"
+Template note:   | $PRPSHEET:"替代"
+Template note: “图样代号” | $PRPSHEET:"代号"
+Template note: “图样名称” | $PRPSHEET:"名称"
+Template note: 1.398 | $PRPSHEET:"质量"
+Template note: 1 | $PRPSHEET:"第X张"
+Template note: 1 | $PRPSHEET:"共X张"
+Template note:   | $PRPSHEET:"版本"
+Associating D1
+
+STOP: pipeline interrupted after the base drawing API remained at Associating D1. No 0x80010105 was emitted. SolidWorks process was left running.

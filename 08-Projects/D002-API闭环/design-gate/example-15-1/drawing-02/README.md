@@ -2,7 +2,7 @@
 
 The approved axial chain is in axial-dimension-chain.md. This stage uses the model-02 reviewed part and the common SolidWorks 2023 drawing entry point with axial-dimensions.json. Use a GB A2 template at 1:1. Keep the referenced part and earlier drawings at their existing paths. The main-view revision PDF is a review checkpoint.
 
-Use Windows PowerShell 5.1 STA. First run build-stepped-shaft-drawing.ps1 with the featured part, shaft.json, title.json, and axial-dimensions.json. Then run revise-featured-shaft-main.ps1 with that SLDDRW and model-02-input.json. Pass a new output directory every time.
+Use Windows PowerShell 5.1 STA. The reusable one-command entry point is `01-SolidWorks/generate-engineering-drawing.ps1`. It reads the part, expected shaft payload, `drawing-parameters.json`, the GB template directory, and `axial-dimensions.json`, then runs the staged probes in one fresh output directory. The scripts in this directory mirror the shared `01-SolidWorks/drawing-stages` sources for project evidence.
 
 Run scripts/run-stage.ps1 in a fresh STA process for each item below. Pass the previous stage's saved SLDDRW as -Source and a new -OutputDirectory. When invoking RemovedSectionProbe, also pass the three values shown.
 

@@ -148,7 +148,7 @@ public static class FinishProbe
             }
             doc.ClearSelection2(true);
             drawing.ActivateView("");
-            TechNote(doc,"\u6280\u672f\u8981\u6c42\n1. 45\u94a2\u8c03\u8d28\uff0c217\u301c255 HBW\u3002\n2. \u672a\u6ce8\u5c3a\u5bf8\u516c\u5dee GB/T 1804-m\u3002\n3. \u53bb\u6bdb\u523a\u3002\n4. \u5176\u4f59\u8868\u9762 Ra12.5\u3002\n5. \u7b2c2\u6bb5\u6574\u6bb5 Ra1.6\uff08\u8bbe\u8ba1\u9009\u62e9\uff09\u3002\n6. \u4e24\u7aef C2\u3002\u8f74\u80a9\u5706\u89d2\u4ece\u5de6\u81f3\u53f3\uff1aR1.6\u3001R1.6\u3001R2\u3001R2\u3001R2\u3001R2\u3002\n7. \u952e\u69fd\u4e24\u4fa7 Ra3.2\u3002\u9500\u5b54\u5bf9\u952e\u69fd 180\u00b0\u3002",
+            TechNote(doc,"\u6d41\u7a0b\u9a8c\u8bc1\uff0c\u4e0d\u7528\u4e8e\u5236\u9020",
                 0.039,props[6]-0.044);
             Require(Call(log,"IModelDoc2.Save3",()=>doc.Save3((int)swSaveAsOptions_e.swSaveAsOptions_Silent,
                 ref errors,ref warnings)) && errors==0,"Could not save finish symbols.");

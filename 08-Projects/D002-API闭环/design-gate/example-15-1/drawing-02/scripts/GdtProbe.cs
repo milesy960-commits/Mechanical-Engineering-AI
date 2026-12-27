@@ -134,17 +134,11 @@ public static class GdtProbe
             var p=Position(bearingLeft); Datum(doc,main,bearingLeft,"A",p[0]+0.016,p[1]+0.013,log);
             p=Position(bearingRight); Datum(doc,main,bearingRight,"B",p[0]+0.016,p[1]+0.013,log);
             var math=(IMathUtility)app.GetMathUtility();
-            var point=(IMathPoint)math.CreatePoint(new[] {0.272,0.0,0.0});
-            var station=(double[])((IMathPoint)point.MultiplyTransform(main.ModelToViewTransform)).ArrayData;
-            doc.ClearSelection2(true);
-            Require(doc.Extension.SelectByID2("","EDGE",station[0],station[1]+0.039,0,false,0,null,0),"Could not attach axial datum to shoulder.");
-            var c=(IDatumTag)doc.InsertDatumTag2();
-            Require(c!=null && c.SetText(0,"C"),"Cannot label axial datum C.");
-            var ca=(IAnnotation)c.GetAnnotation();
-            Require(ca.SetPosition2(station[0]+0.013,station[1]+0.050,0) && !ca.IsDangling() && ca.GetAttachedEntityCount3()>0,
-                "Axial datum C did not attach.");
-            p=Position(first); Datum(doc,main,first,"D",p[0]+0.016,p[1]+0.013,log);
-            p=Position(gear); Datum(doc,main,gear,"E",p[0]+0.016,p[1]+0.013,log);
+            // C is the first shaft segment axis and D is the fourth segment axis.
+            // Attach both datums to the associative diameter dimensions so the
+            // datum symbols follow model geometry after regeneration.
+            p=Position(first); Datum(doc,main,first,"C",p[0]+0.016,p[1]+0.013,log);
+            p=Position(gear); Datum(doc,main,gear,"D",p[0]+0.016,p[1]+0.013,log);
             foreach(var d in new[] {first,gear})
             {
                 Pick(doc,d); p=Position(d);
@@ -162,7 +156,7 @@ public static class GdtProbe
                 Require(drawing.ActivateView(v.Name),"Cannot activate section for symmetry frame.");
                 var d=FindDimension(v,left?"KeyWidthA":"KeyWidthB");
                 Pick(doc,d); p=Position(d);
-                Tolerance(doc,"SYMMETRY",left?"0.012":"0.015",p[0]+0.008,p[1]+0.012,log,left?"D":"E");
+                Tolerance(doc,"SYMMETRY",left?"0.012":"0.015",p[0]+0.008,p[1]+0.012,log,left?"C":"D");
             }
             Require(Call(log,"IModelDoc2.Save3",()=>doc.Save3((int)swSaveAsOptions_e.swSaveAsOptions_Silent,
                 ref errors,ref warnings)) && errors==0,"Could not save native GD&T.");

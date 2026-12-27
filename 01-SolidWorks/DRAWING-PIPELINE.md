@@ -1,0 +1,21 @@
+# Shared SolidWorks drawing pipeline
+
+`generate-engineering-drawing.ps1` is the shared command-line entry point for a model-driven drawing. It accepts a part, the validated shaft payload, a drawing-parameter JSON file, a GB template directory, and a new output directory. It creates the base view and dimensions, then runs the view, section, annotation, datum, tolerance, roughness, layout, export, and reopen checks in order.
+
+The stage sources live in `drawing-stages/` and are copied into the D002 project only as the project record. The reusable implementation is the copy under `01-SolidWorks`.
+
+The drawing parameter JSON contains title fields, feature selectors for A/B/C/D, geometric tolerances, surface roughness, fits, and technical requirements. The parameter gate rejects missing fields, unknown datum references, empty roughness values, and any datum set other than A/B/C/D before SolidWorks is called. Geometry references are selected from associative drawing entities and model features. Placement values belong to stage configuration, not to the design parameter payload.
+
+Example invocation from Windows PowerShell 5.1 x64 STA:
+
+```powershell
+& .\01-SolidWorks\generate-engineering-drawing.ps1 `
+  -Part 'D:\path\model-02-reviewed.SLDPRT' `
+  -ExpectedJson '.\08-Projects\D002-API闭环\design-gate\example-15-1\model-02-input.json' `
+  -ParameterJson '.\08-Projects\D002-API闭环\design-gate\example-15-1\drawing-02\drawing-parameters.json' `
+  -TemplateDirectory 'D:\path\templates' `
+  -OutputDirectory 'D:\path\new-output' `
+  -AxialChainJson '.\08-Projects\D002-API闭环\design-gate\example-15-1\drawing-02\axial-dimensions.json'
+```
+
+The command refuses an existing output directory and writes intermediate stage evidence below `stages/`. It does not modify the source part or an already-open document.

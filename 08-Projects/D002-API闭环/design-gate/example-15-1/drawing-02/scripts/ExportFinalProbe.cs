@@ -106,7 +106,7 @@ public static class ExportFinalProbe
                             var radius=((double[])((ISurface)silhouette.GetFace().GetSurface()).CylinderParams)[6];
                             var starts=new Dictionary<string,double[]>{
                                 {"A",new[]{0.132,0.196,0.0325}},{"B",new[]{0.366,0.402,0.0325}},
-                                {"D",new[]{0.0,0.082,0.0275}},{"E",new[]{0.196,0.272,0.035}}};
+                                {"C",new[]{0.0,0.082,0.0275}},{"D",new[]{0.196,0.272,0.035}}};
                             double[] target;
                             Require(starts.TryGetValue(letter,out target) && source[0]>=target[0]-1e-7 &&
                                 source[0]<=target[1]+1e-7 && Math.Abs(radius-target[2])<1e-7,
@@ -116,9 +116,10 @@ public static class ExportFinalProbe
                         if(edge!=null)
                         {
                             var curve=(ICurve)edge.GetCurve();
-                                                        Require(curve.IsCircle(),"Expected shoulder circle for datum "+letter);
+                                                        Require(curve.IsCircle(),"Expected circular source for datum "+letter);
                             var c=(double[])curve.CircleParams;
-                            Require(letter=="C" && Math.Abs(c[0]-0.272)<1e-7,"Wrong axial datum shoulder: "+letter);
+                            var expectedStation = letter=="C" ? 0.0 : letter=="D" ? 0.196 : -1.0;
+                            Require(expectedStation >= 0 && Math.Abs(c[0]-expectedStation)<1e-7,"Wrong axial datum source: "+letter);
                             log.WriteLine("Datum "+letter+" circular source "+String.Join(",",c));
                         }
                     }
@@ -140,7 +141,7 @@ public static class ExportFinalProbe
                 }
             }
             Require(count==5 && sectionCount==2 && seen.Count==values.Count,"Missing views or dimensions.");
-            Require(datumLetters.SetEquals(new[]{"A","B","C","D","E"}) && frames.Count==7 && roughness==10,
+            Require(datumLetters.SetEquals(new[]{"A","B","C","D"}) && frames.Count==7 && roughness==10,
                 "Wrong count of attached datum letters, tolerance frames or surface symbols.");
             var pdf=(IExportPdfData)app.GetExportFileData((int)swExportDataFileType_e.swExportPdfData);
             pdf.ViewPdfAfterSaving=false;
