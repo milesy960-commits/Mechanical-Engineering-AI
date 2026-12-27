@@ -149,7 +149,9 @@ public static class FinishProbe
             doc.ClearSelection2(true);
             drawing.ActivateView("");
             var requirements = DrawingParameterConfig.TechnicalRequirements(parameterJson);
-            TechNote(doc,String.Join("\n",requirements),0.039,props[6]-0.044);
+            var numbered = new System.Text.StringBuilder("技术要求");
+            for (int i = 0; i < requirements.Length; i++) numbered.Append("\n").Append(i + 1).Append(". ").Append(requirements[i]);
+            TechNote(doc,numbered.ToString(),0.039,props[6]-0.044);
             Require(Call(log,"IModelDoc2.Save3",()=>doc.Save3((int)swSaveAsOptions_e.swSaveAsOptions_Silent,
                 ref errors,ref warnings)) && errors==0,"Could not save finish symbols.");
         }

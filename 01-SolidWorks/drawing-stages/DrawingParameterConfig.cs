@@ -13,7 +13,7 @@ public static class DrawingParameterConfig
         if (root == null || !root.ContainsKey("technical_requirements"))
             throw new InvalidOperationException("technical_requirements is missing from drawing parameters.");
         var values = root["technical_requirements"] as object[];
-        if (values == null || values.Length != 7) throw new InvalidOperationException("Exactly seven technical requirements are required.");
+        if (values == null || values.Length < 1) throw new InvalidOperationException("At least one technical requirement is required.");
         var result = new string[values.Length];
         for (int i = 0; i < values.Length; i++)
         {
