@@ -27,3 +27,5 @@ Plot the exported DWG with 01-SolidWorks/plot-shaft-dwg.ps1 and AutoCAD 2023 Cor
 For CAXA CAD 2023, choose **文件 → 打开**, set the file type to DWG, and select `D002-15-1-gb.dwg`. The CAXA font directory contains `gbenor.shx` and `gbcbig.shx` copied from AutoCAD 2023. Check the Chinese title block and numeric dimensions after opening.
 
 The previous stalled auxiliary probe was stopped by PID after matching its command line. Its log was empty and lacked per-call markers. There is no evidence identifying the exact call within the connection, open, and initial document setup interval. SolidWorks remained running. The later independent probes logged elapsed calls and completed.
+
+状态：待审核。T-001 最近一次一键运行在基础阶段 Visible silhouette D4 触发 300 秒无日志超时，未生成新的最终交付文件。

@@ -1,0 +1,69 @@
+Opened model copy: errors=0, warnings=0
+Model views: *正视于,*前视,*后视,*左视,*右视,*上视,*下视,*等轴测,*上下二等角轴测,*左右二等角轴测
+Selected *上视: 1,0,0,0,0,1,0,-1,0,0.17274,0.2352,0,0.5,0,0,0
+View reference: D:\AI-Projects\Mechanical-Engineering-AI-drawing-02\08-Projects\D002-API闭环\design-gate\example-15-1\drawing-02\真机 最终 01\stages\00-base\SteppedShaft-00-base.SLDPRT; requested: D:\AI-Projects\Mechanical-Engineering-AI-drawing-02\08-Projects\D002-API闭环\design-gate\example-15-1\drawing-02\真机 最终 01\stages\00-base\SteppedShaft-00-base.SLDPRT
+Template note: “图样代号” | $PRPSHEET:"代号"
+Template note: 1:1 | $PRP:"SW-图纸比例(Sheet Scale)"
+Template note:  | $PRPSHEET:"批准日期"
+Template note:  | $PRPSHEET:"审查日期"
+Template note:  | $PRPSHEET:"工艺日期"
+Template note:  | $PRPSHEET:"标准日期"
+Template note:  | $PRPSHEET:"主管设计日期"
+Template note:  | $PRPSHEET:"校核日期"
+Template note:  | $PRPSHEET:"设计日期"
+Template note:   | $PRPSHEET:"主管设计"
+Template note:   | $PRPSHEET:"校核"
+Template note:   | $PRPSHEET:"批准"
+Template note:   | $PRPSHEET:"审核"
+Template note:   | $PRPSHEET:"工艺审查"
+Template note:   | $PRPSHEET:"标准审查"
+Template note: 材质 <未指定> | $PRPSHEET:"材料"
+Template note:     | $PRPSHEET:"设计"
+Template note:   | $PRPSHEET:"阶段标记S"
+Template note:   | $PRPSHEET:"阶段标记B"
+Template note:   | $PRPSHEET:"阶段标记A"
+Template note:    | $PRPSHEET:"零件号"
+Template note:   | $PRPSHEET:"替代"
+Template note: “图样代号” | $PRPSHEET:"代号"
+Template note: “图样名称” | $PRPSHEET:"名称"
+Template note: 1.398 | $PRPSHEET:"质量"
+Template note: 1 | $PRPSHEET:"第X张"
+Template note: 1 | $PRPSHEET:"共X张"
+Template note:   | $PRPSHEET:"版本"
+Associating D1
+2026-12-28T16:51:16.3454557+09:00 BEFORE Visible silhouette D1
+2026-12-28T16:51:22.7957005+09:00 AFTER Visible silhouette D1
+2026-12-28T16:51:24.1677606+09:00 BEFORE Visible edge D1
+2026-12-28T16:51:24.3454132+09:00 AFTER Visible edge D1
+2026-12-28T16:51:24.9113146+09:00 BEFORE SelectOutline upper D1
+2026-12-28T16:51:25.1483865+09:00 AFTER SelectOutline upper D1
+2026-12-28T16:51:25.1483865+09:00 BEFORE SelectOutline lower D1
+2026-12-28T16:51:25.1981550+09:00 AFTER SelectOutline lower D1
+2026-12-28T16:51:25.1981550+09:00 BEFORE AddVerticalDimension2 D1
+2026-12-28T16:51:25.2545198+09:00 AFTER AddVerticalDimension2 D1
+Added D1: 55
+Associating D2
+2026-12-28T16:51:25.3053085+09:00 BEFORE Visible silhouette D2
+2026-12-28T16:51:31.5507944+09:00 AFTER Visible silhouette D2
+2026-12-28T16:51:32.5224740+09:00 BEFORE Visible edge D2
+2026-12-28T16:51:32.5344851+09:00 AFTER Visible edge D2
+Missing paired axial outlines for D2
+Generator 0 SILHOUETTE at x=0.107
+Generator 1 SILHOUETTE at x=0.107
+2026-12-28T16:51:32.9739963+09:00 BEFORE AddVerticalDimension2 fallback D2
+2026-12-28T16:51:33.0266843+09:00 AFTER AddVerticalDimension2 fallback D2
+Added D2: 62
+Associating D3
+2026-12-28T16:51:33.0640858+09:00 BEFORE Visible silhouette D3
+2026-12-28T16:51:39.1863254+09:00 AFTER Visible silhouette D3
+2026-12-28T16:51:40.3809852+09:00 BEFORE Visible edge D3
+2026-12-28T16:51:40.3954544+09:00 AFTER Visible edge D3
+2026-12-28T16:51:40.5257675+09:00 BEFORE SelectOutline upper D3
+2026-12-28T16:51:40.7332033+09:00 AFTER SelectOutline upper D3
+2026-12-28T16:51:40.7332033+09:00 BEFORE SelectOutline lower D3
+2026-12-28T16:51:40.7840842+09:00 AFTER SelectOutline lower D3
+2026-12-28T16:51:40.7840842+09:00 BEFORE AddVerticalDimension2 D3
+2026-12-28T16:51:40.8358625+09:00 AFTER AddVerticalDimension2 D3
+Added D3: 65
+Associating D4
+2026-12-28T16:51:40.8836936+09:00 BEFORE Visible silhouette D4
