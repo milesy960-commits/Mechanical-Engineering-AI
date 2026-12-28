@@ -70,7 +70,7 @@ public static class DetailViewProbe
             finally { Call(log, "Restore AddToDB", () => { sk.AddToDB = old; return true; }); }
             Require(circle != null && Call(log, "ISketchSegment.Select4", () => circle.Select4(false, null)), "Cannot select detail circle.");
             var detail = Call(log, "IDrawingDoc.CreateDetailViewAt3", () =>
-                (IView)drawing.CreateDetailViewAt3(props[5] * 0.67, props[6] * 0.30, 0, 0, 2, 1, "C", 1, false));
+                (IView)drawing.CreateDetailViewAt3(props[5] * 0.67, props[6] * 0.30, 0, 0, 2, 1, "E", 1, false));
             Require(detail != null, "Could not create the x=132 detail.");
             var detailScale = Call(log, "IView.ScaleDecimal", () => detail.ScaleDecimal);
             Require(Math.Abs(detailScale - 2) < 0.001, "Unexpected detail scale.");

@@ -710,7 +710,7 @@ public static class SteppedShaftDrawing
         INote notice = (INote)doc.InsertNote(title[3]);
         Require(notice != null, "Cannot add the process-validation notice.");
         double[] props = (double[])sheet.GetProperties2();
-        Require(((IAnnotation)notice.GetAnnotation()).SetPosition2(0.035, props[6] - 0.055, 0),
+        Require(((IAnnotation)notice.GetAnnotation()).SetPosition2(0.035, props[6] - 0.070, 0),
             "Cannot position the process-validation notice.");
     }
 

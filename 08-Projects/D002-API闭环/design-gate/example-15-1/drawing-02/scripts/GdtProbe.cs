@@ -132,13 +132,13 @@ public static class GdtProbe
             var gear=FindDimension(main,"D4");
             var bearingRight=FindDimension(main,"D7");
             var p=Position(bearingLeft); Datum(doc,main,bearingLeft,"A",p[0]+0.016,p[1]+0.013,log);
-            p=Position(bearingRight); Datum(doc,main,bearingRight,"B",p[0]+0.016,p[1]+0.013,log);
+            p=Position(bearingRight); Datum(doc,main,bearingRight,"B",p[0]+0.030,p[1]+0.025,log);
             var math=(IMathUtility)app.GetMathUtility();
             // C is the first shaft segment axis and D is the fourth segment axis.
             // Attach both datums to the associative diameter dimensions so the
             // datum symbols follow model geometry after regeneration.
             p=Position(first); Datum(doc,main,first,"C",p[0]+0.016,p[1]+0.013,log);
-            p=Position(gear); Datum(doc,main,gear,"D",p[0]+0.016,p[1]+0.013,log);
+            p=Position(gear); Datum(doc,main,gear,"D",p[0]+0.030,p[1]+0.025,log);
             var radial1=DrawingParameterConfig.FindTolerance(parameterJson,"shaft_segment_1_axis","circular_runout");
             var radial4=DrawingParameterConfig.FindTolerance(parameterJson,"shaft_segment_4_axis","circular_runout");
             foreach(var pair in new[] { new object[]{first,radial1}, new object[]{gear,radial4} })
