@@ -364,16 +364,19 @@ public static class SteppedShaftDrawing
         doc.ForceRebuild3(false);
         var math = (IMathUtility)app.GetMathUtility();
         var bounds = (double[])view.GetOutline();
+        Trace(log, "BEFORE Visible silhouette cache");
+        var cachedSilhouettes = Visible(view, swViewEntityType_e.swViewEntityType_SilhouetteEdge);
+        Trace(log, "AFTER Visible silhouette cache");
+        Trace(log, "BEFORE Visible edge cache");
+        var cachedEdges = Visible(view, swViewEntityType_e.swViewEntityType_Edge);
+        Trace(log, "AFTER Visible edge cache");
         for (int i = 0; i < segments.Length; i++)
         {
             double a = segments[i][0], b = segments[i][1], r = segments[i][2] / 2;
             var middle = Project(math, view, (a + b) / 2, 0);
             log.WriteLine("Associating D" + (i + 1));
             var pair = new OutlinePair();
-            Trace(log, "BEFORE Visible silhouette D" + (i + 1));
-            var silhouettes = Visible(view, swViewEntityType_e.swViewEntityType_SilhouetteEdge);
-            Trace(log, "AFTER Visible silhouette D" + (i + 1));
-            foreach (ISilhouetteEdge edge in silhouettes)
+            foreach (ISilhouetteEdge edge in cachedSilhouettes)
             {
                 var surface = (ISurface)edge.GetFace().GetSurface();
                 if (!surface.IsCylinder()) continue;
@@ -387,10 +390,7 @@ public static class SteppedShaftDrawing
                 if (start[2] > 0) pair.Upper = edge;
                 else pair.Lower = edge;
             }
-            Trace(log, "BEFORE Visible edge D" + (i + 1));
-            var edges = Visible(view, swViewEntityType_e.swViewEntityType_Edge);
-            Trace(log, "AFTER Visible edge D" + (i + 1));
-            foreach (IEdge edge in edges)
+            foreach (IEdge edge in cachedEdges)
             {
                 var curve = (ICurve)edge.GetCurve();
                 if (!curve.IsLine()) continue;
