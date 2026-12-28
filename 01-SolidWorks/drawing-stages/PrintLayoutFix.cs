@@ -60,8 +60,11 @@ public static class PrintLayoutFix
                     var p=(double[])a.GetPosition();
                     if(xml.Contains("SYMMETRY"))
                     {
-                        var center=(double[])view.Position;
-                        Require(a.SetPosition2(bounds[2]+0.003,center[1]-0.043,0),"Cannot move symmetry frame below width text.");
+                        // GdtProbe attaches this frame to the slot-width
+                        // dimension and places it on the same extension line.
+                        // Do not move it here, which would sever visual
+                        // alignment with the selected width dimension.
+                        log.WriteLine("Preserve symmetry frame position attached to slot width dimension.");
                     }
                     else if(xml.Contains("0.015"))
                     {

@@ -6,7 +6,8 @@ param(
     [Parameter(Mandatory)][string]$ParameterJson,
     [Parameter(Mandatory)][string]$TemplateDirectory,
     [Parameter(Mandatory)][string]$OutputDirectory,
-    [string]$AxialChainJson
+    [string]$AxialChainJson,
+    [switch]$Visible
 )
 $ErrorActionPreference = 'Stop'
 $out = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDirectory)
@@ -25,6 +26,7 @@ $base = Join-Path $stageRoot '00-base'
 $build = Join-Path $PSScriptRoot 'build-stepped-shaft-drawing.ps1'
 $buildArgs = @{ Part=$Part; ExpectedJson=$ExpectedJson; TitleJson=$titlePath; TemplateDirectory=$TemplateDirectory; OutputDirectory=$base }
 if ($AxialChainJson) { $buildArgs.AxialChainJson = $AxialChainJson }
+if ($Visible) { $buildArgs.Visible = $true }
 & $build @buildArgs
 if ($LASTEXITCODE -ne 0) { throw "Base drawing generation failed with exit code $LASTEXITCODE" }
 $source = Join-Path $base 'SteppedShaft-00-base.SLDDRW'

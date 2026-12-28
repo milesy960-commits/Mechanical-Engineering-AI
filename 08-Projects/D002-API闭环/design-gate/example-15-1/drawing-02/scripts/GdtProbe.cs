@@ -36,17 +36,9 @@ public static class GdtProbe
     static void Datum(IModelDoc2 doc, IView v, IDisplayDimension d, string label, double x, double y, TextWriter log)
     {
         doc.ClearSelection2(true);
-        var refs=(Array)((IAnnotation)d.GetAnnotation()).GetAttachedEntities3();
-        Require(refs!=null && refs.Length>0,"No model entity for datum.");
-        object edge=refs.GetValue(0);
-        var sil=edge as ISilhouetteEdge;
-        if(sil!=null)
-        {
-            var sel=((ISelectionMgr)doc.SelectionManager).CreateSelectData();
-            sel.View=(View)v;
-            Require(sil.Select2(false,sel),"Could not select cylindrical generator for datum.");
-        }
-        else Require(v.SelectEntity(edge,false),"Could not select cylindrical surface edge for datum.");
+        // Insert from the selected associative diameter dimension so the datum
+        // anchor follows the dimension's model reference after regeneration.
+        Require(((IAnnotation)d.GetAnnotation()).Select3(false,null),"Could not preselect diameter dimension for datum.");
         var datum = Call(log,"InsertDatumTag2 "+label,()=>(IDatumTag)doc.InsertDatumTag2());
         Require(datum!=null,"Could not create datum "+label);
         Require(datum.SetText(0,label),"Could not set datum letter "+label);

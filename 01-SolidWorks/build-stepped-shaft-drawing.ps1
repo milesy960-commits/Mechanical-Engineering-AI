@@ -7,7 +7,8 @@ param(
     [string]$TemplateDirectory,
     [Parameter(Mandatory)][string]$TitleJson,
     [Parameter(Mandatory)][string]$OutputDirectory,
-    [string]$AxialChainJson
+    [string]$AxialChainJson,
+    [switch]$Visible
 )
 $ErrorActionPreference = 'Stop'
 $sha256 = [Security.Cryptography.SHA256]::Create()
@@ -115,7 +116,7 @@ try {
     $stem = Join-Path $out ('SteppedShaft-' + (Split-Path -Leaf $out))
     $model = $stem + '.SLDPRT'
     Copy-Item -LiteralPath $source -Destination $model
-    $result.drawing = [SteppedShaftDrawing]::Run($model, $templatePath, $stem, $expected, $titleValues, $denominator, $log, $featured, $chain)
+    $result.drawing = [SteppedShaftDrawing]::Run($model, $templatePath, $stem, $expected, $titleValues, $denominator, $log, $featured, $chain, $Visible.IsPresent)
     if ((Get-Sha256Hex $source) -ne $result.source_sha256 -or
         (Get-Sha256Hex $model) -ne $result.source_sha256) {
         throw 'Source or copied model bytes changed.'

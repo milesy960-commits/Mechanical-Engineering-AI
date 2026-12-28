@@ -65,8 +65,9 @@ public static class SteppedShaftDrawing
         try { return (ISldWorks)Marshal.GetActiveObject(ProgId); }
         catch (COMException ex)
         {
-            if (ex.ErrorCode != unchecked((int)0x800401E3)) throw;
-            return (ISldWorks)Activator.CreateInstance(Type.GetTypeFromProgID(ProgId, true));
+            if (ex.ErrorCode == unchecked((int)0x800401E3))
+                throw new InvalidOperationException("GetActiveObject returned MK_E_UNAVAILABLE. An existing SolidWorks 2023 instance is required.", ex);
+            throw;
         }
     }
 
@@ -767,9 +768,10 @@ public static class SteppedShaftDrawing
     }
 
     public static SteppedShaftDrawingReading Run(string model, string template, string target,
-        Dictionary<string, double> expected, string[] title, int scaleDenominator, TextWriter log, double[][] featuredSegments, double[][] axialChain)
+        Dictionary<string, double> expected, string[] title, int scaleDenominator, TextWriter log, double[][] featuredSegments, double[][] axialChain, bool visible)
     {
         ISldWorks app = Connect();
+        if (visible) app.Visible = true;
         string revision = app.RevisionNumber();
         Require(revision.Split('.')[0] == "31", "SolidWorks 2023 is required.");
         int inputToggle = (int)swUserPreferenceToggle_e.swInputDimValOnCreate;
