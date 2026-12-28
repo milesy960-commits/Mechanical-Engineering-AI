@@ -45,11 +45,17 @@ try {
         $stageSources += Join-Path $PSScriptRoot 'DrawingParameterConfig.cs'
         $references += 'System.Web.Extensions.dll'
     }
+    if ($Stage -eq 'GdtProbe') {
+        $stageSources += Join-Path $PSScriptRoot 'DrawingParameterConfig.cs'
+        $references += 'System.Web.Extensions.dll'
+    }
     $types = Add-Type -Path $stageSources -ReferencedAssemblies $references -PassThru
     $entry = $types | Where-Object Name -ceq $Stage
     if ($Stage -eq 'RemovedSectionProbe') {
         $entry::Run([string]$copy, $SectionLabel, $SectionXMetres, $SectionColumn, $log)
     } elseif ($Stage -eq 'FinishProbe') {
+        $entry::Run([string]$copy, $log, [string]$config)
+    } elseif ($Stage -eq 'GdtProbe') {
         $entry::Run([string]$copy, $log, [string]$config)
     } else {
         $entry::Run([string]$copy, $log)

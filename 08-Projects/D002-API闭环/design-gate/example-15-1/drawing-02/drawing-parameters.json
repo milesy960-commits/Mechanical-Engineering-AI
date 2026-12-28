@@ -18,7 +18,9 @@
     { "feature": "bearing_seat_right_axis", "symbol": "cylindricity", "value": 0.005 },
     { "feature": "keyway_1", "symbol": "symmetry", "value": 0.012, "datum": "C" },
     { "feature": "keyway_4", "symbol": "symmetry", "value": 0.015, "datum": "D" },
-    { "feature": "shoulder_x366", "symbol": "circular_runout", "value": 0.015, "datum": "A-B" }
+    { "feature": "shaft_segment_1_axis", "symbol": "circular_runout", "value": 0.025, "datum": "A-B" },
+    { "feature": "shaft_segment_4_axis", "symbol": "circular_runout", "value": 0.025, "datum": "A-B" },
+    { "feature": "shoulder_x366", "symbol": "axial_runout", "value": 0.015, "datum": "A-B" }
   ],
   "surface_roughness": [
     { "feature": "bearing_seat_left", "value": 1.0 },

@@ -99,7 +99,7 @@ public static class GdtProbe
         log.WriteLine(actual);
     }
 
-    public static void Run(string path, TextWriter log)
+    public static void Run(string path, TextWriter log, string parameterJson)
     {
         ISldWorks app;
         try { app = Call(log, "Marshal.GetActiveObject", () => (ISldWorks)Marshal.GetActiveObject("SldWorks.Application.31")); }
@@ -139,15 +139,21 @@ public static class GdtProbe
             // datum symbols follow model geometry after regeneration.
             p=Position(first); Datum(doc,main,first,"C",p[0]+0.016,p[1]+0.013,log);
             p=Position(gear); Datum(doc,main,gear,"D",p[0]+0.016,p[1]+0.013,log);
-            foreach(var d in new[] {first,gear})
+            var radial1=DrawingParameterConfig.FindTolerance(parameterJson,"shaft_segment_1_axis","circular_runout");
+            var radial4=DrawingParameterConfig.FindTolerance(parameterJson,"shaft_segment_4_axis","circular_runout");
+            foreach(var pair in new[] { new object[]{first,radial1}, new object[]{gear,radial4} })
             {
+                var d=(IDisplayDimension)pair[0]; var spec=(DrawingParameterConfig.GeometricTolerance)pair[1];
                 Pick(doc,d); p=Position(d);
-                Tolerance(doc,"SRUN","0.025",p[0]+0.018,p[1]-0.007,log,"A","B");
+                Tolerance(doc,"SRUN",spec.value.ToString("0.###"),p[0]+0.018,p[1]-0.007,log,spec.datum.Split('-'));
             }
+            var leftCyl=DrawingParameterConfig.FindTolerance(parameterJson,"bearing_seat_left_axis","cylindricity");
+            var rightCyl=DrawingParameterConfig.FindTolerance(parameterJson,"bearing_seat_right_axis","cylindricity");
             foreach(var d in new[] {bearingLeft,bearingRight})
             {
                 Pick(doc,d); p=Position(d);
-                Tolerance(doc,"CYL","0.005",p[0]+0.018,p[1]-0.007,log);
+                var spec = d == bearingLeft ? leftCyl : rightCyl;
+                Tolerance(doc,"CYL",spec.value.ToString("0.###"),p[0]+0.018,p[1]-0.007,log);
             }
             for(var v=main;v!=null;v=(IView)v.GetNextView())
             {
@@ -156,7 +162,8 @@ public static class GdtProbe
                 Require(drawing.ActivateView(v.Name),"Cannot activate section for symmetry frame.");
                 var d=FindDimension(v,left?"KeyWidthA":"KeyWidthB");
                 Pick(doc,d); p=Position(d);
-                Tolerance(doc,"SYMMETRY",left?"0.012":"0.015",p[0]+0.008,p[1]+0.012,log,left?"C":"D");
+                var spec=DrawingParameterConfig.FindTolerance(parameterJson,left?"keyway_1":"keyway_4","symmetry");
+                Tolerance(doc,"SYMMETRY",spec.value.ToString("0.###"),p[0]+0.008,p[1]+0.01+0.002,log,spec.datum);
             }
             Require(Call(log,"IModelDoc2.Save3",()=>doc.Save3((int)swSaveAsOptions_e.swSaveAsOptions_Silent,
                 ref errors,ref warnings)) && errors==0,"Could not save native GD&T.");

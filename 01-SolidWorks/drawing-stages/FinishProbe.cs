@@ -114,11 +114,12 @@ public static class FinishProbe
             var gt=(IGtol)doc.InsertGtol();
             Require(gt!=null,"Could not create axial runout frame.");
             gt.SetFrameSymbols2(1,"<IGTOL-SRUN>",false,"",false,"","","","");
-            gt.SetFrameValues2(1,"0.015","","A-B","","");
+            var axialSpec = DrawingParameterConfig.FindTolerance(parameterJson,"shoulder_x366","axial_runout");
+            gt.SetFrameValues2(1,axialSpec.value.ToString("0.###"),"",axialSpec.datum,"","");
             Require(gt.CanConvertFormat() && gt.ConvertFormat()==0,"Cannot convert axial runout frame.");
             var frame=(IGtolFrame)gt.GetFrame(1) ?? (IGtolFrame)gt.GetFrame(0);
             string xml="<GtolFrame><ToleranceSymbol>IGTOL-SRUN</ToleranceSymbol><ToleranceRangeInfo>"+
-                "<PrimaryToleranceValue>0.015</PrimaryToleranceValue></ToleranceRangeInfo>"+
+                "<PrimaryToleranceValue>"+axialSpec.value.ToString("0.###")+"</PrimaryToleranceValue></ToleranceRangeInfo>"+
                 "<DatumCompartment><Datums><SubDatums><DatumDetail><DatumLetter>A</DatumLetter></DatumDetail>"+
                 "<DatumDetail><DatumLetter>B</DatumLetter></DatumDetail></SubDatums></Datums></DatumCompartment></GtolFrame>";
             Require(frame!=null && frame.SetSymbolXml(xml),"Cannot set axial runout.");
@@ -144,7 +145,7 @@ public static class FinishProbe
                     if(Math.Abs(a[1]-b[1])<1e-7 && Math.Abs(a[2]-b[2])>0.01) floor=e;
                 }
                 Require(floor!=null && v.SelectEntity(floor,false),"Cannot select keyway floor for Ra6.3.");
-                Finish(doc,"6.3",loc[0]+0.044,loc[1]-0.025,log);
+                Finish(doc,"6.3",loc[0]+0.044,loc[1]-0.02-0.004-0.001,log);
             }
             doc.ClearSelection2(true);
             drawing.ActivateView("");

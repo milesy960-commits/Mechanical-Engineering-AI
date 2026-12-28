@@ -23,5 +23,8 @@ foreach ($item in $p.geometric_tolerances) {
     if ([string]::IsNullOrWhiteSpace([string]$item.feature) -or [string]::IsNullOrWhiteSpace([string]$item.symbol) -or [double]$item.value -le 0) { throw 'Every geometric tolerance needs a feature, symbol, and positive value.' }
     if ($item.datum -and $item.datum -notin @('A','B','C','D','A-B')) { throw "Unknown datum reference: $($item.datum)" }
 }
+$required = @('keyway_1|symmetry','keyway_4|symmetry','shaft_segment_1_axis|circular_runout','shaft_segment_4_axis|circular_runout','shoulder_x366|axial_runout')
+$seen = @($p.geometric_tolerances | ForEach-Object { "$($_.feature)|$($_.symbol)" })
+foreach ($key in $required) { if ($key -notin $seen) { throw "Missing required geometric tolerance: $key" } }
 $result = [ordered]@{ schema=$p.schema; datums=$datumNames; geometric_tolerances=@($p.geometric_tolerances).Count; surface_roughness=@($p.surface_roughness).Count; technical_requirements=@($p.technical_requirements).Count; status='passed' }
 $result | ConvertTo-Json -Depth 8
