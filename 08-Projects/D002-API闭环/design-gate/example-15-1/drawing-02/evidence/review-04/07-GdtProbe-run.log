@@ -1,0 +1,78 @@
+2026-12-28T18:58:14.5003695+09:00 BEFORE Marshal.GetActiveObject
+2026-12-28T18:58:14.5013702+09:00 GetActiveObject returned MK_E_UNAVAILABLE
+2026-12-28T18:58:14.5013702+09:00 BEFORE Activator.CreateInstance
+2026-12-28T18:58:14.5374400+09:00 AFTER Activator.CreateInstance
+2026-12-28T18:58:14.5374400+09:00 BEFORE GetOpenDocumentByName
+2026-12-28T18:58:14.5394439+09:00 AFTER GetOpenDocumentByName
+2026-12-28T18:58:14.5394439+09:00 BEFORE ISldWorks.OpenDoc6
+2026-12-28T18:58:16.4618413+09:00 AFTER ISldWorks.OpenDoc6
+2026-12-28T18:58:16.4618413+09:00 BEFORE IModelDoc2.GetPathName
+2026-12-28T18:58:16.4650193+09:00 AFTER IModelDoc2.GetPathName
+2026-12-28T18:58:16.4698031+09:00 BEFORE IDrawingDoc.GetFirstView
+2026-12-28T18:58:16.4898197+09:00 AFTER IDrawingDoc.GetFirstView
+2026-12-28T18:58:16.4908211+09:00 BEFORE IView.GetNextView
+2026-12-28T18:58:16.5088133+09:00 AFTER IView.GetNextView
+2026-12-28T18:58:16.5088133+09:00 BEFORE ISheet.GetProperties2
+2026-12-28T18:58:16.5326603+09:00 AFTER ISheet.GetProperties2
+2026-12-28T18:58:16.9902304+09:00 BEFORE InsertDatumTag2 A
+2026-12-28T18:58:17.0165975+09:00 AFTER InsertDatumTag2 A
+Annotation moved=True, attachments=1, dangling=False
+2026-12-28T18:58:17.0948696+09:00 BEFORE InsertDatumTag2 B
+2026-12-28T18:58:17.1094285+09:00 AFTER InsertDatumTag2 B
+Annotation moved=True, attachments=1, dangling=False
+2026-12-28T18:58:17.1894301+09:00 BEFORE InsertDatumTag2 C
+2026-12-28T18:58:17.2079955+09:00 AFTER InsertDatumTag2 C
+Annotation moved=True, attachments=1, dangling=False
+2026-12-28T18:58:17.2692592+09:00 BEFORE InsertDatumTag2 D
+2026-12-28T18:58:17.2882884+09:00 AFTER InsertDatumTag2 D
+Annotation moved=True, attachments=1, dangling=False
+2026-12-28T18:58:17.3342469+09:00 BEFORE InsertGtol SRUN
+2026-12-28T18:58:17.3814943+09:00 AFTER InsertGtol SRUN
+ConvertFormat status 0
+2026-12-28T18:58:17.4241121+09:00 BEFORE SetSymbolXml SRUN
+2026-12-28T18:58:17.4927901+09:00 AFTER SetSymbolXml SRUN
+Annotation moved=True, attachments=1, dangling=False
+<GtolFrame><ToleranceSymbol>IGTOL-SRUN</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.025</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment><Datums><SubDatums><DatumDetail><DatumLetter>A</DatumLetter></DatumDetail><DatumDetail><DatumLetter>B</DatumLetter></DatumDetail></SubDatums></Datums></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>
+2026-12-28T18:58:17.5320253+09:00 BEFORE InsertGtol SRUN
+2026-12-28T18:58:17.6055280+09:00 AFTER InsertGtol SRUN
+ConvertFormat status 0
+2026-12-28T18:58:17.6692769+09:00 BEFORE SetSymbolXml SRUN
+2026-12-28T18:58:17.7018488+09:00 AFTER SetSymbolXml SRUN
+Annotation moved=True, attachments=1, dangling=False
+<GtolFrame><ToleranceSymbol>IGTOL-SRUN</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.025</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment><Datums><SubDatums><DatumDetail><DatumLetter>A</DatumLetter></DatumDetail><DatumDetail><DatumLetter>B</DatumLetter></DatumDetail></SubDatums></Datums></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>
+2026-12-28T18:58:17.7416108+09:00 BEFORE InsertGtol CYL
+2026-12-28T18:58:17.7969579+09:00 AFTER InsertGtol CYL
+ConvertFormat status 0
+2026-12-28T18:58:17.8505475+09:00 BEFORE SetSymbolXml CYL
+2026-12-28T18:58:17.8636032+09:00 AFTER SetSymbolXml CYL
+Annotation moved=True, attachments=1, dangling=False
+<GtolFrame><ToleranceSymbol>IGTOL-CYL</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.005</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>
+2026-12-28T18:58:17.8895917+09:00 BEFORE InsertGtol CYL
+2026-12-28T18:58:17.9298223+09:00 AFTER InsertGtol CYL
+ConvertFormat status 0
+2026-12-28T18:58:17.9558270+09:00 BEFORE SetSymbolXml CYL
+2026-12-28T18:58:17.9688500+09:00 AFTER SetSymbolXml CYL
+Annotation moved=True, attachments=1, dangling=False
+<GtolFrame><ToleranceSymbol>IGTOL-CYL</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.005</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>
+2026-12-28T18:58:18.0164990+09:00 BEFORE InsertGtol SYMMETRY
+2026-12-28T18:58:18.0495450+09:00 AFTER InsertGtol SYMMETRY
+ConvertFormat status 0
+2026-12-28T18:58:18.0849951+09:00 BEFORE SetSymbolXml SYMMETRY
+2026-12-28T18:58:18.1245481+09:00 AFTER SetSymbolXml SYMMETRY
+Annotation moved=True, attachments=1, dangling=False
+<GtolFrame><ToleranceSymbol>IGTOL-SYMMETRY</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.012</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment><DatumDetail><DatumLetter>C</DatumLetter></DatumDetail></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>
+2026-12-28T18:58:18.2332804+09:00 BEFORE InsertGtol SYMMETRY
+2026-12-28T18:58:18.2937326+09:00 AFTER InsertGtol SYMMETRY
+ConvertFormat status 0
+2026-12-28T18:58:18.3436768+09:00 BEFORE SetSymbolXml SYMMETRY
+2026-12-28T18:58:18.4184973+09:00 AFTER SetSymbolXml SYMMETRY
+Annotation moved=True, attachments=1, dangling=False
+<GtolFrame><ToleranceSymbol>IGTOL-SYMMETRY</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.015</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment><DatumDetail><DatumLetter>D</DatumLetter></DatumDetail></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>
+2026-12-28T18:58:18.5320788+09:00 BEFORE IModelDoc2.Save3
+2026-12-28T18:58:19.0354196+09:00 AFTER IModelDoc2.Save3
+2026-12-28T18:58:19.0354196+09:00 BEFORE IModelDoc2.GetTitle
+2026-12-28T18:58:19.0785551+09:00 AFTER IModelDoc2.GetTitle
+2026-12-28T18:58:19.0785551+09:00 BEFORE ISldWorks.GetDocuments
+2026-12-28T18:58:19.1171349+09:00 AFTER ISldWorks.GetDocuments
+2026-12-28T18:58:19.1280397+09:00 BEFORE ISldWorks.CloseDoc
+2026-12-28T18:58:19.3418948+09:00 AFTER ISldWorks.CloseDoc
