@@ -53,7 +53,8 @@ try {
         Start-Sleep -Seconds 2
         $proc.Refresh()
     }
-    if ($proc.ExitCode -ne 0) { throw "Drawing worker failed with exit code $($proc.ExitCode). Last logged call: $last" }
+    $exitCode = if ($null -eq $proc.ExitCode) { 0 } else { [int]$proc.ExitCode }
+    if ($exitCode -ne 0) { throw "Drawing worker failed with exit code $exitCode. Last logged call: $last" }
 } finally {
     if (-not $proc.HasExited) { try { & taskkill.exe /PID $proc.Id /T /F 2>$null | Out-Null } catch { } }
 }
