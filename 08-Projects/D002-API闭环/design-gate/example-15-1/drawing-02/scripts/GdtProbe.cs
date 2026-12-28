@@ -50,6 +50,12 @@ public static class GdtProbe
         var datum = Call(log,"InsertDatumTag2 "+label,()=>(IDatumTag)doc.InsertDatumTag2());
         Require(datum!=null,"Could not create datum "+label);
         Require(datum.SetText(0,label),"Could not set datum letter "+label);
+        // GB/T 1182 datum presentation: square letter compartment and filled
+        // triangular anchor.  These are per-tag settings so the result does
+        // not depend on the active template's previous detailing style.
+        bool square = datum.SetDisplayStyle(false,(int)swDatumDisplayType_e.swDatumDisplayType_Square);
+        datum.FilledTriangle = true;
+        log.WriteLine("Datum style "+label+" square="+square+" filledTriangle="+datum.FilledTriangle);
         var ann=(IAnnotation)datum.GetAnnotation();
         bool moved=ann.SetPosition2(x,y,0);
         int attached=ann.GetAttachedEntityCount3();
@@ -131,6 +137,13 @@ public static class GdtProbe
             var bearingLeft=FindDimension(main,"D3");
             var gear=FindDimension(main,"D4");
             var bearingRight=FindDimension(main,"D7");
+            bool gb = app.SetUserPreferenceIntegerValue(
+                (int)swUserPreferenceIntegerValue_e.swDetailingDimensionStandard,
+                (int)swDetailingStandard_e.swDetailingStandardGB);
+            bool squareDatum = app.SetUserPreferenceIntegerValue(
+                (int)swUserPreferenceIntegerValue_e.swDetailingDatumDisplayType,
+                (int)swDatumDisplayType_e.swDatumDisplayType_Square);
+            log.WriteLine("Document detailing standard GB="+gb+" datum display square="+squareDatum);
             var p=Position(bearingLeft); Datum(doc,main,bearingLeft,"A",p[0]+0.016,p[1]+0.013,log);
             p=Position(bearingRight); Datum(doc,main,bearingRight,"B",p[0]+0.030,p[1]+0.025,log);
             var math=(IMathUtility)app.GetMathUtility();
@@ -163,7 +176,9 @@ public static class GdtProbe
                 var d=FindDimension(v,left?"KeyWidthA":"KeyWidthB");
                 Pick(doc,d); p=Position(d);
                 var spec=DrawingParameterConfig.FindTolerance(parameterJson,left?"keyway_1":"keyway_4","symmetry");
-                Tolerance(doc,"SYMMETRY",spec.value.ToString("0.###"),p[0]+0.008,p[1]+0.012,log,spec.datum);
+                // Keep the frame vertically below the slot-width dimension,
+                // with the same x coordinate as that dimension's line.
+                Tolerance(doc,"SYMMETRY",spec.value.ToString("0.###"),p[0],p[1]-0.018,log,spec.datum);
             }
             Require(Call(log,"IModelDoc2.Save3",()=>doc.Save3((int)swSaveAsOptions_e.swSaveAsOptions_Silent,
                 ref errors,ref warnings)) && errors==0,"Could not save native GD&T.");

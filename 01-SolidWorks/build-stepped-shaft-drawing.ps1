@@ -10,6 +10,12 @@ param(
     [string]$AxialChainJson
 )
 $ErrorActionPreference = 'Stop'
+$sha256 = [Security.Cryptography.SHA256]::Create()
+function Get-Sha256Hex([string]$LiteralPath) {
+    $stream = [IO.File]::OpenRead($LiteralPath)
+    try { return ([BitConverter]::ToString($sha256.ComputeHash($stream)) -replace '-','') }
+    finally { $stream.Dispose() }
+}
 $out = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDirectory)
 if (Test-Path -LiteralPath $out) { throw "Choose a new output directory: $out" }
 New-Item -ItemType Directory -Path $out | Out-Null
@@ -24,8 +30,8 @@ try {
         throw 'Use Windows PowerShell 5.1 x64 with -STA.'
     }
     $source = (Resolve-Path -LiteralPath $Part).Path
-    $result.source_sha256 = (Get-FileHash -LiteralPath $source).Hash
-    $result.expected_sha256 = (Get-FileHash -LiteralPath $ExpectedJson).Hash
+    $result.source_sha256 = Get-Sha256Hex $source
+    $result.expected_sha256 = Get-Sha256Hex $ExpectedJson
     $golden = Get-Content -LiteralPath $ExpectedJson -Raw -Encoding UTF8 | ConvertFrom-Json
     if ($golden.units -cne 'mm' -or $golden.part_type -cne 'stepped_shaft' -or $golden.segments.Count -lt 2) {
         throw 'Expected a stepped-shaft payload in mm.'
@@ -94,7 +100,7 @@ try {
         }
     }
     $result.expected_title = $title
-    $result.title_input_sha256 = (Get-FileHash -LiteralPath $TitleJson).Hash
+    $result.title_input_sha256 = Get-Sha256Hex $TitleJson
     [string[]]$titleValues = foreach ($field in $fields) { $title.$field }
 
     $classId = (Get-Item 'Registry::HKEY_CLASSES_ROOT\SldWorks.Application.31\CLSID').GetValue('')
@@ -110,12 +116,12 @@ try {
     $model = $stem + '.SLDPRT'
     Copy-Item -LiteralPath $source -Destination $model
     $result.drawing = [SteppedShaftDrawing]::Run($model, $templatePath, $stem, $expected, $titleValues, $denominator, $log, $featured, $chain)
-    if ((Get-FileHash -LiteralPath $source).Hash -ne $result.source_sha256 -or
-        (Get-FileHash -LiteralPath $model).Hash -ne $result.source_sha256) {
+    if ((Get-Sha256Hex $source) -ne $result.source_sha256 -or
+        (Get-Sha256Hex $model) -ne $result.source_sha256) {
         throw 'Source or copied model bytes changed.'
     }
-    $result.pdf_sha256 = (Get-FileHash -LiteralPath ($stem + '.pdf')).Hash
-    $result.dwg_sha256 = (Get-FileHash -LiteralPath ($stem + '.dwg')).Hash
+    $result.pdf_sha256 = Get-Sha256Hex ($stem + '.pdf')
+    $result.dwg_sha256 = Get-Sha256Hex ($stem + '.dwg')
     $result.status = 'passed'
     $exitCode = 0
 } catch {

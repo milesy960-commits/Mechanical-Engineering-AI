@@ -47,6 +47,66 @@ public static class FinishProbe
         }
         else Require(v.SelectEntity(edge,false),"Cannot select line for "+dimension);
     }
+    static Array VisibleSilhouettes(IView v)
+    {
+        Array entities=null;
+        var components=(Array)v.GetVisibleComponents();
+        if(components!=null) foreach(Component2 component in components)
+        {
+            var visible=(Array)v.GetVisibleEntities2(component,(int)swViewEntityType_e.swViewEntityType_SilhouetteEdge);
+            if(visible!=null && visible.Length>0) { entities=visible; break; }
+        }
+        if(entities==null) entities=(Array)v.GetVisibleEntities2(null,(int)swViewEntityType_e.swViewEntityType_SilhouetteEdge);
+        return entities;
+    }
+    static bool SelectCylinderMidpoint(IModelDoc2 doc,IView v,Array entities,double station,TextWriter log)
+    {
+        if(entities==null) return false;
+        log.WriteLine("Cylinder silhouette count="+entities.Length);
+        ISilhouetteEdge candidate=null;
+        foreach(ISilhouetteEdge edge in entities)
+        {
+            var face=edge.GetFace();
+            if(face==null || !((ISurface)face.GetSurface()).IsCylinder()) continue;
+            var a=(double[])edge.GetStartPoint().ArrayData;
+            var b=(double[])edge.GetEndPoint().ArrayData;
+            log.WriteLine("Cylinder silhouette "+String.Join(",",a)+" -> "+String.Join(",",b));
+            double left=Math.Min(a[0],b[0]), right=Math.Max(a[0],b[0]);
+            if(station<=left+1e-5 || station>=right-1e-5) continue;
+            // The shaft axis is X and this top generator is the positive
+            // radial Z silhouette.  Y is the axial-view depth coordinate.
+            if(Math.Abs(a[1])>1e-7 || Math.Abs(b[1])>1e-7) continue;
+            if(Math.Abs(a[2])>1e-7 && Math.Abs(b[2])>1e-7) { candidate=edge; break; }
+        }
+        if(candidate==null) return false;
+        var sel=((ISelectionMgr)doc.SelectionManager).CreateSelectData();
+        sel.View=(View)v;
+        bool ok=candidate.Select2(false,sel);
+        log.WriteLine("Cylinder midpoint station="+station+" selected="+ok);
+        return ok;
+    }
+    static bool SelectEndFaceMidpoint(IModelDoc2 doc,IView v,double station,TextWriter log)
+    {
+        var entities=(Array)v.GetVisibleEntities2(null,(int)swViewEntityType_e.swViewEntityType_Edge);
+        if(entities!=null) foreach(IEdge edge in entities)
+        {
+            var curve=(ICurve)edge.GetCurve();
+            if(!curve.IsLine()) continue;
+            var a=(double[])((IVertex)edge.GetStartVertex()).GetPoint();
+            var b=(double[])((IVertex)edge.GetEndVertex()).GetPoint();
+            if(Math.Abs(a[0]-station)>1e-5 || Math.Abs(b[0]-station)>1e-5) continue;
+            if(Math.Abs(a[2]-b[2])<0.01 || Math.Abs(a[1])>1e-7 || Math.Abs(b[1])>1e-7) continue;
+            if(v.SelectEntity(edge,false)) { log.WriteLine("End-face midpoint station="+station+" selected=true"); return true; }
+        }
+        return false;
+    }
+    static bool SelectCylinderOrDimension(IModelDoc2 doc,IView v,Array entities,double station,string dimension,TextWriter log)
+    {
+        if(SelectCylinderMidpoint(doc,v,entities,station,log)) return true;
+        SelectDimensionEdge(doc,v,dimension);
+        log.WriteLine("Cylinder midpoint fallback to associative dimension "+dimension);
+        return true;
+    }
     static void Finish(IModelDoc2 doc,string ra,double x,double y,TextWriter log)
     {
         var sf=Call(log,"InsertSurfaceFinishSymbol3 Ra"+ra,()=>(ISFSymbol)doc.Extension.InsertSurfaceFinishSymbol3(
@@ -97,19 +157,25 @@ public static class FinishProbe
             var finishes=new[]{"1.6","1.6","1","1.6","1"};
             var diameterNames=new[]{"D1","D2","D3","D4","D7"};
             var stations=new[]{0.050,0.107,0.164,0.234,0.384};
+            var cachedSilhouettes=VisibleSilhouettes(main);
+            log.WriteLine("Cached cylinder silhouettes="+(cachedSilhouettes==null?0:cachedSilhouettes.Length));
             for(int i=0;i<finishes.Length;i++)
             {
-                SelectDimensionEdge(doc,main,diameterNames[i]);
+                doc.ClearSelection2(true);
+                Require(SelectCylinderOrDimension(doc,main,cachedSilhouettes,stations[i],diameterNames[i],log),
+                    "Cannot select cylinder midpoint for Ra"+finishes[i]);
                 var at=P(math,main,stations[i]-0.017,0,0);
                 Finish(doc,finishes[i],at[0],at[1]+0.054,log);
             }
-            var shoulder=P(math,main,0.366,0,-0.036);
+            var shoulder=P(math,main,0.366,0,-0.020);
             doc.ClearSelection2(true);
-            Require(doc.Extension.SelectByID2("","EDGE",shoulder[0],shoulder[1],0,false,0,null,0),
+            Require(SelectEndFaceMidpoint(doc,main,0.366,log) ||
+                doc.Extension.SelectByID2("","EDGE",shoulder[0],shoulder[1],0,false,0,null,0),
                 "Cannot attach surface symbol to the right bearing shoulder.");
             Finish(doc,"2",shoulder[0]-0.008,shoulder[1]+0.018,log);
             doc.ClearSelection2(true);
-            Require(doc.Extension.SelectByID2("","EDGE",shoulder[0],shoulder[1],0,false,0,null,0),
+            Require(SelectEndFaceMidpoint(doc,main,0.366,log) ||
+                doc.Extension.SelectByID2("","EDGE",shoulder[0],shoulder[1],0,false,0,null,0),
                 "Cannot select right shoulder for axial runout.");
             var gt=(IGtol)doc.InsertGtol();
             Require(gt!=null,"Could not create axial runout frame.");

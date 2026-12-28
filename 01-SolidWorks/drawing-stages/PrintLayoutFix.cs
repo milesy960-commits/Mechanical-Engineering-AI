@@ -63,6 +63,12 @@ public static class PrintLayoutFix
                         var center=(double[])view.Position;
                         Require(a.SetPosition2(bounds[2]+0.003,center[1]-0.043,0),"Cannot move symmetry frame below width text.");
                     }
+                    else if(xml.Contains("0.015"))
+                    {
+                        // Axial runout belongs below the right shoulder. Keep
+                        // it clear of D7 and the Ra2 leader.
+                        Require(a.SetPosition2(0.420,0.205,0),"Cannot move axial runout frame.");
+                    }
                     else if(xml.Contains("0.025") && p[0]>0.25)
                         Require(a.SetPosition2(0.282,0.195,0),"Cannot separate gear frame from section arrow.");
                     else if(xml.Contains("0.025"))
