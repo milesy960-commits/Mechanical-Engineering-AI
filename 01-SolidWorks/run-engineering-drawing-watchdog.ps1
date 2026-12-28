@@ -17,6 +17,7 @@ $tag = [IO.Path]::GetFileName($out)
 $stdout = Join-Path $parent ($tag + '-watchdog-worker.stdout.log')
 $stderr = Join-Path $parent ($tag + '-watchdog-worker.stderr.log')
 $proc = Start-Process -FilePath 'powershell.exe' -ArgumentList $quoted -RedirectStandardOutput $stdout -RedirectStandardError $stderr -PassThru -WindowStyle Hidden
+$procHandle = $proc.Handle
 $startedAt = Get-Date
 $totalDeadline = $startedAt.AddSeconds($TotalTimeoutSeconds)
 $lastActivityAt = $startedAt
@@ -53,7 +54,8 @@ try {
         Start-Sleep -Seconds 2
         $proc.Refresh()
     }
-    $exitCode = if ($null -eq $proc.ExitCode) { 0 } else { [int]$proc.ExitCode }
+    try { $proc.Refresh(); $exitCode = $proc.ExitCode } catch { throw "Cannot read watchdog worker exit code (handle $procHandle): $($_.Exception.Message)" }
+    if ($null -eq $exitCode) { throw "Watchdog worker exit code is unavailable (handle $procHandle)." }
     if ($exitCode -ne 0) { throw "Drawing worker failed with exit code $exitCode. Last logged call: $last" }
 } finally {
     if (-not $proc.HasExited) { try { & taskkill.exe /PID $proc.Id /T /F 2>$null | Out-Null } catch { } }
