@@ -52,9 +52,9 @@ $stages = @(
 $index = 1
 foreach ($stage in $stages) {
     $stageOut = Join-Path $stageRoot ('{0:D2}-{1}' -f $index,$stage.Name)
-    $args = @{Source=$source; OutputDirectory=$stageOut; Stage=$stage.Name; ConfigurationJson=$parameterPath}
-    if ($stage.Label) { $args.SectionLabel=$stage.Label; $args.SectionXMetres=$stage.X; $args.SectionColumn=$stage.Column }
-    & powershell.exe -NoProfile -NonInteractive -STA -ExecutionPolicy Bypass -File $runner @args
+    $stageArguments = @('-Source',$source,'-OutputDirectory',$stageOut,'-Stage',$stage.Name,'-ConfigurationJson',$parameterPath)
+    if ($stage.Label) { $stageArguments += @('-SectionLabel',$stage.Label,'-SectionXMetres',[string]$stage.X,'-SectionColumn',[string]$stage.Column) }
+    & powershell.exe -NoProfile -NonInteractive -STA -File $runner @stageArguments
     if ($LASTEXITCODE -ne 0) { throw "Stage $($stage.Name) failed with exit code $LASTEXITCODE" }
     $source = Get-ChildItem -LiteralPath $stageOut -Filter '*.SLDDRW' | Select-Object -First 1 -ExpandProperty FullName
     if (-not $source) { throw "Stage $($stage.Name) produced no SLDDRW." }

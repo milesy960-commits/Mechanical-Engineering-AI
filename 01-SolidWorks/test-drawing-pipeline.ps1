@@ -19,4 +19,12 @@ $params = Get-Content -LiteralPath $ParameterJson -Raw -Encoding UTF8 | ConvertF
 if ([string]::IsNullOrWhiteSpace([string]$params.title.notice)) { throw 'Process-validation notice is missing from JSON.' }
 if (@($params.technical_requirements).Count -lt 1) { throw 'At least one technical requirement is required.' }
 foreach ($requirement in @($params.technical_requirements)) { if ([string]::IsNullOrWhiteSpace([string]$requirement)) { throw 'Technical requirements must be non-empty.' } }
+$bad = Join-Path ([IO.Path]::GetTempPath()) ('drawing-parameters-invalid-' + [guid]::NewGuid().ToString('N') + '.json')
+try {
+    $copy = Get-Content -LiteralPath $ParameterJson -Raw -Encoding UTF8 | ConvertFrom-Json
+    ($copy.geometric_tolerances | Where-Object symbol -eq 'axial_runout' | Select-Object -First 1).datum = 'A'
+    $copy | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $bad -Encoding UTF8
+    & (Join-Path $PSScriptRoot 'validate-drawing-parameters.ps1') -ParameterJson $bad *> $null
+    if ($LASTEXITCODE -eq 0) { throw 'Invalid single-datum axial-runout test was accepted.' }
+} finally { Remove-Item -LiteralPath $bad -Force -ErrorAction SilentlyContinue }
 [ordered]@{ status='passed'; shared_stage_count=@(Get-ChildItem $shared -Filter '*.cs').Count; datums=($gate.datums -join ','); roughness=$gate.surface_roughness; tolerances=$gate.geometric_tolerances } | ConvertTo-Json

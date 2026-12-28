@@ -22,6 +22,7 @@ foreach ($item in $p.surface_roughness) {
 foreach ($item in $p.geometric_tolerances) {
     if ([string]::IsNullOrWhiteSpace([string]$item.feature) -or [string]::IsNullOrWhiteSpace([string]$item.symbol) -or [double]$item.value -le 0) { throw 'Every geometric tolerance needs a feature, symbol, and positive value.' }
     if ($item.datum -and $item.datum -notin @('A','B','C','D','A-B')) { throw "Unknown datum reference: $($item.datum)" }
+    if ($item.symbol -eq 'axial_runout' -and [string]$item.datum -notmatch '^[A-D]-[A-D]$') { throw "Axial runout must use a two-datum reference such as A-B: $($item.feature)" }
 }
 $required = @('bearing_seat_left_axis|cylindricity','bearing_seat_right_axis|cylindricity','keyway_1|symmetry','keyway_4|symmetry','shaft_segment_1_axis|circular_runout','shaft_segment_4_axis|circular_runout','shoulder_x366|axial_runout')
 $seen = @($p.geometric_tolerances | ForEach-Object { "$($_.feature)|$($_.symbol)" })
