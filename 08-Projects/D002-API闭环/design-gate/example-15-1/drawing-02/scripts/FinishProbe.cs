@@ -120,8 +120,10 @@ public static class FinishProbe
             var frame=(IGtolFrame)gt.GetFrame(1) ?? (IGtolFrame)gt.GetFrame(0);
             string xml="<GtolFrame><ToleranceSymbol>IGTOL-SRUN</ToleranceSymbol><ToleranceRangeInfo>"+
                 "<PrimaryToleranceValue>"+axialSpec.value.ToString("0.###")+"</PrimaryToleranceValue></ToleranceRangeInfo>"+
-                "<DatumCompartment><Datums><SubDatums><DatumDetail><DatumLetter>A</DatumLetter></DatumDetail>"+
-                "<DatumDetail><DatumLetter>B</DatumLetter></DatumDetail></SubDatums></Datums></DatumCompartment></GtolFrame>";
+                "<DatumCompartment><Datums><SubDatums>"+
+                "<DatumDetail><DatumLetter>"+axialSpec.datum.Split('-')[0]+"</DatumLetter></DatumDetail>"+
+                "<DatumDetail><DatumLetter>"+axialSpec.datum.Split('-')[1]+"</DatumLetter></DatumDetail>"+
+                "</SubDatums></Datums></DatumCompartment></GtolFrame>";
             Require(frame!=null && frame.SetSymbolXml(xml),"Cannot set axial runout.");
             var ga=(IAnnotation)gt.GetAnnotation();
             Require(ga.SetPosition2(shoulder[0]+0.020,shoulder[1]+0.026,0) && ga.GetAttachedEntityCount3()>0 && !ga.IsDangling(),
@@ -145,7 +147,7 @@ public static class FinishProbe
                     if(Math.Abs(a[1]-b[1])<1e-7 && Math.Abs(a[2]-b[2])>0.01) floor=e;
                 }
                 Require(floor!=null && v.SelectEntity(floor,false),"Cannot select keyway floor for Ra6.3.");
-                Finish(doc,"6.3",loc[0]+0.044,loc[1]-0.02-0.004-0.001,log);
+                Finish(doc,"6.3",loc[0]+0.044,loc[1]-0.025,log);
             }
             doc.ClearSelection2(true);
             drawing.ActivateView("");

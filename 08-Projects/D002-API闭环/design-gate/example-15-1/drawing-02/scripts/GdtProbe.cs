@@ -163,7 +163,7 @@ public static class GdtProbe
                 var d=FindDimension(v,left?"KeyWidthA":"KeyWidthB");
                 Pick(doc,d); p=Position(d);
                 var spec=DrawingParameterConfig.FindTolerance(parameterJson,left?"keyway_1":"keyway_4","symmetry");
-                Tolerance(doc,"SYMMETRY",spec.value.ToString("0.###"),p[0]+0.008,p[1]+0.01+0.002,log,spec.datum);
+                Tolerance(doc,"SYMMETRY",spec.value.ToString("0.###"),p[0]+0.008,p[1]+0.012,log,spec.datum);
             }
             Require(Call(log,"IModelDoc2.Save3",()=>doc.Save3((int)swSaveAsOptions_e.swSaveAsOptions_Silent,
                 ref errors,ref warnings)) && errors==0,"Could not save native GD&T.");

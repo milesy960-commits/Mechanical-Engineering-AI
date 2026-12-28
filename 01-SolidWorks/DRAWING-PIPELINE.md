@@ -30,3 +30,5 @@ Run the same command under the external watchdog when a hard API timeout is requ
 ```
 
 The command refuses an existing output directory and writes intermediate stage evidence below `stages/`. It does not modify the source part or an already-open document.
+
+Parameter-driven GD&T: cylindricity, symmetry, circular runout, axial runout values and datum references are read from drawing-parameters.json. Remaining legacy fixed items are roughness placement values, fit annotations, datum attachment selectors, section cut stations, and view placement. These are outside this revision.

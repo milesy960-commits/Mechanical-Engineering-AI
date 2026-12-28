@@ -41,13 +41,13 @@ try {
         if ($now -ge $totalDeadline) {
             $message = "WATCHDOG TOTAL TIMEOUT at $($now.ToString('o')); started $($startedAt.ToString('o')); last log activity $($lastActivityAt.ToString('o')); last logged call: $last"
             [Console]::Error.WriteLine($message)
-            try { Stop-Process -Id $proc.Id -ErrorAction SilentlyContinue } catch { }
+            try { & taskkill.exe /PID $proc.Id /T /F 2>$null | Out-Null } catch { }
             throw $message
         }
         if (($now - $lastActivityAt).TotalSeconds -ge $InactivityTimeoutSeconds) {
             $message = "WATCHDOG INACTIVITY TIMEOUT at $($now.ToString('o')); started $($startedAt.ToString('o')); last log activity $($lastActivityAt.ToString('o')); last logged call: $last"
             [Console]::Error.WriteLine($message)
-            try { Stop-Process -Id $proc.Id -ErrorAction SilentlyContinue } catch { }
+            try { & taskkill.exe /PID $proc.Id /T /F 2>$null | Out-Null } catch { }
             throw $message
         }
         Start-Sleep -Seconds 2
@@ -55,5 +55,5 @@ try {
     }
     if ($proc.ExitCode -ne 0) { throw "Drawing worker failed with exit code $($proc.ExitCode). Last logged call: $last" }
 } finally {
-    if (-not $proc.HasExited) { try { Stop-Process -Id $proc.Id -ErrorAction SilentlyContinue } catch { } }
+    if (-not $proc.HasExited) { try { & taskkill.exe /PID $proc.Id /T /F 2>$null | Out-Null } catch { } }
 }
