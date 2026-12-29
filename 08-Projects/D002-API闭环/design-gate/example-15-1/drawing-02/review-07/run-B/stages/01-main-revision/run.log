@@ -1,0 +1,69 @@
+2026-12-30T02:36:44.2560398+09:00 before Connect
+2026-12-30T02:36:44.2560398+09:00 after Connect
+2026-12-30T02:36:44.2570642+09:00 before OpenDoc6
+2026-12-30T02:36:46.2295980+09:00 after OpenDoc6
+VIEW BEFORE 工程图视图1 xy_mm=273.2400,235.2000 outline_mm=63.8400,185.8000,482.6400,284.6000
+VIEW BEFORE count=1
+2026-12-30T02:36:46.3028036+09:00 before ActivateView and rebuild
+2026-12-30T02:36:46.3712356+09:00 after ActivateView and rebuild
+2026-12-30T02:36:47.0623401+09:00 before finding slot edges
+2026-12-30T02:36:48.1072028+09:00 ShaftKeyway-1 circular edge 0.072,0.0215,0,0,1,0,0.008
+2026-12-30T02:36:48.2565343+09:00 ShaftKeyway-2 circular edge 0.209,0.0275,0,0,1,0,0.01
+2026-12-30T02:36:48.2656572+09:00 ShaftKeyway-2 circular edge 0.209,0.0275,0,0,1,0,0.01
+2026-12-30T02:36:48.3417976+09:00 ShaftKeyway-2 circular edge 0.259,0.0275,0,0,1,0,0.01
+2026-12-30T02:36:48.4685564+09:00 after finding slot edges
+Added K1: 80
+Added K2: 70
+Added K3: 3
+2026-12-30T02:36:49.1072714+09:00 after creating slot dimensions
+2026-12-30T02:36:49.1906845+09:00 before CreateBreakOutSection
+2026-12-30T02:36:49.4922178+09:00 after CreateBreakOutSection
+2026-12-30T02:36:50.0404138+09:00 before rebuild and export
+2026-12-30T02:36:50.7428324+09:00 before main-view close and reopen
+2026-12-30T02:36:52.7486737+09:00 after main-view reopen
+Readback D1 = 55 mm; attachments=2
+Readback D2 = 62 mm; attachments=2
+Readback D3 = 65 mm; attachments=2
+Readback D4 = 70 mm; attachments=2
+Readback D5 = 82 mm; attachments=2
+Readback D6 = 77 mm; attachments=2
+Readback D7 = 65 mm; attachments=2
+Readback A1 = 76 mm; attachments=2
+Readback A2 = 140 mm; attachments=2
+Readback A3 = 82 mm; attachments=2
+Readback A4 = 12 mm; attachments=2
+Readback A5 = 94 mm; attachments=2
+Readback A6 = 36 mm; attachments=2
+Readback A7 = 402 mm; attachments=2
+Readback A8 = 50 mm; attachments=2
+Readback K1 = 80 mm; attachments=2
+Readback K2 = 70 mm; attachments=2
+Readback K3 = 3 mm; attachments=2
+VIEW AFTER 工程图视图1 xy_mm=273.2400,235.2000 outline_mm=63.8400,185.8000,482.6400,284.6000
+VIEW AFTER count=1
+LAYOUT sheet_mm=594.0000,420.0000 frame_mm=25.0000,10.0000,584.0000,410.0000 title_mm=404.0000,10.0000,584.0000,66.0000
+LAYOUT OK 图纸1/swNote/细节项目254 box_mm=249.7542,385.0000,280.6201,390.1009
+LAYOUT OK VIEW 工程图视图1 box_mm=63.8400,185.8000,482.6400,284.6000
+LAYOUT OK 工程图视图1/swDisplayDimension/D1 box_mm=109.7254,207.7000,113.7480,262.7000
+LAYOUT OK 工程图视图1/swDisplayDimension/D2 box_mm=175.7254,204.2000,179.7480,266.2000
+LAYOUT OK 工程图视图1/swDisplayDimension/D3 box_mm=232.7254,202.7000,236.7480,267.7000
+LAYOUT OK 工程图视图1/swDisplayDimension/D4 box_mm=302.7254,200.2000,306.7480,270.2000
+LAYOUT OK 工程图视图1/swDisplayDimension/D5 box_mm=346.7254,194.2000,350.7480,276.2000
+LAYOUT OK 工程图视图1/swDisplayDimension/D6 box_mm=393.7254,196.7000,397.7480,273.7000
+LAYOUT OK 工程图视图1/swDisplayDimension/D7 box_mm=452.7254,202.7000,456.7480,267.7000
+LAYOUT OK 工程图视图1/swDisplayDimension/A1 box_mm=268.2400,270.2000,344.2400,304.1000
+LAYOUT OK 工程图视图1/swDisplayDimension/A2 box_mm=204.2400,267.7000,344.2400,318.1000
+LAYOUT OK 工程图视图1/swDisplayDimension/A3 box_mm=72.2400,260.7000,154.2400,304.1000
+LAYOUT OK 工程图视图1/swDisplayDimension/A4 box_mm=337.8900,276.2000,362.5900,304.1000
+LAYOUT OK 工程图视图1/swDisplayDimension/A5 box_mm=344.2400,273.7000,438.2400,318.1000
+LAYOUT OK 工程图视图1/swDisplayDimension/A6 box_mm=438.2400,265.7000,474.2400,304.1000
+LAYOUT OK 工程图视图1/swDisplayDimension/A7 box_mm=72.2400,260.7000,474.2400,331.1000
+LAYOUT OK 工程图视图1/swDisplayDimension/A8 box_mm=154.2400,266.2000,204.2400,304.1000
+LAYOUT OK 工程图视图1/swDisplayDimension/K1 box_mm=72.2400,166.8000,152.2400,235.2000
+LAYOUT OK 工程图视图1/swDisplayDimension/K2 box_mm=271.2400,166.8000,341.2400,235.2000
+LAYOUT OK 工程图视图1/swDisplayDimension/K3 box_mm=334.8900,158.8000,350.6932,235.2000
+LAYOUT views=1 annotations=19 format_entities=94 failures=0
+SaveAs D002-main-review.pdf: errors=0, warnings=0
+2026-12-30T02:36:57.5210273+09:00 after rebuild and export
+2026-12-30T02:36:57.5265538+09:00 before CloseOwned
+2026-12-30T02:36:57.6876720+09:00 after CloseOwned
