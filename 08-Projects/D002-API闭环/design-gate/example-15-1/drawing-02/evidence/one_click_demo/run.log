@@ -1,0 +1,135 @@
+2026-12-30T01:27:09.5856467+09:00 BEFORE Marshal.GetActiveObject
+2026-12-30T01:27:09.5856467+09:00 GetActiveObject returned MK_E_UNAVAILABLE
+2026-12-30T01:27:09.5856467+09:00 BEFORE Activator.CreateInstance
+2026-12-30T01:27:09.5986745+09:00 AFTER Activator.CreateInstance
+2026-12-30T01:27:09.5986745+09:00 BEFORE GetOpenDocumentByName
+2026-12-30T01:27:09.6006742+09:00 AFTER GetOpenDocumentByName
+2026-12-30T01:27:09.6006742+09:00 BEFORE ISldWorks.OpenDoc6
+2026-12-30T01:27:11.5323895+09:00 AFTER ISldWorks.OpenDoc6
+2026-12-30T01:27:11.5323895+09:00 BEFORE IModelDoc2.GetPathName
+2026-12-30T01:27:11.5393904+09:00 AFTER IModelDoc2.GetPathName
+2026-12-30T01:27:11.5502812+09:00 BEFORE IDrawingDoc.GetFirstView
+2026-12-30T01:27:11.5816376+09:00 AFTER IDrawingDoc.GetFirstView
+2026-12-30T01:27:11.5856296+09:00 BEFORE IView.GetNextView
+2026-12-30T01:27:11.6127338+09:00 AFTER IView.GetNextView
+2026-12-30T01:27:11.6127338+09:00 BEFORE ISheet.GetProperties2
+2026-12-30T01:27:11.6407154+09:00 AFTER ISheet.GetProperties2
+View 工程图视图1 7
+Dimension D1=55 mm
+Dimension D2=62 mm
+Dimension D3=65 mm
+Dimension D4=70 mm
+Dimension D5=82 mm
+Dimension D6=77 mm
+Dimension D7=65 mm
+Dimension A1=76 mm
+Dimension A2=140 mm
+Dimension A3=82 mm
+Dimension A4=12 mm
+Dimension A5=94 mm
+Dimension A6=36 mm
+Dimension A7=402 mm
+Dimension A8=50 mm
+Dimension K1=80 mm
+Dimension K2=70 mm
+Dimension K3=3 mm
+Annotation 孔螺蚊线1 1
+Annotation 细节项目275 7
+Surface Ra 1.6
+Annotation 细节项目276 7
+Surface Ra 1.6
+Annotation 细节项目277 7
+Surface Ra 1
+Annotation 细节项目278 7
+Surface Ra 1.6
+Annotation 细节项目279 7
+Surface Ra 1
+Annotation 细节项目280 7
+Surface Ra 2
+Annotation D1 4
+Annotation D2 4
+Annotation D3 4
+Annotation D4 4
+Annotation D5 4
+Annotation D6 4
+Annotation D7 4
+Annotation A1 4
+Annotation A2 4
+Annotation A3 4
+Annotation A4 4
+Annotation A5 4
+Annotation A6 4
+Annotation A7 4
+Annotation A8 4
+Annotation K1 4
+Annotation K2 4
+Annotation K3 4
+Annotation 细节项目265 2
+Datum A drawn at 0.758526737367436,0.115233811603244,0
+Datum A source at 0.132,0,0.0325
+Annotation 细节项目266 2
+Datum B drawn at 0.992526737367436,0.127233811603244,0
+Datum B source at 0.4,0,-0.0325
+Annotation 细节项目267 2
+Datum C drawn at 0.635526737367436,0.115233811603244,0
+Datum C source at 0.00200000000000006,0,0.0275
+Annotation 细节项目268 2
+Datum D drawn at 0.842526737367436,0.127233811603244,0
+Datum D source at 0.27,0,-0.035
+Annotation 细节项目281 5
+Frame <GtolFrame><ToleranceSymbol>IGTOL-SRUN</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.015</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment><Datums><SubDatums><DatumDetail><DatumLetter>A</DatumLetter></DatumDetail><DatumDetail><DatumLetter>B</DatumLetter></DatumDetail></SubDatums></Datums></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>
+Annotation 细节项目288 5
+Frame <GtolFrame><ToleranceSymbol>IGTOL-SRUN</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.025</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment><Datums><SubDatums><DatumDetail><DatumLetter>A</DatumLetter></DatumDetail><DatumDetail><DatumLetter>B</DatumLetter></DatumDetail></SubDatums></Datums></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>
+Annotation 细节项目289 5
+Frame <GtolFrame><ToleranceSymbol>IGTOL-SRUN</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.025</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment><Datums><SubDatums><DatumDetail><DatumLetter>A</DatumLetter></DatumDetail><DatumDetail><DatumLetter>B</DatumLetter></DatumDetail></SubDatums></Datums></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>
+Annotation 细节项目290 5
+Frame <GtolFrame><ToleranceSymbol>IGTOL-CYL</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.005</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>
+Annotation 细节项目291 5
+Frame <GtolFrame><ToleranceSymbol>IGTOL-CYL</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.005</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>
+View 工程图视图2 4
+Dimension PinOffset=16 mm
+Annotation 孔螺蚊线1 1
+Annotation PinOffset 4
+Annotation 细节项目263 6
+Annotation 细节项目264 6
+Annotation 细节项目255 13
+Annotation 细节项目257 13
+View 剖面视图 A-A 2
+Dimension KeyWidthA=16 mm
+Dimension KeyDepthA=49 mm
+Annotation 细节项目282 7
+Surface Ra 3.2
+Annotation 细节项目283 7
+Surface Ra 6.3
+Annotation KeyWidthA 4
+Annotation KeyDepthA 4
+Annotation 细节项目292 5
+Frame <GtolFrame><ToleranceSymbol>IGTOL-SYMMETRY</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.012</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment><DatumDetail><DatumLetter>C</DatumLetter></DatumDetail></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>
+Annotation 细节项目259 6
+Annotation 细节项目258 13
+View 剖面视图 B-B 2
+Dimension KeyWidthB=20 mm
+Dimension KeyDepthB=62.5 mm
+Annotation 细节项目284 7
+Surface Ra 3.2
+Annotation 细节项目285 7
+Surface Ra 6.3
+Annotation KeyWidthB 4
+Annotation KeyDepthB 4
+Annotation 细节项目293 5
+Frame <GtolFrame><ToleranceSymbol>IGTOL-SYMMETRY</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.015</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment><DatumDetail><DatumLetter>D</DatumLetter></DatumDetail></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>
+Annotation 细节项目261 6
+Annotation 细节项目260 13
+View 局部视图 E (2 : 1) 3
+Annotation 细节项目262 6
+Annotation 细节项目287 6
+2026-12-30T01:27:17.1507276+09:00 BEFORE SaveAs .pdf
+2026-12-30T01:27:18.2729294+09:00 AFTER SaveAs .pdf
+2026-12-30T01:27:18.2729294+09:00 BEFORE SaveAs .dwg
+2026-12-30T01:27:20.5974831+09:00 AFTER SaveAs .dwg
+2026-12-30T01:27:20.5984840+09:00 BEFORE IModelDoc2.GetTitle
+2026-12-30T01:27:20.6431033+09:00 AFTER IModelDoc2.GetTitle
+2026-12-30T01:27:20.6431033+09:00 BEFORE ISldWorks.GetDocuments
+2026-12-30T01:27:20.6825995+09:00 AFTER ISldWorks.GetDocuments
+2026-12-30T01:27:20.6996571+09:00 BEFORE ISldWorks.CloseDoc
+2026-12-30T01:27:20.9415165+09:00 AFTER ISldWorks.CloseDoc
