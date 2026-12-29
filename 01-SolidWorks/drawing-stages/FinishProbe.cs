@@ -133,15 +133,7 @@ public static class FinishProbe
 
     public static void Run(string path, TextWriter log, string parameterJson)
     {
-        ISldWorks app;
-        try { app = Call(log, "Marshal.GetActiveObject", () => (ISldWorks)Marshal.GetActiveObject("SldWorks.Application.31")); }
-        catch (COMException e)
-        {
-            if (e.ErrorCode != unchecked((int)0x800401E3)) throw;
-            log.WriteLine(DateTimeOffset.Now.ToString("o") + " GetActiveObject returned MK_E_UNAVAILABLE");
-            app = Call(log, "Activator.CreateInstance", () =>
-                (ISldWorks)Activator.CreateInstance(Type.GetTypeFromProgID("SldWorks.Application.31", true)));
-        }
+        var app = DrawingLayout.Application();
         Require(Call(log, "GetOpenDocumentByName", () => app.GetOpenDocumentByName(path)) == null,
             "The drawing copy is already open.");
         int errors = 0, warnings = 0;
@@ -154,10 +146,21 @@ public static class FinishProbe
             string opened = Call(log, "IModelDoc2.GetPathName", () => doc.GetPathName());
             Require(String.Equals(path, opened, StringComparison.OrdinalIgnoreCase), "Unexpected document path.");
             var drawing = (IDrawingDoc)doc;
+            var baseline = DrawingLayout.Snapshot(drawing, log, "BEFORE");
             var sheetView = Call(log, "IDrawingDoc.GetFirstView", () => (IView)drawing.GetFirstView());
             var main = Call(log, "IView.GetNextView", () => (IView)sheetView.GetNextView());
             var props = Call(log, "ISheet.GetProperties2", () => (double[])drawing.IGetCurrentSheet().GetProperties2());
             Require(props[4] != 0, "This is not a first-angle sheet.");
+            // In the archived failure the main and aligned end view shifted
+            // during this stage. Freeze existing views only while inserting symbols.
+            var locked = new System.Collections.Generic.List<IView>();
+            for (var v=main;v!=null;v=(IView)v.GetNextView())
+            {
+                if (v.PositionLocked) continue;
+                v.PositionLocked=true;
+                Require(v.PositionLocked,"Cannot lock view "+v.Name);
+                locked.Add(v);
+            }
             var math=(IMathUtility)app.GetMathUtility();
             Require(drawing.ActivateView(main.Name),"Cannot activate main view.");
             var finishes=new[]{"1.6","1.6","1","1.6","1"};
@@ -227,8 +230,15 @@ public static class FinishProbe
             var numbered = new System.Text.StringBuilder("技术要求");
             for (int i = 0; i < requirements.Length; i++) numbered.Append("\n").Append(i + 1).Append(". ").Append(requirements[i]);
             TechNote(doc,numbered.ToString(),0.039,props[6]-0.044);
+            foreach(var v in locked)
+            {
+                v.PositionLocked=false;
+                Require(!v.PositionLocked,"Cannot restore view lock "+v.Name);
+            }
+            DrawingLayout.Compare(drawing, log, baseline, true);
             Require(Call(log,"IModelDoc2.Save3",()=>doc.Save3((int)swSaveAsOptions_e.swSaveAsOptions_Silent,
                 ref errors,ref warnings)) && errors==0,"Could not save finish symbols.");
+            DrawingLayout.Compare(drawing, log, baseline, true);
         }
         finally
         {

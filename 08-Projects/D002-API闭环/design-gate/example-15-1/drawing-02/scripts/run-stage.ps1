@@ -13,6 +13,10 @@ param(
     [switch]$Visible
 )
 $ErrorActionPreference = 'Stop'
+$shared = Join-Path $PSScriptRoot '..'
+if (!(Test-Path -LiteralPath (Join-Path $shared 'drawing-process.ps1'))) {
+    $shared = Join-Path $PSScriptRoot '..\..\..\..\..\..\01-SolidWorks'
+}
 $original = (Resolve-Path -LiteralPath $Source).Path
 $out = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDirectory)
 if (Test-Path -LiteralPath $out) { throw "Choose a new output directory: $out" }
@@ -22,8 +26,8 @@ if ($Stage -eq 'RemovedSectionProbe' -and ($SectionLabel -cnotin @('A','B') -or
 }
 if ($ConfigurationJson) {
     $config = (Resolve-Path -LiteralPath $ConfigurationJson).Path
-    $validator = Join-Path $PSScriptRoot '..\validate-drawing-parameters.ps1'
-    if (Test-Path -LiteralPath $validator) { & $validator -ParameterJson $config | Out-Null }
+    $validator = Join-Path $shared 'validate-drawing-parameters.ps1'
+    & $validator -ParameterJson $config | Out-Null
 }
 New-Item -ItemType Directory -Path $out | Out-Null
 $stem = if ($Stage -eq 'ExportFinalProbe') { 'D002-15-1' } else { Split-Path -Leaf $out }
@@ -40,7 +44,7 @@ try {
         [void][Reflection.Assembly]::LoadFrom($dll)
         $dll
     })
-    $stageSources = @(Join-Path $PSScriptRoot ($Stage + '.cs'))
+    $stageSources = @((Join-Path $PSScriptRoot ($Stage + '.cs')), (Join-Path $PSScriptRoot 'DrawingLayout.cs'))
     $references = @($dlls + 'System.dll')
     if ($Stage -eq 'FinishProbe') {
         $stageSources += Join-Path $PSScriptRoot 'DrawingParameterConfig.cs'
@@ -52,14 +56,15 @@ try {
     }
     $types = Add-Type -Path $stageSources -ReferencedAssemblies $references -PassThru
     $entry = $types | Where-Object Name -ceq $Stage
-    $app = $null
-    try { $app = [Runtime.InteropServices.Marshal]::GetActiveObject('SldWorks.Application.31') }
-    catch [Runtime.InteropServices.COMException] {
-        if ($_.Exception.ErrorCode -ne [int32]0x800401E3) { throw }
-        $app = [Activator]::CreateInstance([Type]::GetTypeFromProgID('SldWorks.Application.31', $true))
+    . (Join-Path $shared 'drawing-process.ps1')
+    $session = $null
+    $processLog = Join-Path $out 'solidworks-attach.log'
+    if ($env:DRAWING_SW_IDENTITY) {
+        Connect-DrawingSolidWorks -LogPath $processLog
+    } else {
+        $session = Start-DrawingSolidWorks -LogPath $processLog
     }
-    # The initial pipeline stage sets the shared SolidWorks instance visible in C#.
-    # Keep this switch in the stage contract without using PowerShell dynamic COM property dispatch.
+    if ($Visible) { [DrawingLayout]::Show() }
     if ($Stage -eq 'RemovedSectionProbe') {
         $entry::Run([string]$copy, $SectionLabel, $SectionXMetres, $SectionColumn, $log)
     } elseif ($Stage -eq 'FinishProbe') {
@@ -74,4 +79,5 @@ try {
     throw
 } finally {
     $log.Dispose()
+    if ($session) { Stop-DrawingSolidWorks -Session $session -LogPath $processLog }
 }

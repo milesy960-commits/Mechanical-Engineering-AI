@@ -112,7 +112,7 @@ try {
         [void][Reflection.Assembly]::LoadFrom($assembly)
         $assembly
     }
-    Add-Type -Path (Join-Path $PSScriptRoot 'SteppedShaftDrawing.cs') -ReferencedAssemblies ($assemblies + 'System.dll')
+    Add-Type -Path @((Join-Path $PSScriptRoot 'SteppedShaftDrawing.cs'),(Join-Path $PSScriptRoot 'drawing-stages\DrawingLayout.cs')) -ReferencedAssemblies ($assemblies + 'System.dll')
     $stem = Join-Path $out ('SteppedShaft-' + (Split-Path -Leaf $out))
     $model = $stem + '.SLDPRT'
     Copy-Item -LiteralPath $source -Destination $model

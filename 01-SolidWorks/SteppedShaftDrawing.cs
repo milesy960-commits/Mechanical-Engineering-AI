@@ -62,6 +62,8 @@ public static class SteppedShaftDrawing
 
     private static ISldWorks Connect()
     {
+        if (!String.IsNullOrEmpty(System.Environment.GetEnvironmentVariable("DRAWING_SW_IDENTITY")))
+            return DrawingLayout.Application();
         try { return (ISldWorks)Marshal.GetActiveObject(ProgId); }
         catch (COMException ex)
         {
@@ -568,6 +570,7 @@ public static class SteppedShaftDrawing
             Require(errors == 0, "OpenDoc6 error " + errors);
             app.SetUserPreferenceToggle(inputToggle, false);
             var drawing = (IDrawingDoc)doc;
+            var baseline = DrawingLayout.Snapshot(drawing, log, "BEFORE");
             var view = ModelView(drawing);
             var math = (IMathUtility)app.GetMathUtility();
             Trace(log, "before ActivateView and rebuild");
@@ -674,6 +677,7 @@ public static class SteppedShaftDrawing
             Require(seen.Count == expected.Count, "Reopened main-view dimension count differs.");
             var pdf = (IExportPdfData)app.GetExportFileData((int)swExportDataFileType_e.swExportPdfData);
             pdf.ViewPdfAfterSaving = false;
+            DrawingLayout.Compare((IDrawingDoc)doc, log, baseline);
             Save(doc, target, pdf, log);
             Trace(log, "after rebuild and export");
         }
@@ -776,6 +780,8 @@ public static class SteppedShaftDrawing
     {
         Require(!File.Exists(path), "Refusing to overwrite " + path);
         int errors = 0, warnings = 0;
+        if (path.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase) || path.EndsWith(".dwg", StringComparison.OrdinalIgnoreCase))
+            DrawingLayout.Validate((IDrawingDoc)doc, log);
         bool saved = doc.Extension.SaveAs(path, (int)swSaveAsVersion_e.swSaveAsCurrentVersion,
             (int)swSaveAsOptions_e.swSaveAsOptions_Silent, export, ref errors, ref warnings);
         log.WriteLine("SaveAs " + Path.GetFileName(path) + ": errors=" + errors + ", warnings=" + warnings);
@@ -808,6 +814,7 @@ public static class SteppedShaftDrawing
             owned = app.NewDocument(template, 0, 0, 0) as IModelDoc2;
             Require(owned != null && owned is IDrawingDoc, "Cannot create the GB template drawing.");
             IDrawingDoc drawing = (IDrawingDoc)owned;
+            var baseline = DrawingLayout.Snapshot(drawing, log, "BEFORE");
             ISheet sheet = drawing.IGetCurrentSheet();
             double[] props = (double[])sheet.GetProperties2();
             sheet.SetProperties2((int)props[0], (int)props[1], 1, scaleDenominator, true, props[5], props[6], props[7] != 0);
@@ -903,6 +910,7 @@ public static class SteppedShaftDrawing
             }
             var pdf = (IExportPdfData)app.GetExportFileData((int)swExportDataFileType_e.swExportPdfData);
             pdf.ViewPdfAfterSaving = false;
+            DrawingLayout.Compare((IDrawingDoc)owned, log, baseline);
             Save(owned, target + ".pdf", pdf, log);
             Save(owned, target + ".dwg", null, log);
             return read;

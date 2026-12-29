@@ -21,17 +21,16 @@ public static class LayoutFinalProbe
         if (!ok) throw new InvalidOperationException(error);
     }
 
+    private static void PlaceFinish(IAnnotation a, double x, double y, TextWriter log)
+    {
+        log.WriteLine("Surface layout "+a.GetName()+" target_m="+x+","+y);
+        Require(a.SetPosition2(x,y,0) && !a.IsDangling() && a.GetAttachedEntityCount3()>0,
+            "Cannot place attached surface symbol "+a.GetName());
+    }
+
     public static void Run(string path, TextWriter log)
     {
-        ISldWorks app;
-        try { app = Call(log, "Marshal.GetActiveObject", () => (ISldWorks)Marshal.GetActiveObject("SldWorks.Application.31")); }
-        catch (COMException e)
-        {
-            if (e.ErrorCode != unchecked((int)0x800401E3)) throw;
-            log.WriteLine(DateTimeOffset.Now.ToString("o") + " GetActiveObject returned MK_E_UNAVAILABLE");
-            app = Call(log, "Activator.CreateInstance", () =>
-                (ISldWorks)Activator.CreateInstance(Type.GetTypeFromProgID("SldWorks.Application.31", true)));
-        }
+        var app = DrawingLayout.Application();
         Require(Call(log, "GetOpenDocumentByName", () => app.GetOpenDocumentByName(path)) == null,
             "The drawing copy is already open.");
         int errors = 0, warnings = 0;
@@ -44,6 +43,7 @@ public static class LayoutFinalProbe
             string opened = Call(log, "IModelDoc2.GetPathName", () => doc.GetPathName());
             Require(String.Equals(path, opened, StringComparison.OrdinalIgnoreCase), "Unexpected document path.");
             var drawing = (IDrawingDoc)doc;
+            var baseline = DrawingLayout.Snapshot(drawing, log, "BEFORE");
             var sheetView = Call(log, "IDrawingDoc.GetFirstView", () => (IView)drawing.GetFirstView());
             var main = Call(log, "IView.GetNextView", () => (IView)sheetView.GetNextView());
             var props = Call(log, "ISheet.GetProperties2", () => (double[])drawing.IGetCurrentSheet().GetProperties2());
@@ -62,27 +62,44 @@ public static class LayoutFinalProbe
                     if(n=="KeyDepthA" || n=="KeyDepthB")
                         Require(d.SetPrecision3(n=="KeyDepthB"?1:0,0,1,1)==0,"Cannot set depth tolerance precision.");
                 }
+                var outline=(double[])view.GetOutline();
+                Require(outline!=null && outline.Length>=4 && outline[2]>outline[0] && outline[3]>outline[1],
+                    "Invalid outline for "+view.Name);
+                IAnnotation rightBearing=null, shoulder=null;
                 for(var a=view.GetFirstAnnotation3();a!=null;a=a.GetNext3())
                 {
                     var specific=a.GetSpecificAnnotation();
                     var note=specific as INote;
                     if(note!=null && note.GetText()=="R1.6")
                     {
-                        var outline=(double[])view.GetOutline();
                         var old=(double[])a.GetPosition();
                         var x=outline[2]+0.008;
                         var y=(outline[1]+outline[3])/2;
                         log.WriteLine("Radius layout current "+String.Join(",",old)+" target "+x+","+y);
                         Require(a.SetPosition2(x,y,0),"Cannot move the local radius leader.");
                     }
-                    string name=a.GetName();
-                    if(name.EndsWith("275",StringComparison.Ordinal)) Require(a.SetPosition2(0.472,0.270,0),"Cannot move Ra1.");
-                    if(name.EndsWith("276",StringComparison.Ordinal)) Require(a.SetPosition2(0.421,0.275,0),"Cannot move Ra2.");
+                    // Annotation numbers change on rebuild. Identify the rightmost
+                    // bearing and shoulder by their actual finish text in the main view.
+                    var surface=specific as ISFSymbol;
+                    if(view!=main || surface==null) continue;
+                    string ra=(surface.GetText((int)swSurfaceFinishSymbolText_e.swSFSymbolMaximumRoughness)??"").Trim();
+                    if(ra=="Ra 1" && (rightBearing==null ||
+                        ((double[])a.GetPosition())[0]>((double[])rightBearing.GetPosition())[0]))
+                        rightBearing=a;
+                    if(ra=="Ra 2") shoulder=a;
+                }
+                if(view==main)
+                {
+                    Require(rightBearing!=null && shoulder!=null,"Missing main-view bearing or shoulder finish.");
+                    // Paper clearances relative to this view's upper-right corner (metres).
+                    PlaceFinish(rightBearing,outline[2]+0.013,outline[3]-0.015,log);
+                    PlaceFinish(shoulder,outline[2]-0.038,outline[3]-0.010,log);
                 }
             }
             Require(Call(log,"IModelDoc2.ForceRebuild3",()=>doc.ForceRebuild3(false)),"Cannot rebuild corrected layout.");
             Require(Call(log,"IModelDoc2.Save3",()=>doc.Save3((int)swSaveAsOptions_e.swSaveAsOptions_Silent,
                 ref errors,ref warnings)) && errors==0,"Cannot save corrected layout.");
+            DrawingLayout.Compare(drawing, log, baseline);
         }
         finally
         {

@@ -23,6 +23,10 @@ $titleText = $parameters.title | ConvertTo-Json -Depth 5
 $stageRoot = Join-Path $out 'stages'
 New-Item -ItemType Directory -Path $stageRoot | Out-Null
 $base = Join-Path $stageRoot '00-base'
+. (Join-Path $PSScriptRoot 'drawing-process.ps1')
+$processLog = Join-Path $out 'solidworks-preflight.log'
+$session = Start-DrawingSolidWorks -LogPath $processLog
+try {
 $build = Join-Path $PSScriptRoot 'build-stepped-shaft-drawing.ps1'
 $buildArgs = @{ Part=$Part; ExpectedJson=$ExpectedJson; TitleJson=$titlePath; TemplateDirectory=$TemplateDirectory; OutputDirectory=$base }
 if ($AxialChainJson) { $buildArgs.AxialChainJson = $AxialChainJson }
@@ -67,4 +71,11 @@ foreach ($stage in $stages) {
 }
 $finalDir = Split-Path -Parent $source
 Get-ChildItem -LiteralPath $finalDir -File | Where-Object { $_.Extension -in '.pdf','.dwg','.SLDDRW','.json','.log' } | Copy-Item -Destination $out -Force
+$pdf = Get-ChildItem -LiteralPath $out -Filter '*.pdf' -File | Select-Object -First 1
+$png = Join-Path $out $pdf.BaseName
+& pdftoppm.exe -singlefile -png -r 220 $pdf.FullName $png
+if ($LASTEXITCODE -ne 0 -or !(Test-Path -LiteralPath ($png + '.png'))) { throw 'Whole-sheet PNG rendering failed.' }
 Write-Output "Generated drawing package: $out"
+} finally {
+    Stop-DrawingSolidWorks -Session $session -LogPath $processLog
+}

@@ -52,15 +52,7 @@ public static class DwgLayoutProbe
 
     public static void Run(string path, TextWriter log)
     {
-        ISldWorks app;
-        try { app = Call(log, "Marshal.GetActiveObject", () => (ISldWorks)Marshal.GetActiveObject("SldWorks.Application.31")); }
-        catch (COMException e)
-        {
-            if (e.ErrorCode != unchecked((int)0x800401E3)) throw;
-            log.WriteLine(DateTimeOffset.Now.ToString("o") + " GetActiveObject returned MK_E_UNAVAILABLE");
-            app = Call(log, "Activator.CreateInstance", () =>
-                (ISldWorks)Activator.CreateInstance(Type.GetTypeFromProgID("SldWorks.Application.31", true)));
-        }
+        var app = DrawingLayout.Application();
         Require(Call(log, "GetOpenDocumentByName", () => app.GetOpenDocumentByName(path)) == null,
             "The drawing copy is already open.");
         int errors = 0, warnings = 0;
@@ -73,6 +65,7 @@ public static class DwgLayoutProbe
             string opened = Call(log, "IModelDoc2.GetPathName", () => doc.GetPathName());
             Require(String.Equals(path, opened, StringComparison.OrdinalIgnoreCase), "Unexpected document path.");
             var drawing = (IDrawingDoc)doc;
+            var baseline = DrawingLayout.Snapshot(drawing, log, "BEFORE");
             var sheetView = Call(log, "IDrawingDoc.GetFirstView", () => (IView)drawing.GetFirstView());
             var main = Call(log, "IView.GetNextView", () => (IView)sheetView.GetNextView());
             var props = Call(log, "ISheet.GetProperties2", () => (double[])drawing.IGetCurrentSheet().GetProperties2());
@@ -129,6 +122,7 @@ public static class DwgLayoutProbe
             Require(Call(log,"IModelDoc2.ForceRebuild3",()=>doc.ForceRebuild3(false)),"Cannot rebuild corrected layout.");
             Require(Call(log,"IModelDoc2.Save3",()=>doc.Save3((int)swSaveAsOptions_e.swSaveAsOptions_Silent,
                 ref errors,ref warnings)) && errors==0,"Cannot save corrected layout.");
+            DrawingLayout.Compare(drawing, log, baseline);
         }
         finally
         {

@@ -25,8 +25,8 @@ try {
     $copy = Get-Content -LiteralPath $ParameterJson -Raw -Encoding UTF8 | ConvertFrom-Json
     ($copy.geometric_tolerances | Where-Object symbol -eq 'axial_runout' | Select-Object -First 1).datum = 'A'
     $copy | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $bad -Encoding UTF8
-    $p = Start-Process -FilePath 'powershell.exe' -ArgumentList @('-NoProfile','-ExecutionPolicy','Bypass','-File',(Join-Path $PSScriptRoot 'validate-drawing-parameters.ps1'),'-ParameterJson',$bad) -RedirectStandardOutput $badOut -RedirectStandardError $badErr -Wait -PassThru -WindowStyle Hidden
+    $p = Start-Process -FilePath 'powershell.exe' -ArgumentList @('-NoProfile','-File',(Join-Path $PSScriptRoot 'validate-drawing-parameters.ps1'),'-ParameterJson',$bad) -RedirectStandardOutput $badOut -RedirectStandardError $badErr -Wait -PassThru -WindowStyle Hidden
     $diagnostic = (Get-Content $badErr -Raw -ErrorAction SilentlyContinue) + (Get-Content $badOut -Raw -ErrorAction SilentlyContinue)
-    if ($p.ExitCode -eq 0 -or $diagnostic -notmatch 'Axial runout') { throw 'Invalid single-datum axial-runout test was accepted or wrong error was returned.' }
+    if ($p.ExitCode -eq 0 -or $diagnostic -notmatch 'Axial runout') { throw "Invalid single-datum axial-runout test was accepted or wrong error was returned. Exit=$($p.ExitCode) $diagnostic" }
 } finally { Remove-Item -LiteralPath @($bad,$badOut,$badErr) -Force -ErrorAction SilentlyContinue }
 [ordered]@{ status='passed'; shared_stage_count=@(Get-ChildItem $shared -Filter '*.cs').Count; datums=($gate.datums -join ','); roughness=$gate.surface_roughness; tolerances=$gate.geometric_tolerances } | ConvertTo-Json

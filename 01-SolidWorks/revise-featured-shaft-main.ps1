@@ -16,7 +16,7 @@ try {
 $id=(Get-Item 'Registry::HKEY_CLASSES_ROOT\SldWorks.Application.31\CLSID').GetValue('')
 $exe=(Get-Item "Registry::HKEY_CLASSES_ROOT\CLSID\$id\LocalServer32").GetValue('').Trim('"')
 $dlls=@('sldworks','swconst' | ForEach-Object {$p=Join-Path (Split-Path $exe) "SolidWorks.Interop.$_.dll";[void][Reflection.Assembly]::LoadFrom($p);$p})
-Add-Type -Path (Join-Path $PSScriptRoot 'SteppedShaftDrawing.cs') -ReferencedAssemblies ($dlls+'System.dll')
+Add-Type -Path @((Join-Path $PSScriptRoot 'SteppedShaftDrawing.cs'),(Join-Path $PSScriptRoot 'drawing-stages\DrawingLayout.cs')) -ReferencedAssemblies ($dlls+'System.dll')
 $featurePath=(Resolve-Path -LiteralPath $FeatureJson).Path
 $m=Get-Content -LiteralPath $featurePath -Raw -Encoding utf8 | ConvertFrom-Json
 $b=Get-Content -LiteralPath (Join-Path (Split-Path $featurePath) $m.base) -Raw -Encoding utf8 | ConvertFrom-Json
