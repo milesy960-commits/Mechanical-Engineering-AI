@@ -1,3 +1,5 @@
+# 未完成，不作验收依据。
+# 引线检查器本轮暂停开发。下一轮按零件参数、视图位置和比例计算每段轮廓图纸坐标，暂不依赖可见实体枚举。
 [CmdletBinding()]
 param([Parameter(Mandatory)][string]$Drawing,[Parameter(Mandatory)][string]$Output)
 $ErrorActionPreference='Stop'

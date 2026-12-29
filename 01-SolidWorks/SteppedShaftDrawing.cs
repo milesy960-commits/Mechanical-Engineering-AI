@@ -903,15 +903,16 @@ public static class SteppedShaftDrawing
             }
             var pdf = (IExportPdfData)app.GetExportFileData((int)swExportDataFileType_e.swExportPdfData);
             pdf.ViewPdfAfterSaving = false;
-            app.SetUserPreferenceToggle(pdfWeights, true);
             Save(owned, target + ".pdf", pdf, log);
             Save(owned, target + ".dwg", null, log);
             return read;
         }
         finally
         {
-            app.SetUserPreferenceToggle(inputToggle, oldToggle);
-            app.SetUserPreferenceToggle(pdfWeights, oldPdfWeights);
+            try { app.SetUserPreferenceToggle(inputToggle, oldToggle); }
+            catch (COMException e) { log.WriteLine("Could not restore input preference: " + e.ErrorCode); }
+            try { app.SetUserPreferenceToggle(pdfWeights, oldPdfWeights); }
+            catch (COMException e) { log.WriteLine("Could not restore PDF preference: " + e.ErrorCode); }
             try { if (owned != null) CloseOwned(app, owned); }
             finally
             {

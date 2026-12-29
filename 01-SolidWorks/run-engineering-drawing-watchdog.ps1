@@ -23,9 +23,21 @@ $totalDeadline = $startedAt.AddSeconds($TotalTimeoutSeconds)
 $lastActivityAt = $startedAt
 $lastSnapshot = @{}
 $last = '<no SolidWorks call has written a log entry>'
+$solidWorksPids = [Collections.Generic.HashSet[int]]::new()
+$initialSolidWorksPids = [Collections.Generic.HashSet[int]]::new()
+foreach ($existing in @(Get-Process -Name 'SLDWORKS' -ErrorAction SilentlyContinue)) { [void]$initialSolidWorksPids.Add($existing.Id) }
+$processLog = Join-Path $parent ($tag + '-solidworks-process.log')
+[IO.File]::WriteAllText($processLog, "WATCHDOG PROCESS MONITOR $($startedAt.ToString('o'))`r`n")
 [Console]::WriteLine("WATCHDOG START $($startedAt.ToString('o')); inactivity limit $InactivityTimeoutSeconds seconds; total limit $TotalTimeoutSeconds seconds")
 try {
     while (-not $proc.HasExited) {
+        foreach ($sw in @(Get-Process -Name 'SLDWORKS' -ErrorAction SilentlyContinue)) {
+            if ($solidWorksPids.Add($sw.Id)) {
+                $line = "SOLIDWORKS PID START $($sw.Id) at $((Get-Date).ToString('o'))"
+                Add-Content -LiteralPath $processLog -Value $line
+                [Console]::WriteLine($line)
+            }
+        }
         $logs = @(Get-ChildItem -LiteralPath $out -Recurse -Filter '*.log' -File -ErrorAction SilentlyContinue)
         $changed = $false
         foreach ($log in $logs) {
@@ -59,4 +71,13 @@ try {
     if ($exitCode -ne 0) { throw "Drawing worker failed with exit code $exitCode. Last logged call: $last" }
 } finally {
     if (-not $proc.HasExited) { try { & taskkill.exe /PID $proc.Id /T /F 2>$null | Out-Null } catch { } }
+    foreach ($solidWorksPid in $solidWorksPids) {
+        if (-not $initialSolidWorksPids.Contains($solidWorksPid) -and (Get-Process -Id $solidWorksPid -ErrorAction SilentlyContinue)) {
+            Add-Content -LiteralPath $processLog -Value "SOLIDWORKS PID STILL RUNNING $solidWorksPid at $((Get-Date).ToString('o'))"
+        } else {
+            $line = "SOLIDWORKS PID EXIT $solidWorksPid at $((Get-Date).ToString('o'))"
+            Add-Content -LiteralPath $processLog -Value $line
+            [Console]::WriteLine($line)
+        }
+    }
 }
