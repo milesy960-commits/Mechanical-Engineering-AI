@@ -48,6 +48,8 @@ public static class LayoutFinalProbe
             var main = Call(log, "IView.GetNextView", () => (IView)sheetView.GetNextView());
             var props = Call(log, "ISheet.GetProperties2", () => (double[])drawing.IGetCurrentSheet().GetProperties2());
             Require(props[4] != 0, "This is not a first-angle sheet.");
+            var mainOutline = (double[])main.GetOutline();
+            var mainRoughness = new System.Collections.Generic.List<IAnnotation>();
             for(var view=main;view!=null;view=(IView)view.GetNextView())
             {
                 for(IDisplayDimension d=view.GetFirstDisplayDimension5(); d!=null;d=d.GetNext5())
@@ -75,10 +77,43 @@ public static class LayoutFinalProbe
                         log.WriteLine("Radius layout current "+String.Join(",",old)+" target "+x+","+y);
                         Require(a.SetPosition2(x,y,0),"Cannot move the local radius leader.");
                     }
-                    string name=a.GetName();
-                    if(name.EndsWith("275",StringComparison.Ordinal)) Require(a.SetPosition2(0.472,0.270,0),"Cannot move Ra1.");
-                    if(name.EndsWith("276",StringComparison.Ordinal)) Require(a.SetPosition2(0.421,0.275,0),"Cannot move Ra2.");
+                    if (view == main && specific is ISFSymbol)
+                    {
+                        mainRoughness.Add(a);
+                    }
                 }
+            }
+            // Place main-view roughness symbols relative to the main view's own
+            // upper outline instead of hardcoded absolute sheet coordinates or
+            // fragile auto-generated annotation IDs.
+            mainRoughness.Sort((a, b) =>
+                ((double[])a.GetPosition())[0].CompareTo(((double[])b.GetPosition())[0]));
+            double minGapX = 0.024;
+            double prevX = double.NegativeInfinity;
+            double upperBandY = mainOutline[3] + 0.014;
+            for (int i = 0; i < mainRoughness.Count; i++)
+            {
+                var a = mainRoughness[i];
+                var oldPos = (double[])a.GetPosition();
+                double targetX = oldPos[0];
+                double targetY = upperBandY;
+                if (targetX - prevX < minGapX)
+                {
+                    targetX = prevX + minGapX;
+                    targetY = upperBandY + ((i % 2 == 0) ? 0.0 : 0.012);
+                }
+                // Keep symbols strictly inside the right side of the main view's
+                // neighborhood without colliding into the end view.
+                double maxX = mainOutline[2] + 0.022;
+                if (targetX > maxX)
+                {
+                    targetX = maxX;
+                    targetY = upperBandY + 0.014;
+                }
+                log.WriteLine("Roughness layout " + a.GetName() + " old=" + String.Join(",", oldPos) +
+                    " target=" + targetX + "," + targetY);
+                Require(a.SetPosition2(targetX, targetY, 0), "Cannot move roughness symbol " + a.GetName());
+                prevX = targetX;
             }
             Require(Call(log,"IModelDoc2.ForceRebuild3",()=>doc.ForceRebuild3(false)),"Cannot rebuild corrected layout.");
             Require(Call(log,"IModelDoc2.Save3",()=>doc.Save3((int)swSaveAsOptions_e.swSaveAsOptions_Silent,

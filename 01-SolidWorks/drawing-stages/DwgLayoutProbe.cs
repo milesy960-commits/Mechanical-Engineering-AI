@@ -78,7 +78,8 @@ public static class DwgLayoutProbe
             var props = Call(log, "ISheet.GetProperties2", () => (double[])drawing.IGetCurrentSheet().GetProperties2());
             Require(props[4] != 0, "This is not a first-angle sheet.");
             string[] tolDimensions={"D1","D4","D3","D7"};
-            double[] frameX={0.143,0.326,0.224,0.463};
+            var mainOutline = (double[])main.GetOutline();
+            var math = (IMathUtility)app.GetMathUtility();
             int mi=0;
             for(var view=main;view!=null;view=(IView)view.GetNextView())
             {
@@ -106,19 +107,39 @@ public static class DwgLayoutProbe
                         var target=parents.GetValue(0);
                         var o=(double[])view.GetOutline();
                         Recreate(doc,view,a,target,data,"SYMMETRY",dimName=="KeyWidthA"?"0.012":"0.015",
-                            o[2]+0.003,o[3]-0.024,log);
+                            o[2]+0.012,o[3]-0.022,log);
                     }
                     else
                     {
                         object target=parents.GetValue(0);
+                        ISilhouetteEdge chosenSil=null;
                         for(int i=0;i<parents.Length;i++)
                         {
                             var sil=parents.GetValue(i) as ISilhouetteEdge;
-                            if(sil!=null && ((double[])sil.GetStartPoint().ArrayData)[2]>0) target=sil;
+                            if(sil!=null && ((double[])sil.GetStartPoint().ArrayData)[2]>0) { target=sil; chosenSil=sil; }
                         }
+                        // Compute frame position relative to the attached cylinder
+                        // segment's projected X and the main view's lower outline.
+                        double anchorX;
+                        if (chosenSil != null)
+                        {
+                            var s0 = (double[])chosenSil.GetStartPoint().ArrayData;
+                            var s1 = (double[])chosenSil.GetEndPoint().ArrayData;
+                            var mid = (IMathPoint)math.CreatePoint(new[] { (s0[0]+s1[0])/2.0, (s0[1]+s1[1])/2.0, (s0[2]+s1[2])/2.0 });
+                            var proj = (double[])((IMathPoint)mid.MultiplyTransform(view.ModelToViewTransform)).ArrayData;
+                            anchorX = proj[0];
+                        }
+                        else
+                        {
+                            anchorX = ((double[])((IAnnotation)match.GetAnnotation()).GetPosition())[0];
+                        }
+                        double frameY = mainOutline[1] - (mi == 1 ? 0.024 : (mi == 3 ? 0.028 : 0.014));
+                        double frameX = (mi == 3) ? anchorX + 0.014 : anchorX;
                         bool runout=mi<2;
+                        log.WriteLine("Relative frame " + dimName + " pos=" + frameX + "," + frameY +
+                            " mainOutline=" + String.Join(",", mainOutline));
                         Recreate(doc,view,a,target,data,runout?"SRUN":"CYL",runout?"0.025":"0.005",
-                            frameX[mi],mi==1?0.183:0.191,log);
+                            frameX,frameY,log);
                         mi++;
                     }
                     log.WriteLine("Separated frame "+dimName);

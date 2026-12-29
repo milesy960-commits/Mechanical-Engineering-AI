@@ -59,36 +59,58 @@ public static class FinishProbe
         if(entities==null) entities=(Array)v.GetVisibleEntities2(null,(int)swViewEntityType_e.swViewEntityType_SilhouetteEdge);
         return entities;
     }
-    static bool SelectCylinderMidpoint(IModelDoc2 doc,IView v,Array entities,double station,TextWriter log)
+    sealed class CachedCylinderSilhouette
     {
-        if(entities==null) return false;
-        log.WriteLine("Cylinder silhouette count="+entities.Length);
-        ISilhouetteEdge candidate=null;
-        foreach(ISilhouetteEdge edge in entities)
+        public ISilhouetteEdge Edge;
+        public double[] Start;
+        public double[] End;
+    }
+
+    static System.Collections.Generic.List<CachedCylinderSilhouette> CacheCylinderSilhouettes(IView v, TextWriter log)
+    {
+        var result = new System.Collections.Generic.List<CachedCylinderSilhouette>();
+        Array entities = VisibleSilhouettes(v);
+        log.WriteLine("Cached cylinder silhouettes=" + (entities == null ? 0 : entities.Length));
+        if (entities == null) return result;
+        foreach (ISilhouetteEdge edge in entities)
         {
-            var face=edge.GetFace();
-            if(face==null || !((ISurface)face.GetSurface()).IsCylinder()) continue;
-            var a=(double[])edge.GetStartPoint().ArrayData;
-            var b=(double[])edge.GetEndPoint().ArrayData;
-            log.WriteLine("Cylinder silhouette "+String.Join(",",a)+" -> "+String.Join(",",b));
-            double left=Math.Min(a[0],b[0]), right=Math.Max(a[0],b[0]);
-            if(station<=left+1e-5 || station>=right-1e-5) continue;
+            var face = edge.GetFace();
+            if (face == null || !((ISurface)face.GetSurface()).IsCylinder()) continue;
+            var a = (double[])edge.GetStartPoint().ArrayData;
+            var b = (double[])edge.GetEndPoint().ArrayData;
+            log.WriteLine("Cylinder silhouette " + String.Join(",", a) + " -> " + String.Join(",", b));
+            result.Add(new CachedCylinderSilhouette { Edge = edge, Start = a, End = b });
+        }
+        return result;
+    }
+
+    static bool SelectCylinderMidpoint(IModelDoc2 doc, IView v,
+        System.Collections.Generic.List<CachedCylinderSilhouette> cylinders, double station, TextWriter log)
+    {
+        if (cylinders == null || cylinders.Count == 0) return false;
+        CachedCylinderSilhouette candidate = null;
+        foreach (var item in cylinders)
+        {
+            var a = item.Start;
+            var b = item.End;
+            double left = Math.Min(a[0], b[0]), right = Math.Max(a[0], b[0]);
+            if (station <= left + 1e-5 || station >= right - 1e-5) continue;
             // The shaft axis is X and this top generator is the positive
             // radial Z silhouette.  Y is the axial-view depth coordinate.
-            if(Math.Abs(a[1])>1e-7 || Math.Abs(b[1])>1e-7) continue;
-            if(Math.Abs(a[2])>1e-7 && Math.Abs(b[2])>1e-7) { candidate=edge; break; }
+            if (Math.Abs(a[1]) > 1e-7 || Math.Abs(b[1]) > 1e-7) continue;
+            if (Math.Abs(a[2]) > 1e-7 && Math.Abs(b[2]) > 1e-7) { candidate = item; break; }
         }
-        if(candidate==null) return false;
-        var sel=((ISelectionMgr)doc.SelectionManager).CreateSelectData();
-        sel.View=(View)v;
-        var ca=(double[])candidate.GetStartPoint().ArrayData;
-        var cb=(double[])candidate.GetEndPoint().ArrayData;
-        sel.X=(ca[0]+cb[0])/2.0;
-        sel.Y=(ca[1]+cb[1])/2.0;
-        sel.Z=(ca[2]+cb[2])/2.0;
-        log.WriteLine("Cylinder midpoint SelectData X="+sel.X+" Y="+sel.Y+" Z="+sel.Z);
-        bool ok=candidate.Select2(false,sel);
-        log.WriteLine("Cylinder midpoint station="+station+" selected="+ok);
+        if (candidate == null) return false;
+        var sel = ((ISelectionMgr)doc.SelectionManager).CreateSelectData();
+        sel.View = (View)v;
+        var ca = candidate.Start;
+        var cb = candidate.End;
+        sel.X = (ca[0] + cb[0]) / 2.0;
+        sel.Y = (ca[1] + cb[1]) / 2.0;
+        sel.Z = (ca[2] + cb[2]) / 2.0;
+        log.WriteLine("Cylinder midpoint SelectData X=" + sel.X + " Y=" + sel.Y + " Z=" + sel.Z);
+        bool ok = candidate.Edge.Select2(false, sel);
+        log.WriteLine("Cylinder midpoint station=" + station + " selected=" + ok);
         return ok;
     }
     static bool SelectEndFaceMidpoint(IModelDoc2 doc,IView v,double station,TextWriter log)
@@ -106,9 +128,10 @@ public static class FinishProbe
         }
         return false;
     }
-    static bool SelectCylinderOrDimension(IModelDoc2 doc,IView v,Array entities,double station,string dimension,TextWriter log)
+    static bool SelectCylinderOrDimension(IModelDoc2 doc,IView v,
+        System.Collections.Generic.List<CachedCylinderSilhouette> cylinders,double station,string dimension,TextWriter log)
     {
-        if(SelectCylinderMidpoint(doc,v,entities,station,log)) return true;
+        if(SelectCylinderMidpoint(doc,v,cylinders,station,log)) return true;
         SelectDimensionEdge(doc,v,dimension);
         log.WriteLine("Cylinder midpoint fallback to associative dimension "+dimension);
         return true;
@@ -163,8 +186,7 @@ public static class FinishProbe
             var finishes=new[]{"1.6","1.6","1","1.6","1"};
             var diameterNames=new[]{"D1","D2","D3","D4","D7"};
             var stations=new[]{0.050,0.107,0.164,0.234,0.384};
-            var cachedSilhouettes=VisibleSilhouettes(main);
-            log.WriteLine("Cached cylinder silhouettes="+(cachedSilhouettes==null?0:cachedSilhouettes.Length));
+            var cachedSilhouettes = CacheCylinderSilhouettes(main, log);
             for(int i=0;i<finishes.Length;i++)
             {
                 doc.ClearSelection2(true);

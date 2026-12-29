@@ -68,12 +68,12 @@ public static class AnnotationProbe
         var position = Pt(math, view, x, 0, 0);
         doc.ClearSelection2(true);
         Require(view.SelectEntity(plus, false) && view.SelectEntity(minus, true), "Cannot select keyway sides.");
-        var w = (IDisplayDimension)doc.AddVerticalDimension2(position[0] + nominalDiameter * 0.64, position[1], 0);
+        var w = (IDisplayDimension)doc.AddVerticalDimension2(position[0] + nominalDiameter * 0.88, position[1], 0);
         Check(w, "KeyWidth" + label, width);
         Bilateral(w, "N9", n9, 0);
         doc.ClearSelection2(true);
         Require(view.SelectEntity(floor, false) && view.SelectEntity(outline, true), "Cannot select keyway floor and outer circle.");
-        var d = (IDisplayDimension)doc.AddHorizontalDimension2(position[0], position[1] - nominalDiameter * 0.65, 0);
+        var d = (IDisplayDimension)doc.AddHorizontalDimension2(position[0], position[1] - nominalDiameter * 0.72, 0);
         Require(d != null, "Cannot dimension keyway depth.");
         var value = d.GetDimension2(0);
         for (int i = 1; i <= 2 && Math.Abs(value.SystemValue - (nominalDiameter-depth)) > 1e-7; i++)

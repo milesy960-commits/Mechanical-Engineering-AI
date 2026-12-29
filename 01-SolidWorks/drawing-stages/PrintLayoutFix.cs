@@ -51,6 +51,8 @@ public static class PrintLayoutFix
             for(var view=main;view!=null;view=(IView)view.GetNextView())
             {
                 var bounds=(double[])view.GetOutline();
+                double viewW = bounds[2] - bounds[0];
+                double viewMidX = (bounds[0] + bounds[2]) / 2.0;
                 for(var a=view.GetFirstAnnotation3();a!=null;a=a.GetNext3())
                 {
                     if(a.GetType()!=(int)swAnnotationType_e.swGTol) continue;
@@ -60,22 +62,33 @@ public static class PrintLayoutFix
                     var p=(double[])a.GetPosition();
                     if(xml.Contains("SYMMETRY"))
                     {
-                        // GdtProbe attaches this frame to the slot-width
-                        // dimension and places it on the same extension line.
-                        // Do not move it here, which would sever visual
-                        // alignment with the selected width dimension.
+                        // GdtProbe/DwgLayoutProbe attaches this frame to the slot-width
+                        // dimension and places it relative to the section outline.
                         log.WriteLine("Preserve symmetry frame position attached to slot width dimension.");
                     }
                     else if(xml.Contains("0.015"))
                     {
-                        // Axial runout belongs below the right shoulder. Keep
-                        // it clear of D7 and the Ra2 leader.
-                        Require(a.SetPosition2(0.420,0.205,0),"Cannot move axial runout frame.");
+                        // Axial runout placed strictly below the main view's lower
+                        // outline (view-relative, never crossing the shaft contour).
+                        double tx = bounds[0] + viewW * 0.84;
+                        double ty = bounds[1] - 0.014;
+                        log.WriteLine("Relative axial runout 0.015 target=" + tx + "," + ty);
+                        Require(a.SetPosition2(tx, ty, 0), "Cannot move axial runout frame.");
                     }
-                    else if(xml.Contains("0.025") && p[0]>0.25)
-                        Require(a.SetPosition2(0.282,0.195,0),"Cannot separate gear frame from section arrow.");
+                    else if(xml.Contains("0.025") && p[0] > viewMidX)
+                    {
+                        double tx = bounds[0] + viewW * 0.57;
+                        double ty = bounds[1] - 0.022;
+                        log.WriteLine("Relative gear runout 0.025 target=" + tx + "," + ty);
+                        Require(a.SetPosition2(tx, ty, 0), "Cannot separate gear frame from section arrow.");
+                    }
                     else if(xml.Contains("0.025"))
-                        Require(a.SetPosition2(0.080,0.197,0),"Cannot separate coupling frame from witness line.");
+                    {
+                        double tx = bounds[0] + viewW * 0.13;
+                        double ty = bounds[1] - 0.018;
+                        log.WriteLine("Relative coupling runout 0.025 target=" + tx + "," + ty);
+                        Require(a.SetPosition2(tx, ty, 0), "Cannot separate coupling frame from witness line.");
+                    }
                     Require(!a.IsDangling() && a.GetAttachedEntityCount3()>0,"Layout correction detached a frame.");
                 }
             }
