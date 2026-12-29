@@ -2,7 +2,8 @@
 param(
     [Parameter(Mandatory)][string]$Drawing,
     [Parameter(Mandatory)][string]$FeatureJson,
-    [Parameter(Mandatory)][string]$OutputDirectory
+    [Parameter(Mandatory)][string]$OutputDirectory,
+    [switch]$Visible
 )
 $ErrorActionPreference='Stop'
 $d=New-Item -ItemType Directory -Path $OutputDirectory
@@ -21,5 +22,6 @@ $m=Get-Content -LiteralPath $featurePath -Raw -Encoding utf8 | ConvertFrom-Json
 $b=Get-Content -LiteralPath (Join-Path (Split-Path $featurePath) $m.base) -Raw -Encoding utf8 | ConvertFrom-Json
 $slots=[Collections.Generic.List[double[]]]::new()
 foreach($k in $m.keyways){ $slots.Add([double[]]@(($k.start_x_mm/1000), ($k.end_x_mm/1000), ($k.width_mm/1000))) }
-[SteppedShaftDrawing]::ReviseFeaturedMain($target,(Join-Path $d.FullName 'D002-main-review.pdf'),$slots.ToArray(),($b.total_length_mm/1000),($b.segments[$m.keyways[1].segment-1].end_x_mm/1000),$log)
+ [SteppedShaftDrawing]::SetVisibleForPipeline($Visible.IsPresent)
+ [SteppedShaftDrawing]::ReviseFeaturedMain($target,(Join-Path $d.FullName 'D002-main-review.pdf'),$slots.ToArray(),($b.total_length_mm/1000),($b.segments[$m.keyways[1].segment-1].end_x_mm/1000),$log)
 } catch { $log.WriteLine($_.Exception.ToString()); throw } finally { $log.Dispose() }

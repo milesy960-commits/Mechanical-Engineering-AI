@@ -1,0 +1,149 @@
+annotation	rule	leader_start	result	detail
+流程验证，不用于制造	uncontrolled	none	PASS	
+技术要求  1. 45钢调质，217～255 HBW。  2. 未注尺寸公差 GB/T 1804-m。  3. 去毛刺。  4. 其余表面 Ra12.5。  5. 第2段整段 Ra1.6（设计选择）。  6. 两端 C2。轴肩圆角从左至右：R1.6、R1.6、R2、R2、R2、R2。  7. 键槽两侧 Ra3.2。销孔对键槽 180°。	uncontrolled	none	PASS	
+审核	uncontrolled	none	PASS	
+设计	uncontrolled	none	PASS	
+标记	uncontrolled	none	PASS	
+处数	uncontrolled	none	PASS	
+分区	uncontrolled	none	PASS	
+更改文件号	uncontrolled	none	PASS	
+签名	uncontrolled	none	PASS	
+年月日	uncontrolled	none	PASS	
+工艺	uncontrolled	none	PASS	
+标准化	uncontrolled	none	PASS	
+批准	uncontrolled	none	PASS	
+阶 段 标 记	uncontrolled	none	PASS	
+共  张	uncontrolled	none	PASS	
+第  张	uncontrolled	none	PASS	
+重量	uncontrolled	none	PASS	
+比例	uncontrolled	none	PASS	
+日期	uncontrolled	none	PASS	
+签字	uncontrolled	none	PASS	
+底图总号	uncontrolled	none	PASS	
+旧底图总号	uncontrolled	none	PASS	
+描校	uncontrolled	none	PASS	
+描图	uncontrolled	none	PASS	
+借(通)用件登记	uncontrolled	none	PASS	
+零 件 代 号	uncontrolled	none	PASS	
+校核	uncontrolled	none	PASS	
+版本	uncontrolled	none	PASS	
+替代	uncontrolled	none	PASS	
+D002-15-1	uncontrolled	none	PASS	
+1:1	uncontrolled	none	PASS	
+	uncontrolled	none	PASS	
+	uncontrolled	none	PASS	
+	uncontrolled	none	PASS	
+	uncontrolled	none	PASS	
+	uncontrolled	none	PASS	
+	uncontrolled	none	PASS	
+	uncontrolled	none	PASS	
+	uncontrolled	none	PASS	
+	uncontrolled	none	PASS	
+	uncontrolled	none	PASS	
+	uncontrolled	none	PASS	
+	uncontrolled	none	PASS	
+	uncontrolled	none	PASS	
+45钢（调质）	uncontrolled	none	PASS	
+	uncontrolled	none	PASS	
+	uncontrolled	none	PASS	
+	uncontrolled	none	PASS	
+	uncontrolled	none	PASS	
+	uncontrolled	none	PASS	
+	uncontrolled	none	PASS	
+D002-15-1	uncontrolled	none	PASS	
+阶梯轴	uncontrolled	none	PASS	
+	uncontrolled	none	PASS	
+1	uncontrolled	none	PASS	
+1	uncontrolled	none	PASS	
+	uncontrolled	none	PASS	
+主管设计	uncontrolled	none	PASS	
+1	uncontrolled	none	PASS	
+2	uncontrolled	none	PASS	
+B	datum_to_diameter_axial_delta_le_1mm	none	FAIL	missing leader or diameter dimension
+C	datum_to_diameter_axial_delta_le_1mm	none	FAIL	missing leader or diameter dimension
+D	datum_to_diameter_axial_delta_le_1mm	none	FAIL	missing leader or diameter dimension
+E	datum_to_diameter_axial_delta_le_1mm	none	FAIL	missing leader or diameter dimension
+F	datum_to_diameter_axial_delta_le_1mm	none	FAIL	missing leader or diameter dimension
+A	datum_to_diameter_axial_delta_le_1mm	none	FAIL	missing leader or diameter dimension
+H	datum_to_diameter_axial_delta_le_1mm	none	FAIL	missing leader or diameter dimension
+G	datum_to_diameter_axial_delta_le_1mm	none	FAIL	missing leader or diameter dimension
+F	datum_to_diameter_axial_delta_le_1mm	none	FAIL	missing leader or diameter dimension
+E	datum_to_diameter_axial_delta_le_1mm	none	FAIL	missing leader or diameter dimension
+D	datum_to_diameter_axial_delta_le_1mm	none	FAIL	missing leader or diameter dimension
+C	datum_to_diameter_axial_delta_le_1mm	none	FAIL	missing leader or diameter dimension
+B	datum_to_diameter_axial_delta_le_1mm	none	FAIL	missing leader or diameter dimension
+A	datum_to_diameter_axial_delta_le_1mm	none	FAIL	missing leader or diameter dimension
+11	uncontrolled	none	PASS	
+10	uncontrolled	none	PASS	
+9	uncontrolled	none	PASS	
+8	uncontrolled	none	PASS	
+7	uncontrolled	none	PASS	
+6	uncontrolled	none	PASS	
+5	uncontrolled	none	PASS	
+4	uncontrolled	none	PASS	
+3	uncontrolled	none	PASS	
+12	uncontrolled	none	PASS	
+11	uncontrolled	none	PASS	
+2	uncontrolled	none	PASS	
+7	uncontrolled	none	PASS	
+9	uncontrolled	none	PASS	
+3	uncontrolled	none	PASS	
+5	uncontrolled	none	PASS	
+10	uncontrolled	none	PASS	
+6	uncontrolled	none	PASS	
+1	uncontrolled	none	PASS	
+12	uncontrolled	none	PASS	
+4	uncontrolled	none	PASS	
+8	uncontrolled	none	PASS	
+孔螺蚊线1	uncontrolled	none	PASS	
+细节项目270	uncontrolled	[0.07949,0.2892]	PASS	
+细节项目271	uncontrolled	[0.13999,0.2892]	PASS	
+细节项目272	uncontrolled	[0.19699,0.2892]	PASS	
+细节项目273	uncontrolled	[0.26699,0.2892]	PASS	
+细节项目274	uncontrolled	[0.41349,0.2892]	PASS	
+细节项目275	uncontrolled	[0.47375,0.27]	PASS	
+D1	uncontrolled	none	PASS	
+D2	uncontrolled	none	PASS	
+D3	uncontrolled	none	PASS	
+D4	uncontrolled	none	PASS	
+D5	uncontrolled	none	PASS	
+D6	uncontrolled	none	PASS	
+D7	uncontrolled	none	PASS	
+A1	uncontrolled	none	PASS	
+A2	uncontrolled	none	PASS	
+A3	uncontrolled	none	PASS	
+A4	uncontrolled	none	PASS	
+A5	uncontrolled	none	PASS	
+A6	uncontrolled	none	PASS	
+A7	uncontrolled	none	PASS	
+A8	uncontrolled	none	PASS	
+K1	uncontrolled	none	PASS	
+K2	uncontrolled	none	PASS	
+K3	uncontrolled	none	PASS	
+细节项目260	uncontrolled	none	PASS	
+细节项目261	uncontrolled	none	PASS	
+细节项目262	uncontrolled	none	PASS	
+细节项目263	uncontrolled	none	PASS	
+细节项目276	uncontrolled	[0.42,0.2015]	PASS	
+细节项目283	uncontrolled	[0.08,0.1935]	PASS	
+细节项目284	uncontrolled	[0.282,0.1915]	PASS	
+细节项目285	uncontrolled	[0.224,0.1875]	PASS	
+细节项目286	uncontrolled	[0.463,0.1875]	PASS	
+PinOffset	uncontrolled	none	PASS	
+M8  有效深 18  Φ6.8 底孔总深 23	uncontrolled	[0.52177,0.293159]	PASS	
+Φ4 H7 (+0.012/0)  深 10	uncontrolled	[0.510576,0.177501]	PASS	
+细节项目277	uncontrolled	[0.16343,0.142]	PASS	
+细节项目278	uncontrolled	[0.17643,0.08]	PASS	
+KeyWidthA	uncontrolled	none	PASS	
+KeyDepthA	uncontrolled	none	PASS	
+细节项目287	uncontrolled	[0.18308,0.0585]	PASS	
+	uncontrolled	none	PASS	
+细节项目279	uncontrolled	[0.28817,0.142]	PASS	
+细节项目280	uncontrolled	[0.30117,0.08]	PASS	
+KeyWidthB	uncontrolled	none	PASS	
+KeyDepthB	uncontrolled	none	PASS	
+细节项目288	uncontrolled	[0.30782,0.0585]	PASS	
+	uncontrolled	none	PASS	
+<VLLABEL>/<VLSCALEV>	uncontrolled	none	PASS	
+R1.6	uncontrolled	[0.435214,0.124586]	PASS	
+rows=147;failed=14

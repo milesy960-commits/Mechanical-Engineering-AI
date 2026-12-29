@@ -66,9 +66,19 @@ public static class SteppedShaftDrawing
         catch (COMException ex)
         {
             if (ex.ErrorCode == unchecked((int)0x800401E3))
-                throw new InvalidOperationException("GetActiveObject returned MK_E_UNAVAILABLE. An existing SolidWorks 2023 instance is required.", ex);
+                return (ISldWorks)Activator.CreateInstance(Type.GetTypeFromProgID(ProgId, true));
             throw;
         }
+    }
+
+    public static ISldWorks ConnectForPipeline()
+    {
+        return Connect();
+    }
+
+    public static void SetVisibleForPipeline(bool visible)
+    {
+        if (visible) Connect().Visible = true;
     }
 
     private static bool SamePath(string one, string two)
@@ -189,6 +199,11 @@ public static class SteppedShaftDrawing
     {
         SelectData selection = ((ISelectionMgr)doc.SelectionManager).CreateSelectData();
         selection.View = (View)view;
+        var a = (double[])edge.GetStartPoint().ArrayData;
+        var b = (double[])edge.GetEndPoint().ArrayData;
+        selection.X = (a[0] + b[0]) / 2.0;
+        selection.Y = (a[1] + b[1]) / 2.0;
+        selection.Z = (a[2] + b[2]) / 2.0;
         Require(edge.Select2(append, selection), "Cannot select a drawing silhouette.");
     }
 
@@ -796,7 +811,10 @@ public static class SteppedShaftDrawing
             ISheet sheet = drawing.IGetCurrentSheet();
             double[] props = (double[])sheet.GetProperties2();
             sheet.SetProperties2((int)props[0], (int)props[1], 1, scaleDenominator, true, props[5], props[6], props[7] != 0);
-            Require(sheet.GetTemplateName().IndexOf("gb", StringComparison.OrdinalIgnoreCase) >= 0,
+            string actualTemplate = sheet.GetTemplateName();
+            log.WriteLine("Requested drwdot path: " + template);
+            log.WriteLine("ISheet.GetTemplateName(): " + actualTemplate);
+            Require(actualTemplate.IndexOf("gb", StringComparison.OrdinalIgnoreCase) >= 0,
                 "The template does not reference a GB sheet format.");
             IView view = null;
             if (featuredSegments == null)

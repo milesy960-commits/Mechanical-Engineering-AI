@@ -1,52 +1,26 @@
 [CmdletBinding()]
-param(
-    [Parameter(Mandatory)][string]$Drawing,
-    [Parameter(Mandatory)][string]$Output
-)
-$ErrorActionPreference = 'Stop'
+param([Parameter(Mandatory)][string]$Drawing,[Parameter(Mandatory)][string]$Output)
+$ErrorActionPreference='Stop'
 $id=(Get-Item 'Registry::HKEY_CLASSES_ROOT\SldWorks.Application.31\CLSID').GetValue('')
 $server=(Get-Item "Registry::HKEY_CLASSES_ROOT\CLSID\$id\LocalServer32").GetValue('').Trim('"')
 $root=Split-Path $server
 $dlls=@((Join-Path $root 'SolidWorks.Interop.sldworks.dll'),(Join-Path $root 'SolidWorks.Interop.swconst.dll'))
 foreach($dll in $dlls){[void][Reflection.Assembly]::LoadFrom($dll)}
 Add-Type -ReferencedAssemblies ($dlls+'System.dll') -TypeDefinition @'
-using System;
-using System.IO;
-using System.Collections;
-using System.Runtime.InteropServices;
-using SolidWorks.Interop.sldworks;
-using SolidWorks.Interop.swconst;
+using System;using System.IO;using System.Collections;using System.Collections.Generic;using System.Globalization;using System.Runtime.InteropServices;using SolidWorks.Interop.sldworks;using SolidWorks.Interop.swconst;
 public static class AnnotationAudit {
-  static string Text(IAnnotation a) { try { var n=a.GetSpecificAnnotation() as INote; return n==null ? a.GetName() : n.GetText(); } catch { return a.GetName(); } }
-  static string Points(IAnnotation a) {
-    int count=a.GetLeaderCount(); if(count<=0) return "none";
-    var rows=new System.Text.StringBuilder();
-    for(int i=0;i<count;i++){ try { var p=a.GetLeaderPointsAtIndex(i) as Array; if(p==null){rows.Append("unreadable");continue;} rows.Append("["); for(int j=0;j<p.Length;j++){if(j>0)rows.Append(",");rows.Append(Convert.ToString(p.GetValue(j),System.Globalization.CultureInfo.InvariantCulture));} rows.Append("]"); } catch(Exception e){rows.Append("error:"+e.GetType().Name);} }
-    return rows.ToString();
-  }
-  public static int Run(string path,string output) {
-    ISldWorks app=(ISldWorks)Marshal.GetActiveObject("SldWorks.Application.31");
-    int errors=0,warnings=0; var doc=app.OpenDoc6(path,(int)swDocumentTypes_e.swDocDRAWING,(int)swOpenDocOptions_e.swOpenDocOptions_Silent,"",ref errors,ref warnings);
-    if(doc==null || errors!=0) throw new InvalidOperationException("OpenDoc6 failed "+errors);
-    int rows=0, failed=0;
-    using(var w=new StreamWriter(output,false,new System.Text.UTF8Encoding(false))) {
-      w.WriteLine("标注\t应指对象\t实际落点\t通过/失败");
-      var d=(IDrawingDoc)doc; for(IView v=(IView)d.GetFirstView();v!=null;v=(IView)v.GetNextView()) {
-        for(IAnnotation a=v.GetFirstAnnotation3();a!=null;a=a.GetNext3()) {
-          string text=Text(a)??""; string expected="其他";
-          if(text.Contains("Ra")) expected="cylindrical_or_end_surface";
-          else if(text.Contains("0.015")||text.Contains("0.025")) expected="controlled_cylindrical_surface";
-          else if(text=="A"||text=="B"||text=="C"||text=="D") expected="matching_diameter_dimension";
-          string p=Points(a); bool ok=p!="none" && !p.StartsWith("error:") && p!="unreadable";
-          if(expected!="其他" && !ok) { failed++; }
-          rows++; w.WriteLine(text.Replace("\r"," ").Replace("\n"," ")+"\t"+expected+"\t"+p+"\t"+(ok?"通过":"失败"));
-        }
-      }
-      w.WriteLine("总数="+rows+";失败="+failed);
-    }
-    app.CloseDoc(doc.GetTitle()); return failed==0?0:1;
-  }
+ sealed class P{public double x,y;public P(double x,double y){this.x=x;this.y=y;}} sealed class S{public P a,b;public S(P a,P b){this.a=a;this.b=b;}}
+ static P Pt(Array a){if(a==null||a.Length<2)return null;return new P(Convert.ToDouble(a.GetValue(0),CultureInfo.InvariantCulture),Convert.ToDouble(a.GetValue(1),CultureInfo.InvariantCulture));}
+ static string T(IAnnotation a){try{var n=a.GetSpecificAnnotation() as INote;if(n!=null)return n.GetText()??"";}catch{}return a.GetName()??"";}
+ static P L(IAnnotation a){try{return Pt(a.GetLeaderPointsAtIndex(0) as Array);}catch{return null;}}
+ static double D(P p,S s){double vx=s.b.x-s.a.x,vy=s.b.y-s.a.y,wx=p.x-s.a.x,wy=p.y-s.a.y,z=vx*vx+vy*vy,t=z==0?0:(wx*vx+wy*vy)/z;t=Math.Max(0,Math.Min(1,t));double dx=p.x-(s.a.x+t*vx),dy=p.y-(s.a.y+t*vy);return Math.Sqrt(dx*dx+dy*dy);}
+ static bool Outline(P p,List<S> ss,out string d){foreach(var s in ss){double l=Math.Min(s.a.x,s.b.x),r=Math.Max(s.a.x,s.b.x),span=r-l;if(span<=0)continue;double f=(p.x-l)/span,q=D(p,s);if(f>.15&&f<.85&&q<=.0015){d="distance_m="+q.ToString("0.######",CultureInfo.InvariantCulture)+";fraction="+f.ToString("0.###",CultureInfo.InvariantCulture);return true;}}d="outside outline or within 15 percent of end";return false;}
+ static P Proj(IMathUtility m,IView v,double[] x){var q=(IMathPoint)m.CreatePoint(x);return Pt((Array)((IMathPoint)q.MultiplyTransform(v.ModelToViewTransform)).ArrayData);}
+ static bool Datum(string t,IAnnotation a){return t.Trim().Length==1&&"ABCDEFGH".Contains(t.Trim());}
+ static bool Control(string t,IAnnotation a){if(a.GetLeaderCount()<=0)return false;var x=t.ToLowerInvariant();return x.Contains("ra")||x.Contains("0.015")||x.Contains("0.025")||x.Contains("cylind")||x.Contains("runout")||x.Contains("symm")||x.Contains("igtol");}
+ static ISldWorks Connect(){try{return (ISldWorks)Marshal.GetActiveObject("SldWorks.Application.31");}catch(COMException e){if(e.ErrorCode!=unchecked((int)0x800401E3))throw;var t=Type.GetTypeFromProgID("SldWorks.Application.31",true);COMException last=e;ISldWorks a=null;for(int i=0;i<30;i++){try{a=(ISldWorks)Activator.CreateInstance(t);last=null;break;}catch(COMException r){last=r;System.Threading.Thread.Sleep(1000);}}if(a==null)throw last;return a;}}
+ public static int Run(string path,string output){var app=Connect();System.Threading.Thread.Sleep(5000);int er=0,wa=0;var doc=app.OpenDoc6(path,(int)swDocumentTypes_e.swDocDRAWING,(int)swOpenDocOptions_e.swOpenDocOptions_Silent,"",ref er,ref wa);if(doc==null||er!=0)throw new InvalidOperationException("OpenDoc6 failed "+er);int rows=0,failed=0;try{var dr=(IDrawingDoc)doc;var m=(IMathUtility)app.GetMathUtility();var vs=new List<IView>();for(IView v=(IView)dr.GetFirstView();v!=null;v=(IView)v.GetNextView())vs.Add(v);var main=vs.Count>1?vs[1]:null;var os=new List<S>();if(main!=null){var bb=(double[])main.GetOutline();os.Add(new S(new P(bb[0],bb[1]),new P(bb[2],bb[1])));os.Add(new S(new P(bb[0],bb[3]),new P(bb[2],bb[3])));}var ds=new List<P>();foreach(var v in vs)for(IDisplayDimension z=v.GetFirstDisplayDimension5();z!=null;z=z.GetNext5())try{var a=(IAnnotation)z.GetAnnotation();if((a.GetName()??"").StartsWith("D",StringComparison.OrdinalIgnoreCase))ds.Add(Pt((Array)a.GetPosition()));}catch{}using(var w=new StreamWriter(output,false,new System.Text.UTF8Encoding(false))){w.WriteLine("annotation\trule\tleader_start\tresult\tdetail");foreach(var v in vs)for(IAnnotation a=v.GetFirstAnnotation3();a!=null;a=a.GetNext3()){var t=T(a).Replace("\r"," ").Replace("\n"," ").Trim();var p=L(a);var ps=p==null?"none":"["+p.x.ToString("0.######",CultureInfo.InvariantCulture)+","+p.y.ToString("0.######",CultureInfo.InvariantCulture)+"]";bool ok=true;string rule="uncontrolled",detail="";if(Datum(t,a)){rule="datum_to_diameter_axial_delta_le_1mm";ok=false;if(p!=null&&ds.Count>0){double best=Double.MaxValue;foreach(var q in ds)best=Math.Min(best,Math.Abs(p.x-q.x));ok=best<=.001;detail="delta_m="+best.ToString("0.######",CultureInfo.InvariantCulture);}else detail="missing leader or diameter dimension";}else if(Control(t,a)){rule="leader_on_outline_inside_15pct";ok=p!=null&&os.Count>0&&Outline(p,os,out detail);if(t.ToLowerInvariant().Contains("symm")){rule="symmetry_on_keyway_width_extension";ok=false;detail="keyway width extension not identified";}}rows++;if(!ok)failed++;w.WriteLine(t+"\t"+rule+"\t"+ps+"\t"+(ok?"PASS":"FAIL")+"\t"+detail);}w.WriteLine("rows="+rows+";failed="+failed);}}finally{app.CloseDoc(doc.GetTitle());}return failed==0?0:1;}
 }
 '@
-$rc=[AnnotationAudit]::Run((Resolve-Path -LiteralPath $Drawing).Path,(Resolve-Path -LiteralPath (Split-Path -Parent $Output)).Path + '\' + (Split-Path -Leaf $Output))
-exit $rc
+$outDir=(Resolve-Path -LiteralPath (Split-Path -Parent $Output)).Path
+$rc=[AnnotationAudit]::Run((Resolve-Path -LiteralPath $Drawing).Path,(Join-Path $outDir (Split-Path -Leaf $Output)));exit $rc

@@ -32,7 +32,9 @@ if ($LASTEXITCODE -ne 0) { throw "Base drawing generation failed with exit code 
 $source = Join-Path $base 'SteppedShaft-00-base.SLDDRW'
 $revision = Join-Path $stageRoot '01-main-revision'
 $revise = Join-Path $PSScriptRoot 'revise-featured-shaft-main.ps1'
-& $revise -Drawing $source -FeatureJson $FeatureJson -OutputDirectory $revision
+$reviseArgs = @{ Drawing=$source; FeatureJson=$FeatureJson; OutputDirectory=$revision }
+if ($Visible) { $reviseArgs.Visible = $true }
+& $revise @reviseArgs
 if ($LASTEXITCODE -ne 0) { throw "Main-view revision failed with exit code $LASTEXITCODE" }
 $source = Join-Path $revision 'D002-main-review.SLDDRW'
 $runner = Join-Path $PSScriptRoot 'drawing-stages\run-stage.ps1'
@@ -56,6 +58,7 @@ foreach ($stage in $stages) {
     $stageOut = Join-Path $stageRoot ('{0:D2}-{1}' -f $index,$stage.Name)
     $stageArguments = @('-Source',$source,'-OutputDirectory',$stageOut,'-Stage',$stage.Name,'-ConfigurationJson',$parameterPath)
     if ($stage.Label) { $stageArguments += @('-SectionLabel',$stage.Label,'-SectionXMetres',[string]$stage.X,'-SectionColumn',[string]$stage.Column) }
+    if ($Visible) { $stageArguments += '-Visible' }
     & powershell.exe -NoProfile -NonInteractive -STA -File $runner @stageArguments
     if ($LASTEXITCODE -ne 0) { throw "Stage $($stage.Name) failed with exit code $LASTEXITCODE" }
     $source = Get-ChildItem -LiteralPath $stageOut -Filter '*.SLDDRW' | Select-Object -First 1 -ExpandProperty FullName

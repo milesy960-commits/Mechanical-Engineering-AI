@@ -81,6 +81,10 @@ public static class FinishProbe
         if(candidate==null) return false;
         var sel=((ISelectionMgr)doc.SelectionManager).CreateSelectData();
         sel.View=(View)v;
+            sel.X=(a[0]+b[0])/2.0;
+            sel.Y=(a[1]+b[1])/2.0;
+            sel.Z=(a[2]+b[2])/2.0;
+            log.WriteLine("Cylinder midpoint SelectData X="+sel.X+" Y="+sel.Y+" Z="+sel.Z);
         bool ok=candidate.Select2(false,sel);
         log.WriteLine("Cylinder midpoint station="+station+" selected="+ok);
         return ok;

@@ -9,7 +9,8 @@ param(
     [string]$SectionLabel,
     [double]$SectionXMetres,
     [double]$SectionColumn,
-    [string]$ConfigurationJson
+    [string]$ConfigurationJson,
+    [switch]$Visible
 )
 $ErrorActionPreference = 'Stop'
 $original = (Resolve-Path -LiteralPath $Source).Path
@@ -51,6 +52,14 @@ try {
     }
     $types = Add-Type -Path $stageSources -ReferencedAssemblies $references -PassThru
     $entry = $types | Where-Object Name -ceq $Stage
+    $app = $null
+    try { $app = [Runtime.InteropServices.Marshal]::GetActiveObject('SldWorks.Application.31') }
+    catch [Runtime.InteropServices.COMException] {
+        if ($_.Exception.ErrorCode -ne [int32]0x800401E3) { throw }
+        $app = [Activator]::CreateInstance([Type]::GetTypeFromProgID('SldWorks.Application.31', $true))
+    }
+    # The initial pipeline stage sets the shared SolidWorks instance visible in C#.
+    # Keep this switch in the stage contract without using PowerShell dynamic COM property dispatch.
     if ($Stage -eq 'RemovedSectionProbe') {
         $entry::Run([string]$copy, $SectionLabel, $SectionXMetres, $SectionColumn, $log)
     } elseif ($Stage -eq 'FinishProbe') {
