@@ -1,0 +1,36 @@
+2026-12-29T15:42:17.2102038+09:00 BEFORE Marshal.GetActiveObject
+2026-12-29T15:42:17.2112043+09:00 GetActiveObject returned MK_E_UNAVAILABLE
+2026-12-29T15:42:17.2112043+09:00 BEFORE Activator.CreateInstance
+2026-12-29T15:42:17.2493037+09:00 AFTER Activator.CreateInstance
+2026-12-29T15:42:17.2498146+09:00 BEFORE GetOpenDocumentByName
+2026-12-29T15:42:17.2528748+09:00 AFTER GetOpenDocumentByName
+2026-12-29T15:42:17.2528748+09:00 BEFORE ISldWorks.OpenDoc6
+2026-12-29T15:42:21.3157723+09:00 AFTER ISldWorks.OpenDoc6
+2026-12-29T15:42:21.3167714+09:00 BEFORE IModelDoc2.GetPathName
+2026-12-29T15:42:21.3302275+09:00 AFTER IModelDoc2.GetPathName
+2026-12-29T15:42:21.3532446+09:00 BEFORE IDrawingDoc.GetFirstView
+2026-12-29T15:42:21.4140151+09:00 AFTER IDrawingDoc.GetFirstView
+2026-12-29T15:42:21.4176437+09:00 BEFORE IView.GetNextView
+2026-12-29T15:42:21.4622934+09:00 AFTER IView.GetNextView
+2026-12-29T15:42:21.4622934+09:00 BEFORE ISheet.GetProperties2
+2026-12-29T15:42:21.4946156+09:00 AFTER ISheet.GetProperties2
+Document detailing standard GB=False datum display square=False
+2026-12-29T15:42:22.7583171+09:00 BEFORE InsertDatumTag2 A
+2026-12-29T15:42:22.8377658+09:00 AFTER InsertDatumTag2 A
+Datum style A square=True filledTriangle=True
+Annotation moved=True, attachments=0, dangling=False
+2026-12-29T15:42:23.0418200+09:00 BEFORE IModelDoc2.GetTitle
+2026-12-29T15:42:23.0531752+09:00 AFTER IModelDoc2.GetTitle
+2026-12-29T15:42:23.0531752+09:00 BEFORE ISldWorks.GetDocuments
+2026-12-29T15:42:23.0958307+09:00 AFTER ISldWorks.GetDocuments
+2026-12-29T15:42:23.1290605+09:00 BEFORE ISldWorks.CloseDoc
+2026-12-29T15:42:23.4173556+09:00 AFTER ISldWorks.CloseDoc
+System.Management.Automation.MethodInvocationException: 使用“3”个参数调用“Run”时发生异常:“Datum is not attached: A” ---> System.InvalidOperationException: Datum is not attached: A
+   在 GdtProbe.Datum(IModelDoc2 doc, IView v, IDisplayDimension d, String label, Double x, Double y, TextWriter log)
+   在 GdtProbe.Run(String path, TextWriter log, String parameterJson)
+   在 CallSite.Target(Closure , CallSite , Object , String , Object , String )
+   --- 内部异常堆栈跟踪的结尾 ---
+   在 System.Management.Automation.ExceptionHandlingOps.CheckActionPreference(FunctionContext funcContext, Exception exception)
+   在 System.Management.Automation.Interpreter.ActionCallInstruction`2.Run(InterpretedFrame frame)
+   在 System.Management.Automation.Interpreter.EnterTryCatchFinallyInstruction.Run(InterpretedFrame frame)
+   在 System.Management.Automation.Interpreter.EnterTryCatchFinallyInstruction.Run(InterpretedFrame frame)

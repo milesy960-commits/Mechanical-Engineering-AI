@@ -1,0 +1,312 @@
+{
+    "status":  "passed",
+    "drawing":  {
+                    "revision":  "31.5.0",
+                    "template":  "C:\\ProgramData\\SOLIDWORKS\\SOLIDWORKS 2023\\templates\\gb_a2.drwdot",
+                    "sheet_format":  "v:\\updated cs\\a2 - gb.slddrt",
+                    "first_angle":  true,
+                    "view_scale":  1,
+                    "sheet_scale":  1,
+                    "material":  "45钢（调质）",
+                    "drawing_name":  "阶梯轴",
+                    "drawing_number":  "D002-15-1",
+                    "notice":  "流程验证，不用于制造",
+                    "sheet_size_m":  [
+                                         0.594,
+                                         0.42
+                                     ],
+                    "view_bounds_m":  [
+                                          0.063839999999999966,
+                                          0.18580000000000002,
+                                          0.48264,
+                                          0.2846
+                                      ],
+                    "referenced_model":  "D:\\AI-Projects\\Mechanical-Engineering-AI-drawing-02-r2\\08-Projects\\D002-API闭环\\design-gate\\example-15-1\\drawing-02\\review-09\\run-A\\stages\\00-base\\SteppedShaft-00-base.SLDPRT",
+                    "dimensions":  [
+                                       {
+                                           "id":  "D1",
+                                           "millimeters":  55,
+                                           "dangling":  false,
+                                           "numeric_override":  false,
+                                           "shows_value":  true,
+                                           "prefix":  "\u003cMOD-DIAM\u003e",
+                                           "suffix":  "",
+                                           "above":  "",
+                                           "below":  "",
+                                           "attached_entities":  2,
+                                           "position_m":  [
+                                                              0.11323999999999998,
+                                                              0.25720000000000004,
+                                                              0
+                                                          ]
+                                       },
+                                       {
+                                           "id":  "D2",
+                                           "millimeters":  62,
+                                           "dangling":  false,
+                                           "numeric_override":  false,
+                                           "shows_value":  true,
+                                           "prefix":  "\u003cMOD-DIAM\u003e",
+                                           "suffix":  "",
+                                           "above":  "",
+                                           "below":  "",
+                                           "attached_entities":  2,
+                                           "position_m":  [
+                                                              0.17923999999999998,
+                                                              0.25720000000000004,
+                                                              0
+                                                          ]
+                                       },
+                                       {
+                                           "id":  "D3",
+                                           "millimeters":  65,
+                                           "dangling":  false,
+                                           "numeric_override":  false,
+                                           "shows_value":  true,
+                                           "prefix":  "\u003cMOD-DIAM\u003e",
+                                           "suffix":  "",
+                                           "above":  "",
+                                           "below":  "",
+                                           "attached_entities":  2,
+                                           "position_m":  [
+                                                              0.23623999999999998,
+                                                              0.25720000000000004,
+                                                              0
+                                                          ]
+                                       },
+                                       {
+                                           "id":  "D4",
+                                           "millimeters":  70,
+                                           "dangling":  false,
+                                           "numeric_override":  false,
+                                           "shows_value":  true,
+                                           "prefix":  "\u003cMOD-DIAM\u003e",
+                                           "suffix":  "",
+                                           "above":  "",
+                                           "below":  "",
+                                           "attached_entities":  2,
+                                           "position_m":  [
+                                                              0.30623999999999996,
+                                                              0.25720000000000004,
+                                                              0
+                                                          ]
+                                       },
+                                       {
+                                           "id":  "D5",
+                                           "millimeters":  82,
+                                           "dangling":  false,
+                                           "numeric_override":  false,
+                                           "shows_value":  true,
+                                           "prefix":  "\u003cMOD-DIAM\u003e",
+                                           "suffix":  "",
+                                           "above":  "",
+                                           "below":  "",
+                                           "attached_entities":  2,
+                                           "position_m":  [
+                                                              0.35024,
+                                                              0.25720000000000004,
+                                                              0
+                                                          ]
+                                       },
+                                       {
+                                           "id":  "D6",
+                                           "millimeters":  77,
+                                           "dangling":  false,
+                                           "numeric_override":  false,
+                                           "shows_value":  true,
+                                           "prefix":  "\u003cMOD-DIAM\u003e",
+                                           "suffix":  "",
+                                           "above":  "",
+                                           "below":  "",
+                                           "attached_entities":  2,
+                                           "position_m":  [
+                                                              0.39723999999999993,
+                                                              0.25720000000000004,
+                                                              0
+                                                          ]
+                                       },
+                                       {
+                                           "id":  "D7",
+                                           "millimeters":  65,
+                                           "dangling":  false,
+                                           "numeric_override":  false,
+                                           "shows_value":  true,
+                                           "prefix":  "\u003cMOD-DIAM\u003e",
+                                           "suffix":  "",
+                                           "above":  "",
+                                           "below":  "",
+                                           "attached_entities":  2,
+                                           "position_m":  [
+                                                              0.45624,
+                                                              0.25720000000000004,
+                                                              0
+                                                          ]
+                                       },
+                                       {
+                                           "id":  "A1",
+                                           "millimeters":  75.999999999999957,
+                                           "dangling":  false,
+                                           "numeric_override":  false,
+                                           "shows_value":  true,
+                                           "prefix":  "",
+                                           "suffix":  "",
+                                           "above":  "",
+                                           "below":  "",
+                                           "attached_entities":  2,
+                                           "position_m":  [
+                                                              0.30623999999999996,
+                                                              0.30060000000000003,
+                                                              0
+                                                          ]
+                                       },
+                                       {
+                                           "id":  "A2",
+                                           "millimeters":  140,
+                                           "dangling":  false,
+                                           "numeric_override":  false,
+                                           "shows_value":  true,
+                                           "prefix":  "",
+                                           "suffix":  "",
+                                           "above":  "",
+                                           "below":  "",
+                                           "attached_entities":  2,
+                                           "position_m":  [
+                                                              0.27424,
+                                                              0.3146,
+                                                              0
+                                                          ]
+                                       },
+                                       {
+                                           "id":  "A3",
+                                           "millimeters":  82.000000000000014,
+                                           "dangling":  false,
+                                           "numeric_override":  false,
+                                           "shows_value":  true,
+                                           "prefix":  "",
+                                           "suffix":  "",
+                                           "above":  "",
+                                           "below":  "",
+                                           "attached_entities":  2,
+                                           "position_m":  [
+                                                              0.11323999999999998,
+                                                              0.30060000000000003,
+                                                              0
+                                                          ]
+                                       },
+                                       {
+                                           "id":  "A4",
+                                           "millimeters":  12.000000000000011,
+                                           "dangling":  false,
+                                           "numeric_override":  false,
+                                           "shows_value":  true,
+                                           "prefix":  "",
+                                           "suffix":  "",
+                                           "above":  "",
+                                           "below":  "",
+                                           "attached_entities":  2,
+                                           "position_m":  [
+                                                              0.35024,
+                                                              0.30060000000000003,
+                                                              0
+                                                          ]
+                                       },
+                                       {
+                                           "id":  "A5",
+                                           "millimeters":  93.999999999999972,
+                                           "dangling":  false,
+                                           "numeric_override":  false,
+                                           "shows_value":  true,
+                                           "prefix":  "",
+                                           "suffix":  "",
+                                           "above":  "",
+                                           "below":  "",
+                                           "attached_entities":  2,
+                                           "position_m":  [
+                                                              0.39124,
+                                                              0.3146,
+                                                              0
+                                                          ]
+                                       },
+                                       {
+                                           "id":  "A6",
+                                           "millimeters":  36.000000000000028,
+                                           "dangling":  false,
+                                           "numeric_override":  false,
+                                           "shows_value":  true,
+                                           "prefix":  "",
+                                           "suffix":  "",
+                                           "above":  "",
+                                           "below":  "",
+                                           "attached_entities":  2,
+                                           "position_m":  [
+                                                              0.45624,
+                                                              0.30060000000000003,
+                                                              0
+                                                          ]
+                                       },
+                                       {
+                                           "id":  "A7",
+                                           "millimeters":  402,
+                                           "dangling":  false,
+                                           "numeric_override":  false,
+                                           "shows_value":  true,
+                                           "prefix":  "",
+                                           "suffix":  "",
+                                           "above":  "",
+                                           "below":  "",
+                                           "attached_entities":  2,
+                                           "position_m":  [
+                                                              0.27324,
+                                                              0.3276,
+                                                              0
+                                                          ]
+                                       },
+                                       {
+                                           "id":  "A8",
+                                           "millimeters":  49.999999999999986,
+                                           "dangling":  false,
+                                           "numeric_override":  false,
+                                           "shows_value":  true,
+                                           "prefix":  "(",
+                                           "suffix":  ")",
+                                           "above":  "",
+                                           "below":  "",
+                                           "attached_entities":  2,
+                                           "position_m":  [
+                                                              0.17923999999999998,
+                                                              0.30060000000000003,
+                                                              0
+                                                          ]
+                                       }
+                                   ]
+                },
+    "source_sha256":  "0EA58AD33B94E0FF7C9A91F638F3B13BEAB357CAB4A129FBB2C49A324589FC0C",
+    "expected_sha256":  "0BD1E91FEADD8BFA2B21635DC523DECA2449A73548C0704FA8A683D54E7211F9",
+    "selected_scale":  "1:1",
+    "expected_mm":  {
+                        "A7":  402,
+                        "D1":  55,
+                        "A6":  36,
+                        "D2":  62,
+                        "A5":  94,
+                        "D3":  65,
+                        "A4":  12,
+                        "D4":  70,
+                        "A3":  82,
+                        "D5":  82,
+                        "A2":  140,
+                        "D6":  77,
+                        "A1":  76,
+                        "D7":  65,
+                        "A8":  50
+                    },
+    "expected_title":  {
+                           "drawing_name":  "阶梯轴",
+                           "drawing_number":  "D002-15-1",
+                           "material":  "45钢（调质）",
+                           "notice":  "流程验证，不用于制造"
+                       },
+    "title_input_sha256":  "DF4C72010F3A8D466663B3D19266798A6E5DA0C982F4339A013E086E40FFB79C",
+    "pdf_sha256":  "40601D4A136D3717A3748FD2494BC8062D00D066DD3370231C6C60F51C567655",
+    "dwg_sha256":  "1F7CACD927AC704E5A13C3CA874990E48602DD23DDC9C8F0EB4F880F57F59BA2"
+}

@@ -1,0 +1,15 @@
+Connect-DrawingSolidWorks : 使用“1”个参数调用“Attach”时发生异常:“Owned SolidWorks instance unavailable in ROT: 239
+80:639341617777024401”
+所在位置 D:\AI-Projects\Mechanical-Engineering-AI-drawing-02-r2\01-SolidWorks\drawing-stages\run-stage.ps1:63 字符: 9
++         Connect-DrawingSolidWorks -LogPath $processLog
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Connect-DrawingSolidWorks], MethodInvocationException
+    + FullyQualifiedErrorId : TimeoutException,Connect-DrawingSolidWorks
+ 
+使用“0”个参数调用“ExitOwned”时发生异常:“SolidWorks is under user control.”
+所在位置 D:\AI-Projects\Mechanical-Engineering-AI-drawing-02-r2\01-SolidWorks\drawing-process.ps1:71 字符: 9
++         $Session.ExitOwned()
++         ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : InvalidOperationException
+ 

@@ -1,12 +1,15 @@
 # AI Mechanical Engineer — Project Roadmap
 
-## 当前状态摘要（2026-12-22）
+## 当前状态摘要（2026-12-31）
 
-- **方向**：ChatGPT Work 与 Codex 是能力对等的独立设计入口，共用知识库、计算引擎、规范与工具。AI 负责设计与画图，仓库负责算得对、画得对、查得出来。
-- **主线**：SolidWorks API／宏自动化。优先完成共享命令行建模、原生文件保存重开、实际几何回读和双入口复现。记录校验加固与新增计算模块暂停，既有工程质量门继续生效。
-- **D002**：Codex 已在 SolidWorks 2023 SP5.0 通过圆柱及五段阶梯轴零件回读，反向测试按实际几何正确拒绝。Work 待独立复现，整体 **PARTIAL — ENTRYPOINT PARITY PENDING**。见 [操作记录](08-Projects/D002-API闭环/shaft-test/operation-log.md)。
-- **D002 工程图**：Codex 实机出图并重开回读 10 个关联尺寸，原图及改径图 PDF／DWG 已核对。已复核版面修订后的全轴点画线、尺寸文字及标题栏。线宽、DWG 字体和标题栏输入复核完成，Work 待独立执行。详见 [线宽与字体复核](08-Projects/D002-API闭环/drawing-test/weight-revision.md)。
-- **D002 载荷到出图**：计算与尺寸来源关口已实现并回归，强度失败拒绝流转。例15-1七段整轴已核对教材、建模、重开并完成 A2 1:1 出图及回读。Work 待独立复现。详见 [整轴记录](08-Projects/D002-API闭环/design-gate/example-15-1/operation-log.md)。
+- **方向**　目标是让 Codex 依托本仓库成为 AI 机械工程师。只要求 Codex 实现和验收。能力必须进入共享目录，记录环境、输入、命令、预期结果和证据，使 Codex 新会话可按文档复现。仅留在本地或专属目录不算完成。
+- **主线**：SolidWorks API／宏自动化。优先完成共享命令行建模、原生文件保存重开、实际几何回读和Codex复现。记录校验加固与新增计算模块暂停，既有工程质量门继续生效。
+- **D002**：Codex 已在 SolidWorks 2023 SP5.0 通过圆柱及五段阶梯轴零件回读，反向测试按实际几何正确拒绝。见 [操作记录](08-Projects/D002-API闭环/shaft-test/operation-log.md)。
+- **T-001 已验收**　[review-11 验收证据](08-Projects/D002-API闭环/design-gate/example-15-1/drawing-02/evidence/review-11/README.md)。临时参数独立出图 1/1，正式连续冷启动 2/2，重开回读 7 个公差框、23 个尺寸和 15 个引线落点。流程验证通过，未作制造放行。后续单列 DWG 导出配置与 AutoCAD、CAXA 验收以及第二根轴通用性验证。
+- **T-003 已验收**　Codex 单入口实施与验收，共享目录保留实现和新会话复现方法。
+- **D002 工程图返工历史**　[T-001 第四轮记录](08-Projects/D002-API闭环/design-gate/example-15-1/drawing-02/evidence/round-4/README.md)。从 6ca2c89 继续，旧图 15 个落点不合格，已在导出前拒绝。完整冷启动 7 次跑通 3 次，最终 A、B 连续通过。基准和对称度原生横向偏差为 0。第四轮及后续返工均已验收。D4 和 GetPolylines7 超时根因未知。后续单列 DWG 导出配置与 AutoCAD、CAXA 验收、第二根轴通用性测试。
+- **D002 工程图**：Codex 实机出图并重开回读 10 个关联尺寸，原图及改径图 PDF／DWG 已核对。已复核版面修订后的全轴点画线、尺寸文字及标题栏。线宽、DWG 字体和标题栏输入复核完成。详见 [线宽与字体复核](08-Projects/D002-API闭环/drawing-test/weight-revision.md)。
+- **D002 载荷到出图**：计算与尺寸来源关口已实现并回归，强度失败拒绝流转。例15-1七段整轴已核对教材、建模、重开并完成 A2 1:1 出图及回读。详见 [整轴记录](08-Projects/D002-API闭环/design-gate/example-15-1/operation-log.md)。
 - [x] P0 第一批：功率/转速/转矩、传动比、标准齿轮中心距、普通平键强度，已验收；[bd421a8](https://github.com/milesy960-commits/Mechanical-Engineering-AI/commit/bd421a839132a527f95e5fdf22761cbdd00fa8f6)。
 - [x] P0 第二批：轴扭转初估、弯扭合成校核、滚动轴承寿命，已验收；[16bc4d9](https://github.com/milesy960-commits/Mechanical-Engineering-AI/commit/16bc4d9745b3746bb91ad9a97d9baaf6c054d338)、[f31dee8](https://github.com/milesy960-commits/Mechanical-Engineering-AI/commit/f31dee8b632bb2977bb5b329e0101e7dfe645049)。详见[验算规范](10-Documentation/DESIGN-CALCULATION-VERIFICATION.md)。
 - [x] P1 核对清单、记录校验及补丁，已验收；[ee34adf](https://github.com/milesy960-commits/Mechanical-Engineering-AI/commit/ee34adf86fcce65cfddf8fcfed28e42588217ace)、[1824bd8](https://github.com/milesy960-commits/Mechanical-Engineering-AI/commit/1824bd812458ea79db7f6f5f5208f78848a81d04)。详见[核对规范](10-Documentation/DRAWING-VERIFICATION-STANDARD.md)。
@@ -15,9 +18,9 @@
 - [x] P2 通用归档模板与初始化命令，已验收；[eda4d33](https://github.com/milesy960-commits/Mechanical-Engineering-AI/commit/eda4d335e362746335fdcb58c284c4a94b49a260)。详见[归档规范](08-Projects/PROJECT-ARCHIVE-STANDARD.md)。
 - [x] P3 路线图与 AGENTS 必读入口更新（纯文档，待用户审阅）。
 - 软件回归：P0 第二批 561 项、P1 补丁 591 项、P2 及 P3 Windows Python 3.12 全量 601/601 通过；P2 [CI 成功](https://github.com/milesy960-commits/Mechanical-Engineering-AI/actions/runs/50737528218)。
-- **未验证**：完整真实项目交付、ChatGPT Work/Codex 分别独立验收；D001 已有 SolidWorks 真机零件建模/读回/重建证据，未通过完整核对；其他CAD真机仍未验证。共享实现存在不等于能力对等已验收。
+- **未验证**：完整真实项目交付；D001 已有 SolidWorks 真机零件建模/读回/重建证据，未通过完整核对；其他CAD真机仍未验证。共享实现存在不等于实际能力已验收。
 - **当前演练**：D001 单根轴已执行真实建模、读回与副本重建，原 P1 返回未完成（退出1，11条阻塞）；最新 P1.1 补证回归仍未完成（1条真实工程覆盖阻塞）；未放行。详见 [D001 操作记录](08-Projects/D001-阶梯轴流程演练/07-Inspection/operation-log.md) 与 [经验记录](08-Projects/D001-阶梯轴流程演练/09-Lessons-Learned/lessons-learned.md)。P1.1 经用户批准实施；保留原 P1 报告，新增 [P1.1 回归及补证清单](08-Projects/D001-阶梯轴流程演练/07-Inspection/p11-regression.md)；[用户补证复核](08-Projects/D001-阶梯轴流程演练/07-Inspection/p11-user-evidence-review.md)；[下一阶段计划](#下一阶段计划) · [已知缺口](#已知缺口) · [暂缓](#暂缓)。
-- 共同入口：[AGENTS](AGENTS.md) · [双入口使用指南](10-Documentation/DUAL-ENTRYPOINT-GUIDE.md) · [工程质量门](ENGINEERING-QUALITY-GATES.md) · [知识库最新进度](07-Mechanical-Knowledge/06-进度/建库进度-v1.103.md)。
+- [Codex 工作规范](AGENTS.md)
 
 ## 项目原则与硬规则
 
@@ -25,14 +28,16 @@
 
 - 三道关口必须依次执行：**验算 → 画图后核对 → 归档**。先建立项目容器及记录原始输入；最终归档不能替代前两道关口。无证据不得宣称完成；P1 的“记录完整”仅表示检查记录齐全，不代表设计正确。
 - 今后每新增一个通用计算模块,必须同时在 P1 的设计类型必验项矩阵里登记,否则该类型项目无法通过核对。具体要求：同步更新 [P1 共用配置](03-Python/src/mechcalc/drawing_verification_config.py) 及相应必验项映射，新增缺项阻断与合法输入回归测试；未登记或尚未覆盖的设计类型不得放行，不得改填其他类型绕过。
-- 本阶段按用户确认的顺序、一次一项、独立提交、全量测试；估读、未核验与非放行数据保留原状态。所有 CAD 真机及双入口状态需有独立证据，未验证一律标“未验证”。
+- 本阶段按用户确认的顺序、一次一项、独立提交、全量测试；估读、未核验与非放行数据保留原状态。所有 CAD 真机及Codex状态需有独立证据，未验证一律标“未验证”。
 
 ## 暂缓
+
+**备选后置**　ChatGPT Work 自动化最后再做，当前不接入、不验收、不阻塞任何任务。
 
 | 事项 | 原因 | 重启条件 |
 |---|---|---|
 | 第10章齿轮图表曲线继续追踪 | 数字化及计算接口收尾已完成；估读值仍缺独立工程批准，不挤占流程主线 | 齿轮强度通用模块确需相关数据、具备可靠源图/工程复核条件且用户批准；保留 estimate-only/not-design-release 门禁 |
-| 外部 MCP 试点 | 不再作为绘图前提，版本兼容及双入口真机未验证 | 主线当天任务完成且用户批准限时副线；外部 SolidWorks 试点累计最多2小时，卡住即停，记录步骤、完整报错及续接点，见[试点登记](10-Documentation/EXTERNAL-CAD-PILOT-REGISTER.md) |
+| 外部 MCP 试点 | 不再作为绘图前提，版本兼容及Codex真机未验证 | 主线当天任务完成且用户批准限时副线；外部 SolidWorks 试点累计最多2小时，卡住即停，记录步骤、完整报错及续接点，见[试点登记](10-Documentation/EXTERNAL-CAD-PILOT-REGISTER.md) |
 | 记录校验加固及新增计算模块 | 将执行资源集中在 SolidWorks API／宏自动化主线 | 用户批准后恢复，保留既有校验和设计放行门槛 |
 | 装配体全自动 | 尚未验证零件级闭环，自动装配不是当前主线 | 零件级闭环有证据、装配约束/BOM/干涉验收规则可执行且用户批准 |
 | 仿真 | 基本计算、材料与验收闭环优先，仿真环境和边界验证未完成 | 有通用仿真需求、可靠材料/边界条件、软件许可及独立分析/试验基准，用户批准后启动 |
@@ -48,14 +53,14 @@
 - 历史验算报告未输出模数、齿数、键宽、键高等几何值，仍不得放行；P1.1 新报告保留实际几何输入与提交字段，仍需独立读回。
 - BOM 与证据只能检查格式、完整性及记录一致性，不能识别内容真伪。不识别图片内容，空白图片、同义词命名等仍可能绕过 P1，须人工逐项核对真实来源。
 - 二进制文件体积无自动拦截，目前依赖归档规范与提交前检查。
-- D001 在 SolidWorks 2023 SP5.0 已实际建立单零件、读回并完成副本重建；P1.1 已支持正式单零件对象清单且区分55/70验算直径与65设计取值；独立对象截图和轴向长度读回已核实；材料/毛坯、教材七段及真实载荷几何仍未核验，P1 未通过。完整交付、其他CAD真机以及 ChatGPT Work/Codex 双入口独立验收均未验证。
+- D001 在 SolidWorks 2023 SP5.0 已实际建立单零件、读回并完成副本重建；P1.1 已支持正式单零件对象清单且区分55/70验算直径与65设计取值；独立对象截图和轴向长度读回已核实；材料/毛坯、教材七段及真实载荷几何仍未核验，P1 未通过。完整交付、其他CAD真机均未验证。
 - 2026-12-18 真机运行有测量记录的宏源码按历史参考归档，参见 [来源与范围](01-SolidWorks/macros/README.md)。
 - 当前 P1 设计类型覆盖有限；归档允许 `other`，但该类型目前不能通过 P1。
 
 ## 下一阶段计划
 
 1. [x] **D002 零件级 API 闭环**：共享 CLI 根据 JSON 建模，保存、关闭、重开回读；Codex 已执行金样和反向测试；旧 VBA 生成器废弃，历史宏源码移交为参考。
-2. [ ] **Work 独立复现**：按 [一页说明](01-SolidWorks/STEPPED-SHAFT-RUN.md) 执行正向和反向测试并归档证据，达到同一零件级回读标准后重新评定入口对等。
+2. [ ] 在第二根轴上按[复现说明](01-SolidWorks/STEPPED-SHAFT-RUN.md)验证通用性并保留正反测试证据。
 3. [ ] **推进 SolidWorks API／宏自动化**：以已验证的零件闭环为起点，按用户确认顺序推进共享建模、参数传递和原生工程图。
 4. [ ] **暂停**：D001 后续记录校验加固、通用计算模块扩充和依赖这些模块的第二次完整流程演练。此前证据与缺口继续保留。
 
@@ -73,14 +78,16 @@
 
 ## 2026-12-21 — Priority adjustment（用户已确认，优先于下方历史阶段顺序）
 
-- 共同主线：ChatGPT Work 与 Codex 独立设计和直接操作 CAD，仓库保障独立验算、图纸正确性及可追溯性；不以 MCP/COM 接通作为绘图前提。
+> 下方完成记录保留当时事实，其中双入口要求已于 2026-12-30 废止。
+
+- 当前主线：Codex 单入口负责独立设计和直接操作 CAD，仓库保障独立验算、图纸正确性及可追溯性；不以 MCP/COM 接通作为绘图前提。
 - [x] P0 第一批独立验算 CLI：功率/转速/转矩、传动比、标准齿轮中心距、普通平键强度；教材例题回归、可覆盖的配置容差、失败闭锁报告（用户已确认）。
 - [x] P0 第二批：轴强度（扭转初估/弯扭名义强度）、滚动轴承基本额定寿命；独立提交、Windows 全量561项测试通过（用户已确认）。双入口独立验收及CAD真机未验证；详见 `10-Documentation/DESIGN-CALCULATION-VERIFICATION.md`。
 - [x] P1 绘图后核对规范、JSON模板及记录校验CLI：初版及安全补丁均获用户验收，Windows全量591项测试通过；CAD真机/双入口独立验收未验证。详见 `10-Documentation/DRAWING-VERIFICATION-STANDARD.md`。
 - [ ] P2 通用项目归档规范、模板及初始化CLI：Windows全量601项测试与P1联通通过，待用户确认；CAD真机/双入口独立验收未验证。详见 `08-Projects/PROJECT-ARCHIVE-STANDARD.md`。
 - [ ] P3 全量路线图状态重整。逐项由用户确认后执行。
 - 限时副线：外部 SolidWorks MCP 试点总计最多2小时；仅修复已知旋转宏参数顺序/轴选择错误并测试生成文本，真机运行前仍未验证，不扩展宏/COM 功能。
-- 暂缓：第10章齿轮图表曲线继续追踪及宏/COM 新功能扩展；不删除既有文件，不改变估读/未放行状态。CAD 真机双入口验收仍需独立证据，当前不视为完成。
+- 暂缓：第10章齿轮图表曲线继续追踪及宏/COM 新功能扩展；不删除既有文件，不改变估读/未放行状态。Codex 的 CAD 真机验收仍需独立证据，当前不视为完成。
 
 ## Phase 0 — Development foundation
 - [x] Install/configure Git and connect GitHub.
@@ -245,35 +252,20 @@ A phase is not complete merely because files or prompts exist. Completion requir
 The knowledge-base and calculation-engine implementation for Chapter 10 is closed. This does **not** promote scanned chart estimates to design-release data. All chart-derived KV, KFβ, KFN, KHN, σFlim and σHlim values remain estimate-only unless independently reviewed and approved with a real approval reference. The Eq.(10-14) API rejects unapproved values and mismatched figure/material/hardness/quality/page pairs. Unresolved short solid branches in Fig.10-20(c)/10-21(c), Example 10-1's unspecified ME/MQ/ML branch, post-Nc empirical selections, and Fig.10-21(d)'s sparse carburized-steel candidates remain explicitly blocked rather than guessed. Future real designs must supply independently approved source data or remain blocked at the fatigue allowable-stress gate.
 
 
-## Phase 7 — 双入口 AI 机械工程师对等能力
-- [x] 明确 ChatGPT Work 与 Codex 为两个独立、能力对等的设计入口，共享知识库和计算引擎。
-- [x] 新增根目录 AGENTS.md，统一目标、目录职责、开工检查、计算调用、CAD流程和验收规则。
-- [x] 编写 ChatGPT Work（桌面端本地文件授权）与 Codex（打开本地仓库）的双入口大白话操作指南。
-- [x] 建立 Codex 专属资产清单，说明 Work 的等价读取/调用方式；保留已有 Codex Skill，不删除成果。
-- [x] 建立双入口五段阶梯轴端到端验收门槛。
-- [ ] 在用户 Windows 本地克隆同步本次文档提交，并分别验证 Work 与 Codex 都能读取仓库根目录规则。
-- [ ] 安装外部 SolidWorks Automation Skill 试点的专用 Python 依赖（先只在独立 venv 中进行），分别从 Work 与 Codex 验证 MCP 工具发现。
-- [ ] 在 SolidWorks 2023 中验证外部试点兼容性；完成五段阶梯轴零件建模、保存重开、尺寸/体积回读。
-- [ ] Work 独立生成阶梯轴工程图并回读检查。
-- [ ] Codex 独立生成同一阶梯轴工程图并回读检查。
-- [ ] 对比两入口模型、图纸和回读结果；全部通过后才将 SolidWorks 双入口能力标记为对等完成。
-- [ ] 建立 AutoCAD 2023 双入口真机验收；研究并实现 CAXA CAD 独立适配器及双入口验收。
+## Phase 7 — Codex 可复现验收
 
-### 双入口当前未完成项
-- Codex 的 `~/.codex/skills/solidworks-automation` 自动发现能力是 Codex 专属；Work 通过仓库 AGENTS/操作指南和共享 MCP 工具实现等价工作流，不依赖读取 Codex 私有目录。
-- 外部试点安装时显式跳过 Python 依赖安装和 MCP 注册，因此当前两个入口都尚未连通该 MCP Server。
-- 外部试点原生 SolidWorks 文档以 SW2026 为当前支持/验收目标；本机是 SW2023，版本兼容性未验证。
-- 外部试点含 AutoCAD 子技能，但没有 CAXA CAD 专用子技能；CAXA 自动化仍需单独建设。
-- 本仓库已有计算参数到 SolidWorks CAD payload 的桥接和实验性 VBA 宏生成器，但没有 SolidWorks 2023 真机保存重开/工程图验收证据。
-
+- [x] 共享实现、操作说明和证据归档规则见 [AGENTS.md](AGENTS.md)。
+- [ ] 在 Codex 新会话完成五段轴原生模型及工程图金样验收。
+- [ ] 核实外部试点依赖、注册与工具发现，保留实际版本和日志。
+- [ ] 分别验证 AutoCAD 与 CAXA 原生文件保存、重开和回读。
 
 ## Phase 7A — External CAD repository pilots (2026-12-20)
 
-- [x] Establish a staged external CAD pilot register with source URLs, pinned versions, licenses, compatibility claims, install state, and Work/Codex parity requirements: [EXTERNAL-CAD-PILOT-REGISTER.md](10-Documentation/EXTERNAL-CAD-PILOT-REGISTER.md).
+- [x] Establish a staged external CAD pilot register with source URLs, pinned versions, licenses, compatibility claims, install state, and Codex reproducibility requirements: [EXTERNAL-CAD-PILOT-REGISTER.md](10-Documentation/EXTERNAL-CAD-PILOT-REGISTER.md).
 - [ ] Stage 1 primary: finish isolated dependency installation for `wzyn20051216/solidworks-automation-skill` and register its MCP server for the shared local host without replacing the existing MCP configuration.
-- [ ] Stage 1: verify the same MCP server and identical tool schemas are discoverable independently from ChatGPT Work Local and Codex.
+- [ ] Stage 1: verify the same MCP server and identical tool schemas are discoverable independently from a fresh Codex session.
 - [ ] Stage 1: complete SolidWorks 2023 five-step shaft native SLDPRT + SLDDRW save/close/reopen/readback acceptance in both entrypoints; stop the same compatibility blocker at two hours and record a fallback decision.
-- [ ] Stage 2: after Stage 1 reaches a recorded pass/stop decision, user-confirmed CAXA CAD 2023 meets the stated minimum; verify the installed executable/product information, then trial `phosugar/caxa-mcp` v0.3.0 and verify native EXB save/reopen and Work/Codex parity.
+- [ ] Stage 2: after Stage 1 reaches a recorded pass/stop decision, user-confirmed CAXA CAD 2023 meets the stated minimum; verify the installed executable/product information, then trial `phosugar/caxa-mcp` v0.3.0 and verify native EXB save/reopen and Codex reproducibility.
 - [ ] Stage 3 AutoCAD fallback: only if the primary AutoCAD subskill mini-test fails, trial `puran-water/autocad-mcp` v3.2.0 against the user-confirmed full AutoCAD 2023 installation; verify native File IPC/DWG save-reopen before claiming compatibility.
 - [ ] Stage 3 SolidWorks reference fallback: only after Stage 1 fails; evaluate `Haruhi764/OmniSolidWorks-Skill` as reference first, without replacing the primary pilot.
 

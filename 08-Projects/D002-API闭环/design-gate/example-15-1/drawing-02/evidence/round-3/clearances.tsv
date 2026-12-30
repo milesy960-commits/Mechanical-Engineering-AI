@@ -1,0 +1,5 @@
+run	phase	runout_gap_mm	ra1_to_B_line_x_mm	ra1_to_B_body_x_mm	pin_text_to_16_x_mm	pin_leader_to_16_x_mm	ra1.6_to_cut_A_x_mm
+run-A	REBUILT	18.9000	16.0000	12.5000	12.4347	1.8062	19.5933
+run-A	REOPEN	18.9000	16.0000	12.5000	12.4347	1.8062	19.5933
+run-B	REBUILT	18.9000	16.0000	12.5000	12.4347	1.8062	19.5933
+run-B	REOPEN	18.9000	16.0000	12.5000	12.4347	1.8062	19.5933

@@ -1,0 +1,31 @@
+run	stage	log	bytes	rebuild_or_export
+run-A	00-base	run.log	28054	
+run-A	01-LeftViewProbe	run.log	3026	VIEW MOVED 工程图视图1 delta_mm=-24.0000,0.0000
+run-A	01-main-revision	run.log	4351	
+run-A	02-RemovedSectionProbe	run.log	4595	
+run-A	03-RemovedSectionProbe	run.log	4772	
+run-A	04-DetailViewProbe	run.log	5136	
+run-A	05-AnnotationProbe	run.log	2513	
+run-A	06-HoleAnnotationProbe	run.log	2427	
+run-A	07-GdtProbe	run.log	7441	
+run-A	08-FinishProbe	run.log	8101	
+run-A	09-FinalizeProbe	run.log	2427	
+run-A	10-LayoutFinalProbe	run.log	2644	
+run-A	11-DwgLayoutProbe	run.log	3367	
+run-A	12-PrintLayoutFix	run.log	13916	GEOMETRY END REBUILT failures=0
+run-A	13-ExportFinalProbe	run.log	23418	GEOMETRY END REOPEN failures=0
+run-B	00-base	run.log	28054	
+run-B	01-LeftViewProbe	run.log	3026	VIEW MOVED 工程图视图1 delta_mm=-24.0000,0.0000
+run-B	01-main-revision	run.log	4351	
+run-B	02-RemovedSectionProbe	run.log	4595	
+run-B	03-RemovedSectionProbe	run.log	4772	
+run-B	04-DetailViewProbe	run.log	5136	
+run-B	05-AnnotationProbe	run.log	2513	
+run-B	06-HoleAnnotationProbe	run.log	2427	
+run-B	07-GdtProbe	run.log	7441	
+run-B	08-FinishProbe	run.log	8101	
+run-B	09-FinalizeProbe	run.log	2427	
+run-B	10-LayoutFinalProbe	run.log	2644	
+run-B	11-DwgLayoutProbe	run.log	3367	
+run-B	12-PrintLayoutFix	run.log	13916	GEOMETRY END REBUILT failures=0
+run-B	13-ExportFinalProbe	run.log	23418	GEOMETRY END REOPEN failures=0

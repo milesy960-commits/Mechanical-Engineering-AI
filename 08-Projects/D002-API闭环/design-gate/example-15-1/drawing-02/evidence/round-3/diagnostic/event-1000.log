@@ -1,0 +1,13 @@
+﻿2026-12-30T11:45:51.5215207+09:00
+Application Event ID=1000 RecordId=71483
+Faulting application name: SLDWORKS.exe, version: 31.5.0.52, time stamp: 0x65247c81
+Faulting module name: sldapiu.dll, version: 31.5.0.52, time stamp: 0x65249524
+Exception code: 0xc0000005
+Fault offset: 0x0000000000730e01
+Faulting process id: 0x5F10
+Faulting application start time: 0x1DD9807C77F994C
+Faulting application path: D:\PROGRA~2\SOLIDW~1\SOLIDW~1\SLDWORKS.exe
+Faulting module path: D:\PROGRA~2\SOLIDW~1\SOLIDW~1\sldapiu.dll
+Report Id: 14180f07-555a-47a6-9cfa-f97faf26a8cb
+Faulting package full name: 
+Faulting package-relative application ID: 

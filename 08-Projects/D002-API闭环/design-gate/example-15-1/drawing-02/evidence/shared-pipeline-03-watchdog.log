@@ -1,0 +1,82 @@
+Opened model copy: errors=0, warnings=0
+Model views: *正视于,*前视,*后视,*左视,*右视,*上视,*下视,*等轴测,*上下二等角轴测,*左右二等角轴测
+Selected *上视: 1,0,0,0,0,1,0,-1,0,0.17274,0.2352,0,0.5,0,0,0
+View reference: D:\AI-PRO~1\ME820A~1\08-PRO~1\D002-A~1\DESIGN~1\EXAMPL~1\DRAWIN~2\generated-pipeline-07\stages\00-base\SteppedShaft-00-base.SLDPRT; requested: D:\AI-PRO~1\ME820A~1\08-PRO~1\D002-A~1\DESIGN~1\EXAMPL~1\DRAWIN~2\generated-pipeline-07\stages\00-base\SteppedShaft-00-base.SLDPRT
+Template note: “图样代号” | $PRPSHEET:"代号"
+Template note: 1:1 | $PRP:"SW-图纸比例(Sheet Scale)"
+Template note:  | $PRPSHEET:"批准日期"
+Template note:  | $PRPSHEET:"审查日期"
+Template note:  | $PRPSHEET:"工艺日期"
+Template note:  | $PRPSHEET:"标准日期"
+Template note:  | $PRPSHEET:"主管设计日期"
+Template note:  | $PRPSHEET:"校核日期"
+Template note:  | $PRPSHEET:"设计日期"
+Template note:   | $PRPSHEET:"主管设计"
+Template note:   | $PRPSHEET:"校核"
+Template note:   | $PRPSHEET:"批准"
+Template note:   | $PRPSHEET:"审核"
+Template note:   | $PRPSHEET:"工艺审查"
+Template note:   | $PRPSHEET:"标准审查"
+Template note: 材质 <未指定> | $PRPSHEET:"材料"
+Template note:     | $PRPSHEET:"设计"
+Template note:   | $PRPSHEET:"阶段标记S"
+Template note:   | $PRPSHEET:"阶段标记B"
+Template note:   | $PRPSHEET:"阶段标记A"
+Template note:    | $PRPSHEET:"零件号"
+Template note:   | $PRPSHEET:"替代"
+Template note: “图样代号” | $PRPSHEET:"代号"
+Template note: “图样名称” | $PRPSHEET:"名称"
+Template note: 1.398 | $PRPSHEET:"质量"
+Template note: 1 | $PRPSHEET:"第X张"
+Template note: 1 | $PRPSHEET:"共X张"
+Template note:   | $PRPSHEET:"版本"
+Associating D1
+2026-12-27T23:17:24.8449544+09:00 BEFORE Visible silhouette D1
+2026-12-27T23:17:30.1692865+09:00 AFTER Visible silhouette D1
+2026-12-27T23:17:31.2745710+09:00 BEFORE Visible edge D1
+2026-12-27T23:17:31.3226922+09:00 AFTER Visible edge D1
+2026-12-27T23:17:31.7172567+09:00 BEFORE SelectOutline upper D1
+2026-12-27T23:17:31.8911853+09:00 AFTER SelectOutline upper D1
+2026-12-27T23:17:31.8911853+09:00 BEFORE SelectOutline lower D1
+2026-12-27T23:17:31.9354385+09:00 AFTER SelectOutline lower D1
+2026-12-27T23:17:31.9354385+09:00 BEFORE AddVerticalDimension2 D1
+2026-12-27T23:17:32.0137295+09:00 AFTER AddVerticalDimension2 D1
+Added D1: 55
+Associating D2
+2026-12-27T23:17:32.0813479+09:00 BEFORE Visible silhouette D2
+2026-12-27T23:17:37.4092829+09:00 AFTER Visible silhouette D2
+2026-12-27T23:17:38.2838192+09:00 BEFORE Visible edge D2
+2026-12-27T23:17:38.3045345+09:00 AFTER Visible edge D2
+Missing paired axial outlines for D2
+Generator 0 SILHOUETTE at x=0.107
+Generator 1 SILHOUETTE at x=0.107
+2026-12-27T23:17:38.6629892+09:00 BEFORE AddVerticalDimension2 fallback D2
+2026-12-27T23:17:38.7100752+09:00 AFTER AddVerticalDimension2 fallback D2
+Added D2: 62
+Associating D3
+2026-12-27T23:17:38.7407648+09:00 BEFORE Visible silhouette D3
+2026-12-27T23:17:44.7468197+09:00 AFTER Visible silhouette D3
+2026-12-27T23:17:45.7636048+09:00 BEFORE Visible edge D3
+2026-12-27T23:17:45.7768150+09:00 AFTER Visible edge D3
+2026-12-27T23:17:45.8369621+09:00 BEFORE SelectOutline upper D3
+2026-12-27T23:17:45.9966836+09:00 AFTER SelectOutline upper D3
+2026-12-27T23:17:45.9966836+09:00 BEFORE SelectOutline lower D3
+2026-12-27T23:17:46.0372119+09:00 AFTER SelectOutline lower D3
+2026-12-27T23:17:46.0372119+09:00 BEFORE AddVerticalDimension2 D3
+2026-12-27T23:17:46.0829587+09:00 AFTER AddVerticalDimension2 D3
+Added D3: 65
+Associating D4
+2026-12-27T23:17:46.1210483+09:00 BEFORE Visible silhouette D4
+2026-12-27T23:17:52.0045205+09:00 AFTER Visible silhouette D4
+2026-12-27T23:17:52.9374722+09:00 BEFORE Visible edge D4
+2026-12-27T23:17:52.9553267+09:00 AFTER Visible edge D4
+Missing paired axial outlines for D4
+Generator 0 SILHOUETTE at x=0.234
+Generator 1 SILHOUETTE at x=0.234
+2026-12-27T23:17:53.3320664+09:00 BEFORE AddVerticalDimension2 fallback D4
+2026-12-27T23:17:53.3849527+09:00 AFTER AddVerticalDimension2 fallback D4
+Added D4: 70
+Associating D5
+2026-12-27T23:17:53.4253029+09:00 BEFORE Visible silhouette D5
+
+WATCHDOG TIMEOUT after 300 seconds. Last logged call: BEFORE Visible silhouette D5. SolidWorks process left running.

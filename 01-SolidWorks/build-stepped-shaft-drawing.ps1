@@ -1,4 +1,4 @@
-# Windows PowerShell 5.1 x64, STA. SolidWorks 2023 COM.
+﻿# Windows PowerShell 5.1 x64, STA. SolidWorks 2023 COM.
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Part,
@@ -6,14 +6,23 @@ param(
     [string]$Template,
     [string]$TemplateDirectory,
     [Parameter(Mandatory)][string]$TitleJson,
-    [Parameter(Mandatory)][string]$OutputDirectory
+    [Parameter(Mandatory)][string]$OutputDirectory,
+    [string]$AxialChainJson,
+    [int[]]$LowerFirst=@(),
+    [switch]$Visible
 )
 $ErrorActionPreference = 'Stop'
+$sha256 = [Security.Cryptography.SHA256]::Create()
+function Get-Sha256Hex([string]$LiteralPath) {
+    $stream = [IO.File]::OpenRead($LiteralPath)
+    try { return ([BitConverter]::ToString($sha256.ComputeHash($stream)) -replace '-','') }
+    finally { $stream.Dispose() }
+}
 $out = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDirectory)
 if (Test-Path -LiteralPath $out) { throw "Choose a new output directory: $out" }
 New-Item -ItemType Directory -Path $out | Out-Null
 $utf8 = [Text.UTF8Encoding]::new($false)
-$log = [IO.StreamWriter]::new([IO.File]::Open((Join-Path $out 'run.log'),[IO.FileMode]::CreateNew),$utf8)
+$log = [IO.StreamWriter]::new([IO.File]::Open((Join-Path $out 'run.log'),[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::Read),$utf8)
 $log.AutoFlush = $true
 $result = [ordered]@{ status = 'failed'; drawing = $null }
 $exitCode = 1
@@ -23,8 +32,8 @@ try {
         throw 'Use Windows PowerShell 5.1 x64 with -STA.'
     }
     $source = (Resolve-Path -LiteralPath $Part).Path
-    $result.source_sha256 = (Get-FileHash -LiteralPath $source).Hash
-    $result.expected_sha256 = (Get-FileHash -LiteralPath $ExpectedJson).Hash
+    $result.source_sha256 = Get-Sha256Hex $source
+    $result.expected_sha256 = Get-Sha256Hex $ExpectedJson
     $golden = Get-Content -LiteralPath $ExpectedJson -Raw -Encoding UTF8 | ConvertFrom-Json
     if ($golden.units -cne 'mm' -or $golden.part_type -cne 'stepped_shaft' -or $golden.segments.Count -lt 2) {
         throw 'Expected a stepped-shaft payload in mm.'
@@ -64,6 +73,27 @@ try {
             $expected.Add(('L'+($i+1)),[double]$golden.segments[$i].length_mm)
         }
     }
+    $featured = $null
+    $chain = $null
+    if ($AxialChainJson) {
+        $featured = [Collections.Generic.List[double[]]]::new()
+        foreach ($segment in $golden.segments) {
+            $firstSide = if ($LowerFirst -contains ($featured.Count+1)) { -1 } else { 1 }
+            $featured.Add([double[]]@(($segment.start_x_mm / 1000), ($segment.end_x_mm / 1000), ($segment.diameter_mm / 1000), $firstSide))
+        }
+        foreach ($name in @($expected.Keys)) {
+            if ($name -notlike 'D*') { [void]$expected.Remove($name) }
+        }
+        $chain = [Collections.Generic.List[double[]]]::new()
+        $rows = Get-Content -LiteralPath $AxialChainJson -Raw -Encoding UTF8 | ConvertFrom-Json
+        foreach ($row in $rows) {
+            if ($row.end_mm -le $row.start_mm -or $row.offset_mm -le 0) { throw 'Invalid axial dimension.' }
+            $chain.Add([double[]]@(($row.start_mm/1000), ($row.end_mm/1000), ($row.offset_mm/1000), [int][bool]$row.reference))
+            $expected.Add(('A'+$chain.Count),($row.end_mm-$row.start_mm))
+        }
+        $featured = $featured.ToArray()
+        $chain = $chain.ToArray()
+    }
     $result.expected_mm = $expected
     $title = Get-Content -Raw -Encoding UTF8 -LiteralPath $TitleJson | ConvertFrom-Json
     $fields = 'drawing_name','drawing_number','material','notice'
@@ -73,7 +103,7 @@ try {
         }
     }
     $result.expected_title = $title
-    $result.title_input_sha256 = (Get-FileHash -LiteralPath $TitleJson).Hash
+    $result.title_input_sha256 = Get-Sha256Hex $TitleJson
     [string[]]$titleValues = foreach ($field in $fields) { $title.$field }
 
     $classId = (Get-Item 'Registry::HKEY_CLASSES_ROOT\SldWorks.Application.31\CLSID').GetValue('')
@@ -84,17 +114,17 @@ try {
         [void][Reflection.Assembly]::LoadFrom($assembly)
         $assembly
     }
-    Add-Type -Path (Join-Path $PSScriptRoot 'SteppedShaftDrawing.cs') -ReferencedAssemblies ($assemblies + 'System.dll')
+    Add-Type -Path @((Join-Path $PSScriptRoot 'SteppedShaftDrawing.cs'),(Join-Path $PSScriptRoot 'drawing-stages\DrawingLayout.cs')) -ReferencedAssemblies ($assemblies + 'System.dll')
     $stem = Join-Path $out ('SteppedShaft-' + (Split-Path -Leaf $out))
     $model = $stem + '.SLDPRT'
     Copy-Item -LiteralPath $source -Destination $model
-    $result.drawing = [SteppedShaftDrawing]::Run($model, $templatePath, $stem, $expected, $titleValues, $denominator, $log)
-    if ((Get-FileHash -LiteralPath $source).Hash -ne $result.source_sha256 -or
-        (Get-FileHash -LiteralPath $model).Hash -ne $result.source_sha256) {
+    $result.drawing = [SteppedShaftDrawing]::Run($model, $templatePath, $stem, $expected, $titleValues, $denominator, $log, $featured, $chain, $Visible.IsPresent)
+    if ((Get-Sha256Hex $source) -ne $result.source_sha256 -or
+        (Get-Sha256Hex $model) -ne $result.source_sha256) {
         throw 'Source or copied model bytes changed.'
     }
-    $result.pdf_sha256 = (Get-FileHash -LiteralPath ($stem + '.pdf')).Hash
-    $result.dwg_sha256 = (Get-FileHash -LiteralPath ($stem + '.dwg')).Hash
+    $result.pdf_sha256 = Get-Sha256Hex ($stem + '.pdf')
+    $result.dwg_sha256 = Get-Sha256Hex ($stem + '.dwg')
     $result.status = 'passed'
     $exitCode = 0
 } catch {

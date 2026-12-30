@@ -1,0 +1,8 @@
+PASS 01-SolidWorks/test-leader-landings.ps1
+PASS 01-SolidWorks/drawing-stages/run-stage.ps1
+PASS 08-Projects/D002-API闭环/design-gate/example-15-1/drawing-02/evidence/round-4/run.ps1
+PASS 08-Projects/D002-API闭环/design-gate/example-15-1/drawing-02/scripts/run-stage.ps1
+PASS 09-Testing/verify-leader-pdf.py
+PASS 01-SolidWorks/generate-engineering-drawing.ps1
+PASS 01-SolidWorks/build-stepped-shaft-drawing.ps1
+PASS summarize.py

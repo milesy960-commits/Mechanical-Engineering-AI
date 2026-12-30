@@ -1,0 +1,33 @@
+{
+    "status":  "failed",
+    "drawing":  null,
+    "source_sha256":  "0EA58AD33B94E0FF7C9A91F638F3B13BEAB357CAB4A129FBB2C49A324589FC0C",
+    "expected_sha256":  "0BD1E91FEADD8BFA2B21635DC523DECA2449A73548C0704FA8A683D54E7211F9",
+    "selected_scale":  "1:1",
+    "expected_mm":  {
+                        "A7":  402,
+                        "D1":  55,
+                        "A6":  36,
+                        "D2":  62,
+                        "A5":  94,
+                        "D3":  65,
+                        "A4":  12,
+                        "D4":  70,
+                        "A3":  82,
+                        "D5":  82,
+                        "A2":  140,
+                        "D6":  77,
+                        "A1":  76,
+                        "D7":  65,
+                        "A8":  50
+                    },
+    "expected_title":  {
+                           "drawing_name":  "阶梯轴",
+                           "drawing_number":  "D002-15-1",
+                           "material":  "45钢（调质）",
+                           "notice":  "流程验证，不用于制造"
+                       },
+    "title_input_sha256":  "DF4C72010F3A8D466663B3D19266798A6E5DA0C982F4339A013E086E40FFB79C",
+    "error":  "System.Management.Automation.MethodInvocationException: 使用“10”个参数调用“Run”时发生异常:“RPC 服务器不可用。 (异常来自 HRESULT:0x800706BA)” ---\u003e System.Runtime.InteropServices.COMException: RPC 服务器不可用。 (异常来自 HRESULT:0x800706BA)\r\n   在 SolidWorks.Interop.sldworks.ISldWorks.SetUserPreferenceToggle(Int32 UserPreferenceValue, Boolean OnFlag)\r\n   在 SteppedShaftDrawing.Run(String model, String template, String target, Dictionary`2 expected, String[] title, Int32 scaleDenominator, TextWriter log, Double[][] featuredSegments, Double[][] axialChain, Boolean visible)\r\n   在 CallSite.Target(Closure , CallSite , Type , Object , Object , Object , Object , String[] , Object , Object , Object , Object , Object )\r\n   --- 内部异常堆栈跟踪的结尾 ---\r\n   在 System.Management.Automation.ExceptionHandlingOps.CheckActionPreference(FunctionContext funcContext, Exception exception)\r\n   在 System.Management.Automation.Interpreter.ActionCallInstruction`2.Run(InterpretedFrame frame)\r\n   在 System.Management.Automation.Interpreter.EnterTryCatchFinallyInstruction.Run(InterpretedFrame frame)\r\n   在 System.Management.Automation.Interpreter.EnterTryCatchFinallyInstruction.Run(InterpretedFrame frame)",
+    "error_record":  "使用“10”个参数调用“Run”时发生异常:“RPC 服务器不可用。 (异常来自 HRESULT:0x800706BA)”\r\n所在位置 D:\\AI-Projects\\Mechanical-Engineering-AI-drawing-02\\01-SolidWorks\\build-stepped-shaft-drawing.ps1:119 字符: 5\r\n+     $result.drawing = [SteppedShaftDrawing]::Run($model, $templatePat ...\r\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException\r\n    + FullyQualifiedErrorId : COMException\r\n \r\n"
+}

@@ -1,0 +1,43 @@
+2026-12-28T19:01:11.8440167+09:00 before Connect
+2026-12-28T19:01:11.8470164+09:00 after Connect
+2026-12-28T19:01:11.8510264+09:00 before OpenDoc6
+2026-12-28T19:01:13.3918308+09:00 after OpenDoc6
+2026-12-28T19:01:13.4452330+09:00 before ActivateView and rebuild
+2026-12-28T19:01:13.5028720+09:00 after ActivateView and rebuild
+2026-12-28T19:01:13.9745399+09:00 before finding slot edges
+2026-12-28T19:01:14.6415339+09:00 ShaftKeyway-1 circular edge 0.072,0.0215,0,0,1,0,0.008
+2026-12-28T19:01:14.7119349+09:00 ShaftKeyway-2 circular edge 0.209,0.0275,0,0,1,0,0.01
+2026-12-28T19:01:14.7220459+09:00 ShaftKeyway-2 circular edge 0.209,0.0275,0,0,1,0,0.01
+2026-12-28T19:01:14.7464864+09:00 ShaftKeyway-2 circular edge 0.259,0.0275,0,0,1,0,0.01
+2026-12-28T19:01:14.8135571+09:00 after finding slot edges
+Added K1: 80
+Added K2: 70
+Added K3: 3
+2026-12-28T19:01:15.5497836+09:00 after creating slot dimensions
+2026-12-28T19:01:15.7084703+09:00 before CreateBreakOutSection
+2026-12-28T19:01:15.9883155+09:00 after CreateBreakOutSection
+2026-12-28T19:01:16.5128439+09:00 before rebuild and export
+2026-12-28T19:01:17.3531606+09:00 before main-view close and reopen
+2026-12-28T19:01:19.4420830+09:00 after main-view reopen
+Readback D1 = 55 mm; attachments=2
+Readback D2 = 62 mm; attachments=2
+Readback D3 = 65 mm; attachments=2
+Readback D4 = 70 mm; attachments=2
+Readback D5 = 82 mm; attachments=2
+Readback D6 = 77 mm; attachments=2
+Readback D7 = 65 mm; attachments=2
+Readback A1 = 76 mm; attachments=2
+Readback A2 = 140 mm; attachments=2
+Readback A3 = 82 mm; attachments=2
+Readback A4 = 12 mm; attachments=2
+Readback A5 = 94 mm; attachments=2
+Readback A6 = 36 mm; attachments=2
+Readback A7 = 402 mm; attachments=2
+Readback A8 = 50 mm; attachments=2
+Readback K1 = 80 mm; attachments=2
+Readback K2 = 70 mm; attachments=2
+Readback K3 = 3 mm; attachments=2
+SaveAs D002-main-review.pdf: errors=0, warnings=0
+2026-12-28T19:01:21.5799218+09:00 after rebuild and export
+2026-12-28T19:01:21.5819581+09:00 before CloseOwned
+2026-12-28T19:01:21.7613916+09:00 after CloseOwned

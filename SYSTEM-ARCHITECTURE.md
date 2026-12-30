@@ -1,5 +1,7 @@
 # AI Mechanical Engineer System Architecture
 
+目标是让 Codex 依托本仓库成为 AI 机械工程师。只要求 Codex 实现和验收。能力必须进入共享目录，记录环境、输入、命令、预期结果和证据，使 Codex 新会话可按文档复现。仅留在本地或专属目录不算完成。
+
 - Architecture version: 1.0
 - Status: target architecture and implementation contract
 - Scope: long-term mechanical engineering work. The A6 reducer assignment is only the first validation project.

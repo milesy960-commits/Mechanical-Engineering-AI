@@ -1,0 +1,9 @@
+﻿run	datum	dimension	diameter_mm	triangle_x_px	dimension_x_px	right_shift_mm	triangle_ink_width_px	line_coverage	triangle_sample_row_px
+run-A	A	D3	65	1976.5	1837.5	16.048	18	1.0	1874
+run-A	B	D7	65	4002.5	3743.5	29.902	18	1.0	1311
+run-A	C	D1	55	911.0	772.5	15.99	19	1.0	1831
+run-A	D	D4	70	2704.0	2444.0	30.017	19	1.0	1290
+run-B	A	D3	65	1976.5	1837.5	16.048	18	1.0	1874
+run-B	B	D7	65	4002.5	3743.5	29.902	18	1.0	1311
+run-B	C	D1	55	911.0	772.5	15.99	19	1.0	1831
+run-B	D	D4	70	2704.0	2444.0	30.017	19	1.0	1290

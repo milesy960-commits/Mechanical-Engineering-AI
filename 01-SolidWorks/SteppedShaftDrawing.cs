@@ -62,12 +62,25 @@ public static class SteppedShaftDrawing
 
     private static ISldWorks Connect()
     {
+        if (!String.IsNullOrEmpty(System.Environment.GetEnvironmentVariable("DRAWING_SW_IDENTITY")))
+            return DrawingLayout.Application();
         try { return (ISldWorks)Marshal.GetActiveObject(ProgId); }
         catch (COMException ex)
         {
-            if (ex.ErrorCode != unchecked((int)0x800401E3)) throw;
-            return (ISldWorks)Activator.CreateInstance(Type.GetTypeFromProgID(ProgId, true));
+            if (ex.ErrorCode == unchecked((int)0x800401E3))
+                return (ISldWorks)Activator.CreateInstance(Type.GetTypeFromProgID(ProgId, true));
+            throw;
         }
+    }
+
+    public static ISldWorks ConnectForPipeline()
+    {
+        return Connect();
+    }
+
+    public static void SetVisibleForPipeline(bool visible)
+    {
+        if (visible) Connect().Visible = true;
     }
 
     private static bool SamePath(string one, string two)
@@ -85,10 +98,16 @@ public static class SteppedShaftDrawing
         {
             if (!String.Equals(open.GetTitle(), title, StringComparison.OrdinalIgnoreCase)) continue;
             matches++;
-            owned |= Object.ReferenceEquals(open, document);
+            owned |= Object.ReferenceEquals(open, document) || SamePath(open.GetPathName(), document.GetPathName());
         }
         Require(matches == 1 && owned, "Refusing to close an unrelated document: " + title);
-        app.CloseDoc(title);
+        try { app.CloseDoc(title); }
+        catch (COMException ex)
+        {
+            if (ex.ErrorCode != unchecked((int)0x80010105)) throw;
+            System.Threading.Thread.Sleep(1000);
+            app.CloseDoc(title);
+        }
     }
 
     private static IView ModelView(IDrawingDoc drawing)
@@ -182,6 +201,11 @@ public static class SteppedShaftDrawing
     {
         SelectData selection = ((ISelectionMgr)doc.SelectionManager).CreateSelectData();
         selection.View = (View)view;
+        var a = (double[])edge.GetStartPoint().ArrayData;
+        var b = (double[])edge.GetEndPoint().ArrayData;
+        selection.X = (a[0] + b[0]) / 2.0;
+        selection.Y = (a[1] + b[1]) / 2.0;
+        selection.Z = (a[2] + b[2]) / 2.0;
         Require(edge.Select2(append, selection), "Cannot select a drawing silhouette.");
     }
 
@@ -331,6 +355,294 @@ public static class SteppedShaftDrawing
         doc.ClearSelection2(true);
     }
 
+    private static IEdge FeaturedRim(IView view, double left, double right, double radius)
+    {
+        IEdge best = null;
+        double bestRadius = 0;
+        foreach (IEdge edge in Visible(view, swViewEntityType_e.swViewEntityType_Edge))
+        {
+            var curve = (ICurve)edge.GetCurve();
+            if (!curve.IsCircle()) continue;
+            var c = (double[])curve.CircleParams;
+            if (c[0] < left - Epsilon || c[0] > right + Epsilon || Math.Abs(c[1]) > Epsilon ||
+                Math.Abs(c[2]) > Epsilon || Math.Abs(Math.Abs(c[3]) - 1) > Epsilon) continue;
+            if (radius > 0 && Math.Abs(c[6] - radius) > Epsilon) continue;
+            if (c[6] > bestRadius || radius > 0 && c[0] > ((double[])((ICurve)best.GetCurve()).CircleParams)[0])
+            { best = edge; bestRadius = c[6]; }
+        }
+        Require(best != null, "No native rim at " + left + ".." + right + ", radius " + radius);
+        return best;
+    }
+
+    private static void AddFeaturedDimensions(ISldWorks app, IModelDoc2 doc, IDrawingDoc drawing,
+        IView view, double[][] segments, double[][] chain, TextWriter log)
+    {
+        Require(drawing.ActivateView(view.Name), "Cannot activate featured shaft view.");
+        view.SetDisplayMode3(false, (int)swDisplayMode_e.swHIDDEN_GREYED, false, false);
+        doc.ForceRebuild3(false);
+        var math = (IMathUtility)app.GetMathUtility();
+        var bounds = (double[])view.GetOutline();
+        // Select generators at projected stations instead of enumerating every
+        // silhouette. Only retry away from the centre when selection actually fails.
+        double scale=view.ScaleDecimal;
+        for (int i=0;i<segments.Length;i++)
+        {
+            double a=segments[i][0], b=segments[i][1], r=segments[i][2]/2;
+            var middle=Project(math,view,(a+b)/2,0);
+            // Preserve the first witness chosen for downstream datum attachment.
+            double first=segments[i].Length>3?segments[i][3]:1;
+            Trace(log,"Associating D"+(i+1)+" first="+first);
+            doc.ClearSelection2(true);
+            for (int side=0;side<2;side++)
+            {
+                bool selected=false;
+                foreach (double fraction in new[] {0.5,0.25,0.75,0.1,0.9})
+                {
+                    var modelX=a+fraction*(b-a);
+                    var point=fraction==0.5?middle:Project(math,view,modelX,0);
+                    var y=point[1]+(side==0?first:-first)*r*scale;
+                    foreach (string type in new[] {"SILHOUETTE","EDGE"})
+                    {
+                        Trace(log,"BEFORE SelectByID2 D"+(i+1)+" side="+side+" "+type+" x="+modelX);
+                        selected=doc.Extension.SelectByID2("",type,point[0],y,0,side!=0,0,null,0);
+                        Trace(log,"AFTER SelectByID2 D"+(i+1)+" selected="+selected);
+                        if (selected) break;
+                    }
+                    if (selected) break;
+                }
+                Require(selected,"Missing longitudinal generator "+side+" for D"+(i+1));
+            }
+            Trace(log,"BEFORE AddVerticalDimension2 D"+(i+1));
+            var diameter=(IDisplayDimension)doc.AddVerticalDimension2(middle[0],middle[1]+0.022,0);
+            Trace(log,"AFTER AddVerticalDimension2 D"+(i+1));
+            diameter.WitnessVisibility = (int)swWitnessLineVisibility_e.swWitnessLineNone;
+            Name(diameter, "D" + (i + 1), true, log);
+        }
+        for (int i = 0; i < chain.Length; i++)
+        {
+            double a = chain[i][0], b = chain[i][1];
+            var left = FeaturedRim(view, a, a, 0);
+            var right = FeaturedRim(view, b, b, 0);
+            var middle = Project(math, view, (a + b) / 2, 0);
+            doc.ClearSelection2(true);
+            Require(view.SelectEntity(left, false) && view.SelectEntity(right, true), "Cannot select both axial references.");
+            var dim = (IDisplayDimension)doc.AddHorizontalDimension2(middle[0], bounds[3] + chain[i][2], 0);
+            Name(dim, "A" + (i + 1), false, log);
+            if (chain[i][3] != 0)
+            {
+                dim.SetText((int)swDimensionTextParts_e.swDimensionTextPrefix, "(");
+                dim.SetText((int)swDimensionTextParts_e.swDimensionTextSuffix, ")");
+            }
+        }
+        doc.ClearSelection2(true);
+    }
+
+    private static double[] ViewSketchPoint(IMathUtility math, IView view, double[] sheet)
+    {
+        var point = (IMathPoint)math.CreatePoint(new[] { sheet[0], sheet[1], 0.0 });
+        var sketch = (ISketch)view.GetSketch();
+        return (double[])((IMathPoint)point.MultiplyTransform(sketch.ModelToSketchTransform)).ArrayData;
+    }
+
+    private static void Trace(TextWriter log, string action)
+    {
+        log.WriteLine(DateTimeOffset.Now.ToString("o") + " " + action);
+        log.Flush();
+    }
+
+    private static IEdge SlotFloorArc(IView view, string featureName, double x, double radius, TextWriter log)
+    {
+        var part = (IPartDoc)view.ReferencedDocument;
+        var feature = (IFeature)part.FeatureByName(featureName);
+        Require(feature != null, "Missing model keyway feature " + featureName);
+        foreach (IFace2 face in (Array)feature.GetFaces())
+        {
+            foreach (IEdge e in (Array)face.GetEdges())
+            {
+                var curve = (ICurve)e.GetCurve();
+                if (!curve.IsCircle()) continue;
+                var c = (double[])curve.CircleParams;
+                Trace(log, featureName + " circular edge " + String.Join(",", c));
+                if (Math.Abs(c[0] - x) < Epsilon && Math.Abs(c[2]) < Epsilon &&
+                    Math.Abs(Math.Abs(c[4]) - 1) < Epsilon && Math.Abs(c[6] - radius) < Epsilon) return e;
+            }
+        }
+        throw new InvalidOperationException("No model keyway end arc centered at x=" + x);
+    }
+
+    private static void SlotLength(IModelDoc2 doc, IView view, IEdge first, IEdge second, double x,
+        double y, double expected, string name, TextWriter log)
+    {
+        doc.ClearSelection2(true);
+        Require(view.SelectEntity(first, false) && view.SelectEntity(second, true), "Cannot associate " + name);
+        var dim = (IDisplayDimension)doc.AddHorizontalDimension2(x, y, 0);
+        Require(dim != null, "Cannot insert " + name);
+        var value = dim.GetDimension2(0);
+        bool passed = false;
+        foreach (int a in new[] { 1, 2, 3 })
+        {
+            value.SetArcEndCondition(1, a);
+            foreach (int b in new[] { 1, 2, 3 })
+            {
+                value.SetArcEndCondition(2, b);
+                if (Math.Abs(value.SystemValue - expected) < Epsilon) { passed = true; break; }
+            }
+            if (passed) break;
+        }
+        Require(passed, "Arc endpoints did not yield " + name + " expected " + expected + ", measured " + value.SystemValue);
+        Name(dim, name, false, log);
+    }
+
+    private static void AddCenterLine(ISketchManager sk, double x1, double x2, double y, double factor)
+    {
+        var line = sk.CreateLine(x1 / factor, y / factor, 0, x2 / factor, y / factor, 0);
+        Require(line != null, "Cannot create drawing centerline.");
+        line.Width = (int)swLineWeights_e.swLW_THIN;
+        line.Style = (int)swLineStyles_e.swLineCENTER;
+        Require(line.Style == (int)swLineStyles_e.swLineCENTER, "Cannot set dot-dash centerline.");
+    }
+
+    public static void ReviseFeaturedMain(string drawingPath, string target, double[][] slots,
+        double totalLength, double gearShoulder, TextWriter log)
+    {
+        Trace(log, "before Connect");
+        var app = Connect();
+        Trace(log, "after Connect");
+        int errors = 0, warnings = 0;
+        Require(app.GetOpenDocumentByName(drawingPath) == null, "Drawing copy already open.");
+        Trace(log, "before OpenDoc6");
+        var doc = app.OpenDoc6(drawingPath, (int)swDocumentTypes_e.swDocDRAWING,
+            (int)swOpenDocOptions_e.swOpenDocOptions_Silent, "", ref errors, ref warnings);
+        Trace(log, "after OpenDoc6");
+        Require(doc != null && SamePath(doc.GetPathName(), drawingPath), "Unable to open owned drawing copy.");
+        int inputToggle = (int)swUserPreferenceToggle_e.swInputDimValOnCreate;
+        bool oldToggle = app.GetUserPreferenceToggle(inputToggle);
+        try
+        {
+            Require(errors == 0, "OpenDoc6 error " + errors);
+            app.SetUserPreferenceToggle(inputToggle, false);
+            var drawing = (IDrawingDoc)doc;
+            var baseline = DrawingLayout.Snapshot(drawing, log, "BEFORE");
+            var view = ModelView(drawing);
+            var math = (IMathUtility)app.GetMathUtility();
+            Trace(log, "before ActivateView and rebuild");
+            Require(drawing.ActivateView(view.Name), "Cannot activate the main view.");
+            Require(doc.ForceRebuild3(false), "Cannot rebuild main view.");
+            Trace(log, "after ActivateView and rebuild");
+            var expected = new Dictionary<string,double>();
+            for (IDisplayDimension dim = view.GetFirstDisplayDimension5(); dim != null; dim = dim.GetNext5())
+                expected.Add(((IAnnotation)dim.GetAnnotation()).GetName(), dim.GetDimension2(0).SystemValue);
+            Require(expected.Count == 15, "Unexpected number of original main-view dimensions.");
+            expected.Add("K1", slots[0][1]);
+            expected.Add("K2", slots[1][1] - slots[1][0]);
+            expected.Add("K3", gearShoulder - slots[1][1]);
+            var bounds = (double[])view.GetOutline();
+            var axis = Project(math, view, 0, 0);
+            var axisEnd = Project(math, view, totalLength, 0);
+            Trace(log, "before finding slot edges");
+            var a0 = FeaturedRim(view, 0, 0, 0);
+            var a1 = SlotFloorArc(view, "ShaftKeyway-1", slots[0][1] - slots[0][2] / 2, slots[0][2] / 2, log);
+            var b0 = SlotFloorArc(view, "ShaftKeyway-2", slots[1][0] + slots[1][2] / 2, slots[1][2] / 2, log);
+            var b1 = SlotFloorArc(view, "ShaftKeyway-2", slots[1][1] - slots[1][2] / 2, slots[1][2] / 2, log);
+            var shoulder = FeaturedRim(view, gearShoulder, gearShoulder, 0);
+            Trace(log, "after finding slot edges");
+            double bottom = bounds[1] - 0.017;
+            SlotLength(doc, view, a0, a1, Project(math, view, slots[0][1] / 2, 0)[0],
+                bottom, slots[0][1], "K1", log);
+            SlotLength(doc, view, b0, b1, Project(math, view, (slots[1][0] + slots[1][1]) / 2, 0)[0],
+                bottom, slots[1][1] - slots[1][0], "K2", log);
+            SlotLength(doc, view, b1, shoulder, Project(math, view, gearShoulder + 0.018, 0)[0],
+                bottom - 0.008, gearShoulder - slots[1][1], "K3", log);
+            Trace(log, "after creating slot dimensions");
+
+            for (IDisplayDimension dim = view.GetFirstDisplayDimension5(); dim != null; dim = dim.GetNext5())
+            {
+                var ann = (IAnnotation)dim.GetAnnotation();
+                if (ann.GetName() != "D4") continue;
+                var pos = (double[])ann.GetPosition();
+                Require(ann.SetPosition2(pos[0], axis[1] + 0.022, 0), "Cannot move diameter 70 text.");
+            }
+
+            Trace(log, "before CreateBreakOutSection");
+            doc.ClearSelection2(true);
+            Require(drawing.ActivateView(view.Name), "Cannot activate main view for broken-out section.");
+            var point = Project(math, view, 0.009, 0);
+            var local = ViewSketchPoint(math, view, point);
+            var sk = doc.SketchManager;
+            bool old = sk.AddToDB;
+            ISketchSegment circle;
+            try { sk.AddToDB = true; circle = sk.CreateCircleByRadius(local[0], local[1], 0, 0.017); }
+            finally { sk.AddToDB = old; }
+            Require(circle != null && circle.Select4(false, null), "Broken-out profile selection failed.");
+            Require(drawing.CreateBreakOutSection(0.042), "CreateBreakOutSection returned false.");
+            Trace(log, "after CreateBreakOutSection");
+
+            doc.ClearSelection2(true);
+            Require(view.SetDisplayMode3(false, (int)swDisplayMode_e.swHIDDEN, false, false), "Cannot suppress hidden lines.");
+            drawing.ActivateView("");
+            var sheet = (double[])drawing.IGetCurrentSheet().GetProperties2();
+            double scale = sheet[2] / sheet[3];
+            old = sk.AddToDB;
+            try
+            {
+                sk.AddToDB = true;
+                double cursor = axis[0] - 0.004;
+                foreach (var slot in slots)
+                {
+                    double left = Project(math, view, slot[0], 0)[0] - 0.002;
+                    double right = Project(math, view, slot[1], 0)[0] + 0.002;
+                    if (left > cursor) AddCenterLine(sk, cursor, left, axis[1], scale);
+                    AddCenterLine(sk, left, right, axis[1], scale);
+                    cursor = right;
+                }
+                AddCenterLine(sk, cursor, axisEnd[0] + 0.004, axis[1], scale);
+            }
+            finally { sk.AddToDB = old; }
+            Trace(log, "before rebuild and export");
+            Require(doc.ForceRebuild3(false), "Rebuild after revisions failed.");
+            Require(doc.Save3((int)swSaveAsOptions_e.swSaveAsOptions_Silent, ref errors, ref warnings) && errors == 0,
+                "Could not save the main-view revision.");
+            Trace(log, "before main-view close and reopen");
+            CloseOwned(app, doc);
+            doc = null;
+            var reopened = app.OpenDoc6(drawingPath, (int)swDocumentTypes_e.swDocDRAWING,
+                (int)(swOpenDocOptions_e.swOpenDocOptions_Silent | swOpenDocOptions_e.swOpenDocOptions_ReadOnly),
+                "", ref errors, ref warnings);
+            Require(reopened != null && SamePath(reopened.GetPathName(), drawingPath), "Could not reopen the owned copy.");
+            doc = reopened;
+            Require(errors == 0, "Reopen error " + errors);
+            Trace(log, "after main-view reopen");
+            var main = ModelView((IDrawingDoc)doc);
+            var seen = new HashSet<string>();
+            for (IDisplayDimension dim = main.GetFirstDisplayDimension5(); dim != null; dim = dim.GetNext5())
+            {
+                var ann = (IAnnotation)dim.GetAnnotation();
+                string name = ann.GetName();
+                double goal;
+                double actual = dim.GetDimension2(0).SystemValue;
+                int attachments = ann.GetAttachedEntityCount3();
+                Require(seen.Add(name) && expected.TryGetValue(name, out goal) && Math.Abs(actual - goal) < Epsilon &&
+                    !ann.IsDangling() && attachments == 2 && !dim.GetOverride() && dim.ShowDimensionValue,
+                    "Invalid reopened dimension " + name + ": " + actual);
+                log.WriteLine("Readback " + name + " = " + actual * 1000 + " mm; attachments=" + attachments);
+            }
+            Require(seen.Count == expected.Count, "Reopened main-view dimension count differs.");
+            var pdf = (IExportPdfData)app.GetExportFileData((int)swExportDataFileType_e.swExportPdfData);
+            pdf.ViewPdfAfterSaving = false;
+            DrawingLayout.Compare((IDrawingDoc)doc, log, baseline);
+            Save(doc, target, pdf, log);
+            Trace(log, "after rebuild and export");
+        }
+        finally
+        {
+            app.SetUserPreferenceToggle(inputToggle, oldToggle);
+            Trace(log, "before CloseOwned");
+            if (doc != null) CloseOwned(app, doc);
+            Trace(log, "after CloseOwned");
+        }
+    }
+
+
     private static void SetNotes(IModelDoc2 doc, IDrawingDoc drawing, ISheet sheet, string[] title, TextWriter log)
     {
         IView sheetView = (IView)drawing.GetFirstView();
@@ -370,7 +682,7 @@ public static class SteppedShaftDrawing
         INote notice = (INote)doc.InsertNote(title[3]);
         Require(notice != null, "Cannot add the process-validation notice.");
         double[] props = (double[])sheet.GetProperties2();
-        Require(((IAnnotation)notice.GetAnnotation()).SetPosition2(0.035, props[6] - 0.055, 0),
+        Require(((IAnnotation)notice.GetAnnotation()).SetPosition2(0.250, props[6] - 0.030, 0),
             "Cannot position the process-validation notice.");
     }
 
@@ -420,6 +732,8 @@ public static class SteppedShaftDrawing
     {
         Require(!File.Exists(path), "Refusing to overwrite " + path);
         int errors = 0, warnings = 0;
+        if (path.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase) || path.EndsWith(".dwg", StringComparison.OrdinalIgnoreCase))
+            DrawingLayout.Validate((IDrawingDoc)doc, log);
         bool saved = doc.Extension.SaveAs(path, (int)swSaveAsVersion_e.swSaveAsCurrentVersion,
             (int)swSaveAsOptions_e.swSaveAsOptions_Silent, export, ref errors, ref warnings);
         log.WriteLine("SaveAs " + Path.GetFileName(path) + ": errors=" + errors + ", warnings=" + warnings);
@@ -427,9 +741,10 @@ public static class SteppedShaftDrawing
     }
 
     public static SteppedShaftDrawingReading Run(string model, string template, string target,
-        Dictionary<string, double> expected, string[] title, int scaleDenominator, TextWriter log)
+        Dictionary<string, double> expected, string[] title, int scaleDenominator, TextWriter log, double[][] featuredSegments, double[][] axialChain, bool visible)
     {
         ISldWorks app = Connect();
+        if (visible) app.Visible = true;
         string revision = app.RevisionNumber();
         Require(revision.Split('.')[0] == "31", "SolidWorks 2023 is required.");
         int inputToggle = (int)swUserPreferenceToggle_e.swInputDimValOnCreate;
@@ -451,15 +766,37 @@ public static class SteppedShaftDrawing
             owned = app.NewDocument(template, 0, 0, 0) as IModelDoc2;
             Require(owned != null && owned is IDrawingDoc, "Cannot create the GB template drawing.");
             IDrawingDoc drawing = (IDrawingDoc)owned;
+            var baseline = DrawingLayout.Snapshot(drawing, log, "BEFORE");
             ISheet sheet = drawing.IGetCurrentSheet();
             double[] props = (double[])sheet.GetProperties2();
             sheet.SetProperties2((int)props[0], (int)props[1], 1, scaleDenominator, true, props[5], props[6], props[7] != 0);
-            Require(sheet.GetTemplateName().IndexOf("gb", StringComparison.OrdinalIgnoreCase) >= 0,
+            string actualTemplate = sheet.GetTemplateName();
+            log.WriteLine("Requested drwdot path: " + template);
+            log.WriteLine("ISheet.GetTemplateName(): " + actualTemplate);
+            Require(actualTemplate.IndexOf("gb", StringComparison.OrdinalIgnoreCase) >= 0,
                 "The template does not reference a GB sheet format.");
-            IView view = drawing.CreateDrawViewFromModelView3(model, "*Front", props[5] / 2, props[6] * 0.56, 0);
-            if (view == null)
-                view = drawing.CreateDrawViewFromModelView3(model, "*\u524d\u89c6", props[5] / 2, props[6] * 0.56, 0);
-            Require(view != null, "Front view creation returned null.");
+            IView view = null;
+            if (featuredSegments == null)
+            {
+                view = drawing.CreateDrawViewFromModelView3(model, "*Front", props[5] / 2, props[6] * 0.56, 0)
+                    ?? drawing.CreateDrawViewFromModelView3(model, "*\u524d\u89c6", props[5] / 2, props[6] * 0.56, 0);
+            }
+            else
+            {
+                var viewNames = (Array)part.GetModelViewNames();
+                log.WriteLine("Model views: " + String.Join(",", (string[])viewNames));
+                foreach (string name in new[] { "*\u4e0a\u89c6", "*Top", "*\u4fef\u89c6" })
+                {
+                    view = drawing.CreateDrawViewFromModelView3(model, name, props[5] * 0.46, props[6] * 0.56, 0);
+                    if (view == null) continue;
+                    var t = (double[])view.ModelToViewTransform.ArrayData;
+                    log.WriteLine("Selected " + name + ": " + String.Join(",", t));
+                    Require(t[0] > 1 - Epsilon && t[5] > 1 - Epsilon && Math.Abs(t[1]) < Epsilon,
+                        "Main view must face the +Y keyways with X to the right.");
+                    break;
+                }
+            }
+            Require(view != null, "Could not create the requested model view.");
             // The first view can autoscale the sheet. Restore the requested
             // scale for the title block, sheet sketch, and model view together.
             sheet.SetProperties2((int)props[0], (int)props[1], 1, scaleDenominator, true, props[5], props[6], props[7] != 0);
@@ -476,7 +813,22 @@ public static class SteppedShaftDrawing
                 extension.SetUserPreferenceInteger((int)swUserPreferenceIntegerValue_e.swLineFontDimensionsThickness, opt, (int)swLineWeights_e.swLW_THIN),
                 "Could not set GB drawing line weights.");
             SetNotes(owned, drawing, sheet, title, log);
-            AddDimensions(app, owned, drawing, view, log);
+            if (featuredSegments == null) AddDimensions(app, owned, drawing, view, log);
+            else
+            {
+                drawing.ActivateView("");
+                owned.ViewZoomtofit2();
+                owned.GraphicsRedraw2();
+                if (System.Environment.GetEnvironmentVariable("D002_PROJECTION_DIAGNOSTIC") == "1")
+                {
+                    var diagnostic = (IExportPdfData)app.GetExportFileData((int)swExportDataFileType_e.swExportPdfData);
+                    diagnostic.ViewPdfAfterSaving = false;
+                    Save(owned, target + "-projection-diagnostic.pdf", diagnostic, log);
+                }
+                AddFeaturedDimensions(app, owned, drawing, view, featuredSegments, axialChain, log);
+                view.SetDisplayMode3(false, (int)swDisplayMode_e.swHIDDEN, false, false);
+
+            }
             Require(owned.ForceRebuild3(false), "Cannot rebuild the drawing.");
             string native = target + ".SLDDRW";
             Save(owned, native, null, log);
@@ -502,22 +854,25 @@ public static class SteppedShaftDrawing
                 Require(seen.Add(dimension.id) && expected.TryGetValue(dimension.id, out value) &&
                     Math.Abs(dimension.millimeters - value) <= 0.001, "Unexpected dimension: " + dimension.id);
                 Require(!dimension.dangling && dimension.attached_entities > 0 && !dimension.numeric_override &&
-                    dimension.shows_value && String.IsNullOrEmpty(dimension.suffix) &&
+                    dimension.shows_value && (String.IsNullOrEmpty(dimension.suffix) || dimension.suffix == ")" && dimension.prefix == "(") &&
                     String.IsNullOrEmpty(dimension.above) && String.IsNullOrEmpty(dimension.below) &&
-                    (dimension.prefix ?? "") == (dimension.id.StartsWith("D") ? DiameterSymbol : ""),
+                    ((dimension.prefix ?? "") == (dimension.id.StartsWith("D") ? DiameterSymbol : "") ||
+                    dimension.prefix == "(" && dimension.suffix == ")"),
                     "Dangling or overridden dimension: " + dimension.id + " prefix " + dimension.prefix);
             }
             var pdf = (IExportPdfData)app.GetExportFileData((int)swExportDataFileType_e.swExportPdfData);
             pdf.ViewPdfAfterSaving = false;
-            app.SetUserPreferenceToggle(pdfWeights, true);
+            DrawingLayout.Compare((IDrawingDoc)owned, log, baseline);
             Save(owned, target + ".pdf", pdf, log);
             Save(owned, target + ".dwg", null, log);
             return read;
         }
         finally
         {
-            app.SetUserPreferenceToggle(inputToggle, oldToggle);
-            app.SetUserPreferenceToggle(pdfWeights, oldPdfWeights);
+            try { app.SetUserPreferenceToggle(inputToggle, oldToggle); }
+            catch (COMException e) { log.WriteLine("Could not restore input preference: " + e.ErrorCode); }
+            try { app.SetUserPreferenceToggle(pdfWeights, oldPdfWeights); }
+            catch (COMException e) { log.WriteLine("Could not restore PDF preference: " + e.ErrorCode); }
             try { if (owned != null) CloseOwned(app, owned); }
             finally
             {

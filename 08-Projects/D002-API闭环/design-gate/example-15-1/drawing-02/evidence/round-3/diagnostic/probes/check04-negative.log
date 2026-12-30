@@ -1,0 +1,12 @@
+2026-12-30T12:00:34.1260801+09:00 BEFORE GetOpenDocumentByName
+2026-12-30T12:00:34.1275875+09:00 AFTER GetOpenDocumentByName
+2026-12-30T12:00:34.1275875+09:00 BEFORE ISldWorks.OpenDoc6
+2026-12-30T12:00:41.8183966+09:00 AFTER ISldWorks.OpenDoc6
+System.Management.Automation.MethodInvocationException: 使用“3”个参数调用“Run”时发生异常:“Cannot open the new drawing copy: 2” ---> System.InvalidOperationException: Cannot open the new drawing copy: 2
+   在 ExportFinalProbe.Run(String path, TextWriter log, String parameterJson)
+   在 CallSite.Target(Closure , CallSite , Object , String , Object , String )
+   --- 内部异常堆栈跟踪的结尾 ---
+   在 System.Management.Automation.ExceptionHandlingOps.CheckActionPreference(FunctionContext funcContext, Exception exception)
+   在 System.Management.Automation.Interpreter.ActionCallInstruction`2.Run(InterpretedFrame frame)
+   在 System.Management.Automation.Interpreter.EnterTryCatchFinallyInstruction.Run(InterpretedFrame frame)
+   在 System.Management.Automation.Interpreter.EnterTryCatchFinallyInstruction.Run(InterpretedFrame frame)

@@ -1,6 +1,8 @@
 # SolidWorks 2023 参数化建模接口
 
-共享阶梯轴命令行入口为 [build-stepped-shaft.ps1](build-stepped-shaft.ps1)。运行参数、金样及反向测试见 [一页复现说明](STEPPED-SHAFT-RUN.md)。Codex 已在 SolidWorks 2023 SP5.0 完成零件保存、关闭、重开及实际几何读回，Work 待独立运行。
+目标是让 Codex 依托本仓库成为 AI 机械工程师。只要求 Codex 实现和验收。能力必须进入共享目录，记录环境、输入、命令、预期结果和证据，使 Codex 新会话可按文档复现。仅留在本地或专属目录不算完成。
+
+共享阶梯轴命令行入口为 [build-stepped-shaft.ps1](build-stepped-shaft.ps1)。运行参数、金样及反向测试见 [一页复现说明](STEPPED-SHAFT-RUN.md)。Codex 已在 SolidWorks 2023 SP5.0 完成零件保存、关闭、重开及实际几何读回。
 
 ## 1. 当前已实现的连接层
 
