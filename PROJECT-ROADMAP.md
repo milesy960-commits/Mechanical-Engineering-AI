@@ -1,12 +1,13 @@
 # AI Mechanical Engineer — Project Roadmap
 
-## 当前状态摘要（2026-12-30）
+## 当前状态摘要（2026-12-31）
 
 - **方向**　目标是让 Codex 依托本仓库成为 AI 机械工程师。只要求 Codex 实现和验收。能力必须进入共享目录，记录环境、输入、命令、预期结果和证据，使 Codex 新会话可按文档复现。仅留在本地或专属目录不算完成。
 - **主线**：SolidWorks API／宏自动化。优先完成共享命令行建模、原生文件保存重开、实际几何回读和Codex复现。记录校验加固与新增计算模块暂停，既有工程质量门继续生效。
 - **D002**：Codex 已在 SolidWorks 2023 SP5.0 通过圆柱及五段阶梯轴零件回读，反向测试按实际几何正确拒绝。见 [操作记录](08-Projects/D002-API闭环/shaft-test/operation-log.md)。
-- **T-001 收尾**　[第 10 版证据](08-Projects/D002-API闭环/design-gate/example-15-1/drawing-02/evidence/closeout/README.md)。临时参数独立出图 1/1，正式连续冷启动 2/2，重开回读 7 个公差框、23 个尺寸和 15 个引线落点。等待验收，未合并，未作制造放行。后续单列 DWG 导出配置与 AutoCAD、CAXA 验收以及第二根轴通用性验证。
-- **D002 工程图返工**　[T-001 第四轮记录](08-Projects/D002-API闭环/design-gate/example-15-1/drawing-02/evidence/round-4/README.md)。从 6ca2c89 继续，旧图 15 个落点不合格，已在导出前拒绝。完整冷启动 7 次跑通 3 次，最终 A、B 连续通过。基准和对称度原生横向偏差为 0。Issue #10 第四轮已验收，待收尾，PR #6 未合并，状态 PARTIAL。D4 和 GetPolylines7 超时根因未知。后续单列 DWG 导出配置与 AutoCAD、CAXA 验收、第二根轴通用性测试。
+- **T-001 已验收**　[review-11 验收证据](08-Projects/D002-API闭环/design-gate/example-15-1/drawing-02/evidence/review-11/README.md)。临时参数独立出图 1/1，正式连续冷启动 2/2，重开回读 7 个公差框、23 个尺寸和 15 个引线落点。流程验证通过，未作制造放行。后续单列 DWG 导出配置与 AutoCAD、CAXA 验收以及第二根轴通用性验证。
+- **T-003 已验收**　Codex 单入口实施与验收，共享目录保留实现和新会话复现方法。
+- **D002 工程图返工历史**　[T-001 第四轮记录](08-Projects/D002-API闭环/design-gate/example-15-1/drawing-02/evidence/round-4/README.md)。从 6ca2c89 继续，旧图 15 个落点不合格，已在导出前拒绝。完整冷启动 7 次跑通 3 次，最终 A、B 连续通过。基准和对称度原生横向偏差为 0。第四轮及后续返工均已验收。D4 和 GetPolylines7 超时根因未知。后续单列 DWG 导出配置与 AutoCAD、CAXA 验收、第二根轴通用性测试。
 - **D002 工程图**：Codex 实机出图并重开回读 10 个关联尺寸，原图及改径图 PDF／DWG 已核对。已复核版面修订后的全轴点画线、尺寸文字及标题栏。线宽、DWG 字体和标题栏输入复核完成。详见 [线宽与字体复核](08-Projects/D002-API闭环/drawing-test/weight-revision.md)。
 - **D002 载荷到出图**：计算与尺寸来源关口已实现并回归，强度失败拒绝流转。例15-1七段整轴已核对教材、建模、重开并完成 A2 1:1 出图及回读。详见 [整轴记录](08-Projects/D002-API闭环/design-gate/example-15-1/operation-log.md)。
 - [x] P0 第一批：功率/转速/转矩、传动比、标准齿轮中心距、普通平键强度，已验收；[bd421a8](https://github.com/milesy960-commits/Mechanical-Engineering-AI/commit/bd421a839132a527f95e5fdf22761cbdd00fa8f6)。
