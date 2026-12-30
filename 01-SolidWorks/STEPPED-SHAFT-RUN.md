@@ -21,6 +21,6 @@ $LASTEXITCODE
 
 反向测试文件只改变第 2 段直径和两个对应轮廓半径。脚本应该生成 Ø32×35 mm 的第 2 段，按原金样核对时应返回 2（`mismatch`），报告第 2 段直径及体积不符。退出 1 表示输入或运行错误，保留该次记录并检查 `run.log`。反向用例沿用副本中的原始派生体积，验收值明确取独立金样。
 
-共享实现已入库，Codex 已有两次实机结果（正向通过及反向拒绝）。ChatGPT Work 待按同一说明在本地会话独立执行。整体为 **PARTIAL — ENTRYPOINT PARITY PENDING**。此处覆盖零件几何，工程图与制造放行另行验收。
+共享实现已入库，Codex 已有两次实机结果（正向通过及反向拒绝）。此处覆盖零件几何，工程图与制造放行另行验收。
 
 API 对照：[FeatureRevolve2 参数和选择标记](https://help.solidworks.com/2021/English/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeatureManager~FeatureRevolve2.html)（另对照 2023 本机 interop 签名）、[AddToDB](https://help.solidworks.com/2023/English/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.ISketchManager~CreateCircle.html)、[CylinderParams](https://help.solidworks.com/2022/English/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.ISurface~CylinderParams.html)、[平面参数示例](https://help.solidworks.com/2023/English/api/sldworksapi/get_normal_of_planar_surface_example_vb.htm)、[OpenDoc6](https://help.solidworks.com/2023/English/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.ISldWorks~OpenDoc6.html)。

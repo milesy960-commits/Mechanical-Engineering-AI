@@ -1,5 +1,7 @@
 # Shared SolidWorks drawing pipeline
 
+目标是让 Codex 依托本仓库成为 AI 机械工程师。只要求 Codex 实现和验收。能力必须进入共享目录，记录环境、输入、命令、预期结果和证据，使 Codex 新会话可按文档复现。仅留在本地或专属目录不算完成。
+
 `generate-engineering-drawing.ps1` is the shared command-line entry point for a model-driven drawing. It accepts a part, the validated shaft payload, the feature JSON, a drawing-parameter JSON file, a GB template directory, and a new output directory. It creates the base view and dimensions, runs the featured-main revision, then runs the view, section, annotation, datum, tolerance, roughness, layout, export, and reopen checks in order.
 
 The stage sources live in `drawing-stages/` and are copied into the D002 project only as the project record. The reusable implementation is the copy under `01-SolidWorks`.

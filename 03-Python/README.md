@@ -1,5 +1,7 @@
 # Python Mechanical Engineering Calculation Engine
 
+目标是让 Codex 依托本仓库成为 AI 机械工程师。只要求 Codex 实现和验收。能力必须进入共享目录，记录环境、输入、命令、预期结果和证据，使 Codex 新会话可按文档复现。仅留在本地或专属目录不算完成。
+
 ## Purpose
 Build reusable, unit-aware, testable engineering calculation modules. Calculators must be independent of any one course-design assignment.
 
@@ -15,7 +17,7 @@ Build reusable, unit-aware, testable engineering calculation modules. Calculator
 - data/reference/: structured reference datasets with source and applicability metadata.
 
 ## Implemented in v0.1
-- Work-machine useful power, drum speed and torque from tangential force, linear speed and drum diameter.
+- Driven-machine useful power, drum speed and torque from tangential force, linear speed and drum diameter.
 - Shaft torque from power and rotational speed.
 - Single-stage and multi-stage power/speed/torque transfer using per-stage ratio and efficiency; returns every shaft state, cumulative ratio/efficiency and stage/total power losses.
 - Ordinary V-belt design per Chapter 8: Table 8-2 KL, Table 8-3 linear mass, Table 8-4 P0, Table 8-5 ΔP0, Table 8-6 wrap-angle factor, Table 8-7 minimum pulley diameter, Table 8-8 service factor and Table 8-9 standard pulley diameters; includes speed interpolation between adjacent table columns (as in textbook Example 8-3), exact ratio-band/diameter/length matching, blank-cell rejection, and combined corrected-power/belt-count calculation.
