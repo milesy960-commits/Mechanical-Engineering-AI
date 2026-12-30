@@ -21,17 +21,17 @@ public static class PrintLayoutFix
         if (!ok) throw new InvalidOperationException(error);
     }
 
-    private static void PlaceRunout(IAnnotation a, double[] bounds, double along, double rise, TextWriter log)
+    private static void PlaceFrame(IAnnotation a, double[] bounds, double along, double rise, TextWriter log)
     {
         // Fraction of this view's width, plus paper clearance from its bottom edge.
         double x=bounds[0]+along*(bounds[2]-bounds[0]);
         double y=bounds[1]+rise;
-        log.WriteLine("Runout layout "+a.GetName()+" target_m="+x+","+y);
+        log.WriteLine("Frame layout "+a.GetName()+" target_m="+x+","+y);
         Require(a.SetPosition2(x,y,0) && !a.IsDangling() && a.GetAttachedEntityCount3()>0,
-            "Cannot place attached runout frame "+a.GetName());
+            "Cannot place attached tolerance frame "+a.GetName());
     }
 
-    public static void Run(string path, TextWriter log)
+    public static void Run(string path, TextWriter log, string parameterJson)
     {
         var app = DrawingLayout.Application();
         Require(Call(log, "GetOpenDocumentByName", () => app.GetOpenDocumentByName(path)) == null,
@@ -40,17 +40,22 @@ public static class PrintLayoutFix
         var doc = Call(log, "ISldWorks.OpenDoc6", () => app.OpenDoc6(path,
             (int)swDocumentTypes_e.swDocDRAWING, (int)swOpenDocOptions_e.swOpenDocOptions_Silent,
             "", ref errors, ref warnings));
-        Require(doc != null && errors == 0, "Cannot open the new drawing copy: " + errors);
+        // OpenDoc6 can leave our copy open with a missing referenced model.
+        // Only the exact new path may reach the existing guarded CloseDoc block.
+        if (doc == null && errors != 0) doc=app.GetOpenDocumentByName(path) as ModelDoc2;
+        Require(doc != null, "Cannot open the new drawing copy: " + errors);
         try
         {
             string opened = Call(log, "IModelDoc2.GetPathName", () => doc.GetPathName());
             Require(String.Equals(path, opened, StringComparison.OrdinalIgnoreCase), "Unexpected document path.");
+            Require(errors == 0, "Cannot open the new drawing copy: " + errors);
             var drawing = (IDrawingDoc)doc;
             var baseline = DrawingLayout.Snapshot(drawing, log, "BEFORE");
             var sheetView = Call(log, "IDrawingDoc.GetFirstView", () => (IView)drawing.GetFirstView());
             var main = Call(log, "IView.GetNextView", () => (IView)sheetView.GetNextView());
             var props = Call(log, "ISheet.GetProperties2", () => (double[])drawing.IGetCurrentSheet().GetProperties2());
             Require(props[4] != 0, "This is not a first-angle sheet.");
+            AnnotationGeometry.PlaceDatumsAndFinish(main,parameterJson,log);
             for(var view=main;view!=null;view=(IView)view.GetNextView())
             {
                 var bounds=(double[])view.GetOutline();
@@ -68,9 +73,11 @@ public static class PrintLayoutFix
                         log.WriteLine("Preserve symmetry frame position attached to slot width dimension.");
                     }
                     else if(xml.Contains("IGTOL-SRUN") && xml.Contains("0.015"))
-                        PlaceRunout(a,bounds,0.91,0.019,log);
+                        PlaceFrame(a,bounds,0.91,-0.002,log);
                     else if(xml.Contains("IGTOL-SRUN") && xml.Contains("0.025"))
                         radial.Add(a);
+                    else if(xml.Contains("IGTOL-CYL") && ((double[])a.GetPosition())[0]<((double[])view.Position)[0])
+                        PlaceFrame(a,bounds,0.44,-0.008,log);
                     Require(!a.IsDangling() && a.GetAttachedEntityCount3()>0,"Layout correction detached a frame.");
                 }
                 if(radial.Count>0)
@@ -78,11 +85,12 @@ public static class PrintLayoutFix
                     // The left and right frames retain their order when the view translates.
                     Require(radial.Count==2,"Expected a radial runout pair in "+view.Name);
                     radial.Sort((a,b)=>((double[])a.GetPosition())[0].CompareTo(((double[])b.GetPosition())[0]));
-                    PlaceRunout(radial[0],bounds,0.10,0.011,log);
-                    PlaceRunout(radial[1],bounds,0.58,0.009,log);
+                    PlaceFrame(radial[0],bounds,0.055,0.012,log);
+                    PlaceFrame(radial[1],bounds,0.596,0.009,log);
                 }
             }
             Require(Call(log,"IModelDoc2.ForceRebuild3",()=>doc.ForceRebuild3(false)),"Cannot rebuild final correction.");
+            AnnotationGeometry.Validate(drawing, parameterJson, log, "REBUILT");
             Require(Call(log,"IModelDoc2.Save3",()=>doc.Save3((int)swSaveAsOptions_e.swSaveAsOptions_Silent,
                 ref errors,ref warnings)) && errors==0,"Cannot save final correction.");
             DrawingLayout.Compare(drawing, log, baseline);

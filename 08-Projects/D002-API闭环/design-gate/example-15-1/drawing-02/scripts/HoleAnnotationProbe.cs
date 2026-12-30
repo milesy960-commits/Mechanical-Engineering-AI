@@ -69,7 +69,7 @@ public static class HoleAnnotationProbe
             }
             Require(pin != null && tap != null, "Could not match both actual hole edges.");
             AddHoleNote(doc,end,tap,"M8  \u6709\u6548\u6df1 18\n\u03a66.8 \u5e95\u5b54\u603b\u6df1 23",pos[0]+0.012,pos[1]+0.060);
-            AddHoleNote(doc,end,pin,"\u03a64 H7 (+0.012/0)  \u6df1 10",pos[0]-0.037,pos[1]-0.056);
+            AddHoleNote(doc,end,pin,"\u03a64 H7 (+0.012/0)  \u6df1 10",pos[0]-0.065,pos[1]-0.084);
             doc.ClearSelection2(true);
             Require(end.SelectEntity(pin,false) && end.SelectEntity(tap,true),"Cannot select hole centers.");
             int opt=(int)swUserPreferenceToggle_e.swInputDimValOnCreate;

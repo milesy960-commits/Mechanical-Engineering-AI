@@ -46,11 +46,10 @@ try {
     })
     $stageSources = @((Join-Path $PSScriptRoot ($Stage + '.cs')), (Join-Path $PSScriptRoot 'DrawingLayout.cs'))
     $references = @($dlls + 'System.dll')
-    if ($Stage -eq 'FinishProbe') {
-        $stageSources += Join-Path $PSScriptRoot 'DrawingParameterConfig.cs'
-        $references += 'System.Web.Extensions.dll'
-    }
-    if ($Stage -eq 'GdtProbe') {
+    $withGeometry = $Stage -in 'PrintLayoutFix','ExportFinalProbe'
+    $withParameters = $withGeometry -or $Stage -in 'FinishProbe','GdtProbe'
+    if ($withGeometry) { $stageSources += Join-Path $PSScriptRoot 'AnnotationGeometry.cs' }
+    if ($withParameters) {
         $stageSources += Join-Path $PSScriptRoot 'DrawingParameterConfig.cs'
         $references += 'System.Web.Extensions.dll'
     }
@@ -67,9 +66,7 @@ try {
     if ($Visible) { [DrawingLayout]::Show() }
     if ($Stage -eq 'RemovedSectionProbe') {
         $entry::Run([string]$copy, $SectionLabel, $SectionXMetres, $SectionColumn, $log)
-    } elseif ($Stage -eq 'FinishProbe') {
-        $entry::Run([string]$copy, $log, [string]$config)
-    } elseif ($Stage -eq 'GdtProbe') {
+    } elseif ($withParameters) {
         $entry::Run([string]$copy, $log, [string]$config)
     } else {
         $entry::Run([string]$copy, $log)

@@ -27,7 +27,14 @@ public static class DwgLayoutProbe
     {
         doc.ClearSelection2(true);
         var silhouette=entity as ISilhouetteEdge;
-        if(silhouette!=null)
+        var anchor=entity as ISketchPoint;
+        if(anchor!=null)
+        {
+            var sel=((ISelectionMgr)doc.SelectionManager).CreateSelectData();
+            sel.View=(View)view;
+            Require(anchor.Select4(false,sel),"Cannot select slot-width anchor.");
+        }
+        else if(silhouette!=null)
         {
             var sel=((ISelectionMgr)doc.SelectionManager).CreateSelectData();
             sel.View=(View)view;
@@ -96,10 +103,31 @@ public static class DwgLayoutProbe
                     Require(parents!=null && parents.Length==2,"No valid model geometry for "+dimName);
                     if(sym)
                     {
-                        var target=parents.GetValue(0);
-                        var o=(double[])view.GetOutline();
-                        Recreate(doc,view,a,target,data,"SYMMETRY",dimName=="KeyWidthA"?"0.012":"0.015",
-                            o[2]+0.003,o[3]-0.024,log);
+                        // A free leader attachment snaps back to the model edge on rebuild.
+                        // Keep the anchor in the section view, exactly on the width arrow.
+                        var data2=(IDisplayData)((IAnnotation)match.GetAnnotation()).GetDisplayData();
+                        Require(data2.GetArrowHeadCount()==2,"Missing width arrows for "+dimName);
+                        var lo=(double[])data2.GetArrowHeadAtIndex2(0);
+                        var hi=(double[])data2.GetArrowHeadAtIndex2(1);
+                        Require(Math.Abs(lo[0]-hi[0])<1e-6,"Expected vertical slot width.");
+                        double x=hi[0], y=Math.Max(lo[1],hi[1]);
+                        var origin=(double[])view.Position;
+                        var scale=view.ScaleDecimal;
+                        Require(scale>0 && drawing.ActivateView(view.Name),"Cannot activate section view.");
+                        doc.ClearSelection2(true);
+                        var manager=doc.SketchManager;
+                        var old=manager.AddToDB;
+                        ISketchPoint anchor;
+                        try
+                        {
+                            manager.AddToDB=true; // do not snap to the closest model vertex
+                            anchor=manager.CreatePoint((x-origin[0])/scale,(y-origin[1])/scale,0);
+                        }
+                        finally { manager.AddToDB=old; }
+                        Require(anchor!=null,"Cannot create the width reference in "+view.Name);
+                        log.WriteLine("Symmetry view point {0} mm={1:F4},{2:F4}",dimName,x*1000,y*1000);
+                        Recreate(doc,view,a,anchor,data,"SYMMETRY",dimName=="KeyWidthA"?"0.012":"0.015",
+                            x,y+0.024,log);
                     }
                     else
                     {

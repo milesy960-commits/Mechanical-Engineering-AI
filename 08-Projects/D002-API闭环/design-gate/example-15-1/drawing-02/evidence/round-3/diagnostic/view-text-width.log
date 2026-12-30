@@ -1,0 +1,109 @@
+2026-12-30T11:45:28.8837779+09:00 BEFORE GetOpenDocumentByName
+2026-12-30T11:45:28.8861850+09:00 AFTER GetOpenDocumentByName
+2026-12-30T11:45:28.8861850+09:00 BEFORE ISldWorks.OpenDoc6
+2026-12-30T11:45:37.2806343+09:00 AFTER ISldWorks.OpenDoc6
+2026-12-30T11:45:37.2816300+09:00 BEFORE IModelDoc2.GetPathName
+2026-12-30T11:45:37.2886270+09:00 AFTER IModelDoc2.GetPathName
+VIEW BEFORE 工程图视图1 xy_mm=249.2400,235.2000 outline_mm=39.8400,185.8000,458.6400,284.6000
+VIEW BEFORE 工程图视图2 xy_mm=510.6400,235.2000 outline_mm=461.2400,185.8000,560.0400,284.6000
+VIEW BEFORE 剖面视图 A-A xy_mm=130.6800,105.0000 outline_mm=81.2800,55.6000,180.0800,154.4000
+VIEW BEFORE 剖面视图 B-B xy_mm=255.4200,105.0000 outline_mm=206.0200,55.6000,304.8200,154.4000
+VIEW BEFORE 局部视图 E (2 : 1) xy_mm=535.9170,71.7805 outline_mm=367.9170,105.2805,427.9170,147.2805
+VIEW BEFORE count=5
+2026-12-30T11:45:37.4980673+09:00 BEFORE IDrawingDoc.GetFirstView
+2026-12-30T11:45:37.5052092+09:00 AFTER IDrawingDoc.GetFirstView
+2026-12-30T11:45:37.5052092+09:00 BEFORE IView.GetNextView
+2026-12-30T11:45:37.5116342+09:00 AFTER IView.GetNextView
+2026-12-30T11:45:37.5116342+09:00 BEFORE ISheet.GetProperties2
+2026-12-30T11:45:37.5450868+09:00 AFTER ISheet.GetProperties2
+2026-12-30T11:45:37.5461188+09:00 BEFORE Reopen.ForceRebuild3
+2026-12-30T11:45:37.8329932+09:00 AFTER Reopen.ForceRebuild3
+LAYOUT sheet_mm=594.0000,420.0000 frame_mm=25.0000,10.0000,584.0000,410.0000 title_mm=404.0000,10.0000,584.0000,66.0000
+LAYOUT OK 图纸1/swNote/细节项目254 box_mm=249.7542,385.0000,280.6201,390.1009
+LAYOUT OK 图纸1/swNote/细节项目281 box_mm=38.8490,339.5000,127.8174,376.1162
+LAYOUT OK VIEW 工程图视图1 box_mm=39.8400,185.8000,458.6400,284.6000
+LAYOUT OK 工程图视图1/swSFSymbol/细节项目270 box_mm=75.4962,262.7000,128.4270,299.1995
+LAYOUT OK 工程图视图1/swSFSymbol/细节项目271 box_mm=129.8113,204.2000,144.1389,299.1995
+LAYOUT OK 工程图视图1/swSFSymbol/细节项目272 box_mm=180.2400,267.7000,201.1389,299.1995
+LAYOUT OK 工程图视图1/swSFSymbol/细节项目273 box_mm=244.2400,200.2000,271.1389,299.1995
+LAYOUT OK 工程图视图1/swSFSymbol/细节项目274 box_mm=416.2400,267.3503,477.5389,279.5995
+LAYOUT OK 工程图视图1/swSFSymbol/细节项目275 box_mm=413.7427,255.5449,426.5389,284.5995
+LAYOUT OK 工程图视图1/swDisplayDimension/D1 box_mm=81.3699,207.7000,89.7480,270.2386
+LAYOUT OK 工程图视图1/swDisplayDimension/D2 box_mm=151.7254,204.2000,155.7480,266.2000
+LAYOUT OK 工程图视图1/swDisplayDimension/D3 box_mm=204.3699,202.7000,212.7480,270.3626
+LAYOUT OK 工程图视图1/swDisplayDimension/D4 box_mm=274.3699,200.2000,282.7480,270.2000
+LAYOUT OK 工程图视图1/swDisplayDimension/D5 box_mm=322.7254,194.2000,326.7480,276.2000
+LAYOUT OK 工程图视图1/swDisplayDimension/D6 box_mm=369.7254,196.7000,373.7480,273.7000
+LAYOUT OK 工程图视图1/swDisplayDimension/D7 box_mm=424.3699,202.7000,432.7480,270.3626
+LAYOUT OK 工程图视图1/swDisplayDimension/A1 box_mm=244.2400,270.2000,320.2400,304.1000
+LAYOUT OK 工程图视图1/swDisplayDimension/A2 box_mm=180.2400,267.7000,320.2400,318.1000
+LAYOUT OK 工程图视图1/swDisplayDimension/A3 box_mm=48.2400,260.7000,130.2400,304.1000
+LAYOUT OK 工程图视图1/swDisplayDimension/A4 box_mm=313.8900,276.2000,338.5900,304.1000
+LAYOUT OK 工程图视图1/swDisplayDimension/A5 box_mm=320.2400,273.7000,414.2400,318.1000
+LAYOUT OK 工程图视图1/swDisplayDimension/A6 box_mm=414.2400,265.7000,450.2400,304.1000
+LAYOUT OK 工程图视图1/swDisplayDimension/A7 box_mm=48.2400,260.7000,450.2400,331.1000
+LAYOUT OK 工程图视图1/swDisplayDimension/A8 box_mm=130.2400,266.2000,180.2400,304.1000
+LAYOUT OK 工程图视图1/swDisplayDimension/K1 box_mm=48.2400,166.8000,128.2400,235.2000
+LAYOUT OK 工程图视图1/swDisplayDimension/K2 box_mm=247.2400,166.8000,317.2400,235.2000
+LAYOUT OK 工程图视图1/swDisplayDimension/K3 box_mm=310.8900,158.8000,326.6932,235.2000
+LAYOUT OK 工程图视图1/swDatumTag/细节项目260/A box_mm=224.7400,202.7000,231.7400,277.2000
+LAYOUT OK 工程图视图1/swDatumTag/细节项目261/B box_mm=448.2400,267.7000,465.7400,289.2000
+LAYOUT OK 工程图视图1/swDatumTag/细节项目262/C box_mm=101.7400,207.7000,108.7400,277.2000
+LAYOUT OK 工程图视图1/swDatumTag/细节项目263/D box_mm=308.7400,270.2000,315.7400,289.2000
+LAYOUT OK 工程图视图1/swGTol/细节项目276 box_mm=414.2366,197.8000,445.7299,255.5449
+LAYOUT OK 工程图视图1/swGTol/细节项目283 box_mm=50.2400,189.8000,106.5019,207.7000
+LAYOUT OK 工程图视图1/swGTol/细节项目284 box_mm=244.2400,187.8000,307.5259,200.2000
+LAYOUT OK 工程图视图1/swGTol/细节项目285 box_mm=180.2400,184.0000,240.2069,202.7000
+LAYOUT OK 工程图视图1/swGTol/细节项目286 box_mm=416.2400,184.0000,479.2069,202.7000
+LAYOUT OK VIEW 工程图视图2 box_mm=461.2400,185.8000,560.0400,284.6000
+LAYOUT OK 工程图视图2/swDisplayDimension/PinOffset box_mm=488.2900,164.2000,516.9900,235.2000
+LAYOUT OK 工程图视图2/swNote/细节项目258 box_mm=507.5272,233.7776,548.6712,295.2314
+LAYOUT OK 工程图视图2/swNote/细节项目259 box_mm=473.5103,174.2000,510.5755,234.3788
+LAYOUT OK VIEW 剖面视图 A-A box_mm=81.2800,55.6000,180.0800,154.4000
+LAYOUT OK 剖面视图 A-A/swSFSymbol/细节项目277 box_mm=151.9581,97.0000,167.5789,151.9995
+LAYOUT OK 剖面视图 A-A/swSFSymbol/细节项目278 box_mm=152.1800,80.0000,180.5789,97.0000
+LAYOUT OK 剖面视图 A-A/swDisplayDimension/KeyWidthA box_mm=156.9906,90.6500,167.8800,119.3500
+LAYOUT OK 剖面视图 A-A/swDisplayDimension/KeyDepthA box_mm=95.9685,67.2500,152.1800,105.0000
+LAYOUT OK 剖面视图 A-A/swGTol/细节项目287 box_mm=152.1800,97.0000,202.3543,130.4000
+LAYOUT OK 剖面视图 A-A/swNote/细节项目255 box_mm=128.0491,161.0750,133.2904,165.5890
+LAYOUT OK VIEW 剖面视图 B-B box_mm=206.0200,55.6000,304.8200,154.4000
+LAYOUT OK 剖面视图 B-B/swSFSymbol/细节项目279 box_mm=280.0700,95.0000,292.3189,151.9995
+LAYOUT OK 剖面视图 B-B/swSFSymbol/细节项目280 box_mm=282.9200,80.0000,305.3189,95.0000
+LAYOUT OK 剖面视图 B-B/swDisplayDimension/KeyWidthB box_mm=288.9610,88.6500,308.2200,121.3500
+LAYOUT OK 剖面视图 B-B/swDisplayDimension/KeyDepthB box_mm=211.6749,57.5000,282.9200,105.0000
+LAYOUT OK 剖面视图 B-B/swGTol/细节项目288 box_mm=282.9200,95.0000,327.0894,130.4000
+LAYOUT OK 剖面视图 B-B/swNote/细节项目256 box_mm=252.7779,161.0750,258.0304,165.5890
+LAYOUT OK VIEW 局部视图 E (2 : 1) box_mm=367.9170,105.2805,427.9170,147.2805
+LAYOUT OK 局部视图 E (2 : 1)/swNote/细节项目257 box_mm=393.7594,142.0643,401.7524,153.1161
+LAYOUT OK 局部视图 E (2 : 1)/swNote/细节项目282 box_mm=396.7831,121.2805,442.0469,134.9737
+LAYOUT views=5 annotations=52 format_entities=94 failures=0
+GEOMETRY BEGIN REOPEN
+GEOMETRY BODY 图纸1/细节项目254 流程验证，不用于制造 box_mm=250.0000,385.0000,280.6201,388.5000
+GEOMETRY BODY 图纸1/细节项目281 技术要求 1. 45钢调质，217～255 HBW。 2. 未注尺寸公差 GB/T 1804-m box_mm=39.0000,339.5000,127.8174,374.5000
+GEOMETRY CONTOUR 工程图视图1 segments=701 scale=1
+GEOMETRY CUTS stations_mm=88.2400,282.2400 texts=80
+GEOMETRY letter=A xy_mm=79.4029,179.3788
+VIEW AFTER-REJECTED 工程图视图1 xy_mm=249.2400,235.2000 outline_mm=39.8400,185.8000,458.6400,284.6000
+VIEW AFTER-REJECTED 工程图视图2 xy_mm=510.6400,235.2000 outline_mm=461.2400,185.8000,560.0400,284.6000
+VIEW AFTER-REJECTED 剖面视图 A-A xy_mm=130.6800,105.0000 outline_mm=81.2800,55.6000,180.0800,154.4000
+VIEW AFTER-REJECTED 剖面视图 B-B xy_mm=255.4200,105.0000 outline_mm=206.0200,55.6000,304.8200,154.4000
+VIEW AFTER-REJECTED 局部视图 E (2 : 1) xy_mm=535.9170,71.7805 outline_mm=367.9170,105.2805,427.9170,147.2805
+VIEW AFTER-REJECTED count=5
+2026-12-30T11:46:42.2810426+09:00 BEFORE IModelDoc2.GetTitle
+2026-12-30T11:46:42.2840447+09:00 AFTER IModelDoc2.GetTitle
+2026-12-30T11:46:42.2840447+09:00 BEFORE ISldWorks.GetDocuments
+2026-12-30T11:46:42.3174312+09:00 AFTER ISldWorks.GetDocuments
+2026-12-30T11:46:42.3358526+09:00 BEFORE ISldWorks.CloseDoc
+2026-12-30T11:46:42.5435359+09:00 AFTER ISldWorks.CloseDoc
+System.Management.Automation.MethodInvocationException: 使用“3”个参数调用“Run”时发生异常:“服务器出现意外情况。 (异常来自 HRESULT:0x80010105 (RPC_E_SERVERFAULT))” ---> System.Runtime.InteropServices.COMException: 服务器出现意外情况。 (异常来自 HRESULT:0x80010105 (RPC_E_SERVERFAULT))
+   在 SolidWorks.Interop.sldworks.IDisplayData.GetTextInBoxWidthAtIndex(Int32 Index)
+   在 DrawingLayout.TextBox(Bounds b, IDisplayData d, Int32 i)
+   在 AnnotationGeometry.CutLabels(IView main)
+   在 AnnotationGeometry.Validate(IDrawingDoc drawing, String path, TextWriter writer, String phase)
+   在 ExportFinalProbe.Run(String path, TextWriter log, String parameterJson)
+   在 CallSite.Target(Closure , CallSite , Object , String , Object , String )
+   --- 内部异常堆栈跟踪的结尾 ---
+   在 System.Management.Automation.ExceptionHandlingOps.CheckActionPreference(FunctionContext funcContext, Exception exception)
+   在 System.Management.Automation.Interpreter.ActionCallInstruction`2.Run(InterpretedFrame frame)
+   在 System.Management.Automation.Interpreter.EnterTryCatchFinallyInstruction.Run(InterpretedFrame frame)
+   在 System.Management.Automation.Interpreter.EnterTryCatchFinallyInstruction.Run(InterpretedFrame frame)

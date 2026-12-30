@@ -21,6 +21,18 @@ public static class DrawingParameterConfig
         return root;
     }
 
+    public static Dictionary<string,string> DatumDimensions(string path)
+    {
+        var map = new Dictionary<string,string>();
+        foreach (var pair in (Dictionary<string,object>)Load(path)["datums"])
+        {
+            var data = (Dictionary<string,object>)pair.Value;
+            map.Add(pair.Key,(string)data["dimension"]);
+        }
+        if (map.Count == 0) throw new InvalidDataException("No datum dimensions.");
+        return map;
+    }
+
     public static GeometricTolerance[] GeometricTolerances(string path)
     {
         var root = Load(path);

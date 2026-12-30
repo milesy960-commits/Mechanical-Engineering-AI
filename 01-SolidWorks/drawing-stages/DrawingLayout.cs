@@ -55,7 +55,7 @@ public static class DrawingLayout
         if (fixedViews && moved) throw new InvalidOperationException("Unexpected view movement. See VIEW MOVED.");
     }
 
-    sealed class Bounds
+    internal sealed class Bounds
     {
         public double Left = Double.PositiveInfinity, Bottom = Double.PositiveInfinity;
         public double Right = Double.NegativeInfinity, Top = Double.NegativeInfinity;
@@ -86,7 +86,7 @@ public static class DrawingLayout
         return outside ? (title ? "OUTSIDE_FRAME+TITLE_BLOCK" : "OUTSIDE_FRAME") : title ? "TITLE_BLOCK" : "OK";
     }
 
-    static void TextBox(Bounds b, IDisplayData d, int i)
+    internal static void TextBox(Bounds b, IDisplayData d, int i)
     {
         var p = (double[])d.GetTextPositionAtIndex(i);
         double w = d.GetTextInBoxWidthAtIndex(i);

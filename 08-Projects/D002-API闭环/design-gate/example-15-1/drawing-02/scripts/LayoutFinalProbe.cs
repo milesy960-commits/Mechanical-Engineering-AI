@@ -92,7 +92,7 @@ public static class LayoutFinalProbe
                 {
                     Require(rightBearing!=null && shoulder!=null,"Missing main-view bearing or shoulder finish.");
                     // Paper clearances relative to this view's upper-right corner (metres).
-                    PlaceFinish(rightBearing,outline[2]+0.013,outline[3]-0.015,log);
+                    PlaceFinish(rightBearing,outline[2]-0.059,outline[3]+0.003,log);
                     PlaceFinish(shoulder,outline[2]-0.038,outline[3]-0.010,log);
                 }
             }

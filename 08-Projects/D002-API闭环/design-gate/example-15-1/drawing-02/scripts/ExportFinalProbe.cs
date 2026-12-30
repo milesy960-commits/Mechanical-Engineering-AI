@@ -22,7 +22,7 @@ public static class ExportFinalProbe
         if (!ok) throw new InvalidOperationException(error);
     }
 
-    public static void Run(string path, TextWriter log)
+    public static void Run(string path, TextWriter log, string parameterJson)
     {
         var app = DrawingLayout.Application();
         Require(Call(log, "GetOpenDocumentByName", () => app.GetOpenDocumentByName(path)) == null,
@@ -31,18 +31,27 @@ public static class ExportFinalProbe
         var doc = Call(log, "ISldWorks.OpenDoc6", () => app.OpenDoc6(path,
             (int)swDocumentTypes_e.swDocDRAWING, (int)swOpenDocOptions_e.swOpenDocOptions_Silent,
             "", ref errors, ref warnings));
-        Require(doc != null && errors == 0, "Cannot open the new drawing copy: " + errors);
+        // OpenDoc6 can leave our copy open with a missing referenced model.
+        // Only the exact new path may reach the existing guarded CloseDoc block.
+        if (doc == null && errors != 0) doc=app.GetOpenDocumentByName(path) as ModelDoc2;
+        Require(doc != null, "Cannot open the new drawing copy: " + errors);
         try
         {
             string opened = Call(log, "IModelDoc2.GetPathName", () => doc.GetPathName());
             Require(String.Equals(path, opened, StringComparison.OrdinalIgnoreCase), "Unexpected document path.");
+            Require(errors == 0, "Cannot open the new drawing copy: " + errors);
             var drawing = (IDrawingDoc)doc;
             var baseline = DrawingLayout.Snapshot(drawing, log, "BEFORE");
             var sheetView = Call(log, "IDrawingDoc.GetFirstView", () => (IView)drawing.GetFirstView());
             var main = Call(log, "IView.GetNextView", () => (IView)sheetView.GetNextView());
             var props = Call(log, "ISheet.GetProperties2", () => (double[])drawing.IGetCurrentSheet().GetProperties2());
             Require(props[4] != 0, "This is not a first-angle sheet.");
-            try { DrawingLayout.Validate(drawing, log); }
+            try
+            {
+                Require(Call(log,"Reopen.ForceRebuild3",()=>doc.ForceRebuild3(false)),"Reopen rebuild failed.");
+                DrawingLayout.Validate(drawing, log);
+                AnnotationGeometry.Validate(drawing, parameterJson, log, "REOPEN");
+            }
             catch
             {
                 DrawingLayout.Snapshot(drawing, log, "AFTER-REJECTED");

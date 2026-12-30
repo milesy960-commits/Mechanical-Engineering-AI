@@ -1,5 +1,7 @@
 # Drawing-02 reproduction and checks
 
+[Round 3 native checks, full sheets and known limits](evidence/round-3/README.md) · [run A](review-08/run-A/) · [run B](review-08/run-B/). Status remains PARTIAL. When invoking a stage directly, pass `-ConfigurationJson` with `drawing-parameters.json` to GdtProbe, FinishProbe, PrintLayoutFix and ExportFinalProbe. Keep the part referenced by each drawing in its original location.
+
 The approved axial chain is in axial-dimension-chain.md. This stage uses the model-02 reviewed part and the common SolidWorks 2023 drawing entry point with axial-dimensions.json. Use a GB A2 template at 1:1. Keep the referenced part and earlier drawings at their existing paths. The main-view revision PDF is a review checkpoint.
 
 Use Windows PowerShell 5.1 STA. The reusable one-command entry point is `01-SolidWorks/generate-engineering-drawing.ps1`. It reads the part, expected shaft payload, feature JSON, `drawing-parameters.json`, the GB template directory, and `axial-dimensions.json`, then runs the main-view revision and staged probes in one fresh output directory. Run it through `01-SolidWorks/run-engineering-drawing-watchdog.ps1` for the five-minute external timeout. The scripts in this directory mirror the shared `01-SolidWorks/drawing-stages` sources for project evidence.

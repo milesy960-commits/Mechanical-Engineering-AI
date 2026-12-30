@@ -5,7 +5,7 @@
 - **方向**：ChatGPT Work 与 Codex 是能力对等的独立设计入口，共用知识库、计算引擎、规范与工具。AI 负责设计与画图，仓库负责算得对、画得对、查得出来。
 - **主线**：SolidWorks API／宏自动化。优先完成共享命令行建模、原生文件保存重开、实际几何回读和双入口复现。记录校验加固与新增计算模块暂停，既有工程质量门继续生效。
 - **D002**：Codex 已在 SolidWorks 2023 SP5.0 通过圆柱及五段阶梯轴零件回读，反向测试按实际几何正确拒绝。Work 待独立复现，整体 **PARTIAL — ENTRYPOINT PARITY PENDING**。见 [操作记录](08-Projects/D002-API闭环/shaft-test/operation-log.md)。
-- **D002 工程图返工**　[第二轮实机记录](08-Projects/D002-API闭环/design-gate/example-15-1/drawing-02/evidence/round-2/README.md)。原件被导出前检查拒绝。两次独立冷启动出图均通过图框检查。A–D 未对齐，Work 未独立验收，状态 PARTIAL。
+- **D002 工程图返工**　[第三轮实机记录](08-Projects/D002-API闭环/design-gate/example-15-1/drawing-02/evidence/round-3/README.md)。基线图触发 23 条检查失败并在导出前退出。两次冷启动重建、重开后均确认基准和对称度对齐，四处指定干涉已消除。角点引线未处理，Work 未独立验收，状态 PARTIAL。
 - **D002 工程图**：Codex 实机出图并重开回读 10 个关联尺寸，原图及改径图 PDF／DWG 已核对。已复核版面修订后的全轴点画线、尺寸文字及标题栏。线宽、DWG 字体和标题栏输入复核完成，Work 待独立执行。详见 [线宽与字体复核](08-Projects/D002-API闭环/drawing-test/weight-revision.md)。
 - **D002 载荷到出图**：计算与尺寸来源关口已实现并回归，强度失败拒绝流转。例15-1七段整轴已核对教材、建模、重开并完成 A2 1:1 出图及回读。Work 待独立复现。详见 [整轴记录](08-Projects/D002-API闭环/design-gate/example-15-1/operation-log.md)。
 - [x] P0 第一批：功率/转速/转矩、传动比、标准齿轮中心距、普通平键强度，已验收；[bd421a8](https://github.com/milesy960-commits/Mechanical-Engineering-AI/commit/bd421a839132a527f95e5fdf22761cbdd00fa8f6)。

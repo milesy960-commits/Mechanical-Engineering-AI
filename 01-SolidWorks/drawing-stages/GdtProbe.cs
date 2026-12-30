@@ -64,7 +64,7 @@ public static class GdtProbe
         int attached=ann.GetAttachedEntityCount3();
         bool dangling=ann.IsDangling();
         log.WriteLine("Annotation moved="+moved+", attachments="+attached+", dangling="+dangling);
-        Require(!dangling && attached>0,
+        Require(moved && !dangling && attached>0,
             "Datum is not attached: "+label);
     }
     static string DatumXml(params string[] labels)
@@ -140,14 +140,22 @@ public static class GdtProbe
                 (int)swUserPreferenceIntegerValue_e.swDetailingDatumDisplayType,
                 (int)swDatumDisplayType_e.swDatumDisplayType_Square);
             log.WriteLine("Document detailing standard GB="+gb+" datum display square="+squareDatum);
-            var p=Position(bearingLeft); Datum(doc,main,bearingLeft,"A",p[0]+0.016,p[1]+0.013,log);
-            p=Position(bearingRight); Datum(doc,main,bearingRight,"B",p[0]+0.030,p[1]+0.025,log);
-            var math=(IMathUtility)app.GetMathUtility();
-            // C is the first shaft segment axis and D is the fourth segment axis.
-            // Attach both datums to the associative diameter dimensions so the
-            // datum symbols follow model geometry after regeneration.
-            p=Position(first); Datum(doc,main,first,"C",p[0]+0.016,p[1]+0.013,log);
-            p=Position(gear); Datum(doc,main,gear,"D",p[0]+0.030,p[1]+0.025,log);
+            // Keep the model silhouette attachment. PrintLayoutFix will check
+            // the actual triangle side after the final diameter layout.
+            double[] p;
+            foreach(var datum in DrawingParameterConfig.DatumDimensions(parameterJson))
+            {
+                var d=FindDimension(main,datum.Value);
+                var dim=(IAnnotation)d.GetAnnotation();
+                var data=(IDisplayData)dim.GetDisplayData();
+                var edge=((Array)dim.GetAttachedEntities3()).GetValue(0) as ISilhouetteEdge;
+                Require(data.GetArrowHeadCount()==2 && edge!=null,"Missing datum silhouette on "+datum.Value);
+                var point=(double[])((IMathPoint)edge.GetStartPoint().MultiplyTransform(main.ModelToViewTransform)).ArrayData;
+                var one=(double[])data.GetArrowHeadAtIndex2(0);
+                var two=(double[])data.GetArrowHeadAtIndex2(1);
+                double side=point[1]>(one[1]+two[1])/2 ? 1 : -1;
+                Datum(doc,main,d,datum.Key,one[0],point[1]+side*0.009,log);
+            }
             var radial1=DrawingParameterConfig.FindTolerance(parameterJson,"shaft_segment_1_axis","circular_runout");
             var radial4=DrawingParameterConfig.FindTolerance(parameterJson,"shaft_segment_4_axis","circular_runout");
             foreach(var pair in new[] { new object[]{first,radial1}, new object[]{gear,radial4} })
