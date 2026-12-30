@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Part,
     [Parameter(Mandatory)][string]$ExpectedJson,
@@ -17,6 +17,12 @@ $root = Split-Path -Parent $PSScriptRoot
 $parameterPath = (Resolve-Path -LiteralPath $ParameterJson).Path
 & (Join-Path $PSScriptRoot 'validate-drawing-parameters.ps1') -ParameterJson $parameterPath | Set-Content -LiteralPath (Join-Path $out 'parameter-gate.json') -Encoding UTF8
 $parameters = Get-Content -LiteralPath $parameterPath -Raw -Encoding UTF8 | ConvertFrom-Json
+$planDir = Split-Path -Parent $parameterPath
+$plan = Get-Content -LiteralPath (Join-Path $planDir 'leader-plan.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+if ((Resolve-Path -LiteralPath (Join-Path $planDir $plan.shaft)).Path -ne (Resolve-Path -LiteralPath $ExpectedJson).Path -or
+    (Resolve-Path -LiteralPath (Join-Path $planDir $plan.features)).Path -ne (Resolve-Path -LiteralPath $FeatureJson).Path) {
+    throw 'Leader targets must use the same shaft and features as the drawing.'
+}
 $titlePath = Join-Path $out 'title.json'
 $titleText = $parameters.title | ConvertTo-Json -Depth 5
 [IO.File]::WriteAllText($titlePath, $titleText + [Environment]::NewLine, [Text.UTF8Encoding]::new($false))
@@ -29,7 +35,7 @@ $session = Start-DrawingSolidWorks -LogPath $processLog
 try {
 $build = Join-Path $PSScriptRoot 'build-stepped-shaft-drawing.ps1'
 $buildArgs = @{ Part=$Part; ExpectedJson=$ExpectedJson; TitleJson=$titlePath; TemplateDirectory=$TemplateDirectory; OutputDirectory=$base }
-if ($AxialChainJson) { $buildArgs.AxialChainJson = $AxialChainJson }
+if ($AxialChainJson) { $buildArgs.AxialChainJson = $AxialChainJson; $buildArgs.LowerFirst = $plan.lower_first }
 if ($Visible) { $buildArgs.Visible = $true }
 & $build @buildArgs
 if ($LASTEXITCODE -ne 0) { throw "Base drawing generation failed with exit code $LASTEXITCODE" }

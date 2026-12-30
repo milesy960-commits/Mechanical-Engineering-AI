@@ -1,0 +1,15 @@
+GEOMETRY FAIL LANDING Ra-D1 工程图视图1/细节项目270 Ra 1.6 tip_mm=128.4270,262.7000 Y_fixed_X_range=262.7000,60.5400,117.9400 visible=True attached=True
+GEOMETRY FAIL LANDING Ra-D2 工程图视图1/细节项目271 Ra 1.6 tip_mm=130.2400,204.2000 Y_fixed_X_range=266.2000,137.7400,172.7400 visible=True attached=True
+GEOMETRY FAIL LANDING Ra-D3 工程图视图1/细节项目272 Ra 1 tip_mm=180.2400,267.7000 Y_fixed_X_range=267.7000,189.8400,234.6400 visible=True attached=True
+GEOMETRY FAIL LANDING Ra-D4 工程图视图1/细节项目273 Ra 1.6 tip_mm=244.2400,200.2000 Y_fixed_X_range=270.2000,255.6400,308.8400 visible=True attached=True
+GEOMETRY FAIL LANDING Ra-D7 工程图视图1/细节项目274 Ra 1 tip_mm=416.2400,267.7000 Y_fixed_X_range=267.7000,419.6400,444.8400 visible=True attached=True
+GEOMETRY FAIL LANDING Ra-face 工程图视图1/细节项目275 Ra 2 tip_mm=414.2400,255.5449 X_fixed_Y_range=414.2400,269.7100,273.6900 visible=True attached=True
+GEOMETRY FAIL LANDING Axial 工程图视图1/细节项目276 <IGTOL-SRUN> 0.015 (A-B) tip_mm=414.2400,255.5449 X_fixed_Y_range=414.2400,196.7100,200.6900 visible=True attached=True
+GEOMETRY FAIL LANDING Radial-D1 工程图视图1/细节项目283 <IGTOL-SRUN> 0.025 (A-B) tip_mm=50.2400,207.7000 Y_fixed_X_range=207.7000,60.5400,117.9400 visible=True attached=True
+GEOMETRY FAIL LANDING Radial-D4 工程图视图1/细节项目284 <IGTOL-SRUN> 0.025 (A-B) tip_mm=244.2400,200.2000 Y_fixed_X_range=200.2000,255.6400,308.8400 visible=True attached=True
+GEOMETRY FAIL LANDING Cyl-D3 工程图视图1/细节项目285 <IGTOL-CYL> 0.005 tip_mm=180.2400,202.7000 Y_fixed_X_range=202.7000,189.8400,234.6400 visible=True attached=True
+GEOMETRY FAIL LANDING Cyl-D7 工程图视图1/细节项目286 <IGTOL-CYL> 0.005 tip_mm=416.2400,202.7000 Y_fixed_X_range=202.7000,419.6400,444.8400 visible=True attached=True
+GEOMETRY FAIL LANDING A-A-side 剖面视图 A-A/细节项目277 Ra 3.2 tip_mm=152.1800,97.0000 Y_fixed_X_range=113.0000,152.1900,156.9806 visible=True attached=True
+GEOMETRY FAIL LANDING A-A-floor 剖面视图 A-A/细节项目278 Ra 6.3 tip_mm=152.1800,97.0000 X_fixed_Y_range=152.1800,97.0100,112.9900 visible=True attached=True
+GEOMETRY FAIL LANDING B-B-side 剖面视图 B-B/细节项目279 Ra 3.2 tip_mm=282.9200,95.0000 Y_fixed_X_range=115.0000,282.9300,288.9510 visible=True attached=True
+GEOMETRY FAIL LANDING B-B-floor 剖面视图 B-B/细节项目280 Ra 6.3 tip_mm=282.9200,95.0000 X_fixed_Y_range=282.9200,95.0100,114.9900 visible=True attached=True

@@ -57,7 +57,7 @@ public static class DwgLayoutProbe
         Require(previous.Select3(false,null) && doc.Extension.DeleteSelection2(0),"Could not remove original frame.");
     }
 
-    public static void Run(string path, TextWriter log)
+    public static void Run(string path, TextWriter log,string parameterJson)
     {
         var app = DrawingLayout.Application();
         Require(Call(log, "GetOpenDocumentByName", () => app.GetOpenDocumentByName(path)) == null,
@@ -77,6 +77,7 @@ public static class DwgLayoutProbe
             var main = Call(log, "IView.GetNextView", () => (IView)sheetView.GetNextView());
             var props = Call(log, "ISheet.GetProperties2", () => (double[])drawing.IGetCurrentSheet().GetProperties2());
             Require(props[4] != 0, "This is not a first-angle sheet.");
+            var plan=LeaderPlan.Load(parameterJson);
             string[] tolDimensions={"D1","D4","D3","D7"};
             double[] frameX={0.143,0.326,0.224,0.463};
             int mi=0;
@@ -131,13 +132,8 @@ public static class DwgLayoutProbe
                     }
                     else
                     {
-                        object target=parents.GetValue(0);
-                        for(int i=0;i<parents.Length;i++)
-                        {
-                            var sil=parents.GetValue(i) as ISilhouetteEdge;
-                            if(sil!=null && ((double[])sil.GetStartPoint().ArrayData)[2]>0) target=sil;
-                        }
                         bool runout=mi<2;
+                        var target=plan.Anchor(doc,view,plan.Find((runout?"Radial-":"Cyl-")+dimName),log);
                         Recreate(doc,view,a,target,data,runout?"SRUN":"CYL",runout?"0.025":"0.005",
                             frameX[mi],mi==1?0.183:0.191,log);
                         mi++;

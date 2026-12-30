@@ -1,0 +1,7 @@
+run	item	width_px	height_px	dimension_x_px	symbol_x_px	abs_delta_mm
+run-A	A	5145	3638	1837.50	1837.50	0.0000
+run-A	B	5145	3638	3743.50	3743.00	0.0577
+run-A	C	5145	3638	893.50	893.50	0.0000
+run-A	D	5145	3638	2573.50	2574.00	0.0577
+run-A	KeyWidthA	5145	3638	1436.50	1436.50	0.0000
+run-A	KeyWidthB	5145	3638	2651.50	2651.50	0.0000

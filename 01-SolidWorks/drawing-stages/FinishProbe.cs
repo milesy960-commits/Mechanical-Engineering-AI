@@ -26,93 +26,6 @@ public static class FinishProbe
         var p=(IMathPoint)math.CreatePoint(new[]{x,y,z});
         return (double[])((IMathPoint)p.MultiplyTransform(v.ModelToViewTransform)).ArrayData;
     }
-    static IDisplayDimension Dim(IView v,string name)
-    {
-        for(var d=v.GetFirstDisplayDimension5();d!=null;d=d.GetNext5())
-            if(((IAnnotation)d.GetAnnotation()).GetName()==name) return d;
-        throw new InvalidOperationException("Missing dimension "+name);
-    }
-    static void SelectDimensionEdge(IModelDoc2 doc,IView v,string dimension)
-    {
-        doc.ClearSelection2(true);
-        var entities=(Array)((IAnnotation)Dim(v,dimension).GetAnnotation()).GetAttachedEntities3();
-        Require(entities!=null && entities.Length==2,"Expected 2 model edges for "+dimension);
-        var edge=entities.GetValue(0);
-        var sil=edge as ISilhouetteEdge;
-        if(sil!=null)
-        {
-            var selection=((ISelectionMgr)doc.SelectionManager).CreateSelectData();
-            selection.View=(View)v;
-            Require(sil.Select2(false,selection),"Cannot select generator for "+dimension);
-        }
-        else Require(v.SelectEntity(edge,false),"Cannot select line for "+dimension);
-    }
-    static Array VisibleSilhouettes(IView v)
-    {
-        Array entities=null;
-        var components=(Array)v.GetVisibleComponents();
-        if(components!=null) foreach(Component2 component in components)
-        {
-            var visible=(Array)v.GetVisibleEntities2(component,(int)swViewEntityType_e.swViewEntityType_SilhouetteEdge);
-            if(visible!=null && visible.Length>0) { entities=visible; break; }
-        }
-        if(entities==null) entities=(Array)v.GetVisibleEntities2(null,(int)swViewEntityType_e.swViewEntityType_SilhouetteEdge);
-        return entities;
-    }
-    static bool SelectCylinderMidpoint(IModelDoc2 doc,IView v,Array entities,double station,TextWriter log)
-    {
-        if(entities==null) return false;
-        log.WriteLine("Cylinder silhouette count="+entities.Length);
-        ISilhouetteEdge candidate=null;
-        foreach(ISilhouetteEdge edge in entities)
-        {
-            var face=edge.GetFace();
-            if(face==null || !((ISurface)face.GetSurface()).IsCylinder()) continue;
-            var a=(double[])edge.GetStartPoint().ArrayData;
-            var b=(double[])edge.GetEndPoint().ArrayData;
-            log.WriteLine("Cylinder silhouette "+String.Join(",",a)+" -> "+String.Join(",",b));
-            double left=Math.Min(a[0],b[0]), right=Math.Max(a[0],b[0]);
-            if(station<=left+1e-5 || station>=right-1e-5) continue;
-            // The shaft axis is X and this top generator is the positive
-            // radial Z silhouette.  Y is the axial-view depth coordinate.
-            if(Math.Abs(a[1])>1e-7 || Math.Abs(b[1])>1e-7) continue;
-            if(Math.Abs(a[2])>1e-7 && Math.Abs(b[2])>1e-7) { candidate=edge; break; }
-        }
-        if(candidate==null) return false;
-        var sel=((ISelectionMgr)doc.SelectionManager).CreateSelectData();
-        sel.View=(View)v;
-        var ca=(double[])candidate.GetStartPoint().ArrayData;
-        var cb=(double[])candidate.GetEndPoint().ArrayData;
-        sel.X=(ca[0]+cb[0])/2.0;
-        sel.Y=(ca[1]+cb[1])/2.0;
-        sel.Z=(ca[2]+cb[2])/2.0;
-        log.WriteLine("Cylinder midpoint SelectData X="+sel.X+" Y="+sel.Y+" Z="+sel.Z);
-        bool ok=candidate.Select2(false,sel);
-        log.WriteLine("Cylinder midpoint station="+station+" selected="+ok);
-        return ok;
-    }
-    static bool SelectEndFaceMidpoint(IModelDoc2 doc,IView v,double station,TextWriter log)
-    {
-        var entities=(Array)v.GetVisibleEntities2(null,(int)swViewEntityType_e.swViewEntityType_Edge);
-        if(entities!=null) foreach(IEdge edge in entities)
-        {
-            var curve=(ICurve)edge.GetCurve();
-            if(!curve.IsLine()) continue;
-            var a=(double[])((IVertex)edge.GetStartVertex()).GetPoint();
-            var b=(double[])((IVertex)edge.GetEndVertex()).GetPoint();
-            if(Math.Abs(a[0]-station)>1e-5 || Math.Abs(b[0]-station)>1e-5) continue;
-            if(Math.Abs(a[2]-b[2])<0.01 || Math.Abs(a[1])>1e-7 || Math.Abs(b[1])>1e-7) continue;
-            if(v.SelectEntity(edge,false)) { log.WriteLine("End-face midpoint station="+station+" selected=true"); return true; }
-        }
-        return false;
-    }
-    static bool SelectCylinderOrDimension(IModelDoc2 doc,IView v,Array entities,double station,string dimension,TextWriter log)
-    {
-        if(SelectCylinderMidpoint(doc,v,entities,station,log)) return true;
-        SelectDimensionEdge(doc,v,dimension);
-        log.WriteLine("Cylinder midpoint fallback to associative dimension "+dimension);
-        return true;
-    }
     static void Finish(IModelDoc2 doc,string ra,double x,double y,TextWriter log)
     {
         var sf=Call(log,"InsertSurfaceFinishSymbol3 Ra"+ra,()=>(ISFSymbol)doc.Extension.InsertSurfaceFinishSymbol3(
@@ -163,29 +76,20 @@ public static class FinishProbe
             }
             var math=(IMathUtility)app.GetMathUtility();
             Require(drawing.ActivateView(main.Name),"Cannot activate main view.");
-            var finishes=new[]{"1.6","1.6","1","1.6","1"};
-            var diameterNames=new[]{"D1","D2","D3","D4","D7"};
-            var stations=new[]{0.050,0.107,0.164,0.234,0.384};
-            var cachedSilhouettes=VisibleSilhouettes(main);
-            log.WriteLine("Cached cylinder silhouettes="+(cachedSilhouettes==null?0:cachedSilhouettes.Length));
-            for(int i=0;i<finishes.Length;i++)
+            var plan=LeaderPlan.Load(parameterJson);
+            var axis=P(math,main,0,0,0);
+            foreach(var t in plan.targets)
             {
-                doc.ClearSelection2(true);
-                Require(SelectCylinderOrDimension(doc,main,cachedSilhouettes,stations[i],diameterNames[i],log),
-                    "Cannot select cylinder midpoint for Ra"+finishes[i]);
-                var at=P(math,main,stations[i]-0.017,0,0);
-                Finish(doc,finishes[i],at[0],at[1]+0.054,log);
+                if(t.section!=null || !t.caption.StartsWith("Ra ")) continue;
+                var point=plan.Project(main,t);
+                plan.Select(doc,main,t,log);
+                double x=t.kind=="face"?point.X-0.008:(point.Lo+point.Hi)/2-0.017;
+                if(t.fraction>0.5) x=point.X;
+                Finish(doc,t.caption.Substring(3),x,axis[1]+0.054,log);
             }
-            var shoulder=P(math,main,0.366,0,-0.020);
-            doc.ClearSelection2(true);
-            Require(SelectEndFaceMidpoint(doc,main,0.366,log) ||
-                doc.Extension.SelectByID2("","EDGE",shoulder[0],shoulder[1],0,false,0,null,0),
-                "Cannot attach surface symbol to the right bearing shoulder.");
-            Finish(doc,"2",shoulder[0]-0.008,shoulder[1]+0.018,log);
-            doc.ClearSelection2(true);
-            Require(SelectEndFaceMidpoint(doc,main,0.366,log) ||
-                doc.Extension.SelectByID2("","EDGE",shoulder[0],shoulder[1],0,false,0,null,0),
-                "Cannot select right shoulder for axial runout.");
+            var axial=plan.Find("Axial");
+            var face=plan.Project(main,axial);
+            plan.Select(doc,main,axial,log);
             var gt=(IGtol)doc.InsertGtol();
             Require(gt!=null,"Could not create axial runout frame.");
             gt.SetFrameSymbols2(1,"<IGTOL-SRUN>",false,"",false,"","","","");
@@ -201,28 +105,20 @@ public static class FinishProbe
                 "</SubDatums></Datums></DatumCompartment></GtolFrame>";
             Require(frame!=null && frame.SetSymbolXml(xml),"Cannot set axial runout.");
             var ga=(IAnnotation)gt.GetAnnotation();
-            Require(ga.SetPosition2(shoulder[0]+0.020,shoulder[1]+0.026,0) && ga.GetAttachedEntityCount3()>0 && !ga.IsDangling(),
+            Require(ga.SetPosition2(face.X+0.020,face.Y-0.015,0) && ga.GetAttachedEntityCount3()>0 && !ga.IsDangling(),
                 "Axial runout frame is detached.");
             for(var v=main;v!=null;v=(IView)v.GetNextView())
             {
                 if(!v.Name.EndsWith("A-A") && !v.Name.EndsWith("B-B")) continue;
-                bool left=v.Name.EndsWith("A-A");
                 Require(drawing.ActivateView(v.Name),"Cannot activate section for surface finish.");
                 var loc=(double[])v.Position;
-                SelectDimensionEdge(doc,v,left?"KeyWidthA":"KeyWidthB");
-                Finish(doc,"3.2",loc[0]+0.031,loc[1]+0.037,log);
-                doc.ClearSelection2(true);
-                var edges=(Array)v.GetVisibleEntities2(null,(int)swViewEntityType_e.swViewEntityType_Edge);
-                IEdge floor=null;
-                foreach(IEdge e in edges)
+                foreach(var t in plan.targets)
                 {
-                    if(!((ICurve)e.GetCurve()).IsLine()) continue;
-                    var a=(double[])((IVertex)e.GetStartVertex()).GetPoint();
-                    var b=(double[])((IVertex)e.GetEndVertex()).GetPoint();
-                    if(Math.Abs(a[1]-b[1])<1e-7 && Math.Abs(a[2]-b[2])>0.01) floor=e;
+                    if(t.section==null || !v.Name.EndsWith(t.section)) continue;
+                    plan.Select(doc,v,t,log);
+                    bool side=t.kind=="side";
+                    Finish(doc,t.caption.Substring(3),loc[0]+(side?0.031:0.044),loc[1]+(side?0.037:-0.025),log);
                 }
-                Require(floor!=null && v.SelectEntity(floor,false),"Cannot select keyway floor for Ra6.3.");
-                Finish(doc,"6.3",loc[0]+0.044,loc[1]-0.025,log);
             }
             doc.ClearSelection2(true);
             drawing.ActivateView("");

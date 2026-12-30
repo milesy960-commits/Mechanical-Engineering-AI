@@ -1,0 +1,98 @@
+diff --git a/01-SolidWorks/SteppedShaftDrawing.cs b/01-SolidWorks/SteppedShaftDrawing.cs
+index 407d299..efb0d35 100644
+--- a/01-SolidWorks/SteppedShaftDrawing.cs
++++ b/01-SolidWorks/SteppedShaftDrawing.cs
+@@ -388,35 +388,41 @@ public static class SteppedShaftDrawing
+         Trace(log, "BEFORE Visible edge cache");
+         var cachedEdges = Visible(view, swViewEntityType_e.swViewEntityType_Edge);
+         Trace(log, "AFTER Visible edge cache");
+-        for (int i = 0; i < segments.Length; i++)
++        // Read immutable model geometry once, before adding any dimensions.
++        var pairs = new OutlinePair[segments.Length];
++        for (int i=0;i<pairs.Length;i++) pairs[i]=new OutlinePair();
++        foreach (ISilhouetteEdge edge in cachedSilhouettes)
+         {
+-            double a = segments[i][0], b = segments[i][1], r = segments[i][2] / 2;
+-            var middle = Project(math, view, (a + b) / 2, 0);
+-            log.WriteLine("Associating D" + (i + 1));
+-            var pair = new OutlinePair();
+-            foreach (ISilhouetteEdge edge in cachedSilhouettes)
++            var surface = (ISurface)edge.GetFace().GetSurface();
++            if (!surface.IsCylinder()) continue;
++            var c = (double[])surface.CylinderParams;
++            var start = (double[])edge.GetStartPoint().ArrayData;
++            var end = (double[])edge.GetEndPoint().ArrayData;
++            for (int i=0;i<segments.Length;i++)
+             {
+-                var surface = (ISurface)edge.GetFace().GetSurface();
+-                if (!surface.IsCylinder()) continue;
+-                var c = (double[])surface.CylinderParams;
++                double a=segments[i][0], b=segments[i][1], r=segments[i][2]/2;
++                var pair=pairs[i];
+                 if (Math.Abs(c[6] - r) > Epsilon || Math.Abs(Math.Abs(c[3]) - 1) > Epsilon ||
+                     Math.Abs(c[1]) > Epsilon || Math.Abs(c[2]) > Epsilon) continue;
+-                var start = (double[])edge.GetStartPoint().ArrayData;
+-                var end = (double[])edge.GetEndPoint().ArrayData;
+                 if (Math.Abs(Math.Abs(start[2]) - r) > Epsilon ||
+                     Math.Min(start[0], end[0]) < a - Epsilon || Math.Max(start[0], end[0]) > b + Epsilon) continue;
+                 if (start[2] > 0) pair.Upper = edge;
+                 else pair.Lower = edge;
+             }
+-            foreach (IEdge edge in cachedEdges)
++        }
++        foreach (IEdge edge in cachedEdges)
++        {
++            var curve = (ICurve)edge.GetCurve();
++            if (!curve.IsLine()) continue;
++            var sv = (IVertex)edge.GetStartVertex();
++            var ev = (IVertex)edge.GetEndVertex();
++            if (sv == null || ev == null) continue;
++            var start = (double[])sv.GetPoint();
++            var end = (double[])ev.GetPoint();
++            for (int i=0;i<segments.Length;i++)
+             {
+-                var curve = (ICurve)edge.GetCurve();
+-                if (!curve.IsLine()) continue;
+-                var sv = (IVertex)edge.GetStartVertex();
+-                var ev = (IVertex)edge.GetEndVertex();
+-                if (sv == null || ev == null) continue;
+-                var start = (double[])sv.GetPoint();
+-                var end = (double[])ev.GetPoint();
++                double a=segments[i][0], b=segments[i][1], r=segments[i][2]/2;
++                var pair=pairs[i];
+                 if (Math.Abs(start[1]) > Epsilon || Math.Abs(end[1]) > Epsilon ||
+                     Math.Abs(Math.Abs(start[2]) - r) > Epsilon || Math.Abs(start[2] - end[2]) > Epsilon ||
+                     Math.Abs(start[0] - end[0]) < Epsilon ||
+@@ -424,6 +430,14 @@ public static class SteppedShaftDrawing
+                 if (start[2] > 0) pair.UpperSeam = edge;
+                 else pair.LowerSeam = edge;
+             }
++        }
++        Trace(log, "Indexed all diameter outline pairs");
++        for (int i = 0; i < segments.Length; i++)
++        {
++            double a = segments[i][0], b = segments[i][1], r = segments[i][2] / 2;
++            var middle = Project(math, view, (a + b) / 2, 0);
++            log.WriteLine("Associating D" + (i + 1));
++            var pair = pairs[i];
+             IDisplayDimension diameter;
+             if (HasOutline(pair, true) && HasOutline(pair, false))
+             {
+@@ -442,14 +456,15 @@ public static class SteppedShaftDrawing
+             {
+                 log.WriteLine("Missing paired axial outlines for D" + (i + 1));
+                 doc.ClearSelection2(true);
++                double scale=view.ScaleDecimal;
+                 for (int side = 0; side < 2; side++)
+                 {
+                     bool selected = false;
+                     foreach (double fraction in new[] { 0.5, 0.25, 0.75, 0.1, 0.9 })
+                     {
+                         var modelX = a + fraction * (b - a);
+-                        var projected = Project(math, view, modelX, 0);
+-                        var yy = projected[1] + (side == 0 ? 1 : -1) * r * view.ScaleDecimal;
++                        var projected = fraction==0.5 ? middle : Project(math, view, modelX, 0);
++                        var yy = projected[1] + (side == 0 ? 1 : -1) * r * scale;
+                         foreach (string selectionType in new[] { "SILHOUETTE", "EDGE" })
+                         {
+                             selected = doc.Extension.SelectByID2("", selectionType, projected[0], yy, 0, side != 0, 0, null, 0);

@@ -1,5 +1,7 @@
 # Drawing-02 reproduction and checks
 
+[第四轮引线检查与失败现场](evidence/round-4/README.md) · [落点配置](leader-plan.json)。[最终 A](review-09/run-A/) · [最终 B](review-09/run-B/)。共 7 次完整尝试，3 次跑通，最终两次连续通过。状态 PARTIAL，等待 Claude 验收。图纸只用于流程验证。执行入口和基线要求见第四轮记录。单独调用 DwgLayoutProbe 也须传入配置文件。
+
 [Round 3 native checks, full sheets and known limits](evidence/round-3/README.md) · [run A](review-08/run-A/) · [run B](review-08/run-B/). Status remains PARTIAL. When invoking a stage directly, pass `-ConfigurationJson` with `drawing-parameters.json` to GdtProbe, FinishProbe, PrintLayoutFix and ExportFinalProbe. Keep the part referenced by each drawing in its original location.
 
 The approved axial chain is in axial-dimension-chain.md. This stage uses the model-02 reviewed part and the common SolidWorks 2023 drawing entry point with axial-dimensions.json. Use a GB A2 template at 1:1. Keep the referenced part and earlier drawings at their existing paths. The main-view revision PDF is a review checkpoint.
@@ -24,10 +26,16 @@ Run scripts/run-stage.ps1 in a fresh STA process for each item below. Pass the p
 | 12 | PrintLayoutFix | Adjust frame leader locations after print review |
 | 13 | ExportFinalProbe | Reopen, check, and export PDF/DWG |
 
-Plot the exported DWG with 01-SolidWorks/plot-shaft-dwg.ps1 and AutoCAD 2023 Core Console. Pass the A2 full-bleed media name, 594 mm width and 420 mm height. The GB DWG is the deliverable. The raw export is retained locally. The PDF generated from the GB DWG is included for comparison.
+## 后续验收
+
+- 单独核对 DWG 导出配置，在 AutoCAD 和 CAXA 独立打开、核对字体、标注及打印效果。下方保留历史操作说明，本轮原始 DWG 尚未通过这两套软件验收。
+- ChatGPT Work 独立完成生成、重开与回读，记录与 Codex 的数值差异。
+- 以第二根轴测试不同段长、直径、圆角、槽深及比例，验证短段拒绝和标注目标匹配。
+
+### Historical DWG workflow
+
+Plot the exported DWG with 01-SolidWorks/plot-shaft-dwg.ps1 and AutoCAD 2023 Core Console. Pass the A2 full-bleed media name, 594 mm width and 420 mm height. The earlier workflow targets a GB DWG. The raw export is retained locally. The PDF generated from the GB DWG is included for comparison.
 
 For CAXA CAD 2023, choose **文件 → 打开**, set the file type to DWG, and select `D002-15-1-gb.dwg`. The CAXA font directory contains `gbenor.shx` and `gbcbig.shx` copied from AutoCAD 2023. Check the Chinese title block and numeric dimensions after opening.
 
 The previous stalled auxiliary probe was stopped by PID after matching its command line. Its log was empty and lacked per-call markers. There is no evidence identifying the exact call within the connection, open, and initial document setup interval. SolidWorks remained running. The later independent probes logged elapsed calls and completed.
-
-状态：待审核。T-001 最近一次一键运行在基础阶段 Visible silhouette D4 触发 300 秒无日志超时，未生成新的最终交付文件。

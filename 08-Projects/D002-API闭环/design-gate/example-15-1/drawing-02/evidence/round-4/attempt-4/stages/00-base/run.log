@@ -1,0 +1,100 @@
+Opened model copy: errors=0, warnings=0
+VIEW BEFORE count=0
+Requested drwdot path: C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2023\templates\gb_a2.drwdot
+ISheet.GetTemplateName(): v:\updated cs\a2 - gb.slddrt
+Model views: *正视于,*前视,*后视,*左视,*右视,*上视,*下视,*等轴测,*上下二等角轴测,*左右二等角轴测
+Selected *上视: 1,0,0,0,0,1,0,-1,0,0.17274,0.2352,0,0.5,0,0,0
+View reference: D:\AI-Projects\Mechanical-Engineering-AI-drawing-02-r2\08-Projects\D002-API闭环\design-gate\example-15-1\drawing-02\review-09\run-B\stages\00-base\SteppedShaft-00-base.SLDPRT; requested: D:\AI-Projects\Mechanical-Engineering-AI-drawing-02-r2\08-Projects\D002-API闭环\design-gate\example-15-1\drawing-02\review-09\run-B\stages\00-base\SteppedShaft-00-base.SLDPRT
+Template note: “图样代号” | $PRPSHEET:"代号"
+Template note: 1:1 | $PRP:"SW-图纸比例(Sheet Scale)"
+Template note:  | $PRPSHEET:"批准日期"
+Template note:  | $PRPSHEET:"审查日期"
+Template note:  | $PRPSHEET:"工艺日期"
+Template note:  | $PRPSHEET:"标准日期"
+Template note:  | $PRPSHEET:"主管设计日期"
+Template note:  | $PRPSHEET:"校核日期"
+Template note:  | $PRPSHEET:"设计日期"
+Template note:   | $PRPSHEET:"主管设计"
+Template note:   | $PRPSHEET:"校核"
+Template note:   | $PRPSHEET:"批准"
+Template note:   | $PRPSHEET:"审核"
+Template note:   | $PRPSHEET:"工艺审查"
+Template note:   | $PRPSHEET:"标准审查"
+Template note: 材质 <未指定> | $PRPSHEET:"材料"
+Template note:     | $PRPSHEET:"设计"
+Template note:   | $PRPSHEET:"阶段标记S"
+Template note:   | $PRPSHEET:"阶段标记B"
+Template note:   | $PRPSHEET:"阶段标记A"
+Template note:    | $PRPSHEET:"零件号"
+Template note:   | $PRPSHEET:"替代"
+Template note: “图样代号” | $PRPSHEET:"代号"
+Template note: “图样名称” | $PRPSHEET:"名称"
+Template note: 1.398 | $PRPSHEET:"质量"
+Template note: 1 | $PRPSHEET:"第X张"
+Template note: 1 | $PRPSHEET:"共X张"
+Template note:   | $PRPSHEET:"版本"
+2026-12-30T18:18:17.2297004+09:00 Associating D1 first=-1
+2026-12-30T18:18:17.2386982+09:00 BEFORE SelectByID2 D1 side=0 SILHOUETTE x=0.041
+2026-12-30T18:18:17.7015005+09:00 AFTER SelectByID2 D1 selected=True
+2026-12-30T18:18:17.7024915+09:00 BEFORE SelectByID2 D1 side=1 SILHOUETTE x=0.041
+2026-12-30T18:18:18.1716942+09:00 AFTER SelectByID2 D1 selected=True
+2026-12-30T18:18:18.1716942+09:00 BEFORE AddVerticalDimension2 D1
+2026-12-30T18:18:18.5266728+09:00 AFTER AddVerticalDimension2 D1
+Added D1: 55
+2026-12-30T18:18:18.7742033+09:00 Associating D2 first=1
+2026-12-30T18:18:18.8034818+09:00 BEFORE SelectByID2 D2 side=0 SILHOUETTE x=0.107
+2026-12-30T18:18:20.3089070+09:00 AFTER SelectByID2 D2 selected=True
+2026-12-30T18:18:20.3099054+09:00 BEFORE SelectByID2 D2 side=1 SILHOUETTE x=0.107
+2026-12-30T18:18:20.6847543+09:00 AFTER SelectByID2 D2 selected=True
+2026-12-30T18:18:20.6847543+09:00 BEFORE AddVerticalDimension2 D2
+2026-12-30T18:18:20.9688422+09:00 AFTER AddVerticalDimension2 D2
+Added D2: 62
+2026-12-30T18:18:21.1395872+09:00 Associating D3 first=-1
+2026-12-30T18:18:21.1666119+09:00 BEFORE SelectByID2 D3 side=0 SILHOUETTE x=0.164
+2026-12-30T18:18:23.0407831+09:00 AFTER SelectByID2 D3 selected=True
+2026-12-30T18:18:23.0407831+09:00 BEFORE SelectByID2 D3 side=1 SILHOUETTE x=0.164
+2026-12-30T18:18:23.5762574+09:00 AFTER SelectByID2 D3 selected=True
+2026-12-30T18:18:23.5762574+09:00 BEFORE AddVerticalDimension2 D3
+2026-12-30T18:18:24.0611021+09:00 AFTER AddVerticalDimension2 D3
+Added D3: 65
+2026-12-30T18:18:24.3118596+09:00 Associating D4 first=1
+2026-12-30T18:18:24.3553528+09:00 BEFORE SelectByID2 D4 side=0 SILHOUETTE x=0.234
+2026-12-30T18:18:26.3806312+09:00 AFTER SelectByID2 D4 selected=True
+2026-12-30T18:18:26.3819505+09:00 BEFORE SelectByID2 D4 side=1 SILHOUETTE x=0.234
+2026-12-30T18:18:26.7999767+09:00 AFTER SelectByID2 D4 selected=True
+2026-12-30T18:18:26.7999767+09:00 BEFORE AddVerticalDimension2 D4
+2026-12-30T18:18:27.0847596+09:00 AFTER AddVerticalDimension2 D4
+Added D4: 70
+2026-12-30T18:18:27.2285070+09:00 Associating D5 first=-1
+2026-12-30T18:18:27.2608311+09:00 BEFORE SelectByID2 D5 side=0 SILHOUETTE x=0.278
+2026-12-30T18:18:28.6882808+09:00 AFTER SelectByID2 D5 selected=True
+2026-12-30T18:18:28.6882808+09:00 BEFORE SelectByID2 D5 side=1 SILHOUETTE x=0.278
+2026-12-30T18:18:29.0249470+09:00 AFTER SelectByID2 D5 selected=True
+2026-12-30T18:18:29.0249470+09:00 BEFORE AddVerticalDimension2 D5
+2026-12-30T18:18:29.2549449+09:00 AFTER AddVerticalDimension2 D5
+Added D5: 82
+2026-12-30T18:18:29.3667339+09:00 Associating D6 first=1
+2026-12-30T18:18:29.3927477+09:00 BEFORE SelectByID2 D6 side=0 SILHOUETTE x=0.325
+2026-12-30T18:18:30.8336918+09:00 AFTER SelectByID2 D6 selected=True
+2026-12-30T18:18:30.8347347+09:00 BEFORE SelectByID2 D6 side=1 SILHOUETTE x=0.325
+2026-12-30T18:18:31.2393253+09:00 AFTER SelectByID2 D6 selected=True
+2026-12-30T18:18:31.2403257+09:00 BEFORE AddVerticalDimension2 D6
+2026-12-30T18:18:31.5134281+09:00 AFTER AddVerticalDimension2 D6
+Added D6: 77
+2026-12-30T18:18:31.6690655+09:00 Associating D7 first=1
+2026-12-30T18:18:31.6971524+09:00 BEFORE SelectByID2 D7 side=0 SILHOUETTE x=0.384
+2026-12-30T18:18:33.1194873+09:00 AFTER SelectByID2 D7 selected=True
+2026-12-30T18:18:33.1194873+09:00 BEFORE SelectByID2 D7 side=1 SILHOUETTE x=0.384
+2026-12-30T18:18:33.5366218+09:00 AFTER SelectByID2 D7 selected=True
+2026-12-30T18:18:33.5366218+09:00 BEFORE AddVerticalDimension2 D7
+2026-12-30T18:18:33.8417057+09:00 AFTER AddVerticalDimension2 D7
+Added D7: 65
+Added A1: 76
+Added A2: 140
+Added A3: 82
+Added A4: 12
+Added A5: 94
+Added A6: 36
+Added A7: 402
+Added A8: 50
+SaveAs SteppedShaft-00-base.SLDDRW: errors=0, warnings=0

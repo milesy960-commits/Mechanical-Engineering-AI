@@ -1,0 +1,17 @@
+2026-12-30T18:03:57.9518575+09:00 运行前已存在 0
+WATCHDOG START 2026-12-30T18:03:57.9784098+09:00; inactivity limit 300 seconds; total limit 1800 seconds
+2026-12-30T18:04:02.2464380+09:00 运行中首次观察到 PID=14544 StartTime=2026-12-30T18:04:00.1903144+09:00
+2026-12-30T18:09:46.5248639+09:00 COM 2026-12-30T18:04:22.0278607+09:00 本次启动 PID=14544 StartTime=2026-12-30T18:04:00.1903144+09:00
+2026-12-30T18:09:46.5484818+09:00 已退出 PID=14544 StartTime=2026-12-30T18:04:00.1903144+09:00
+Drawing worker failed with exit code 1. Last logged call: D:\AI-Projects\Mechanical-Engineering-AI-drawing-02-r2\08-Pro
+jects\D002-API闭环\design-gate\example-15-1\drawing-02\review-09\run-A\stages\12-PrintLayoutFix\solidworks-attach.log: 20
+26-12-30T18:08:38.3956089+09:00 子阶段 COM 连接 PID:StartTimeUtcTicks=14544:639342182401903144
+At D:\AI-Projects\Mechanical-Engineering-AI-drawing-02-r2\01-SolidWorks\run-engineering-drawing-watchdog.ps1:72 char:28
++ ... de -ne 0) { throw "Drawing worker failed with exit code $exitCode. La ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Drawing worker ...342182401903144:String) [], RuntimeException
+    + FullyQualifiedErrorId : Drawing worker failed with exit code 1. Last logged call: D:\AI-Projects\Mechanical-Engi 
+   neering-AI-drawing-02-r2\08-Projects\D002-API闭环\design-gate\example-15-1\drawing-02\review-09\run-A\stages\12-Prin  
+  tLayoutFix\solidworks-attach.log: 2026-12-30T18:08:38.3956089+09:00 子阶段 COM 连接 PID:StartTimeUtcTicks=14544:6393421   
+ 82401903144
+ 

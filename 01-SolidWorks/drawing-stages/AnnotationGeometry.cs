@@ -21,6 +21,7 @@ public sealed class AnnotationGeometry
     AnnotationGeometry(string path, TextWriter writer)
     {
         log=writer;
+        plan=LeaderPlan.Load(path);
         datumDims=DrawingParameterConfig.DatumDimensions(path);
     }
     static string Mm(params double[] values)
@@ -125,7 +126,15 @@ public sealed class AnnotationGeometry
         var cuts=CutStations(view);
         var dims=Dimensions(view);
         var layout=new AnnotationGeometry(path,log);
-        layout.Contour(view);
+        // Only slot lips are needed for preliminary text placement. Both validation
+        // passes still use fresh native polylines after the rebuild.
+        var transform=(double[])view.ModelToViewTransform.ArrayData;
+        double k=view.ScaleDecimal/1000;
+        foreach(var slot in layout.plan.Slots)
+        {
+            double y=transform[10]+slot.width_mm*k/2;
+            layout.lines.Add(new Stroke("lip",transform[9]+slot.start_x_mm*k,y,transform[9]+slot.end_x_mm*k,y));
+        }
         var map=layout.datumDims;
         for(var a=view.GetFirstAnnotation3();a!=null;a=a.GetNext3())
         {
@@ -250,6 +259,12 @@ public sealed class AnnotationGeometry
             lo=Math.Max(lo,Math.Min(a,b)); hi=Math.Min(hi,Math.Max(a,b));
             return lo<hi;
         }
+        double Side(double x,double y) { return (U-X)*(y-Y)-(V-Y)*(x-X); }
+        public bool Crosses(Stroke other)
+        {
+            return Side(other.X,other.Y)*Side(other.U,other.V)<0 &&
+                   other.Side(X,Y)*other.Side(U,V)<0;
+        }
         public bool Hits(Box b)
         {
             double lo=0, hi=1;
@@ -365,6 +380,59 @@ public sealed class AnnotationGeometry
         return text.Substring(0,Math.Min(text.Length,48));
     }
 
+    readonly LeaderPlan plan;
+    readonly HashSet<string> measured=new HashSet<string>();
+    readonly Dictionary<string,List<double[]>> tips=new Dictionary<string,List<double[]>>();
+
+    // Match equal specifications by native creation order within their own view.
+    // Never choose the nearest segment to the measured tip (would hide swapped leaders).
+    void Landing(IView v,IAnnotation a,IDisplayData data,string caption,Dictionary<string,IAnnotation> dims)
+    {
+        var view=v.Name;
+        bool sym=caption.Contains("IGTOL-SYMMETRY");
+        var name=view+"/"+a.GetName()+" "+caption;
+        if(!tips.ContainsKey(view)) tips[view]=new List<double[]>();
+        if(a.GetLeaderCount()!=1 || data.GetArrowHeadCount()!=1)
+        {
+            Check(false,"LANDING missing arrow "+name);
+            return;
+        }
+        var h=(double[])data.GetArrowHeadAtIndex2(0);
+        foreach(var prev in tips[view])
+            if(Math.Abs(prev[0]-h[0])<=Eps && Math.Abs(prev[1]-h[1])<=Eps)
+                Check(false,"COINCIDENT "+name+" mm="+Mm(h[0],h[1]));
+        tips[view].Add(h);
+        if(sym) return;
+        foreach(var t in plan.targets)
+        {
+            if(measured.Contains(t.id) || (t.section==null?view!=shaftView:!view.EndsWith(t.section))) continue;
+            if(caption!=t.caption && !caption.StartsWith(t.caption+" ")) continue;
+            measured.Add(t.id);
+            var b=plan.Project(v,t);
+            if(t.kind=="cylinder")
+            {
+                var dim=new Vertical(dims["D"+t.segment]);
+                Check(Math.Abs(h[0]-dim.X)>Eps,"DIAMETER_TIP "+t.id+" dx_mm="+Mm(h[0]-dim.X));
+            }
+            bool visible=false;
+            foreach(var line in lines)
+            {
+                if(line.Name!="CONTOUR "+view) continue;
+                double x=b.Vertical?line.Y:line.X, y=b.Vertical?line.X:line.Y;
+                double u=b.Vertical?line.V:line.U, w=b.Vertical?line.U:line.V;
+                double at=b.Vertical?h[1]:h[0];
+                if(Math.Abs(y-b.Fixed)<=Eps && Math.Abs(w-b.Fixed)<=Eps && Math.Abs(x-u)>Eps &&
+                   at>=Math.Min(x,u)-Eps && at<=Math.Max(x,u)+Eps) { visible=true; break; }
+            }
+            bool attached=!a.IsDangling() && a.GetAttachedEntityCount3()>0;
+            Check(b.Contains(h[0],h[1]) && attached && visible,"LANDING "+t.id+" "+name+
+                " tip_mm="+Mm(h[0],h[1])+(b.Vertical?" X_fixed_Y_range=":" Y_fixed_X_range=")+
+                Mm(b.Fixed,b.Lo,b.Hi)+" visible="+visible+" attached="+attached);
+            return;
+        }
+        Check(false,"LANDING unmapped "+name);
+    }
+
     void Read(IView v,IAnnotation a,Dictionary<string,IAnnotation> dims)
     {
         if(a.OwnerType==(int)swAnnotationOwner_e.swAnnotationOwner_DrawingTemplate) return;
@@ -380,6 +448,7 @@ public sealed class AnnotationGeometry
         var label=dim?"DIM "+a.GetName():id+" "+Caption(data);
         if(obj is IGtol && label.Contains("IGTOL-SYMMETRY")) Symmetry(a,data,dims);
 
+        if(surface || obj is IGtol) Landing(v,a,data,label.Substring(id.Length+1).Trim(),dims);
         var local=new List<Stroke>();
         if(!dim)
         {
@@ -426,6 +495,12 @@ public sealed class AnnotationGeometry
         }
         foreach(var lead in local)
         {
+            if(obj is IGtol && v.Name==shaftView && lead.Hits(body))
+                Check(false,"SELF_FRAME "+label+" segment_mm="+Mm(lead.X,lead.Y,lead.U,lead.V));
+            if(surface)
+                foreach(var previous in leaders)
+                    if(previous.Name!=label && previous.Name.Contains(" Ra ") && lead.Crosses(previous))
+                        Check(false,"FINISH_CROSS "+label+" WITH "+previous.Name);
             log.WriteLine("GEOMETRY LEADER "+label+" segment_mm="+Mm(lead.X,lead.Y,lead.U,lead.V));
             leaders.Add(lead);
         }
@@ -497,6 +572,8 @@ public sealed class AnnotationGeometry
         }
         check.Check(check.seen.SetEquals(check.datumDims.Keys),"DATUM_SET count="+check.seen.Count);
         check.Check(check.widths.Count>0 && check.aligned.SetEquals(check.widths),"SYMMETRY_SET count="+check.aligned.Count);
+        foreach(var target in check.plan.targets)
+            check.Check(check.measured.Contains(target.id),"LANDING_SET "+target.id);
         check.Collisions();
         writer.WriteLine("GEOMETRY END {0} failures={1}",phase,check.failures);
         if(check.failures!=0) throw new InvalidDataException("Annotation geometry rejected before export.");

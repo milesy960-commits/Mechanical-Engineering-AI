@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Source,
     [Parameter(Mandatory)][string]$OutputDirectory,
@@ -47,10 +47,11 @@ try {
     $stageSources = @((Join-Path $PSScriptRoot ($Stage + '.cs')), (Join-Path $PSScriptRoot 'DrawingLayout.cs'))
     $references = @($dlls + 'System.dll')
     $withGeometry = $Stage -in 'PrintLayoutFix','ExportFinalProbe'
-    $withParameters = $withGeometry -or $Stage -in 'FinishProbe','GdtProbe'
+    $withParameters = $withGeometry -or $Stage -in 'FinishProbe','GdtProbe','DwgLayoutProbe'
     if ($withGeometry) { $stageSources += Join-Path $PSScriptRoot 'AnnotationGeometry.cs' }
     if ($withParameters) {
         $stageSources += Join-Path $PSScriptRoot 'DrawingParameterConfig.cs'
+        $stageSources += Join-Path $PSScriptRoot 'LeaderPlan.cs'
         $references += 'System.Web.Extensions.dll'
     }
     $types = Add-Type -Path $stageSources -ReferencedAssemblies $references -PassThru

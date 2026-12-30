@@ -1,0 +1,99 @@
+
+TimeCreated : 2026/12/30 18:19:22
+Id          : 1001
+Message     : 故障存储段 1159984169410188444，类型 4
+              事件名称: APPCRASH
+              响应: 不可用
+              Cab ID: 0
+              
+              问题签名:
+              P1: SLDWORKS.exe
+              P2: 31.5.0.52
+              P3: 65247c81
+              P4: slduiu.dll
+              P5: 31.5.0.52
+              P6: 6524951f
+              P7: c0000005
+              P8: 0000000000ab4691
+              P9: 
+              P10: 
+              
+              附加文件:
+              \\?\C:\ProgramData\Microsoft\Windows\WER\Temp\WER.811786f7-5992-41fd-bb8a-0e466abd2f4e.tmp.mdmp
+              \\?\C:\ProgramData\Microsoft\Windows\WER\Temp\WER.ddc98433-3359-4b84-98df-51007cc16b6d.tmp.WERInternalMetadata.xml
+              \\?\C:\ProgramData\Microsoft\Windows\WER\ReportQueue\AppCrash_SLDWORKS.exe_474789da5c965d42982485365dc87a9ea3471191_da8de613_cab_cba404e8-e849-4e5a-9b86-bf4c236c1b51\WPR_initiated_DiagTrackMiniLogger_OneTrace_User_Logger_20261113_1_EC_0_inject.etl
+              \\?\C:\ProgramData\Microsoft\Windows\WER\Temp\WER.3adf4681-fff0-429e-8c2f-f1d7fc2fa9f3.tmp.etl
+              \\?\C:\ProgramData\Microsoft\Windows\WER\ReportQueue\AppCrash_SLDWORKS.exe_474789da5c965d42982485365dc87a9ea3471191_da8de613_cab_cba404e8-e849-4e5a-9b86-bf4c236c1b51\WPR_initiated_DiagTrackMiniLogger_WPR System Collector_inject.etl
+              \\?\C:\ProgramData\Microsoft\Windows\WER\Temp\WER.350a1197-7250-4215-9e76-7672b643dea6.tmp.etl
+              \\?\C:\ProgramData\Microsoft\Windows\WER\Temp\WER.85a7d2e2-0a3b-4bf0-9407-64dd2e0d7800.tmp.csv
+              \\?\C:\ProgramData\Microsoft\Windows\WER\Temp\WER.71285515-56c9-429b-99da-293b509ee56e.tmp.txt
+              \\?\C:\ProgramData\Microsoft\Windows\WER\Temp\WER.6c57c1ed-99c9-4b15-8ff8-c8c7d9421ed1.tmp.xml
+              \\?\C:\Users\Lenovo\AppData\Local\Temp\WER.b54dd6cb-2812-4926-a798-3a2294887449.tmp.appcompat.txt
+              \\?\C:\ProgramData\Microsoft\Windows\WER\ReportQueue\AppCrash_SLDWORKS.exe_474789da5c965d42982485365dc87a9ea3471191_da8de613_cab_cba404e8-e849-4e5a-9b86-bf4c236c1b51\memory.hdmp
+              
+              可在此处获取这些文件:
+              \\?\C:\ProgramData\Microsoft\Windows\WER\ReportArchive\AppCrash_SLDWORKS.exe_474789da5c965d42982485365dc87a9ea3471191_da8de613_cba404e8-e849-4e5a-9b86-bf4c236c1b51
+              
+              分析符号: 
+              重新检查解决方案: 0
+              报告 ID: 45764e77-786d-4552-9e99-33ffdfc4047e
+              报告状态: 268435456
+              哈希存储段: 75c4ff19384a6f54d0191774cac5549c
+              Cab GUID: 0
+
+TimeCreated : 2026/12/30 18:19:19
+Id          : 1001
+Message     : 故障存储段 ，类型 0
+              事件名称: APPCRASH
+              响应: 不可用
+              Cab ID: 0
+              
+              问题签名:
+              P1: SLDWORKS.exe
+              P2: 31.5.0.52
+              P3: 65247c81
+              P4: slduiu.dll
+              P5: 31.5.0.52
+              P6: 6524951f
+              P7: c0000005
+              P8: 0000000000ab4691
+              P9: 
+              P10: 
+              
+              附加文件:
+              \\?\C:\ProgramData\Microsoft\Windows\WER\Temp\WER.811786f7-5992-41fd-bb8a-0e466abd2f4e.tmp.mdmp
+              \\?\C:\ProgramData\Microsoft\Windows\WER\Temp\WER.ddc98433-3359-4b84-98df-51007cc16b6d.tmp.WERInternalMetadata.xml
+              \\?\C:\ProgramData\Microsoft\Windows\WER\ReportQueue\AppCrash_SLDWORKS.exe_474789da5c965d42982485365dc87a9ea3471191_da8de613_cab_cba404e8-e849-4e5a-9b86-bf4c236c1b51\WPR_initiated_DiagTrackMiniLogger_OneTrace_User_Logger_20261113_1_EC_0_inject.etl
+              \\?\C:\ProgramData\Microsoft\Windows\WER\Temp\WER.3adf4681-fff0-429e-8c2f-f1d7fc2fa9f3.tmp.etl
+              \\?\C:\ProgramData\Microsoft\Windows\WER\ReportQueue\AppCrash_SLDWORKS.exe_474789da5c965d42982485365dc87a9ea3471191_da8de613_cab_cba404e8-e849-4e5a-9b86-bf4c236c1b51\WPR_initiated_DiagTrackMiniLogger_WPR System Collector_inject.etl
+              \\?\C:\ProgramData\Microsoft\Windows\WER\Temp\WER.350a1197-7250-4215-9e76-7672b643dea6.tmp.etl
+              \\?\C:\ProgramData\Microsoft\Windows\WER\Temp\WER.85a7d2e2-0a3b-4bf0-9407-64dd2e0d7800.tmp.csv
+              \\?\C:\ProgramData\Microsoft\Windows\WER\Temp\WER.71285515-56c9-429b-99da-293b509ee56e.tmp.txt
+              \\?\C:\ProgramData\Microsoft\Windows\WER\Temp\WER.6c57c1ed-99c9-4b15-8ff8-c8c7d9421ed1.tmp.xml
+              \\?\C:\Users\Lenovo\AppData\Local\Temp\WER.b54dd6cb-2812-4926-a798-3a2294887449.tmp.appcompat.txt
+              \\?\C:\ProgramData\Microsoft\Windows\WER\ReportQueue\AppCrash_SLDWORKS.exe_474789da5c965d42982485365dc87a9ea3471191_da8de613_cab_cba404e8-e849-4e5a-9b86-bf4c236c1b51\memory.hdmp
+              
+              可在此处获取这些文件:
+              \\?\C:\ProgramData\Microsoft\Windows\WER\ReportQueue\AppCrash_SLDWORKS.exe_474789da5c965d42982485365dc87a9ea3471191_da8de613_cab_cba404e8-e849-4e5a-9b86-bf4c236c1b51
+              
+              分析符号: 
+              重新检查解决方案: 0
+              报告 ID: 45764e77-786d-4552-9e99-33ffdfc4047e
+              报告状态: 4
+              哈希存储段: 
+              Cab GUID: 0
+
+TimeCreated : 2026/12/30 18:18:46
+Id          : 1000
+Message     : 出错应用程序名称： SLDWORKS.exe，版本： 31.5.0.52，时间戳： 0x65247c81
+              出错模块名称： slduiu.dll， 版本： 31.5.0.52，时间戳： 0x6524951f
+              异常代码： 0xc0000005
+              错误偏移： 0x0000000000ab4691
+              出错进程 ID： 0x6734
+              出错应用程序开始时间： 0x1DD983E9B7D403D
+              Faulting 应用程序路径： D:\PROGRA~2\SOLIDW~1\SOLIDW~1\SLDWORKS.exe
+              Faulting 模块路径： D:\PROGRA~2\SOLIDW~1\SOLIDW~1\slduiu.dll
+              Report ID： 45764e77-786d-4552-9e99-33ffdfc4047e
+              Faulting 包全名： 
+              Faulting 程序包相对应用程序 ID：  个
+

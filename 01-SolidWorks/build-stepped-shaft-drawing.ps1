@@ -1,4 +1,4 @@
-# Windows PowerShell 5.1 x64, STA. SolidWorks 2023 COM.
+﻿# Windows PowerShell 5.1 x64, STA. SolidWorks 2023 COM.
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Part,
@@ -8,6 +8,7 @@ param(
     [Parameter(Mandatory)][string]$TitleJson,
     [Parameter(Mandatory)][string]$OutputDirectory,
     [string]$AxialChainJson,
+    [int[]]$LowerFirst=@(),
     [switch]$Visible
 )
 $ErrorActionPreference = 'Stop'
@@ -77,7 +78,8 @@ try {
     if ($AxialChainJson) {
         $featured = [Collections.Generic.List[double[]]]::new()
         foreach ($segment in $golden.segments) {
-            $featured.Add([double[]]@(($segment.start_x_mm / 1000), ($segment.end_x_mm / 1000), ($segment.diameter_mm / 1000)))
+            $firstSide = if ($LowerFirst -contains ($featured.Count+1)) { -1 } else { 1 }
+            $featured.Add([double[]]@(($segment.start_x_mm / 1000), ($segment.end_x_mm / 1000), ($segment.diameter_mm / 1000), $firstSide))
         }
         foreach ($name in @($expected.Keys)) {
             if ($name -notlike 'D*') { [void]$expected.Remove($name) }

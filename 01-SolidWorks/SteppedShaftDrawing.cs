@@ -382,87 +382,39 @@ public static class SteppedShaftDrawing
         doc.ForceRebuild3(false);
         var math = (IMathUtility)app.GetMathUtility();
         var bounds = (double[])view.GetOutline();
-        Trace(log, "BEFORE Visible silhouette cache");
-        var cachedSilhouettes = Visible(view, swViewEntityType_e.swViewEntityType_SilhouetteEdge);
-        Trace(log, "AFTER Visible silhouette cache");
-        Trace(log, "BEFORE Visible edge cache");
-        var cachedEdges = Visible(view, swViewEntityType_e.swViewEntityType_Edge);
-        Trace(log, "AFTER Visible edge cache");
-        for (int i = 0; i < segments.Length; i++)
+        // Select generators at projected stations instead of enumerating every
+        // silhouette. Only retry away from the centre when selection actually fails.
+        double scale=view.ScaleDecimal;
+        for (int i=0;i<segments.Length;i++)
         {
-            double a = segments[i][0], b = segments[i][1], r = segments[i][2] / 2;
-            var middle = Project(math, view, (a + b) / 2, 0);
-            log.WriteLine("Associating D" + (i + 1));
-            var pair = new OutlinePair();
-            foreach (ISilhouetteEdge edge in cachedSilhouettes)
+            double a=segments[i][0], b=segments[i][1], r=segments[i][2]/2;
+            var middle=Project(math,view,(a+b)/2,0);
+            // Preserve the first witness chosen for downstream datum attachment.
+            double first=segments[i].Length>3?segments[i][3]:1;
+            Trace(log,"Associating D"+(i+1)+" first="+first);
+            doc.ClearSelection2(true);
+            for (int side=0;side<2;side++)
             {
-                var surface = (ISurface)edge.GetFace().GetSurface();
-                if (!surface.IsCylinder()) continue;
-                var c = (double[])surface.CylinderParams;
-                if (Math.Abs(c[6] - r) > Epsilon || Math.Abs(Math.Abs(c[3]) - 1) > Epsilon ||
-                    Math.Abs(c[1]) > Epsilon || Math.Abs(c[2]) > Epsilon) continue;
-                var start = (double[])edge.GetStartPoint().ArrayData;
-                var end = (double[])edge.GetEndPoint().ArrayData;
-                if (Math.Abs(Math.Abs(start[2]) - r) > Epsilon ||
-                    Math.Min(start[0], end[0]) < a - Epsilon || Math.Max(start[0], end[0]) > b + Epsilon) continue;
-                if (start[2] > 0) pair.Upper = edge;
-                else pair.Lower = edge;
-            }
-            foreach (IEdge edge in cachedEdges)
-            {
-                var curve = (ICurve)edge.GetCurve();
-                if (!curve.IsLine()) continue;
-                var sv = (IVertex)edge.GetStartVertex();
-                var ev = (IVertex)edge.GetEndVertex();
-                if (sv == null || ev == null) continue;
-                var start = (double[])sv.GetPoint();
-                var end = (double[])ev.GetPoint();
-                if (Math.Abs(start[1]) > Epsilon || Math.Abs(end[1]) > Epsilon ||
-                    Math.Abs(Math.Abs(start[2]) - r) > Epsilon || Math.Abs(start[2] - end[2]) > Epsilon ||
-                    Math.Abs(start[0] - end[0]) < Epsilon ||
-                    Math.Min(start[0], end[0]) < a - Epsilon || Math.Max(start[0], end[0]) > b + Epsilon) continue;
-                if (start[2] > 0) pair.UpperSeam = edge;
-                else pair.LowerSeam = edge;
-            }
-            IDisplayDimension diameter;
-            if (HasOutline(pair, true) && HasOutline(pair, false))
-            {
-                doc.ClearSelection2(true);
-                Trace(log, "BEFORE SelectOutline upper D" + (i + 1));
-                SelectOutline(doc, view, pair, true, false);
-                Trace(log, "AFTER SelectOutline upper D" + (i + 1));
-                Trace(log, "BEFORE SelectOutline lower D" + (i + 1));
-                SelectOutline(doc, view, pair, false, true);
-                Trace(log, "AFTER SelectOutline lower D" + (i + 1));
-                Trace(log, "BEFORE AddVerticalDimension2 D" + (i + 1));
-                diameter = (IDisplayDimension)doc.AddVerticalDimension2(middle[0], middle[1] + 0.022, 0);
-                Trace(log, "AFTER AddVerticalDimension2 D" + (i + 1));
-            }
-            else
-            {
-                log.WriteLine("Missing paired axial outlines for D" + (i + 1));
-                doc.ClearSelection2(true);
-                for (int side = 0; side < 2; side++)
+                bool selected=false;
+                foreach (double fraction in new[] {0.5,0.25,0.75,0.1,0.9})
                 {
-                    bool selected = false;
-                    foreach (double fraction in new[] { 0.5, 0.25, 0.75, 0.1, 0.9 })
+                    var modelX=a+fraction*(b-a);
+                    var point=fraction==0.5?middle:Project(math,view,modelX,0);
+                    var y=point[1]+(side==0?first:-first)*r*scale;
+                    foreach (string type in new[] {"SILHOUETTE","EDGE"})
                     {
-                        var modelX = a + fraction * (b - a);
-                        var projected = Project(math, view, modelX, 0);
-                        var yy = projected[1] + (side == 0 ? 1 : -1) * r * view.ScaleDecimal;
-                        foreach (string selectionType in new[] { "SILHOUETTE", "EDGE" })
-                        {
-                            selected = doc.Extension.SelectByID2("", selectionType, projected[0], yy, 0, side != 0, 0, null, 0);
-                            if (selected) { log.WriteLine("Generator " + side + " " + selectionType + " at x=" + modelX); break; }
-                        }
+                        Trace(log,"BEFORE SelectByID2 D"+(i+1)+" side="+side+" "+type+" x="+modelX);
+                        selected=doc.Extension.SelectByID2("",type,point[0],y,0,side!=0,0,null,0);
+                        Trace(log,"AFTER SelectByID2 D"+(i+1)+" selected="+selected);
                         if (selected) break;
                     }
-                    Require(selected, "Missing longitudinal generator " + side + " for D" + (i + 1));
+                    if (selected) break;
                 }
-                Trace(log, "BEFORE AddVerticalDimension2 fallback D" + (i + 1));
-                diameter = (IDisplayDimension)doc.AddVerticalDimension2(middle[0], middle[1] + 0.022, 0);
-                Trace(log, "AFTER AddVerticalDimension2 fallback D" + (i + 1));
+                Require(selected,"Missing longitudinal generator "+side+" for D"+(i+1));
             }
+            Trace(log,"BEFORE AddVerticalDimension2 D"+(i+1));
+            var diameter=(IDisplayDimension)doc.AddVerticalDimension2(middle[0],middle[1]+0.022,0);
+            Trace(log,"AFTER AddVerticalDimension2 D"+(i+1));
             diameter.WitnessVisibility = (int)swWitnessLineVisibility_e.swWitnessLineNone;
             Name(diameter, "D" + (i + 1), true, log);
         }
