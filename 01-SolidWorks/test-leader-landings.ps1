@@ -4,7 +4,7 @@ param(
     [Parameter(Mandatory)][string]$ParameterJson,
     [Parameter(Mandatory)][string]$OutputDirectory,
     [switch]$CheckInterference,
-    [switch]$CheckDimensions
+    [switch]$CheckFormat, [switch]$CheckArc, [switch]$CheckDimensions
 )
 # Regression fixture: drawing-02/review-08/run-A from 6ca2c89.
 # Reject unrelated startup, permission, configuration and compilation failures.
@@ -26,7 +26,11 @@ $log = Get-Content -LiteralPath (Join-Path $stage 'run.log') -Raw -Encoding utf8
 $exports = @(Get-ChildItem -LiteralPath $stage -File | Where-Object Extension -in '.pdf','.dwg')
 $missing = @()
 $expected = @('GEOMETRY END REOPEN failures=[1-9]', 'Annotation geometry rejected before export')
-if ($CheckDimensions) {
+if ($CheckFormat) {
+    $expected += @('GEOMETRY FAIL DIM_FORMAT DIM KeyWidthA ', 'GEOMETRY FAIL DIM_FORMAT DIM KeyWidthB ')
+} elseif ($CheckArc) {
+    $expected += @('TEXT DIM KeyDepthA \s*49\s+', 'GEOMETRY FAIL DIM_CONTOUR DIM KeyDepthA part=0 .* WITH CONTOUR ')
+} elseif ($CheckDimensions) {
     foreach ($id in 'KeyDepthA','KeyDepthB','KeyWidthA','KeyWidthB') {
         $expected += "GEOMETRY FAIL DIM_TEXT DIM $id .* WITH DIM $id "
     }

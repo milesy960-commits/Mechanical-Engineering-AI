@@ -80,10 +80,8 @@ public static class PrintLayoutFix
                         Require(ann.SetPosition2(origin[0],pos[1]-0.003,0),"Depth text placement failed");
                     else
                     {
-                        var format=(ITextFormat)ann.GetTextFormat(0);
-                        format.CharHeight=0.0025;
-                        format.WidthFactor=0.88;
-                        Require(ann.SetTextFormat(0,false,format),"Slot text format failed");
+                        dim.CenterText=false;
+                        Require(ann.SetPosition2(pos[0],origin[1]-0.039,0),"External slot text placement failed");
                     }
                 }
                 var ids=plan.Identify(view,false);

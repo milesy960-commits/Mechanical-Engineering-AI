@@ -113,7 +113,9 @@ public sealed class AnnotationGeometry
         double shift=gap>=0 && high+blank<=line.High ? 0 : (line.High+lip-low-high)/2;
         if(high-low>line.High-lip && !Double.IsNaN(fit) && blank>0)
         {
-            shift=line.High-fit-blank/2;
+            // Balance clearance at the lip and the preceding tolerance.
+            shift=(line.High-fit+lip-low)/2;
+            shift=Math.Max(line.High-fit-blank/2,shift);
             gap=Math.Min(low-lip,Math.Min(line.High-fit,fit+blank-line.High));
         }
         log.WriteLine("GEOMETRY DIAMETER_TEXT "+dim.GetName()+" band_mm="+Mm(lip,line.High)+
@@ -266,11 +268,15 @@ public sealed class AnnotationGeometry
             return Side(other.X,other.Y)*Side(other.U,other.V)<0 &&
                    other.Side(X,Y)*other.Side(U,V)<0;
         }
-        public bool Hits(Box b)
+        // Paper-space guard for plotted strokes. Allow extra sampling
+        // error on chords (section circles are returned as polylines).
+        public double PrintMargin { get { return 0.00045+ChordError; } }
+        public double ChordError;
+        public bool Hits(Box b,double pad=0)
         {
             double lo=0, hi=1;
-            return Clip(X,U-X,b.Left+Eps,b.Right-Eps,ref lo,ref hi) &&
-                   Clip(Y,V-Y,b.Bottom+Eps,b.Top-Eps,ref lo,ref hi);
+            return Clip(X,U-X,b.Left+Eps-pad,b.Right-Eps+pad,ref lo,ref hi) &&
+                   Clip(Y,V-Y,b.Bottom+Eps-pad,b.Top-Eps+pad,ref lo,ref hi);
         }
     }
     readonly List<Mark> marks=new List<Mark>();
@@ -307,6 +313,19 @@ public sealed class AnnotationGeometry
                 int n=i+3*j;
                 lines.Add(new Stroke("CONTOUR "+view.Name,o[0]+k*points[n-3],o[1]+k*points[n-2],
                     o[0]+k*points[n],o[1]+k*points[n+1]));
+                if(count>=3)
+                {
+                    int m=j>1?n-6:n+3;
+                    double ax=points[n]-points[n-3], ay=points[n+1]-points[n-2];
+                    double bx=points[m]-points[n-3], by=points[m+1]-points[n-2];
+                    double cross=Math.Abs(ax*by-ay*bx);
+                    if(cross>1e-15)
+                    {
+                        double half2=(ax*ax+ay*ay)/4;
+                        double radius=Math.Sqrt(half2*(bx*bx+by*by)*((ax-bx)*(ax-bx)+(ay-by)*(ay-by)))/cross;
+                        lines[lines.Count-1].ChordError=k*(radius-Math.Sqrt(Math.Max(0,radius*radius-half2)));
+                    }
+                }
             }
             i+=3*count;
         }
@@ -436,6 +455,7 @@ public sealed class AnnotationGeometry
         Check(false,"LANDING unmapped "+name);
     }
 
+    ITextFormat standard;
     void Read(IView v,IAnnotation a,Dictionary<string,IAnnotation> dims)
     {
         if(a.OwnerType==(int)swAnnotationOwner_e.swAnnotationOwner_DrawingTemplate) return;
@@ -449,6 +469,13 @@ public sealed class AnnotationGeometry
         if(dim && a.GetName().StartsWith("KeyWidth",StringComparison.Ordinal)) widths.Add(a.GetName());
         if(tag!=null) Datum(a,tag,data,dims);
         var label=dim?"DIM "+a.GetName():id+" "+Caption(data);
+        if(dim)
+        {
+            var f=(ITextFormat)a.GetTextFormat(0);
+            string sizes=label+" height_mm="+Mm(f.CharHeight)+" width="+f.WidthFactor+" expected="+Mm(standard.CharHeight)+"/"+standard.WidthFactor;
+            log.WriteLine("FORMAT "+sizes);
+            Check(Math.Abs(f.CharHeight-standard.CharHeight)<1e-8 && Math.Abs(f.WidthFactor-standard.WidthFactor)<1e-6,"DIM_FORMAT "+sizes);
+        }
         if(obj is IGtol)
         {
             var xml=LeaderPlan.FrameXml((IGtol)obj);
@@ -476,12 +503,31 @@ public sealed class AnnotationGeometry
             }
         }
         var body=new Box();
+        // Measure native spacing from this dimension. A fit can straddle the
+        // shaft generator only in its leading space, never in a glyph.
+        double space=0;
+        if(dim) for(int j=0;j<data.GetTextCount();j++)
+        {
+            string run=data.GetTextAtIndex(j);
+            if(!String.IsNullOrEmpty(run) && String.IsNullOrWhiteSpace(run))
+                space=data.GetTextInBoxWidthAtIndex(j)/run.Length;
+        }
         for(int i=0;i<data.GetTextCount();i++)
         {
             if(String.IsNullOrWhiteSpace(data.GetTextAtIndex(i))) continue;
             var b=new Box(); DrawingLayout.TextBox(b,data,i);
             if(dim) {
-                fixedText.Add(new Mark(label,b));
+                string run=data.GetTextAtIndex(i);
+                double height=data.GetTextHeightAtIndex(i);
+                Check(Math.Abs(height-standard.CharHeight)<1e-8,"DIM_HEIGHT "+label+" part="+run.Trim()+" mm="+Mm(height));
+                if(space>0 && Char.IsWhiteSpace(run[0]) && Char.IsLetter(run.Trim()[0]) &&
+                    Math.Abs(Math.Sin(data.GetTextAngleAtIndex(i))-1)<Eps && b.Top-b.Bottom>space)
+                {
+                    b.Bottom+=space;
+                    if(Char.IsWhiteSpace(run[run.Length-1]) && b.Top-b.Bottom>space)
+                        b.Top-=space;
+                }
+                fixedText.Add(new Mark(label+" part="+run.Trim(),b));
                 log.WriteLine("TEXT "+label+" "+data.GetTextAtIndex(i)+" "+b+" pos="+Mm((double[])a.GetPosition()));
             }
             else { body.Include(b.Left,b.Bottom); body.Include(b.Right,b.Top); }
@@ -535,7 +581,9 @@ public sealed class AnnotationGeometry
         foreach(var text in fixedText)
             if(text.Name.StartsWith("DIM "))
                 foreach(var line in lines)
-                    if(line.Name.StartsWith("DIM ") && line.Hits(text.Body))
+                    if(line.Name.StartsWith("CONTOUR ") && line.Hits(text.Body,line.PrintMargin))
+                        Check(false,"DIM_CONTOUR "+text.Name+" "+text.Body+" WITH "+line.Name+" "+Mm(line.X,line.Y,line.U,line.V));
+                    else if(line.Name.StartsWith("DIM ") && line.Hits(text.Body))
                         Check(false,"DIM_TEXT "+text.Name+" "+text.Body+" WITH "+line.Name+" "+Mm(line.X,line.Y,line.U,line.V));
         var obstacles=new List<Mark>(fixedText);
         foreach(var mark in marks)
@@ -578,6 +626,7 @@ public sealed class AnnotationGeometry
     public static void Validate(IDrawingDoc drawing,string path,TextWriter writer,string phase)
     {
         var check=new AnnotationGeometry(path,writer);
+        check.standard=(ITextFormat)((IModelDoc2)drawing).GetUserPreferenceTextFormat((int)swUserPreferenceTextFormat_e.swDetailingDimensionTextFormat);
         writer.WriteLine("GEOMETRY BEGIN "+phase);
         var sheet=(IView)drawing.GetFirstView();
         var main=(IView)sheet.GetNextView();
