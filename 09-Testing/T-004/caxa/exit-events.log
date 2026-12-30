@@ -1,0 +1,35 @@
+2026-12-31T03:16:22.5460476+09:00
+1001
+Windows Error Reporting
+故障存储段 2076791572666009212，类型 4
+事件名称: APPCRASH
+响应: 不可用
+Cab ID: 0
+
+问题签名:
+P1: CDRAFT_M.exe
+P2: 23.0.0.15581
+P3: 635ac69f
+P4: StackHash_7f88
+P5: 10.0.26100.10248
+P6: 363d4cb0
+P7: c0000374
+P8: PCH_82_FROM_ntdll+0x0000000000166F44
+P9:
+P10:
+
+
+2026-12-31T03:16:12.6484081+09:00
+1000
+Application Error
+出错应用程序名称： CDRAFT_M.exe，版本： 23.0.0.15581，时间戳： 0x635ac69f
+出错模块名称： ntdll.dll， 版本： 10.0.26100.10248，时间戳： 0x363d4cb0
+异常代码： 0xc0000374
+错误偏移： 0x0000000000112f75
+出错进程 ID： 0x6188
+出错应用程序开始时间： 0x1DD98754E56F015
+Faulting 应用程序路径： D:\CAXACAXA\caxacaxa\2023\Bin64\CDRAFT_M.exe
+Faulting 模块路径： C:\WINDOWS\SYSTEM32\ntdll.dll
+Report ID： 0bbf90e1-19bd-42a7-8754-11824f18f3b1
+Faulting 包全名：
+Faulting 程序包相对应用程序 ID：  个

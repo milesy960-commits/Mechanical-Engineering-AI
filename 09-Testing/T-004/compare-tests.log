@@ -1,0 +1,10 @@
+test_ambiguous_anchor (test_compare.AuditTests.test_ambiguous_anchor) ... ok
+test_archived_drawing (test_compare.AuditTests.test_archived_drawing) ... ok
+test_changed_datum (test_compare.AuditTests.test_changed_datum) ... ok
+test_lost_brackets (test_compare.AuditTests.test_lost_brackets) ... ok
+test_tolerance_change_same_nominal (test_compare.AuditTests.test_tolerance_change_same_nominal) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.119s
+
+OK

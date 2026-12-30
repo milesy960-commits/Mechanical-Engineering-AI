@@ -1,0 +1,445 @@
+{
+  "AutoCAD": {
+    "version": "AC1021",
+    "total": 385,
+    "types": {
+      "LINE": 165,
+      "MTEXT": 89,
+      "ARC": 20,
+      "SPLINE": 11,
+      "HATCH": 3,
+      "POINT": 17,
+      "DIMENSION": 23,
+      "INSERT": 21,
+      "TOLERANCE": 4,
+      "LEADER": 16,
+      "SOLID": 5,
+      "CIRCLE": 10,
+      "LWPOLYLINE": 1
+    },
+    "global_linetype_scale": 1.0,
+    "line_patterns_mm": {
+      "Continuous": [],
+      "HIDDEN": [
+        1.27,
+        0.635
+      ],
+      "CENTERX2": [
+        12.7,
+        2.54,
+        2.54,
+        2.54
+      ]
+    },
+    "linear_dim_styles": {
+      "SLDDIMSTYLE0": 1,
+      "SLDDIMSTYLE1": 3,
+      "SLDDIMSTYLE2": 2,
+      "SLDDIMSTYLE3": 1,
+      "SLDDIMSTYLE4": 9,
+      "SLDDIMSTYLE5": 3,
+      "SLDDIMSTYLE8": 1,
+      "SLDDIMSTYLE9": 1,
+      "SLDDIMSTYLE10": 1,
+      "SLDDIMSTYLE11": 1
+    },
+    "dim_text_styles": {
+      "SLDTEXTSTYLE3": 78
+    },
+    "layers": {
+      "0": [
+        120,
+        "Continuous",
+        -3
+      ],
+      "SLD-0": [
+        3,
+        "Continuous",
+        -3
+      ],
+      "5": [
+        90,
+        "Continuous",
+        -3
+      ],
+      "9": [
+        0,
+        "Continuous",
+        -3
+      ],
+      "10": [
+        172,
+        "Continuous",
+        -3
+      ],
+      "轮廓实线层": [
+        0,
+        "Continuous",
+        50
+      ],
+      "细线层": [
+        0,
+        "Continuous",
+        25
+      ],
+      "中心线层": [
+        0,
+        "CENTERX2",
+        25
+      ],
+      "虚线层": [
+        0,
+        "HIDDEN",
+        25
+      ],
+      "剖面线层": [
+        0,
+        "Continuous",
+        25
+      ],
+      "文字层": [
+        0,
+        "Continuous",
+        25
+      ],
+      "标注层": [
+        0,
+        "Continuous",
+        25
+      ],
+      "符号标注层": [
+        0,
+        "Continuous",
+        25
+      ],
+      "双点划线层": [
+        0,
+        "PHANTOM",
+        25
+      ],
+      "Defpoints": [
+        0,
+        "Continuous",
+        -3
+      ]
+    },
+    "lines": [
+      [
+        "0",
+        "Continuous",
+        18,
+        6
+      ],
+      [
+        "0",
+        "Continuous",
+        25,
+        60
+      ],
+      [
+        "0",
+        "HIDDEN",
+        18,
+        4
+      ],
+      [
+        "10",
+        "CENTERX2",
+        18,
+        5
+      ],
+      [
+        "5",
+        "BYLAYER",
+        -1,
+        55
+      ],
+      [
+        "5",
+        "BYLAYER",
+        25,
+        35
+      ]
+    ],
+    "styles": {
+      "SLDTEXTSTYLE0": [
+        "TXT",
+        "bigfont",
+        ""
+      ],
+      "SLDTEXTSTYLE1": [
+        "TXT",
+        "bigfont",
+        ""
+      ],
+      "SLDTEXTSTYLE2": [
+        "TXT",
+        "bigfont",
+        ""
+      ],
+      "SLDTEXTSTYLE3": [
+        "TXT",
+        "",
+        ""
+      ],
+      "SLDTEXTSTYLE4": [
+        "TXT",
+        "",
+        ""
+      ],
+      "SLDTEXTSTYLE5": [
+        "TXT",
+        "",
+        ""
+      ],
+      "SLDTEXTSTYLE6": [
+        "TXT",
+        "bigfont",
+        ""
+      ],
+      "SLDTEXTSTYLE7": [
+        "TXT",
+        "",
+        ""
+      ]
+    },
+    "console_verified_handles": 385
+  },
+  "CAXA": {
+    "version": "AC1032",
+    "total": 385,
+    "types": {
+      "LINE": 165,
+      "MTEXT": 89,
+      "ARC": 20,
+      "SPLINE": 11,
+      "HATCH": 8,
+      "POINT": 17,
+      "DIMENSION": 23,
+      "INSERT": 41,
+      "CIRCLE": 10,
+      "LWPOLYLINE": 1
+    },
+    "global_linetype_scale": 1.0,
+    "line_patterns_mm": {
+      "Continuous": [],
+      "HIDDEN": [
+        1.27,
+        0.635,
+        0.0
+      ],
+      "CENTERX2": [
+        12.7,
+        2.54,
+        2.54,
+        2.54
+      ]
+    },
+    "linear_dim_styles": {
+      "SLDDIMSTYLE0": 1,
+      "SLDDIMSTYLE1": 3,
+      "SLDDIMSTYLE2": 2,
+      "SLDDIMSTYLE3": 1,
+      "SLDDIMSTYLE4": 9,
+      "SLDDIMSTYLE5": 3,
+      "SLDDIMSTYLE8": 1,
+      "SLDDIMSTYLE9": 1,
+      "SLDDIMSTYLE10": 1,
+      "SLDDIMSTYLE11": 1
+    },
+    "dim_text_styles": {
+      "SLDTEXTSTYLE3": 66
+    },
+    "layers": {
+      "0": [
+        120,
+        "Continuous",
+        18
+      ],
+      "中心线层": [
+        0,
+        "CENTERX2",
+        25
+      ],
+      "虚线层": [
+        0,
+        "HIDDEN",
+        25
+      ],
+      "细实线层": [
+        0,
+        "Continuous",
+        18
+      ],
+      "粗实线层": [
+        0,
+        "Continuous",
+        35
+      ],
+      "尺寸线层": [
+        0,
+        "Continuous",
+        18
+      ],
+      "剖面线层": [
+        0,
+        "Continuous",
+        25
+      ],
+      "隐藏层": [
+        0,
+        "Continuous",
+        18
+      ],
+      "SLD-0": [
+        3,
+        "Continuous",
+        18
+      ],
+      "5": [
+        90,
+        "Continuous",
+        18
+      ],
+      "9": [
+        0,
+        "Continuous",
+        18
+      ],
+      "10": [
+        172,
+        "Continuous",
+        18
+      ],
+      "轮廓实线层": [
+        0,
+        "Continuous",
+        50
+      ],
+      "细线层": [
+        0,
+        "Continuous",
+        25
+      ],
+      "文字层": [
+        0,
+        "Continuous",
+        25
+      ],
+      "标注层": [
+        0,
+        "Continuous",
+        25
+      ],
+      "符号标注层": [
+        0,
+        "Continuous",
+        25
+      ],
+      "双点划线层": [
+        0,
+        "PHANTOM",
+        25
+      ],
+      "Defpoints": [
+        0,
+        "Continuous",
+        -3
+      ]
+    },
+    "lines": [
+      [
+        "0",
+        "Continuous",
+        18,
+        6
+      ],
+      [
+        "0",
+        "Continuous",
+        25,
+        60
+      ],
+      [
+        "0",
+        "HIDDEN",
+        18,
+        4
+      ],
+      [
+        "10",
+        "CENTERX2",
+        18,
+        5
+      ],
+      [
+        "5",
+        "BYLAYER",
+        -1,
+        55
+      ],
+      [
+        "5",
+        "BYLAYER",
+        25,
+        35
+      ]
+    ],
+    "styles": {
+      "SLDTEXTSTYLE0": [
+        "",
+        "",
+        "宋体"
+      ],
+      "SLDTEXTSTYLE1": [
+        "",
+        "",
+        "宋体"
+      ],
+      "SLDTEXTSTYLE2": [
+        "",
+        "",
+        "宋体"
+      ],
+      "SLDTEXTSTYLE3": [
+        "",
+        "",
+        "宋体"
+      ],
+      "SLDTEXTSTYLE4": [
+        "",
+        "",
+        "宋体"
+      ],
+      "SLDTEXTSTYLE5": [
+        "",
+        "",
+        "宋体"
+      ],
+      "SLDTEXTSTYLE6": [
+        "",
+        "",
+        "宋体"
+      ],
+      "SLDTEXTSTYLE7": [
+        "",
+        "",
+        "宋体"
+      ]
+    },
+    "UI_linear_count_matches_dxf": true
+  },
+  "SW_run_log_sha256": "0e7ff3ea3c81fb25766e8a04f6eca380d447dbccfa5d6dea074c1156fc56bf3a",
+  "dimensions": {
+    "matched": 23,
+    "total": 23
+  },
+  "frames": {
+    "matched": 7,
+    "total": 7
+  },
+  "annotations": {
+    "matched": 18,
+    "total": 18
+  }
+}

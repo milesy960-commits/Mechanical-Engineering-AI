@@ -1,0 +1,8 @@
+feature	type	sw_value_datum	sw_box_mm	AutoCAD_handle	AutoCAD_object	AutoCAD_content	CAXA_handle	CAXA_object	CAXA_content	match
+shoulder_x366	axial_runout	0.015 (A-B)	420.9480,176.8000,445.7299,183.8000	25F	INSERT SW_GTOL_0	runout-block 0.015 (A-B)	308	INSERT SW_GTOL_0	runout-block 0.015 (A-B)	True
+shaft_segment_1_axis	circular_runout	0.025 (A-B)	62.8740,190.8000,87.6559,197.8000	273	INSERT SW_GTOL_1	runout-block 0.025 (A-B)	328	INSERT SW_GTOL_1	runout-block 0.025 (A-B)	True
+shaft_segment_4_axis	circular_runout	0.025 (A-B)	289.4448,187.8000,314.2267,194.8000	287	INSERT SW_GTOL_2	runout-block 0.025 (A-B)	342	INSERT SW_GTOL_2	runout-block 0.025 (A-B)	True
+bearing_seat_left_axis	cylindricity	0.005	224.1120,170.8000,240.3189,177.8000	28D	TOLERANCE	g 0.005	36A	INSERT *X29	g 0.005	True
+bearing_seat_right_axis	cylindricity	0.005	463.0000,184.0000,479.2069,191.0000	28F	TOLERANCE	g 0.005	380	INSERT *X31	g 0.005	True
+keyway_1	symmetry	0.012 C	165.8800,130.0000,185.1543,137.0000	35E	TOLERANCE	i 0.012 C	48C	INSERT *X55	i 0.012 C	True
+keyway_4	symmetry	0.015 D	306.2200,132.0000,325.4894,139.0000	39D	TOLERANCE	i 0.015 D	4E9	INSERT *X63	i 0.015 D	True

@@ -1,0 +1,21 @@
+2026-12-31T03:28:13.3108624+09:00
+Microsoft Windows NT 10.0.26300.0
+PowerShell 7.7.0
+Base fc3778cd544e506c4ea135b74e1f068388e6065c
+C:\Program Files\Autodesk\AutoCAD 2023\acad.exe    R24.2.53.0.0
+C:\Program Files\Autodesk\AutoCAD 2023\accoreconsole.exe    24.2.53.0.0
+D:\CAXACAXA\caxacaxa\2023\Bin64\CDRAFT_M.exe    23.0.0.15581
+3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)] AMD64
+PyMuPDF==2.3 ezdxf==1.4.5 pywin32==312
+pdftoppm.exe
+pdftoppm version 26.11.0
+9d55bc5361f3e4b0ef8f980a69a3749081d4a42fb1c67b1b2f48522290bccd85  08-Projects/D002-API闭环/design-gate/example-15-1/drawing-02/review-11/run-B/D002-15-1.dwg
+8cb99222c9814f20ce10d3ab4bf78d89fd0cfd4587ac352f6d77a6a1eb13618f  08-Projects/D002-API闭环/design-gate/example-15-1/drawing-02/review-11/run-B/D002-15-1.SLDDRW
+adb79b12b0406c0182cf1b34ff38a33017ca46819e4731aa7aa9a7c3989154f4  08-Projects/D002-API闭环/design-gate/example-15-1/drawing-02/review-11/run-B/D002-15-1.pdf
+0e7ff3ea3c81fb25766e8a04f6eca380d447dbccfa5d6dea074c1156fc56bf3a  08-Projects/D002-API闭环/design-gate/example-15-1/drawing-02/review-11/run-B/run.log
+891e081f63bf23cb9d678946cb8b620e5ca0ef9eb1a3deb0068f4e9a29059804  09-Testing/T-004/autocad/model.dxf
+8a29d81abed37d7e65e47a411ce6129a47b8f613022f54d011cb9d8428cddc7b  09-Testing/T-004/caxa/input.dxf
+934dc490c317242ba2125d846879a5deb93833ea2893b94583f5cef247ce8984  09-Testing/T-004/autocad/A2.pdf
+f1800913c5bf401f3e57ff9c182b9c1b3d49417e0a70ae78712e0871f48282ef  09-Testing/T-004/caxa/A2.pdf
+599571bae3571f210748c21b4070d448ff36e92fde8323bf44332c69d7eba1d2  09-Testing/T-004/autocad/A2.png
+4aa5183a8a8cea52c8ac26da15f17251f8750991736e77098e0571d0bb63f39b  09-Testing/T-004/caxa/A2.png

@@ -1,0 +1,29 @@
+﻿(princ (list (getvar "ACADVER") (getvar "CTAB") (getvar "EXTMIN") (getvar "EXTMAX") (getvar "LWDEFAULT")))
+(foreach f '("txt.shx" "bigfont.shx" "gdt.shx") (print (list "FONT" f (findfile f))))
+(setq sel (ssget "_X" '((410 . "Model"))) idx 0)
+(repeat (sslength sel) (setq item (entget (ssname sel idx)) idx (1+ idx)) (print (list "ENTITY" (cdr (assoc 5 item)) (cdr (assoc 0 item)) (cdr (assoc 8 item)))))
+_.DXFOUT
+"D:\AI-Projects\Mechanical-Engineering-AI-main-verify-fc3778c\09-Testing\T-004\autocad/model.dxf"
+16
+_.-PLOT
+_Y
+
+DWG To PDF.pc3
+ISO full bleed A2 (594.00 x 420.00 毫米)
+_M
+_L
+_N
+_W
+0,0
+594,420
+1=1
+0,0
+_N
+.
+_Y
+_As
+"D:\AI-Projects\Mechanical-Engineering-AI-main-verify-fc3778c\09-Testing\T-004\autocad/A2.pdf"
+_N
+_Y
+_.QUIT
+_Y
