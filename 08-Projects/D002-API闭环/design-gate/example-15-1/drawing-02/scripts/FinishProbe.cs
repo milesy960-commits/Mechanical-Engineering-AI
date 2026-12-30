@@ -80,12 +80,12 @@ public static class FinishProbe
             var axis=P(math,main,0,0,0);
             foreach(var t in plan.targets)
             {
-                if(t.section!=null || !t.caption.StartsWith("Ra ")) continue;
+                if(t.section!=null || t.symbol!="Ra") continue;
                 var point=plan.Project(main,t);
                 plan.Select(doc,main,t,log);
                 double x=t.kind=="face"?point.X-0.008:(point.Lo+point.Hi)/2-0.017;
                 if(t.fraction>0.5) x=point.X;
-                Finish(doc,t.caption.Substring(3),x,axis[1]+0.054,log);
+                Finish(doc,t.roughness,x,axis[1]+0.054,log);
             }
             var axial=plan.Find("Axial");
             var face=plan.Project(main,axial);
@@ -117,7 +117,7 @@ public static class FinishProbe
                     if(t.section==null || !v.Name.EndsWith(t.section)) continue;
                     plan.Select(doc,v,t,log);
                     bool side=t.kind=="side";
-                    Finish(doc,t.caption.Substring(3),loc[0]+(side?0.031:0.044),loc[1]+(side?0.037:-0.025),log);
+                    Finish(doc,t.roughness,loc[0]+(side?0.031:0.044),loc[1]+(side?0.037:-0.025),log);
                 }
             }
             doc.ClearSelection2(true);

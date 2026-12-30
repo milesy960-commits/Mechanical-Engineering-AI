@@ -21,6 +21,7 @@ public sealed class AnnotationGeometry
     AnnotationGeometry(string path, TextWriter writer)
     {
         log=writer;
+        config=path;
         plan=LeaderPlan.Load(path);
         datumDims=DrawingParameterConfig.DatumDimensions(path);
     }
@@ -136,6 +137,7 @@ public sealed class AnnotationGeometry
             layout.lines.Add(new Stroke("lip",transform[9]+slot.start_x_mm*k,y,transform[9]+slot.end_x_mm*k,y));
         }
         var map=layout.datumDims;
+        var ids=layout.plan.Identify(view,true);
         for(var a=view.GetFirstAnnotation3();a!=null;a=a.GetNext3())
         {
             var obj=a.GetSpecificAnnotation();
@@ -159,8 +161,7 @@ public sealed class AnnotationGeometry
             }
             var sf=obj as ISFSymbol;
             if(sf==null) continue;
-            var ra=sf.GetText((int)swSurfaceFinishSymbolText_e.swSFSymbolMaximumRoughness);
-            if((ra??"").Trim()!="Ra 1.6") continue;
+            if(ids[a.GetName()].kind!="cylinder") continue;
             var at=(double[])a.GetPosition();
             foreach(double cut in cuts)
             {
@@ -380,16 +381,18 @@ public sealed class AnnotationGeometry
         return text.Substring(0,Math.Min(text.Length,48));
     }
 
+    Dictionary<string,LeaderPlan.Target> targets;
     readonly LeaderPlan plan;
+    readonly string config;
     readonly HashSet<string> measured=new HashSet<string>();
     readonly Dictionary<string,List<double[]>> tips=new Dictionary<string,List<double[]>>();
 
-    // Match equal specifications by native creation order within their own view.
+    // Resolve symbols by view and body position, independently of their leader tips.
     // Never choose the nearest segment to the measured tip (would hide swapped leaders).
     void Landing(IView v,IAnnotation a,IDisplayData data,string caption,Dictionary<string,IAnnotation> dims)
     {
         var view=v.Name;
-        bool sym=caption.Contains("IGTOL-SYMMETRY");
+        bool sym=!targets.ContainsKey(a.GetName());
         var name=view+"/"+a.GetName()+" "+caption;
         if(!tips.ContainsKey(view)) tips[view]=new List<double[]>();
         if(a.GetLeaderCount()!=1 || data.GetArrowHeadCount()!=1)
@@ -406,7 +409,7 @@ public sealed class AnnotationGeometry
         foreach(var t in plan.targets)
         {
             if(measured.Contains(t.id) || (t.section==null?view!=shaftView:!view.EndsWith(t.section))) continue;
-            if(caption!=t.caption && !caption.StartsWith(t.caption+" ")) continue;
+            if(targets[a.GetName()]!=t) continue;
             measured.Add(t.id);
             var b=plan.Project(v,t);
             if(t.kind=="cylinder")
@@ -446,7 +449,19 @@ public sealed class AnnotationGeometry
         if(dim && a.GetName().StartsWith("KeyWidth",StringComparison.Ordinal)) widths.Add(a.GetName());
         if(tag!=null) Datum(a,tag,data,dims);
         var label=dim?"DIM "+a.GetName():id+" "+Caption(data);
-        if(obj is IGtol && label.Contains("IGTOL-SYMMETRY")) Symmetry(a,data,dims);
+        if(obj is IGtol)
+        {
+            var xml=LeaderPlan.FrameXml((IGtol)obj);
+            string symbol=LeaderPlan.Symbol(xml);
+            bool symmetry=symbol=="SYMMETRY";
+            if(symmetry) Symmetry(a,data,dims);
+            string feature=symmetry?plan.SectionFeature(v):targets[a.GetName()].feature;
+            string kind=symmetry?"symmetry":symbol=="CYL"?"cylindricity":
+                targets[a.GetName()].kind=="face"?"axial_runout":"circular_runout";
+            double expected=DrawingParameterConfig.FindTolerance(config,feature,kind).value;
+            double actual=LeaderPlan.Value(xml);
+            Check(Math.Abs(actual-expected)<1e-9,"FRAME_VALUE "+feature+" "+kind+" "+actual.ToString("F3",CultureInfo.InvariantCulture));
+        }
 
         if(surface || obj is IGtol) Landing(v,a,data,label.Substring(id.Length+1).Trim(),dims);
         var local=new List<Stroke>();
@@ -465,14 +480,17 @@ public sealed class AnnotationGeometry
         {
             if(String.IsNullOrWhiteSpace(data.GetTextAtIndex(i))) continue;
             var b=new Box(); DrawingLayout.TextBox(b,data,i);
-            if(dim) fixedText.Add(new Mark(label,b));
+            if(dim) {
+                fixedText.Add(new Mark(label,b));
+                log.WriteLine("TEXT "+label+" "+data.GetTextAtIndex(i)+" "+b+" pos="+Mm((double[])a.GetPosition()));
+            }
             else { body.Include(b.Left,b.Bottom); body.Include(b.Right,b.Top); }
         }
         for(int i=0;i<data.GetLineCount();i++)
         {
             var p=(double[])data.GetLineAtIndex3(i);
             var stroke=new Stroke(label,p[4],p[5],p[7],p[8]);
-            if(dim) { lines.Add(stroke); continue; }
+            if(dim) { log.WriteLine("LINE "+label+" "+Mm(stroke.X,stroke.Y,stroke.U,stroke.V)); lines.Add(stroke); continue; }
             if(local.Exists(s=>s.Same(stroke))) continue;
             if(tag!=null && Math.Abs(p[4]-p[7])<Eps)
             {
@@ -514,6 +532,11 @@ public sealed class AnnotationGeometry
 
     void Collisions()
     {
+        foreach(var text in fixedText)
+            if(text.Name.StartsWith("DIM "))
+                foreach(var line in lines)
+                    if(line.Name.StartsWith("DIM ") && line.Hits(text.Body))
+                        Check(false,"DIM_TEXT "+text.Name+" "+text.Body+" WITH "+line.Name+" "+Mm(line.X,line.Y,line.U,line.V));
         var obstacles=new List<Mark>(fixedText);
         foreach(var mark in marks)
         {
@@ -567,6 +590,7 @@ public sealed class AnnotationGeometry
                 foreach(var line in check.lines) if(line.Name=="CONTOUR "+main.Name) check.shaft.Add(line);
                 check.CutLabels(main);
             }
+            check.targets=check.plan.Identify(v,true);
             var dims=Dimensions(v);
             for(var a=v.GetFirstAnnotation3();a!=null;a=a.GetNext3()) check.Read(v,a,dims);
         }

@@ -95,7 +95,7 @@ public static class GdtProbe
             mm+"</PrimaryToleranceValue></ToleranceRangeInfo>"+DatumXml(datums)+"</GtolFrame>";
         Require(frame!=null && Call(log,"SetSymbolXml "+symbol,()=>frame.SetSymbolXml(xml)), "Tolerance frame XML rejected "+symbol);
         var actual=frame.GetSymbolXml();
-        Require(actual.Contains("IGTOL-"+symbol) && actual.Contains(mm),"Tolerance frame readback mismatch "+symbol);
+        Require(actual.Contains("IGTOL-"+symbol) && Math.Abs(LeaderPlan.Value(actual)-double.Parse(mm,System.Globalization.CultureInfo.InvariantCulture))<1e-9,"Tolerance frame readback mismatch "+symbol);
         foreach(var datum in datums)
             Require(actual.Contains("<DatumLetter>"+datum+"</DatumLetter>"),"Datum letter readback mismatch "+datum);
         var ann=(IAnnotation)g.GetAnnotation();
@@ -162,7 +162,7 @@ public static class GdtProbe
             {
                 var d=(IDisplayDimension)pair[0]; var spec=(DrawingParameterConfig.GeometricTolerance)pair[1];
                 Pick(doc,d); p=Position(d);
-                Tolerance(doc,"SRUN",spec.value.ToString("0.###"),p[0]+0.018,p[1]-0.007,log,spec.datum.Split('-'));
+                Tolerance(doc,"SRUN",spec.value.ToString("0.000",System.Globalization.CultureInfo.InvariantCulture),p[0]+0.018,p[1]-0.007,log,spec.datum.Split('-'));
             }
             var leftCyl=DrawingParameterConfig.FindTolerance(parameterJson,"bearing_seat_left_axis","cylindricity");
             var rightCyl=DrawingParameterConfig.FindTolerance(parameterJson,"bearing_seat_right_axis","cylindricity");
@@ -170,7 +170,7 @@ public static class GdtProbe
             {
                 Pick(doc,d); p=Position(d);
                 var spec = d == bearingLeft ? leftCyl : rightCyl;
-                Tolerance(doc,"CYL",spec.value.ToString("0.###"),p[0]+0.018,p[1]-0.007,log);
+                Tolerance(doc,"CYL",spec.value.ToString("0.000",System.Globalization.CultureInfo.InvariantCulture),p[0]+0.018,p[1]-0.007,log);
             }
             for(var v=main;v!=null;v=(IView)v.GetNextView())
             {
@@ -182,7 +182,7 @@ public static class GdtProbe
                 var spec=DrawingParameterConfig.FindTolerance(parameterJson,left?"keyway_1":"keyway_4","symmetry");
                 // Keep the frame vertically below the slot-width dimension,
                 // with the same x coordinate as that dimension's line.
-                Tolerance(doc,"SYMMETRY",spec.value.ToString("0.###"),p[0],p[1]-0.018,log,spec.datum);
+                Tolerance(doc,"SYMMETRY",spec.value.ToString("0.000",System.Globalization.CultureInfo.InvariantCulture),p[0],p[1]-0.018,log,spec.datum);
             }
             Require(Call(log,"IModelDoc2.Save3",()=>doc.Save3((int)swSaveAsOptions_e.swSaveAsOptions_Silent,
                 ref errors,ref warnings)) && errors==0,"Could not save native GD&T.");

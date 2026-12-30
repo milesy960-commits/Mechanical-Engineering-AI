@@ -79,14 +79,16 @@ public static class LayoutFinalProbe
                         Require(a.SetPosition2(x,y,0),"Cannot move the local radius leader.");
                     }
                     // Annotation numbers change on rebuild. Identify the rightmost
-                    // bearing and shoulder by their actual finish text in the main view.
+                    // bearing and shoulder by their horizontal positions in the main view.
                     var surface=specific as ISFSymbol;
                     if(view!=main || surface==null) continue;
-                    string ra=(surface.GetText((int)swSurfaceFinishSymbolText_e.swSFSymbolMaximumRoughness)??"").Trim();
-                    if(ra=="Ra 1" && (rightBearing==null ||
-                        ((double[])a.GetPosition())[0]>((double[])rightBearing.GetPosition())[0]))
+                    double finishX=((double[])a.GetPosition())[0];
+                    if(rightBearing==null || finishX>((double[])rightBearing.GetPosition())[0])
+                    {
+                        shoulder=rightBearing;
                         rightBearing=a;
-                    if(ra=="Ra 2") shoulder=a;
+                    }
+                    else if(shoulder==null || finishX>((double[])shoulder.GetPosition())[0]) shoulder=a;
                 }
                 if(view==main)
                 {

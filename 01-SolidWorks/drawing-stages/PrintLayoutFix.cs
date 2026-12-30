@@ -21,6 +21,15 @@ public static class PrintLayoutFix
         if (!ok) throw new InvalidOperationException(error);
     }
 
+    static System.Collections.Generic.IEnumerable<IDisplayDimension> SectionDimensions(IView v)
+    {
+        for(var d=v.GetFirstDisplayDimension5();d!=null;d=d.GetNext5())
+        {
+            string n=((IAnnotation)d.GetAnnotation()).GetName();
+            if(n.StartsWith("KeyWidth") || n.StartsWith("KeyDepth")) yield return d;
+        }
+    }
+
     private static void PlaceFrame(IAnnotation a, double[] bounds, double along, double rise, TextWriter log)
     {
         // Fraction of this view's width, plus paper clearance from its bottom edge.
@@ -55,12 +64,29 @@ public static class PrintLayoutFix
             var main = Call(log, "IView.GetNextView", () => (IView)sheetView.GetNextView());
             var props = Call(log, "ISheet.GetProperties2", () => (double[])drawing.IGetCurrentSheet().GetProperties2());
             Require(props[4] != 0, "This is not a first-angle sheet.");
+            var plan=LeaderPlan.Load(parameterJson);
             AnnotationGeometry.PlaceDatumsAndFinish(main,parameterJson,log);
             for(var view=main;view!=null;view=(IView)view.GetNextView())
             {
                 var bounds=(double[])view.GetOutline();
                 Require(bounds!=null && bounds.Length>=4 && bounds[2]>bounds[0] && bounds[3]>bounds[1],
                     "Invalid outline for "+view.Name);
+                var origin=(double[])view.Position;
+                foreach(var dim in SectionDimensions(view))
+                {
+                    var ann=(IAnnotation)dim.GetAnnotation();
+                    var pos=(double[])ann.GetPosition();
+                    if(ann.GetName().StartsWith("KeyDepth"))
+                        Require(ann.SetPosition2(origin[0],pos[1]-0.003,0),"Depth text placement failed");
+                    else
+                    {
+                        var format=(ITextFormat)ann.GetTextFormat(0);
+                        format.CharHeight=0.0025;
+                        format.WidthFactor=0.88;
+                        Require(ann.SetTextFormat(0,false,format),"Slot text format failed");
+                    }
+                }
+                var ids=plan.Identify(view,false);
                 var radial=new System.Collections.Generic.List<IAnnotation>();
                 for(var a=view.GetFirstAnnotation3();a!=null;a=a.GetNext3())
                 {
@@ -72,9 +98,9 @@ public static class PrintLayoutFix
                     {
                         log.WriteLine("Preserve symmetry frame position attached to slot width dimension.");
                     }
-                    else if(xml.Contains("IGTOL-SRUN") && xml.Contains("0.015"))
+                    else if(xml.Contains("IGTOL-SRUN") && ids[a.GetName()].kind=="face")
                         PlaceFrame(a,bounds,0.91,-0.002,log);
-                    else if(xml.Contains("IGTOL-SRUN") && xml.Contains("0.025"))
+                    else if(xml.Contains("IGTOL-SRUN"))
                         radial.Add(a);
                     else if(xml.Contains("IGTOL-CYL") && ((double[])a.GetPosition())[0]<((double[])view.Position)[0])
                         PlaceFrame(a,bounds,0.44,-0.008,log);

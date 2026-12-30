@@ -80,13 +80,14 @@ public static class DwgLayoutProbe
             var plan=LeaderPlan.Load(parameterJson);
             string[] tolDimensions={"D1","D4","D3","D7"};
             double[] frameX={0.143,0.326,0.224,0.463};
-            int mi=0;
+            int count=0;
             for(var view=main;view!=null;view=(IView)view.GetNextView())
             {
                 drawing.ActivateView(view.Name);
                 var frames=new List<IAnnotation>();
                 for(var item=view.GetFirstAnnotation3();item!=null;item=item.GetNext3())
                     if(item.GetType()==(int)swAnnotationType_e.swGTol) frames.Add(item);
+                var ids=plan.Identify(view,false);
                 foreach(var a in frames)
                 {
                     if(a.GetType()!=(int)swAnnotationType_e.swGTol) continue;
@@ -94,7 +95,10 @@ public static class DwgLayoutProbe
                     var f=(IGtolFrame)g.GetFrame(1) ?? (IGtolFrame)g.GetFrame(0);
                     string data=f.GetSymbolXml();
                     bool sym=data.Contains("SYMMETRY");
-                    if(!sym && data.Contains("0.015")) continue;
+                    var t=sym?null:ids[a.GetName()];
+                    if(!sym && t.kind=="face") continue;
+                    int mi=sym?-1:Array.IndexOf(tolDimensions,"D"+t.segment);
+                    string value=LeaderPlan.Value(data).ToString("0.000",System.Globalization.CultureInfo.InvariantCulture);
                     string dimName=sym?(view.Name.EndsWith("A-A")?"KeyWidthA":"KeyWidthB"):tolDimensions[mi];
                     IDisplayDimension match=null;
                     for(var d=view.GetFirstDisplayDimension5();d!=null;d=d.GetNext5())
@@ -127,21 +131,21 @@ public static class DwgLayoutProbe
                         finally { manager.AddToDB=old; }
                         Require(anchor!=null,"Cannot create the width reference in "+view.Name);
                         log.WriteLine("Symmetry view point {0} mm={1:F4},{2:F4}",dimName,x*1000,y*1000);
-                        Recreate(doc,view,a,anchor,data,"SYMMETRY",dimName=="KeyWidthA"?"0.012":"0.015",
+                        Recreate(doc,view,a,anchor,data,"SYMMETRY",value,
                             x,y+0.024,log);
                     }
                     else
                     {
-                        bool runout=mi<2;
-                        var target=plan.Anchor(doc,view,plan.Find((runout?"Radial-":"Cyl-")+dimName),log);
-                        Recreate(doc,view,a,target,data,runout?"SRUN":"CYL",runout?"0.025":"0.005",
+                        bool runout=t.symbol=="SRUN";
+                        var target=plan.Anchor(doc,view,t,log);
+                        Recreate(doc,view,a,target,data,runout?"SRUN":"CYL",value,
                             frameX[mi],mi==1?0.183:0.191,log);
-                        mi++;
+                        count++;
                     }
                     log.WriteLine("Separated frame "+dimName);
                 }
             }
-            Require(mi==4,"Unexpected frame count.");
+            Require(count==4,"Unexpected frame count.");
             drawing.ActivateView("");
             Require(Call(log,"IModelDoc2.ForceRebuild3",()=>doc.ForceRebuild3(false)),"Cannot rebuild corrected layout.");
             Require(Call(log,"IModelDoc2.Save3",()=>doc.Save3((int)swSaveAsOptions_e.swSaveAsOptions_Silent,

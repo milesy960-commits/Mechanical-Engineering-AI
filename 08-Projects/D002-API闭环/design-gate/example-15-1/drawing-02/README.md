@@ -1,8 +1,10 @@
 # Drawing-02 reproduction and checks
 
-[第四轮引线检查与失败现场](evidence/round-4/README.md) · [落点配置](leader-plan.json)。[最终 A](review-09/run-A/) · [最终 B](review-09/run-B/)。共 7 次完整尝试，3 次跑通，最终两次连续通过。状态 PARTIAL，等待 Claude 验收。图纸只用于流程验证。执行入口和基线要求见第四轮记录。单独调用 DwgLayoutProbe 也须传入配置文件。
+[T-001 收尾实测](evidence/closeout/README.md) · [目标映射](leader-plan.json) · [参数变更](evidence/closeout/params/drawing-parameters.json)。按符号类型、视图及位置识别，数值用于回读核对。正式参数保留在 drawing-parameters.json。执行前确认已安装 SolidWorks 2023、GB A2 图纸模板及 pdftoppm。将 review-10 下的原生图与 stages/00-base 中的引用零件一起保留。后续为 DWG 配置和两款 CAD 验收，以及第二根轴通用性验证。
 
-[Round 3 native checks, full sheets and known limits](evidence/round-3/README.md) · [run A](review-08/run-A/) · [run B](review-08/run-B/). Status remains PARTIAL. When invoking a stage directly, pass `-ConfigurationJson` with `drawing-parameters.json` to GdtProbe, FinishProbe, PrintLayoutFix and ExportFinalProbe. Keep the part referenced by each drawing in its original location.
+[第四轮引线检查与失败现场](evidence/round-4/README.md) · [落点配置](leader-plan.json)。[最终 A](review-09/run-A/) · [最终 B](review-09/run-B/)。共 7 次完整尝试，3 次跑通，最终两次连续通过。第四轮已验收。图纸只用于流程验证。执行入口和基线要求见第四轮记录。单独调用 DwgLayoutProbe 也须传入配置文件。
+
+[Round 3 native checks, full sheets and known limits](evidence/round-3/README.md) · [run A](review-08/run-A/) · [run B](review-08/run-B/). When invoking a stage directly, pass `-ConfigurationJson` with `drawing-parameters.json` to GdtProbe, FinishProbe, PrintLayoutFix and ExportFinalProbe. Keep the part referenced by each drawing in its original location.
 
 The approved axial chain is in axial-dimension-chain.md. This stage uses the model-02 reviewed part and the common SolidWorks 2023 drawing entry point with axial-dimensions.json. Use a GB A2 template at 1:1. Keep the referenced part and earlier drawings at their existing paths. The main-view revision PDF is a review checkpoint.
 
@@ -29,7 +31,6 @@ Run scripts/run-stage.ps1 in a fresh STA process for each item below. Pass the p
 ## 后续验收
 
 - 单独核对 DWG 导出配置，在 AutoCAD 和 CAXA 独立打开、核对字体、标注及打印效果。下方保留历史操作说明，本轮原始 DWG 尚未通过这两套软件验收。
-- ChatGPT Work 独立完成生成、重开与回读，记录与 Codex 的数值差异。
 - 以第二根轴测试不同段长、直径、圆角、槽深及比例，验证短段拒绝和标注目标匹配。
 
 ### Historical DWG workflow

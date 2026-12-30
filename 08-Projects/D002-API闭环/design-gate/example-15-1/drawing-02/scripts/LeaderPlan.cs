@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Collections.Generic;
 using System.Web.Script.Serialization;
 using SolidWorks.Interop.sldworks;
 
@@ -15,7 +16,7 @@ public sealed class LeaderPlan
     public sealed class Features { public Key[] keyways; public Fillet[] shoulder_fillets; public Chamfer[] end_chamfers; public double[] keyway_radial_direction_yz; }
     public sealed class Target
     {
-        public string id,section,kind,caption;
+        public string id,section,kind,symbol,feature,roughness;
         public int segment,side;
         public double fraction=0.5;
     }
@@ -46,6 +47,56 @@ public sealed class LeaderPlan
            p.targets.Select(t=>t.id).Distinct().Count()!=p.targets.Length)
             throw new InvalidDataException("Unsupported axis, units, slot direction or duplicate leader ID.");
         return p;
+    }
+    public static string Symbol(string xml)
+    {
+        return System.Text.RegularExpressions.Regex.Match(xml,@"<ToleranceSymbol>IGTOL-([A-Z]+)</ToleranceSymbol>").Groups[1].Value;
+    }
+    public static string FrameXml(IGtol g)
+    {
+        return ((IGtolFrame)g.GetFrame(1) ?? (IGtolFrame)g.GetFrame(0)).GetSymbolXml();
+    }
+    public static double Value(string xml)
+    {
+        return double.Parse(System.Text.RegularExpressions.Regex.Match(xml,@"<PrimaryToleranceValue>([^<]+)</PrimaryToleranceValue>").Groups[1].Value,System.Globalization.CultureInfo.InvariantCulture);
+    }
+    // Sort frame bodies, not tips. A misplaced arrow cannot choose its own target.
+    public Dictionary<string,Target> Identify(IView view,bool includeFinish)
+    {
+        var result=new Dictionary<string,Target>();
+        var heights=new Dictionary<string,double>();
+        var groups=new Dictionary<string,List<Tuple<double,string>>>();
+        for(var a=view.GetFirstAnnotation3();a!=null;a=a.GetNext3())
+        {
+            var obj=a.GetSpecificAnnotation();
+            var g=obj as IGtol;
+            string symbol=g!=null?Symbol(FrameXml(g)):includeFinish && obj is ISFSymbol?"Ra":"";
+            if(symbol=="" || symbol=="SYMMETRY") continue;
+            var pos=(double[])a.GetPosition();
+            heights[a.GetName()]=pos[1];
+            if(!groups.ContainsKey(symbol)) groups[symbol]=new List<Tuple<double,string>>();
+            bool slot=targets.Any(t=>t.section!=null && view.Name.EndsWith(t.section));
+            groups[symbol].Add(Tuple.Create(slot?-pos[1]:pos[0],a.GetName()));
+        }
+        foreach(var pair in groups)
+        {
+            var list=pair.Value.OrderBy(x=>x.Item1).ToArray();
+            if(pair.Key=="Ra" && list.Length>2)
+            {
+                var face=list.OrderBy(z=>heights[z.Item2]).First();
+                list=list.Where(z=>z!=face).Concat(new[]{face}).ToArray();
+            }
+            var expected=targets.Where(t=>t.symbol==pair.Key && (t.section==null?
+                !targets.Any(u=>u.section!=null && view.Name.EndsWith(u.section)):view.Name.EndsWith(t.section)))
+                .OrderBy(t=>t.kind=="face" && t.symbol=="Ra"?int.MaxValue:t.segment).ThenBy(t=>t.kind=="floor"?1:0).ToArray();
+            if(list.Length!=expected.Length) throw new InvalidDataException("Unmatched targets "+pair.Key);
+            for(int i=0;i<list.Length;i++) result.Add(list[i].Item2,expected[i]);
+        }
+        return result;
+    }
+    public string SectionFeature(IView v)
+    {
+        return "keyway_"+targets.Single(t=>t.kind=="side" && v.Name.EndsWith(t.section)).segment;
     }
     public Target Find(string id) { return targets.Single(t=>t.id==id); }
     double Trim(double x)

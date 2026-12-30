@@ -3,7 +3,8 @@ param(
     [Parameter(Mandatory)][string]$Source,
     [Parameter(Mandatory)][string]$ParameterJson,
     [Parameter(Mandatory)][string]$OutputDirectory,
-    [switch]$CheckInterference
+    [switch]$CheckInterference,
+    [switch]$CheckDimensions
 )
 # Regression fixture: drawing-02/review-08/run-A from 6ca2c89.
 # Reject unrelated startup, permission, configuration and compilation failures.
@@ -25,7 +26,11 @@ $log = Get-Content -LiteralPath (Join-Path $stage 'run.log') -Raw -Encoding utf8
 $exports = @(Get-ChildItem -LiteralPath $stage -File | Where-Object Extension -in '.pdf','.dwg')
 $missing = @()
 $expected = @('GEOMETRY END REOPEN failures=[1-9]', 'Annotation geometry rejected before export')
-if ($CheckInterference) {
+if ($CheckDimensions) {
+    foreach ($id in 'KeyDepthA','KeyDepthB','KeyWidthA','KeyWidthB') {
+        $expected += "GEOMETRY FAIL DIM_TEXT DIM $id .* WITH DIM $id "
+    }
+} elseif ($CheckInterference) {
     # The first completed fourth-round sheet passed tip checks but had three conflicts.
     $expected += @('GEOMETRY FAIL SELF_FRAME ', 'GEOMETRY FAIL FINISH_CROSS ', 'GEOMETRY FAIL DIAMETER_TIP ')
 } else {
