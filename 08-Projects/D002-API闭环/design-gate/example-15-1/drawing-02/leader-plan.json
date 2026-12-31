@@ -1,4 +1,5 @@
 {
+  "section_labels": { "A-A": "E", "B-B": "F" },
   "shaft": "../shaft.json",
   "features": "../model-02-input.json",
   "lower_first": [
@@ -51,6 +52,22 @@
       "kind": "cylinder",
       "symbol": "Ra",
       "roughness": "1"
+    },
+    {
+      "id": "Ra-shoulder-left",
+      "feature": "shoulder_x82",
+      "segment": 1,
+      "side": -1,
+      "kind": "face",
+      "symbol": "Ra"
+    },
+    {
+      "id": "Ra-shoulder-right",
+      "feature": "shoulder_x272",
+      "segment": 4,
+      "side": 1,
+      "kind": "face",
+      "symbol": "Ra"
     },
     {
       "id": "Ra-face",

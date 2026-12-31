@@ -1,0 +1,151 @@
+{
+  "section_labels": { "A-A": "E", "B-B": "F" },
+  "shaft": "../../../../shaft.json",
+  "features": "../../../../model-02-input.json",
+  "lower_first": [
+    1,
+    3,
+    5
+  ],
+  "targets": [
+    {
+      "id": "Ra-D1",
+      "segment": 1,
+      "side": 1,
+      "fraction": 0.91,
+      "kind": "cylinder",
+      "symbol": "Ra",
+      "roughness": "1.6"
+    },
+    {
+      "id": "Ra-D2",
+      "segment": 2,
+      "side": 1,
+      "kind": "cylinder",
+      "fraction": 0.26,
+      "symbol": "Ra",
+      "roughness": "1.6"
+    },
+    {
+      "id": "Ra-D3",
+      "fraction": 0.32,
+      "segment": 3,
+      "side": 1,
+      "kind": "cylinder",
+      "symbol": "Ra",
+      "roughness": "1"
+    },
+    {
+      "id": "Ra-D4",
+      "segment": 4,
+      "side": 1,
+      "fraction": 0.25,
+      "kind": "cylinder",
+      "symbol": "Ra",
+      "roughness": "1.6"
+    },
+    {
+      "id": "Ra-D7",
+      "segment": 7,
+      "side": 1,
+      "fraction": 0.83,
+      "kind": "cylinder",
+      "symbol": "Ra",
+      "roughness": "1"
+    },
+    {
+      "id": "Ra-face",
+      "segment": 6,
+      "side": 1,
+      "fraction": 0.5,
+      "kind": "face",
+      "symbol": "Ra",
+      "roughness": "2"
+    },
+    {
+      "id": "Axial",
+      "segment": 6,
+      "side": -1,
+      "fraction": 0.5,
+      "kind": "face",
+      "symbol": "SRUN",
+      "feature": "shoulder_x366"
+    },
+    {
+      "id": "Radial-D1",
+      "segment": 1,
+      "side": -1,
+      "fraction": 0.59,
+      "kind": "cylinder",
+      "symbol": "SRUN",
+      "feature": "shaft_segment_1_axis"
+    },
+    {
+      "id": "Radial-D4",
+      "segment": 4,
+      "side": -1,
+      "fraction": 0.42,
+      "kind": "cylinder",
+      "symbol": "SRUN",
+      "feature": "shaft_segment_4_axis"
+    },
+    {
+      "id": "Cyl-D3",
+      "fraction": 0.68,
+      "segment": 3,
+      "side": -1,
+      "kind": "cylinder",
+      "symbol": "CYL",
+      "feature": "bearing_seat_left_axis"
+    },
+    {
+      "id": "Cyl-D7",
+      "fraction": 0.72,
+      "segment": 7,
+      "side": -1,
+      "kind": "cylinder",
+      "symbol": "CYL",
+      "feature": "bearing_seat_right_axis"
+    },
+    {
+      "id": "A-A-side",
+      "segment": 1,
+      "side": 1,
+      "fraction": 0.5,
+      "kind": "side",
+      "section": "A-A",
+      "symbol": "Ra",
+      "roughness": "3.2"
+    },
+    {
+      "id": "A-A-floor",
+      "segment": 1,
+      "side": 1,
+      "fraction": 0.5,
+      "kind": "floor",
+      "section": "A-A",
+      "symbol": "Ra",
+      "roughness": "6.3"
+    },
+    {
+      "id": "B-B-side",
+      "segment": 4,
+      "side": 1,
+      "fraction": 0.5,
+      "kind": "side",
+      "section": "B-B",
+      "symbol": "Ra",
+      "roughness": "3.2"
+    },
+    {
+      "id": "B-B-floor",
+      "segment": 4,
+      "side": 1,
+      "fraction": 0.5,
+      "kind": "floor",
+      "section": "B-B",
+      "symbol": "Ra",
+      "roughness": "6.3"
+    }
+  ]
+}

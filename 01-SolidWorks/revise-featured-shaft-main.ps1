@@ -23,5 +23,7 @@ $b=Get-Content -LiteralPath (Join-Path (Split-Path $featurePath) $m.base) -Raw -
 $slots=[Collections.Generic.List[double[]]]::new()
 foreach($k in $m.keyways){ $slots.Add([double[]]@(($k.start_x_mm/1000), ($k.end_x_mm/1000), ($k.width_mm/1000))) }
  [SteppedShaftDrawing]::SetVisibleForPipeline($Visible.IsPresent)
- [SteppedShaftDrawing]::ReviseFeaturedMain($target,(Join-Path $d.FullName 'D002-main-review.pdf'),$slots.ToArray(),($b.total_length_mm/1000),($b.segments[$m.keyways[1].segment-1].end_x_mm/1000),$log)
+ $thread=@($m.left_end_holes | Where-Object kind -eq 'threaded')
+ if($thread.Count -ne 1){throw 'Expected one axial tapped hole.'}
+ [SteppedShaftDrawing]::ReviseFeaturedMain($target,(Join-Path $d.FullName 'D002-main-review.pdf'),$slots.ToArray(),($b.total_length_mm/1000),($b.segments[$m.keyways[1].segment-1].end_x_mm/1000),($thread[0].drill_total_depth_mm/1000),($thread[0].tap_drill_mm/1000),($b.max_diameter_mm/2000),$log)
 } catch { $log.WriteLine($_.Exception.ToString()); throw } finally { $log.Dispose() }

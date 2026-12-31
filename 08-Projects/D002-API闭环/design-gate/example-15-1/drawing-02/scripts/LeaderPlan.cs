@@ -30,6 +30,19 @@ public sealed class LeaderPlan
             return Math.Abs((Vertical?x:y)-Fixed)<=1e-6 && t>=Lo-1e-10 && t<=Hi+1e-10;
         }
     }
+    public bool SectionMatches(string name,string section)
+    {
+        if(name.EndsWith(section))return true;
+        string letter=SectionLetter(section);
+        return name.EndsWith(letter+"-"+letter);
+    }
+    public string SectionLetter(string section)
+    {
+        string label;
+        if(section_labels!=null && section_labels.TryGetValue(section,out label)) return label;
+        return section.Split('-')[0];
+    }
+    public Dictionary<string,string> section_labels;
     public string shaft,features;
     public Target[] targets;
     Shaft part;
@@ -46,6 +59,16 @@ public sealed class LeaderPlan
         if(p.part.units!="mm" || p.part.axis!="X" || dirYZ[0]!=1 || dirYZ[1]!=0 ||
            p.targets.Select(t=>t.id).Distinct().Count()!=p.targets.Length)
             throw new InvalidDataException("Unsupported axis, units, slot direction or duplicate leader ID.");
+        var root=(Dictionary<string,object>)json.DeserializeObject(File.ReadAllText(path));
+        foreach(var t in p.targets.Where(z=>z.symbol=="Ra" && z.feature!=null))
+        {
+            var row=((object[])root["surface_roughness"]).Cast<Dictionary<string,object>>()
+                .Single(r=>(string)r["feature"]==t.feature);
+            var culture=System.Globalization.CultureInfo.InvariantCulture;
+            if(t.kind=="face" && t.feature!="shoulder_x"+p.part.segments.Single(s=>s.index==t.segment).end_x_mm.ToString(culture))
+                throw new InvalidDataException("Wrong shoulder station "+t.id);
+            t.roughness=Convert.ToDouble(row["value"],culture).ToString("0.###",culture);
+        }
         return p;
     }
     public static string Symbol(string xml)
@@ -75,20 +98,28 @@ public sealed class LeaderPlan
             var pos=(double[])a.GetPosition();
             heights[a.GetName()]=pos[1];
             if(!groups.ContainsKey(symbol)) groups[symbol]=new List<Tuple<double,string>>();
-            bool slot=targets.Any(t=>t.section!=null && view.Name.EndsWith(t.section));
+            bool slot=targets.Any(t=>t.section!=null && SectionMatches(view.Name,t.section));
             groups[symbol].Add(Tuple.Create(slot?-pos[1]:pos[0],a.GetName()));
         }
         foreach(var pair in groups)
         {
             var list=pair.Value.OrderBy(x=>x.Item1).ToArray();
-            if(pair.Key=="Ra" && list.Length>2)
+            bool multiFace=pair.Key=="Ra" && list.Length>2 && targets.Count(t=>t.symbol=="Ra" && t.kind=="face")>1;
+            if(multiFace)
+            {
+                double axis=((double[])view.ModelToViewTransform.ArrayData)[10];
+                list=list.OrderBy(z=>heights[z.Item2]<axis?0:1).ThenBy(z=>z.Item1).ToArray();
+            }
+            else if(pair.Key=="Ra" && list.Length>2)
             {
                 var face=list.OrderBy(z=>heights[z.Item2]).First();
                 list=list.Where(z=>z!=face).Concat(new[]{face}).ToArray();
             }
             var expected=targets.Where(t=>t.symbol==pair.Key && (t.section==null?
-                !targets.Any(u=>u.section!=null && view.Name.EndsWith(u.section)):view.Name.EndsWith(t.section)))
-                .OrderBy(t=>t.kind=="face" && t.symbol=="Ra"?int.MaxValue:t.segment).ThenBy(t=>t.kind=="floor"?1:0).ToArray();
+                !targets.Any(u=>u.section!=null && SectionMatches(view.Name,u.section)):SectionMatches(view.Name,t.section)))
+                .OrderBy(t=>multiFace?t.side:0)
+                .ThenBy(t=>!multiFace && t.kind=="face" && t.symbol=="Ra"?int.MaxValue:t.segment)
+                .ThenBy(t=>t.kind=="face"?1:0).ThenBy(t=>t.kind=="floor"?1:0).ToArray();
             if(list.Length!=expected.Length) throw new InvalidDataException("Unmatched targets "+pair.Key);
             for(int i=0;i<list.Length;i++) result.Add(list[i].Item2,expected[i]);
         }
@@ -96,7 +127,7 @@ public sealed class LeaderPlan
     }
     public string SectionFeature(IView v)
     {
-        return "keyway_"+targets.Single(t=>t.kind=="side" && v.Name.EndsWith(t.section)).segment;
+        return "keyway_"+targets.Single(t=>t.kind=="side" && SectionMatches(v.Name,t.section)).segment;
     }
     public Target Find(string id) { return targets.Single(t=>t.id==id); }
     double Trim(double x)
@@ -107,13 +138,23 @@ public sealed class LeaderPlan
         var c=cuts.end_chamfers.SingleOrDefault(v=>v.end==end);
         return c==null?0:c.distance_mm;
     }
+    // Signed normal toward free space in the supported main and keyway views.
+    public int Outside(Target t)
+    {
+        if(t.kind=="cylinder") return t.side;
+        if(t.kind=="side") return -t.side;
+        if(t.kind=="floor") return 1;
+        var s=part.segments.Single(v=>v.index==t.segment);
+        var next=part.segments.Single(v=>v.start_x_mm==s.end_x_mm);
+        return Math.Sign(s.diameter_mm-next.diameter_mm);
+    }
     public Range Project(IView view,Target t)
     {
         var s=part.segments.Single(v=>v.index==t.segment);
         var m=(double[])view.ModelToViewTransform.ArrayData;
         double k=view.ScaleDecimal/1000, x=m[9], y=m[10], r=s.diameter_mm/2;
         if(k<=0 || Math.Abs(m[12]-k*1000)>1e-8 || Math.Abs(s.end_x_mm-s.start_x_mm-s.length_mm)>1e-6 ||
-           Math.Abs(t.side)!=1 || (t.section==null ? m[0]<0.999999 : m[3]<0.999999 || !view.Name.EndsWith(t.section)))
+           Math.Abs(t.side)!=1 || (t.section==null ? m[0]<0.999999 : m[3]<0.999999 || !SectionMatches(view.Name,t.section)))
             throw new InvalidDataException("Unexpected projection or dimensions "+t.id);
         var b=new Range();
         if(t.kind=="cylinder")

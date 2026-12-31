@@ -3,7 +3,7 @@ param(
     [Parameter(Mandatory)][string]$Source,
     [Parameter(Mandatory)][string]$ParameterJson,
     [Parameter(Mandatory)][string]$OutputDirectory,
-    [switch]$CheckInterference,
+    [switch]$CheckRouting, [string[]]$ExpectedRouting, [switch]$CheckGB, [switch]$CheckInterference,
     [switch]$CheckFormat, [switch]$CheckArc, [switch]$CheckDimensions
 )
 # Regression fixture: drawing-02/review-08/run-A from 6ca2c89.
@@ -23,10 +23,15 @@ $quoted = ($argv | ForEach-Object { '"'+$_+'"' }) -join ' '
 $proc = Start-Process -FilePath powershell.exe -ArgumentList $quoted -Wait -PassThru -WindowStyle Hidden -RedirectStandardOutput (Join-Path $out 'stdout.log') -RedirectStandardError (Join-Path $out 'stderr.log')
 $after = (Get-FileHash -LiteralPath $sourcePath).Hash
 $log = Get-Content -LiteralPath (Join-Path $stage 'run.log') -Raw -Encoding utf8
-$exports = @(Get-ChildItem -LiteralPath $stage -File | Where-Object Extension -in '.pdf','.dwg')
+$exports = @(Get-ChildItem -LiteralPath $stage -File | Where-Object Extension -in '.pdf','.dwg','.png')
 $missing = @()
 $expected = @('GEOMETRY END REOPEN failures=[1-9]', 'Annotation geometry rejected before export')
-if ($CheckFormat) {
+if ($CheckRouting) {
+    if (!$ExpectedRouting) { throw 'Supply the expected routing defects for this fixture.' }
+    foreach($pattern in $ExpectedRouting) { $expected += "GEOMETRY FAIL $pattern" }
+} elseif ($CheckGB) {
+    $expected += @('GEOMETRY FAIL (DIAMETER_TEXT|GB_LINE|DIM_CONTOUR DIM D)', 'GEOMETRY FAIL GB_NORMAL ', 'GEOMETRY FAIL GB_FIT ', 'GEOMETRY FAIL GB_DATUM ', 'GEOMETRY FAIL GB_SECTION ', 'GEOMETRY FAIL GB_DETAIL ')
+} elseif ($CheckFormat) {
     $expected += @('GEOMETRY FAIL DIM_FORMAT DIM KeyWidthA ', 'GEOMETRY FAIL DIM_FORMAT DIM KeyWidthB ')
 } elseif ($CheckArc) {
     $expected += @('TEXT DIM KeyDepthA \s*49\s+', 'GEOMETRY FAIL DIM_CONTOUR DIM KeyDepthA part=0 .* WITH CONTOUR ')

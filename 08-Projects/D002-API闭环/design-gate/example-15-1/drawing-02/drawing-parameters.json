@@ -28,6 +28,8 @@
     { "feature": "segment_1_fit", "value": 1.6 },
     { "feature": "segment_2_seal", "value": 1.6, "basis": "毡圈密封，设计推断" },
     { "feature": "segment_2_full_length", "value": 1.6, "basis": "设计选择" },
+    { "feature": "shoulder_x82", "value": 3.2, "basis": "设计选择，用户确认" },
+    { "feature": "shoulder_x272", "value": 3.2, "basis": "设计选择，用户确认" },
     { "feature": "shoulder_x366", "value": 2.0 },
     { "feature": "keyway_1_sides", "value": 3.2 },
     { "feature": "keyway_4_sides", "value": 3.2 },
@@ -39,11 +41,13 @@
     "未注尺寸公差 GB/T 1804-m。",
     "去毛刺。",
     "其余表面 Ra12.5。",
-    "第2段整段 Ra1.6（设计选择）。",
+    "第2段整段 Ra1.6。",
     "两端 C2。轴肩圆角从左至右：R1.6、R1.6、R2、R2、R2、R2。",
     "键槽两侧 Ra3.2。销孔对键槽 180°。"
   ],
   "fit_tolerances": [
+    { "dimension": "KeyWidthA", "fit": "N9", "upper": 0, "lower": -0.043 },
+    { "dimension": "KeyWidthB", "fit": "N9", "upper": 0, "lower": -0.052 },
     { "dimension": "D1", "fit": "k6", "upper": 0.021, "lower": 0.002 },
     { "dimension": "D3", "fit": "m6", "upper": 0.030, "lower": 0.011 },
     { "dimension": "D4", "fit": "n6", "upper": 0.039, "lower": 0.020 },

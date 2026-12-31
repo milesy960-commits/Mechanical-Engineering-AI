@@ -13,7 +13,7 @@ public sealed class AnnotationGeometry
     const double DatumLimit=0.001;
     const double SymLimit=0.00005;
     readonly TextWriter log;
-    readonly Dictionary<string,string> datumDims;
+    readonly Dictionary<string,string> datumDims,fitCodes;
     readonly HashSet<string> seen=new HashSet<string>();
     readonly HashSet<string> widths=new HashSet<string>();
     readonly HashSet<string> aligned=new HashSet<string>();
@@ -24,6 +24,7 @@ public sealed class AnnotationGeometry
         config=path;
         plan=LeaderPlan.Load(path);
         datumDims=DrawingParameterConfig.DatumDimensions(path);
+        fitCodes=DrawingParameterConfig.FitCodes(path);
     }
     static string Mm(params double[] values)
     {
@@ -78,13 +79,11 @@ public sealed class AnnotationGeometry
     }
 
     // Keep vertical diameter text clear of the nearest keyway lip and outer generator.
-    // Read the displayed prefix, number, tolerance and fit. A narrow band can use
-    // the native space before the fit suffix, without resizing or overriding text.
-    double DiameterText(IAnnotation dim,Vertical line,double x,List<Stroke> contour,TextWriter log,bool verify)
+    // Measure all displayed parts and place the stack outside if the band is too narrow.
+    double DiameterText(IAnnotation dim,Vertical line,double x,List<Stroke> contour,TextWriter log,bool verify,bool datumAbove)
     {
         var data=(IDisplayData)dim.GetDisplayData();
         double blank=0, low=Double.PositiveInfinity, high=Double.NegativeInfinity;
-        double fit=Double.NaN;
         for(int i=0;i<data.GetTextCount();i++)
         {
             string text=data.GetTextAtIndex(i)??"";
@@ -96,7 +95,6 @@ public sealed class AnnotationGeometry
             }
             Need(Math.Abs(Math.Sin(data.GetTextAngleAtIndex(i))-1)<Eps,"Expected vertical diameter text.");
             double start=((double[])data.GetTextPositionAtIndex(i))[1];
-            if(Char.IsWhiteSpace(text[0]) && Char.IsLetter(text.Trim()[0])) fit=start;
             low=Math.Min(low,start);
             high=Math.Max(high,start+length-(Char.IsWhiteSpace(text[text.Length-1])?blank:0));
         }
@@ -109,15 +107,17 @@ public sealed class AnnotationGeometry
             if(y<line.High-Eps) lip=Math.Max(lip,y);
         }
         double gap=Math.Min(low-lip,line.High-high);
+        // Parenthesis arcs are not returned in the text runs. Reserve 1.5 mm
+        // at each end of a stacked fit, opposite the corresponding datum.
+        if(high-low+0.003>line.High-lip)
+        {
+            double clearance=datumAbove?line.Low-high:low-line.High;
+            log.WriteLine("GB OUTSIDE "+dim.GetName()+" gap="+Mm(clearance));
+            if(verify) Check(clearance>=0.0015,"DIAMETER_TEXT "+dim.GetName()+" outside gap_mm="+Mm(clearance));
+            return datumAbove?clearance-0.0035:0.004-clearance;
+        }
         // Preserve text already clear of the slot, outer line and datum triangle.
         double shift=gap>=0 && high+blank<=line.High ? 0 : (line.High+lip-low-high)/2;
-        if(high-low>line.High-lip && !Double.IsNaN(fit) && blank>0)
-        {
-            // Balance clearance at the lip and the preceding tolerance.
-            shift=(line.High-fit+lip-low)/2;
-            shift=Math.Max(line.High-fit-blank/2,shift);
-            gap=Math.Min(low-lip,Math.Min(line.High-fit,fit+blank-line.High));
-        }
         log.WriteLine("GEOMETRY DIAMETER_TEXT "+dim.GetName()+" band_mm="+Mm(lip,line.High)+
             " span_mm="+Mm(low,high)+" gap_mm="+Mm(gap)+" shift_mm="+Mm(shift));
         if(verify) Check(gap>=-Eps,"DIAMETER_TEXT "+dim.GetName()+" gap_mm="+Mm(gap));
@@ -154,7 +154,26 @@ public sealed class AnnotationGeometry
                 var p=(double[])dim.GetPosition();
                 double x=line.X;
                 foreach(double cut in cuts) if(Math.Abs(x-cut)<0.006) x=cut+0.015;
-                double y=p[1]+layout.DiameterText(dim,line,x,layout.lines,log,false);
+                double y=p[1]+layout.DiameterText(dim,line,x,layout.lines,log,false,up);
+                // Reserve room for both the section arrow and stacked deviations.
+                if(y<line.Low)
+                {
+                    // Use the open strip near the right end of the slot, beyond
+                    // the lower frame. Keep clear of its axial witness line.
+                    foreach(var slot in layout.plan.Slots)
+                    {
+                        double end=transform[9]+slot.end_x_mm*k;
+                        if(x>transform[9]+slot.start_x_mm*k && x<end) x=end-0.012;
+                    }
+                }
+                if(y>line.High)
+                    foreach(double station in cuts)
+                        if(x>=station && x-station<0.022) x=station-0.024;
+                // Reserve the shoulder finish shelf on the outboard bearing.
+                foreach(var t in layout.plan.targets)
+                    if(t.kind=="face" && t.symbol=="Ra" && layout.plan.Outside(t)>0 &&
+                       map[letter]=="D"+(t.segment+1))
+                        x=layout.plan.Project(view,t).X+0.031;
                 Need(dim.SetPosition2(x,y,0),"Cannot place "+map[letter]);
                 line=new Vertical(dim);
                 double outside=up?line.High+0.009:line.Low-0.009;
@@ -163,13 +182,28 @@ public sealed class AnnotationGeometry
             }
             var sf=obj as ISFSymbol;
             if(sf==null) continue;
-            if(ids[a.GetName()].kind!="cylinder") continue;
+            var target=ids[a.GetName()];
+            var span=layout.plan.Project(view,target);
+            if(target.kind=="face")
+            {
+                int normal=layout.plan.Outside(target);
+                double dx=normal>0?0.009:(target.side>0?-0.017:-0.031);
+                double dy=normal>0?0.003:(target.side>0?0.014:-0.009);
+                Need(a.SetPosition2(span.X+dx,span.Y+dy,0),"Cannot place shoulder finish.");
+                continue;
+            }
+            if(target.kind!="cylinder") continue;
             var at=(double[])a.GetPosition();
+            if(at[0]+0.019>span.Hi+0.004 && at[0]>span.X-0.006)
+            {
+                at[0]=span.Hi-0.014;
+                Need(a.SetPosition2(at[0],at[1],0),"Cannot clear outer witness.");
+            }
             foreach(double cut in cuts)
             {
                 if(Math.Abs(at[0]-cut)>0.019) continue;
                 // The section letters sit to the left of the cut.
-                var x=cut+(at[0]<cut-0.012 ? -0.024 : 0.020);
+                var x=cut+(at[0]<cut-0.012 ? -0.028 : 0.020);
                 Need(a.SetPosition2(x,at[1]-0.003,0),"Cannot clear the cutting-plane label.");
                 break;
             }
@@ -201,7 +235,7 @@ public sealed class AnnotationGeometry
         var refs=a.GetAttachedEntities3() as Array;
         bool attached=!a.IsDangling() && refs!=null && refs.Length==1 &&
             (refs.GetValue(0) is ISilhouetteEdge || refs.GetValue(0) is IEdge);
-        DiameterText(dims[name],dim,dim.X,shaft,log,true);
+        DiameterText(dims[name],dim,dim.X,shaft,log,true,up);
         Check(dx<=DatumLimit && Math.Abs(t[6]-x)<Eps && attached && outside && connector,
             "DATUM "+label+" "+name+" line_x_mm="+Mm(dim.X)+" base_mm="+Mm(x,y)+" dx_mm="+Mm(dx)+
             " outside="+outside+" connector="+connector+" attached="+attached);
@@ -286,6 +320,15 @@ public sealed class AnnotationGeometry
 
     void Contour(IView view)
     {
+        // Give temporary COM wrappers from the rebuild a chance to drain before
+        // marshalling the first view. Never reuse geometry from a previous pass.
+        if(view.Name==shaftView)
+        {
+            log.WriteLine("{0:o} BEFORE contour cleanup",DateTimeOffset.Now);
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+            log.WriteLine("{0:o} AFTER contour cleanup",DateTimeOffset.Now);
+        }
         // Each run has a curve descriptor, six line properties, then N view-local XYZ triples.
         // The COM array can have zero padding. Count runs, not associated entities (detail clips split edges).
         object raw;
@@ -381,6 +424,23 @@ public sealed class AnnotationGeometry
                 Need(h>0,"Missing section text height.");
                 b.Include(p[0],p[1]); b.Include(p[0]+h,p[1]+h);
                 fixedText.Add(new Mark("CUT "+text,b));
+                // GetSectionLineInfo2 gives nominal stations. Use plotted strokes
+                // for actual extents including the vertical return at each end.
+                int count=0;
+                for(int q=0;q<display.GetLineCount();q++)
+                {
+                    var z=(double[])display.GetLineAtIndex3(q);
+                    if(Math.Abs(z[4]-cuts[j])>Eps || Math.Abs(z[5]-p[1])>2*h) continue;
+                    var edge=new Stroke("SECTION "+text,z[4],z[5],z[7],z[8]);
+                    sectionEdges.Add(edge);
+                    count++;
+                    log.WriteLine("SECTION "+text+" mm="+Mm(edge.X,edge.Y,edge.U,edge.V));
+                }
+                Need(count>=2,"Incomplete section strokes "+text);
+                // Positive-X cutting direction used by this series. Reserve four em for the arrow.
+                for(int r=-1;r<=1;r++)
+                    lines.Add(new Stroke("CUT ARROW "+text,cuts[j],p[1]+h*(0.5+r*0.25),
+                        cuts[j]+4*h,p[1]+h*(0.5+r*0.25)));
                 log.WriteLine("GEOMETRY CUT "+text+" box_mm="+b);
                 n++;
             }
@@ -427,10 +487,40 @@ public sealed class AnnotationGeometry
         if(sym) return;
         foreach(var t in plan.targets)
         {
-            if(measured.Contains(t.id) || (t.section==null?view!=shaftView:!view.EndsWith(t.section))) continue;
+            if(measured.Contains(t.id) || (t.section==null?view!=shaftView:!plan.SectionMatches(view,t.section))) continue;
             if(targets[a.GetName()]!=t) continue;
+            if(t.symbol=="Ra")
+                Check(caption.Replace(" ","")=="Ra"+t.roughness,"GB_RA "+t.id+" display="+caption+" expected=Ra"+t.roughness);
             measured.Add(t.id);
             var b=plan.Project(v,t);
+            if(t.symbol=="Ra")
+            {
+                var pts=a.GetLeaderPointsAtIndex(0) as double[];
+                Need(pts!=null && pts.Length>=6 && pts.Length%3==0,"Missing finish path "+name);
+                int end=pts.Length-3;
+                int tip=Math.Abs(pts[0]-h[0])+Math.Abs(pts[1]-h[1])<Eps?0:end;
+                int near=tip==0?3:tip-3;
+                int axis=b.Vertical?0:1;
+                double clearance=(pts[near+axis]-h[axis])*plan.Outside(t);
+                Check(Math.Abs(pts[tip]-h[0])+Math.Abs(pts[tip+1]-h[1])<Eps && clearance>Eps,
+                    "RA_OUTSIDE "+t.id+" "+name+" signed_mm="+Mm(clearance));
+            }
+            if(t.symbol=="SRUN" || t.symbol=="CYL")
+            {
+                var p=a.GetLeaderPointsAtIndex(0) as double[];
+                bool normal=false;
+                if(p!=null && p.Length>=6)
+                {
+                    int last=p.Length-3;
+                    int j=Math.Abs(p[0]-h[0])+Math.Abs(p[1]-h[1])<Eps?0:last;
+                    int k=j==0?3:j-3;
+                    int parallel=b.Vertical?1:0;
+                    normal=Math.Abs(p[j]-h[0])+Math.Abs(p[j+1]-h[1])<Eps &&
+                        Math.Abs(p[k+parallel]-p[j+parallel])<Eps &&
+                        Math.Abs(p[k+1-parallel]-p[j+1-parallel])>Eps;
+                }
+                Check(normal,"GB_NORMAL "+t.id+" "+name);
+            }
             if(t.kind=="cylinder")
             {
                 var dim=new Vertical(dims["D"+t.segment]);
@@ -468,6 +558,28 @@ public sealed class AnnotationGeometry
         var id=v.Name+"/"+a.GetName();
         if(dim && a.GetName().StartsWith("KeyWidth",StringComparison.Ordinal)) widths.Add(a.GetName());
         if(tag!=null) Datum(a,tag,data,dims);
+        string display=Caption(data).Replace(" ","");
+        if(dim)
+        {
+            var fit=System.Text.RegularExpressions.Regex.Match(display,@"[a-zA-Z]\d+(?=\(|$)");
+            string required;
+            bool expectedFit=fitCodes.TryGetValue(a.GetName(),out required);
+            if(expectedFit || fit.Success || ((IDisplayDimension)obj).GetDimension2(0).Tolerance.Type==(int)swTolType_e.swTolFITWITHTOL)
+            {
+                var dd=(IDisplayDimension)obj;
+                var tol=dd.GetDimension2(0).Tolerance;
+                string code=(tol.GetHoleFitValue()??"")+(tol.GetShaftFitValue()??"");
+                log.WriteLine("FIT DATA "+code+" brackets="+dd.ShowTolParenthesis+"/"+tol.ShowParenthesis);
+                int pos=display.IndexOf(code,StringComparison.Ordinal);
+                Check(code.Length>0 && (!expectedFit || code==required) && pos>0 && pos+code.Length<display.Length &&
+                      dd.ShowTolParenthesis && tol.Type==(int)swTolType_e.swTolFITWITHTOL,
+                    "GB_FIT "+a.GetName()+" "+display);
+            }
+        }
+        if(note && display.Length==3 && display[1]=='-')
+            Check(!datumDims.ContainsKey(display.Substring(0,1)),"GB_SECTION "+id+" "+display);
+        if(note && display.Contains(":") && v.Name.Contains(":"))
+            Check(display.StartsWith("\u2160"),"GB_DETAIL "+id+" "+display);
         var label=dim?"DIM "+a.GetName():id+" "+Caption(data);
         if(dim)
         {
@@ -485,7 +597,11 @@ public sealed class AnnotationGeometry
             string feature=symmetry?plan.SectionFeature(v):targets[a.GetName()].feature;
             string kind=symmetry?"symmetry":symbol=="CYL"?"cylindricity":
                 targets[a.GetName()].kind=="face"?"axial_runout":"circular_runout";
-            double expected=DrawingParameterConfig.FindTolerance(config,feature,kind).value;
+            var specification=DrawingParameterConfig.FindTolerance(config,feature,kind);
+            if(symbol=="SRUN")
+                Check(!String.IsNullOrEmpty(specification.datum) && display.EndsWith(specification.datum) &&
+                      !display.Contains("(") && !display.Contains(")"),"GB_DATUM "+id+" "+display);
+            double expected=specification.value;
             double actual=LeaderPlan.Value(xml);
             Check(Math.Abs(actual-expected)<1e-9,"FRAME_VALUE "+feature+" "+kind+" "+actual.ToString("F3",CultureInfo.InvariantCulture));
         }
@@ -516,6 +632,13 @@ public sealed class AnnotationGeometry
         {
             if(String.IsNullOrWhiteSpace(data.GetTextAtIndex(i))) continue;
             var b=new Box(); DrawingLayout.TextBox(b,data,i);
+            if(surface)
+            {
+                log.WriteLine("FINISH TEXT "+label+" box_mm="+b);
+                foreach(var path in local)
+                    if(path.Hits(b,path.PrintMargin))
+                        Check(false,"FINISH_SELF_TEXT "+label+" box_mm="+b);
+            }
             if(dim) {
                 string run=data.GetTextAtIndex(i);
                 double height=data.GetTextHeightAtIndex(i);
@@ -550,6 +673,7 @@ public sealed class AnnotationGeometry
         Need(body.Left<body.Right && body.Bottom<body.Top,"Empty symbol or note "+label);
         if(obj is IGtol && v.Name==shaftView) FrameClearance(label,body);
         marks.Add(new Mark(label,body));
+        if(surface || obj is IGtol) symbols.Add(new Mark(label,body));
         log.WriteLine("GEOMETRY BODY "+label+" box_mm="+body);
         if(tag!=null)
         {
@@ -561,10 +685,13 @@ public sealed class AnnotationGeometry
         {
             if(obj is IGtol && v.Name==shaftView && lead.Hits(body))
                 Check(false,"SELF_FRAME "+label+" segment_mm="+Mm(lead.X,lead.Y,lead.U,lead.V));
-            if(surface)
-                foreach(var previous in leaders)
-                    if(previous.Name!=label && previous.Name.Contains(" Ra ") && lead.Crosses(previous))
+            foreach(var previous in leaders)
+                if(previous.Name!=label && lead.Crosses(previous))
+                {
+                    Check(false,"LEADER_CROSS "+label+" WITH "+previous.Name);
+                    if(surface && previous.Name.Contains(" Ra "))
                         Check(false,"FINISH_CROSS "+label+" WITH "+previous.Name);
+                }
             log.WriteLine("GEOMETRY LEADER "+label+" segment_mm="+Mm(lead.X,lead.Y,lead.U,lead.V));
             leaders.Add(lead);
         }
@@ -576,8 +703,19 @@ public sealed class AnnotationGeometry
                Math.Min(a.Top,b.Top)-Math.Max(a.Bottom,b.Bottom)>Eps;
     }
 
+    readonly List<Stroke> sectionEdges=new List<Stroke>();
+    readonly List<Mark> symbols=new List<Mark>();
     void Collisions()
     {
+        foreach(var edge in sectionEdges)
+        {
+            foreach(var symbol in symbols)
+                if(edge.Hits(symbol.Body,edge.PrintMargin))
+                    Check(false,"CUT_CONTACT "+edge.Name+" WITH "+symbol.Name);
+            foreach(var text in fixedText)
+                if(text.Name.StartsWith("DIM ") && edge.Hits(text.Body,edge.PrintMargin))
+                    Check(false,"CUT_CONTACT "+edge.Name+" WITH "+text.Name);
+        }
         foreach(var text in fixedText)
             if(text.Name.StartsWith("DIM "))
                 foreach(var line in lines)
@@ -585,6 +723,11 @@ public sealed class AnnotationGeometry
                         Check(false,"DIM_CONTOUR "+text.Name+" "+text.Body+" WITH "+line.Name+" "+Mm(line.X,line.Y,line.U,line.V));
                     else if(line.Name.StartsWith("DIM ") && line.Hits(text.Body))
                         Check(false,"DIM_TEXT "+text.Name+" "+text.Body+" WITH "+line.Name+" "+Mm(line.X,line.Y,line.U,line.V));
+        foreach(var text in fixedText)
+            if(text.Name.StartsWith("DIM D"))
+                foreach(var stroke in lines)
+                    if(!stroke.Name.StartsWith("DIM ") && !stroke.Name.StartsWith("CONTOUR ") && stroke.Hits(text.Body))
+                        Check(false,"GB_LINE "+text.Name+" WITH "+stroke.Name);
         var obstacles=new List<Mark>(fixedText);
         foreach(var mark in marks)
         {
@@ -616,7 +759,7 @@ public sealed class AnnotationGeometry
                     " connector_mm="+Mm(c.X,c.Y,c.U,c.V));
             }
             foreach(var text in fixedText)
-                if(text.Name.StartsWith("CUT ") && lead.Hits(text.Body))
+                if((text.Name.StartsWith("CUT ") || text.Name.StartsWith("DIM D")) && lead.Hits(text.Body))
                     Check(false,"LEADER_OVERLAP "+lead.Name+" WITH "+text.Name+" box_mm="+text.Body);
         }
         log.WriteLine("GEOMETRY CHECKED marks={0} obstacles={1} segments={2} leaders={3}",
@@ -630,12 +773,13 @@ public sealed class AnnotationGeometry
         writer.WriteLine("GEOMETRY BEGIN "+phase);
         var sheet=(IView)drawing.GetFirstView();
         var main=(IView)sheet.GetNextView();
+        check.shaftView=main.Name;
         for(var v=sheet;v!=null;v=(IView)v.GetNextView())
         {
             if(v!=sheet) check.Contour(v);
             if(v==main)
             {
-                check.shaftView=main.Name;
+
                 foreach(var line in check.lines) if(line.Name=="CONTOUR "+main.Name) check.shaft.Add(line);
                 check.CutLabels(main);
             }

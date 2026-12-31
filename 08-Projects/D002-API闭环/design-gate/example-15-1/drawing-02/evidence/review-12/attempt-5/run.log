@@ -1,0 +1,81 @@
+2026-12-31T18:41:53.3550442+09:00 BEFORE GetOpenDocumentByName
+2026-12-31T18:41:53.3600439+09:00 AFTER GetOpenDocumentByName
+2026-12-31T18:41:53.3600439+09:00 BEFORE ISldWorks.OpenDoc6
+2026-12-31T18:41:55.6524144+09:00 AFTER ISldWorks.OpenDoc6
+2026-12-31T18:41:55.6524144+09:00 BEFORE IModelDoc2.GetPathName
+2026-12-31T18:41:55.6604086+09:00 AFTER IModelDoc2.GetPathName
+VIEW BEFORE 工程图视图1 xy_mm=249.2400,235.2000 outline_mm=39.8400,185.8000,458.6400,284.6000
+VIEW BEFORE 工程图视图2 xy_mm=510.6400,235.2000 outline_mm=461.2400,185.8000,560.0400,284.6000
+VIEW BEFORE 剖面视图 A-A xy_mm=130.6800,105.0000 outline_mm=81.2800,55.6000,180.0800,154.4000
+VIEW BEFORE 剖面视图 B-B xy_mm=255.4200,105.0000 outline_mm=206.0200,55.6000,310.4200,154.4000
+VIEW BEFORE 局部视图 E (2 : 1) xy_mm=535.9170,71.7805 outline_mm=367.9170,105.2805,427.9170,147.2805
+VIEW BEFORE count=5
+2026-12-31T18:41:55.9362819+09:00 BEFORE IDrawingDoc.GetFirstView
+2026-12-31T18:41:55.9432804+09:00 AFTER IDrawingDoc.GetFirstView
+2026-12-31T18:41:55.9432804+09:00 BEFORE IView.GetNextView
+2026-12-31T18:41:55.9502818+09:00 AFTER IView.GetNextView
+2026-12-31T18:41:55.9502818+09:00 BEFORE ISheet.GetProperties2
+2026-12-31T18:41:55.9722870+09:00 AFTER ISheet.GetProperties2
+GB DETAIL Ⅰ
+GB VIEW 工程图视图1
+GB FIT D1 k6 set=True values=2E-06/2.1E-05 expected=2E-06/2.1E-05
+GB FIT D3 m6 set=True values=1.1E-05/3E-05 expected=1.1E-05/3E-05
+GB FIT D4 n6 set=True values=2E-05/3.9E-05 expected=2E-05/3.9E-05
+GB FIT D7 m6 set=True values=1.1E-05/3E-05 expected=1.1E-05/3E-05
+GB SET True
+GB DATUM <GtolFrame><ToleranceSymbol>IGTOL-SRUN</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.015</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment><DatumDetail><DatumLetter>A-B</DatumLetter></DatumDetail></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>
+GB SET True
+GB DATUM <GtolFrame><ToleranceSymbol>IGTOL-SRUN</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.025</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment><DatumDetail><DatumLetter>A-B</DatumLetter></DatumDetail></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>
+GB SET True
+GB DATUM <GtolFrame><ToleranceSymbol>IGTOL-SRUN</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.025</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment><DatumDetail><DatumLetter>A-B</DatumLetter></DatumDetail></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>
+GB VIEW 工程图视图2
+GB TANGENT 0
+GB CENTER 工程图视图2 radius_m=0.041 selected=True inserted=True count=0
+GB THREAD imported=1
+GB VIEW 剖面视图 A-A
+GB FIT KeyWidthA N9 set=True values=-4.3E-05/0 expected=-4.3E-05/0
+GB CENTER 剖面视图 A-A radius_m=0.0275 selected=True inserted=True count=0
+GB SECTION A to E
+GB TITLE True
+GB VIEW 剖面视图 B-B
+GB FIT KeyWidthB N9 set=True values=-5.2E-05/0 expected=-5.2E-05/0
+GB CENTER 剖面视图 B-B radius_m=0.035 selected=True inserted=True count=0
+GB SECTION B to F
+GB TITLE True
+GB VIEW 局部视图 Ⅰ (2 : 1)
+GEOMETRY DIAMETER_TEXT D3 band_mm=235.2000,267.7000 span_mm=244.5405,268.8313 gap_mm=-1.1313 shift_mm=-5.2359
+POSITION datum A dimension D3 target_mm=212.2400,193.7000
+GEOMETRY DIAMETER_TEXT D7 band_mm=235.2000,267.7000 span_mm=244.5405,268.8313 gap_mm=-1.1313 shift_mm=-5.2359
+POSITION datum B dimension D7 target_mm=432.2400,276.7000
+GB OUTSIDE D1 gap=-18.0356
+POSITION datum C dimension D1 target_mm=110.2400,198.7000
+GEOMETRY DIAMETER_TEXT D4 band_mm=245.2000,270.2000 span_mm=244.7714,268.6004 gap_mm=-0.4286 shift_mm=1.0141
+POSITION datum D dimension D4 target_mm=297.2400,279.2000
+Frame layout 细节项目276 target_m=0.420948,0.1838
+Frame layout 细节项目285 target_m=0.224112,0.1778
+Frame layout 细节项目283 target_m=0.062874,0.1978
+Frame layout 细节项目284 target_m=0.2894448,0.1948
+Preserve symmetry frame position attached to slot width dimension.
+Preserve symmetry frame position attached to slot width dimension.
+GB NORMAL Axial True
+GB NORMAL Radial-D1 True
+GB NORMAL Radial-D4 True
+GB NORMAL Cyl-D3 True
+GB NORMAL Cyl-D7 True
+2026-12-31T18:42:09.8353516+09:00 BEFORE IModelDoc2.ForceRebuild3
+2026-12-31T18:42:10.2712430+09:00 AFTER IModelDoc2.ForceRebuild3
+GEOMETRY BEGIN REBUILT
+GEOMETRY BODY 图纸1/细节项目254 流程验证，不用于制造 box_mm=250.0000,385.0000,280.6201,388.5000
+GEOMETRY BODY 图纸1/细节项目281 技术要求 1. 45钢调质，217～255 HBW。 2. 未注尺寸公差 GB/T 1804-m box_mm=39.0000,339.5000,127.8174,374.5000
+2026-12-31T18:42:15.7468155+09:00 BEFORE GetPolylines7 工程图视图1
+2026-12-31T18:48:23.2799739+09:00 BEFORE IModelDoc2.GetTitle
+System.Management.Automation.MethodInvocationException: 使用“3”个参数调用“Run”时发生异常:“RPC 服务器不可用。 (异常来自 HRESULT:0x800706BA)” ---> System.Runtime.InteropServices.COMException: RPC 服务器不可用。 (异常来自 HRESULT:0x800706BA)
+   在 SolidWorks.Interop.sldworks.ModelDoc2Class.GetTitle()
+   在 PrintLayoutFix.Call[T](TextWriter log, String name, Func`1 invoke)
+   在 PrintLayoutFix.Run(String path, TextWriter log, String parameterJson)
+   在 CallSite.Target(Closure , CallSite , Object , String , Object , String )
+   --- 内部异常堆栈跟踪的结尾 ---
+   在 System.Management.Automation.ExceptionHandlingOps.CheckActionPreference(FunctionContext funcContext, Exception exception)
+   在 System.Management.Automation.Interpreter.ActionCallInstruction`2.Run(InterpretedFrame frame)
+   在 System.Management.Automation.Interpreter.EnterTryCatchFinallyInstruction.Run(InterpretedFrame frame)
+   在 System.Management.Automation.Interpreter.EnterTryCatchFinallyInstruction.Run(InterpretedFrame frame)

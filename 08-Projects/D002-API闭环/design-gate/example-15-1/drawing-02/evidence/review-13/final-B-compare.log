@@ -1,0 +1,51 @@
+review-13/final-B GEOMETRY PASS GB_RA Ra-shoulder-left display=Ra 3.2 expected=Ra3.2
+review-13/final-B GEOMETRY PASS LANDING Ra-shoulder-left 工程图视图1/细节项目275 Ra 3.2 tip_mm=130.2400,205.1500 X_fixed_Y_range=130.2400,204.2100,206.0900 visible=True attached=True
+review-13/final-B GEOMETRY PASS RA_OUTSIDE Ra-shoulder-left 工程图视图1/细节项目275 Ra 3.2 signed_mm=24.6500
+review-13/final-B GEOMETRY PASS GB_RA Ra-shoulder-right display=Ra 3.2 expected=Ra3.2
+review-13/final-B GEOMETRY PASS LANDING Ra-shoulder-right 工程图视图1/细节项目276 Ra 3.2 tip_mm=320.2400,274.2000 X_fixed_Y_range=320.2400,272.2100,276.1900 visible=True attached=True
+review-13/final-B GEOMETRY PASS RA_OUTSIDE Ra-shoulder-right 工程图视图1/细节项目276 Ra 3.2 signed_mm=10.6500
+review-13/final-B Axial normal, original landing 414.2400,198.7000
+review-13/final-B Cyl-D7 normal, original landing 437.7840,202.7000
+review-13/final-B matches baseline {'dimensions': 23, 'frames': 7, 'datums': 4}
+{
+  "dimensions": {
+    "D1": "55",
+    "D2": "62",
+    "D3": "65",
+    "D4": "70",
+    "D5": "82",
+    "D6": "77",
+    "D7": "65",
+    "A1": "76",
+    "A2": "140",
+    "A3": "82",
+    "A4": "12",
+    "A5": "94",
+    "A6": "36",
+    "A7": "402",
+    "A8": "50",
+    "K1": "80",
+    "K2": "70",
+    "K3": "3",
+    "PinOffset": "16",
+    "KeyWidthA": "16",
+    "KeyDepthA": "49",
+    "KeyWidthB": "20",
+    "KeyDepthB": "62.5"
+  },
+  "frames": {
+    "shoulder_x366": "axial_runout 0.015",
+    "shaft_segment_1_axis": "circular_runout 0.025",
+    "shaft_segment_4_axis": "circular_runout 0.025",
+    "bearing_seat_left_axis": "cylindricity 0.005",
+    "bearing_seat_right_axis": "cylindricity 0.005",
+    "keyway_1": "symmetry 0.012",
+    "keyway_4": "symmetry 0.015"
+  },
+  "datums": {
+    "A": "D3",
+    "B": "D7",
+    "C": "D1",
+    "D": "D4"
+  }
+}

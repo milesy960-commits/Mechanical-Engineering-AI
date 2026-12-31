@@ -1,0 +1,7 @@
+使用“3”个参数调用“Run”时发生异常:“Annotation geometry rejected before export.”
+所在位置 D:\AI-Projects\Mechanical-Engineering-AI-t005-r13\01-SolidWorks\drawing-stages\run-stage.ps1:71 字符: 9
++         $entry::Run([string]$copy, $log, [string]$config)
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : InvalidDataException
+ 

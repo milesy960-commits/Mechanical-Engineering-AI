@@ -1,0 +1,29 @@
+2026-12-31T13:41:04.0152401+09:00 before Connect
+2026-12-31T13:41:04.0152401+09:00 after Connect
+2026-12-31T13:41:08.4331132+09:00 before OpenDoc6
+2026-12-31T13:41:12.9316489+09:00 after OpenDoc6
+VIEW BEFORE 工程图视图1 xy_mm=273.2400,235.2000 outline_mm=63.8400,185.8000,482.6400,284.6000
+VIEW BEFORE count=1
+2026-12-31T13:41:13.1073097+09:00 before ActivateView and rebuild
+2026-12-31T13:41:13.6209631+09:00 after ActivateView and rebuild
+2026-12-31T13:41:15.5420775+09:00 before finding slot edges
+2026-12-31T13:41:18.1600357+09:00 ShaftKeyway-1 circular edge 0.072,0.0215,0,0,1,0,0.008
+2026-12-31T13:41:18.5069300+09:00 ShaftKeyway-2 circular edge 0.209,0.0275,0,0,1,0,0.01
+2026-12-31T13:41:18.5226036+09:00 ShaftKeyway-2 circular edge 0.209,0.0275,0,0,1,0,0.01
+2026-12-31T13:41:18.6534341+09:00 ShaftKeyway-2 circular edge 0.259,0.0275,0,0,1,0,0.01
+2026-12-31T13:41:18.8691970+09:00 after finding slot edges
+Added K1: 80
+Added K2: 70
+Added K3: 3
+2026-12-31T13:41:20.7268376+09:00 after creating slot dimensions
+2026-12-31T13:41:20.9215373+09:00 before CreateBreakOutSection
+2026-12-31T13:41:24.6533683+09:00 before CloseOwned
+2026-12-31T13:41:25.1915242+09:00 after CloseOwned
+System.Management.Automation.MethodInvocationException: 使用“9”个参数调用“ReviseFeaturedMain”时发生异常:“Closed spline selection failed.” ---> System.InvalidOperationException: Closed spline selection failed.
+   在 SteppedShaftDrawing.ReviseFeaturedMain(String drawingPath, String target, Double[][] slots, Double totalLength, Double gearShoulder, Double drillDepth, Double drillDiameter, Double shaftRadius, TextWriter log)
+   在 CallSite.Target(Closure , CallSite , Type , Object , Object , Object , Object , Object , Object , Object , Object , Object )
+   --- 内部异常堆栈跟踪的结尾 ---
+   在 System.Management.Automation.ExceptionHandlingOps.CheckActionPreference(FunctionContext funcContext, Exception exception)
+   在 System.Management.Automation.Interpreter.ActionCallInstruction`2.Run(InterpretedFrame frame)
+   在 System.Management.Automation.Interpreter.EnterTryCatchFinallyInstruction.Run(InterpretedFrame frame)
+   在 System.Management.Automation.Interpreter.EnterTryCatchFinallyInstruction.Run(InterpretedFrame frame)

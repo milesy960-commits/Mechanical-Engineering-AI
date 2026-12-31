@@ -21,6 +21,16 @@ public static class DrawingParameterConfig
         return root;
     }
 
+    public static Dictionary<string,string> FitCodes(string path)
+    {
+        var result=new Dictionary<string,string>();
+        var root=Load(path);
+        if(root.ContainsKey("fit_tolerances"))
+            foreach(Dictionary<string,object> item in (object[])root["fit_tolerances"])
+                result.Add((string)item["dimension"],(string)item["fit"]);
+        return result;
+    }
+
     public static Dictionary<string,string> DatumDimensions(string path)
     {
         var map = new Dictionary<string,string>();

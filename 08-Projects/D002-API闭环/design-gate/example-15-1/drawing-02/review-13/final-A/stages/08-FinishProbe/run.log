@@ -1,0 +1,100 @@
+2027-01-01T00:10:02.9511038+09:00 BEFORE GetOpenDocumentByName
+2027-01-01T00:10:02.9521053+09:00 AFTER GetOpenDocumentByName
+2027-01-01T00:10:02.9521053+09:00 BEFORE ISldWorks.OpenDoc6
+2027-01-01T00:10:04.9938877+09:00 AFTER ISldWorks.OpenDoc6
+2027-01-01T00:10:04.9938877+09:00 BEFORE IModelDoc2.GetPathName
+2027-01-01T00:10:04.9978984+09:00 AFTER IModelDoc2.GetPathName
+GB SF2002 enabled=True
+VIEW BEFORE 工程图视图1 xy_mm=249.2400,235.2000 outline_mm=39.8400,185.8000,458.6400,284.6000
+VIEW BEFORE 工程图视图2 xy_mm=510.6400,235.2000 outline_mm=461.2400,185.8000,560.0400,284.6000
+VIEW BEFORE 剖面视图 A-A xy_mm=130.6800,105.0000 outline_mm=81.2800,55.6000,180.0800,154.4000
+VIEW BEFORE 剖面视图 B-B xy_mm=255.4200,105.0000 outline_mm=206.0200,55.6000,304.8200,154.4000
+VIEW BEFORE 局部视图 E (2 : 1) xy_mm=535.9170,71.7805 outline_mm=367.9170,105.2805,427.9170,147.2805
+VIEW BEFORE count=5
+2027-01-01T00:10:05.2470770+09:00 BEFORE IDrawingDoc.GetFirstView
+2027-01-01T00:10:05.2490813+09:00 AFTER IDrawingDoc.GetFirstView
+2027-01-01T00:10:05.2490813+09:00 BEFORE IView.GetNextView
+2027-01-01T00:10:05.2510846+09:00 AFTER IView.GetNextView
+2027-01-01T00:10:05.2510846+09:00 BEFORE ISheet.GetProperties2
+2027-01-01T00:10:05.2799704+09:00 AFTER ISheet.GetProperties2
+LEADER anchor Ra-D1 mm=112.7740,262.7000
+2027-01-01T00:10:05.6510044+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra1.6
+2027-01-01T00:10:05.7601641+09:00 AFTER InsertSurfaceFinishSymbol3 Ra1.6
+SF2002 SetText=True visible field=Ra 1.6
+Surface roughness readback Ra 1.6
+LEADER anchor Ra-D2 mm=146.8400,266.2000
+2027-01-01T00:10:05.8523768+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra1.6
+2027-01-01T00:10:05.8949154+09:00 AFTER InsertSurfaceFinishSymbol3 Ra1.6
+SF2002 SetText=True visible field=Ra 1.6
+Surface roughness readback Ra 1.6
+LEADER anchor Ra-D3 mm=204.1760,267.7000
+2027-01-01T00:10:05.9656099+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra1
+2027-01-01T00:10:06.0182289+09:00 AFTER InsertSurfaceFinishSymbol3 Ra1
+SF2002 SetText=True visible field=Ra 1
+Surface roughness readback Ra 1
+LEADER anchor Ra-D4 mm=268.9400,270.2000
+2027-01-01T00:10:06.0993535+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra1.6
+2027-01-01T00:10:06.1505264+09:00 AFTER InsertSurfaceFinishSymbol3 Ra1.6
+SF2002 SetText=True visible field=Ra 1.6
+Surface roughness readback Ra 1.6
+LEADER anchor Ra-D7 mm=440.5560,267.7000
+2027-01-01T00:10:06.2795806+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra1
+2027-01-01T00:10:06.3667669+09:00 AFTER InsertSurfaceFinishSymbol3 Ra1
+SF2002 SetText=True visible field=Ra 1
+Surface roughness readback Ra 1
+LEADER anchor Ra-shoulder-left mm=130.2400,205.1500
+2027-01-01T00:10:06.5147160+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra3.2
+2027-01-01T00:10:06.5876914+09:00 AFTER InsertSurfaceFinishSymbol3 Ra3.2
+SF2002 SetText=True visible field=Ra 3.2
+Surface roughness readback Ra 3.2
+LEADER anchor Ra-shoulder-right mm=320.2400,274.2000
+2027-01-01T00:10:06.7215316+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra3.2
+2027-01-01T00:10:06.7956944+09:00 AFTER InsertSurfaceFinishSymbol3 Ra3.2
+SF2002 SetText=True visible field=Ra 3.2
+Surface roughness readback Ra 3.2
+LEADER anchor Ra-face mm=414.2400,271.7000
+2027-01-01T00:10:06.9444105+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra2
+2027-01-01T00:10:07.0284845+09:00 AFTER InsertSurfaceFinishSymbol3 Ra2
+SF2002 SetText=True visible field=Ra 2
+Surface roughness readback Ra 2
+LEADER anchor Axial mm=414.2400,198.7000
+LEADER anchor A-A-side mm=154.5853,113.0000
+2027-01-01T00:10:07.4391052+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra3.2
+2027-01-01T00:10:07.4910562+09:00 AFTER InsertSurfaceFinishSymbol3 Ra3.2
+SF2002 SetText=True visible field=Ra 3.2
+Surface roughness readback Ra 3.2
+LEADER anchor A-A-floor mm=152.1800,105.0000
+2027-01-01T00:10:07.5407880+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra6.3
+2027-01-01T00:10:07.5831421+09:00 AFTER InsertSurfaceFinishSymbol3 Ra6.3
+SF2002 SetText=True visible field=Ra 6.3
+Surface roughness readback Ra 6.3
+LEADER anchor B-B-side mm=285.9405,115.0000
+2027-01-01T00:10:07.6439269+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra3.2
+2027-01-01T00:10:07.6919595+09:00 AFTER InsertSurfaceFinishSymbol3 Ra3.2
+SF2002 SetText=True visible field=Ra 3.2
+Surface roughness readback Ra 3.2
+LEADER anchor B-B-floor mm=282.9200,105.0000
+2027-01-01T00:10:07.7490119+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra6.3
+2027-01-01T00:10:07.7870774+09:00 AFTER InsertSurfaceFinishSymbol3 Ra6.3
+SF2002 SetText=True visible field=Ra 6.3
+Surface roughness readback Ra 6.3
+VIEW AFTER 工程图视图1 xy_mm=249.2400,235.2000 outline_mm=39.8400,185.8000,458.6400,284.6000
+VIEW AFTER 工程图视图2 xy_mm=510.6400,235.2000 outline_mm=461.2400,185.8000,560.0400,284.6000
+VIEW AFTER 剖面视图 A-A xy_mm=130.6800,105.0000 outline_mm=81.2800,55.6000,180.0800,154.4000
+VIEW AFTER 剖面视图 B-B xy_mm=255.4200,105.0000 outline_mm=206.0200,55.6000,304.8200,154.4000
+VIEW AFTER 局部视图 E (2 : 1) xy_mm=535.9170,71.7805 outline_mm=367.9170,105.2805,427.9170,147.2805
+VIEW AFTER count=5
+2027-01-01T00:10:07.9215099+09:00 BEFORE IModelDoc2.Save3
+2027-01-01T00:10:08.4283473+09:00 AFTER IModelDoc2.Save3
+VIEW AFTER 工程图视图1 xy_mm=249.2400,235.2000 outline_mm=39.8400,185.8000,458.6400,284.6000
+VIEW AFTER 工程图视图2 xy_mm=510.6400,235.2000 outline_mm=461.2400,185.8000,560.0400,284.6000
+VIEW AFTER 剖面视图 A-A xy_mm=130.6800,105.0000 outline_mm=81.2800,55.6000,180.0800,154.4000
+VIEW AFTER 剖面视图 B-B xy_mm=255.4200,105.0000 outline_mm=206.0200,55.6000,304.8200,154.4000
+VIEW AFTER 局部视图 E (2 : 1) xy_mm=535.9170,71.7805 outline_mm=367.9170,105.2805,427.9170,147.2805
+VIEW AFTER count=5
+2027-01-01T00:10:08.5268957+09:00 BEFORE IModelDoc2.GetTitle
+2027-01-01T00:10:08.5289012+09:00 AFTER IModelDoc2.GetTitle
+2027-01-01T00:10:08.5289012+09:00 BEFORE ISldWorks.GetDocuments
+2027-01-01T00:10:08.5499068+09:00 AFTER ISldWorks.GetDocuments
+2027-01-01T00:10:08.5589162+09:00 BEFORE ISldWorks.CloseDoc
+2027-01-01T00:10:08.6996040+09:00 AFTER ISldWorks.CloseDoc
