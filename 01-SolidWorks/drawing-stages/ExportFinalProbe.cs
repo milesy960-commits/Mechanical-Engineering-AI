@@ -144,7 +144,7 @@ public static class ExportFinalProbe
                     {
                         Require(a.GetAttachedEntityCount3()>0,"Missing surface symbol attachment.");
                         roughness++;
-                        log.WriteLine("Surface "+surface.GetText((int)swSurfaceFinishSymbolText_e.swSFSymbolMaximumRoughness));
+                        log.WriteLine("Surface "+surface.GetText((int)swSurfaceFinishSymbolText_e.swSFSymbolRoughnessValue1));
                     }
                 }
             }

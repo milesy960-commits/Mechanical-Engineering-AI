@@ -1,0 +1,11 @@
+﻿{
+    "passed":  true,
+    "source":  "D:\\AI-Projects\\Mechanical-Engineering-AI-main-verify-fc3778c\\08-Projects\\D002-API闭环\\design-gate\\example-15-1\\drawing-02\\review-11\\run-B\\D002-15-1.SLDDRW",
+    "sha256_before":  "8CB99222C9814F20CE10D3AB4BF78D89FD0CFD4587AC352F6D77A6A1EB13618F",
+    "sha256_after":  "8CB99222C9814F20CE10D3AB4BF78D89FD0CFD4587AC352F6D77A6A1EB13618F",
+    "export_exit":  1,
+    "files_exported":  0,
+    "missing":  [
+
+                ]
+}

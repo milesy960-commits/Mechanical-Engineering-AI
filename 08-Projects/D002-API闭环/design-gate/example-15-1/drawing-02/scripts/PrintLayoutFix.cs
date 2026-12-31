@@ -40,6 +40,35 @@ public static class PrintLayoutFix
             "Cannot place attached tolerance frame "+a.GetName());
     }
 
+    static void AxisMark(IModelDoc2 doc,IDrawingDoc drawing,IView view, TextWriter log)
+    {
+        IEdge rim=null;
+        double radius=0;
+        foreach(object component in view.GetVisibleComponents() as object[] ?? new object[0])
+        {
+            var edges=view.GetVisibleEntities2((Component2)component,(int)swViewEntityType_e.swViewEntityType_Edge) as object[];
+            foreach(IEdge e in edges ?? new object[0])
+            {
+                var curve=e.GetCurve() as ICurve;
+                if(curve==null || !curve.IsCircle())continue;
+                var c=(double[])curve.CircleParams;
+                if(c[6]<=radius) continue;
+                rim=e;radius=c[6];
+            }
+        }
+        doc.ClearSelection2(true);
+        bool selected=rim!=null && view.SelectEntity(rim,false);
+        var mark=selected?drawing.InsertCenterMark3((int)swCenterMarkStyle_e.swCenterMark_Single,false,false):null;
+        doc.ClearSelection2(true);
+        if(mark!=null)
+        {
+            mark.UseDocDisplaySettings=false;
+            mark.ShowLines=true;
+            mark.CenterLineFont=true;
+        }
+        log.WriteLine("GB CENTER "+view.Name+" radius_m="+radius+" selected="+selected+" inserted="+(mark!=null)+" count="+view.GetCenterMarkCount());
+    }
+
     public static void Run(string path, TextWriter log, string parameterJson)
     {
         var app = DrawingLayout.Application();
@@ -65,6 +94,82 @@ public static class PrintLayoutFix
             var props = Call(log, "ISheet.GetProperties2", () => (double[])drawing.IGetCurrentSheet().GetProperties2());
             Require(props[4] != 0, "This is not a first-angle sheet.");
             var plan=LeaderPlan.Load(parameterJson);
+            var names=new System.Collections.Generic.Dictionary<IView,string>();
+            for(var v=main;v!=null;v=(IView)v.GetNextView()) names.Add(v,v.Name);
+            foreach(object circle in (main.GetDetailCircles() as object[] ?? new object[0]))
+            {
+                var c=(IDetailCircle)circle;
+                c.SetLabel("\u2160"); log.WriteLine("GB DETAIL "+c.GetLabel());
+            }
+            for(var v=main;v!=null;v=(IView)v.GetNextView())
+            {
+                log.WriteLine("GB VIEW "+v.Name);
+                if(v!=main && v==(IView)main.GetNextView())
+                {
+                    v.SetDisplayTangentEdges2((int)swDisplayTangentEdges_e.swTangentEdgesHidden);
+                    log.WriteLine("GB TANGENT "+v.GetDisplayTangentEdges2());
+                    AxisMark(doc,drawing,v,log);
+                    doc.ClearSelection2(true);
+                    if(doc.Extension.SelectByID2(v.Name,"DRAWINGVIEW",0,0,0,false,0,null,0))
+                    {
+                        doc.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayCosmeticThreads,true);
+                        var annotations=drawing.InsertModelAnnotations3((int)swImportModelItemsSource_e.swImportModelItemsFromEntireModel,
+                            (int)swInsertAnnotation_e.swInsertCThreads,false,false,false,false) as Array;
+                        log.WriteLine("GB THREAD imported="+(annotations==null?0:annotations.Length));
+                    }
+                    doc.ClearSelection2(true);
+                }
+                for(var dd=v.GetFirstDisplayDimension5();dd!=null;dd=dd.GetNext5())
+                {
+                    var a=(IAnnotation)dd.GetAnnotation();
+                    var f=dd.GetText((int)swDimensionTextParts_e.swDimensionTextSuffix).Trim();
+                    if(!System.Text.RegularExpressions.Regex.IsMatch(f,@"^[a-zA-Z]\d+$")) continue;
+                    var tol=dd.GetDimension2(0).Tolerance;
+                    double l=tol.GetMinValue(),h=tol.GetMaxValue();
+                    dd.SetText((int)swDimensionTextParts_e.swDimensionTextSuffix,"");
+                    tol.Type=(int)swTolType_e.swTolFITWITHTOL;
+                    bool hole=Char.IsUpper(f[0]);
+                    bool set=tol.SetFitValues(hole?f:"",hole?"":f);
+                    Require(set && Math.Abs(tol.GetMinValue()-l)<1e-9 && Math.Abs(tol.GetMaxValue()-h)<1e-9,
+                        "Native fit changed tolerance "+a.GetName());
+                    tol.ShowParenthesis=true;
+                    dd.ShowTolParenthesis=true;
+                    log.WriteLine("GB FIT "+a.GetName()+" "+f+" set="+set+" values="+tol.GetMinValue()+"/"+tol.GetMaxValue()+" expected="+l+"/"+h);
+                }
+                for(var a=v.GetFirstAnnotation3();a!=null;a=a.GetNext3())
+                {
+                    var g=a.GetSpecificAnnotation() as IGtol;
+                    if(g==null)continue;
+                    var frame=(IGtolFrame)g.GetFrame(1)??(IGtolFrame)g.GetFrame(0);
+                    string xml=frame.GetSymbolXml();
+                    if(!xml.Contains("IGTOL-SRUN"))continue;
+                    var letters=System.Text.RegularExpressions.Regex.Matches(xml,@"<DatumLetter>([^<]+)</DatumLetter>");
+                    if(letters.Count!=2){log.WriteLine("GB DATUM unparsed "+xml);continue;}
+                    var pair=letters[0].Groups[1].Value+"-"+letters[1].Groups[1].Value;
+                    string updated=System.Text.RegularExpressions.Regex.Replace(xml,"<Datums>.*?</Datums>",
+                        "<DatumDetail><DatumLetter>"+pair+"</DatumLetter></DatumDetail>");
+                    log.WriteLine("GB SET "+frame.SetSymbolXml(updated));
+                    log.WriteLine("GB DATUM "+frame.GetSymbolXml());
+                }
+                var section=v.GetSection() as IDrSection;
+                if(section!=null)
+                {
+                    AxisMark(doc,drawing,v,log);
+                    string before=section.GetLabel();
+                    section.SetLabel2(plan.SectionLetter(before+"-"+before));
+                    log.WriteLine("GB SECTION "+before+" to "+section.GetLabel());
+                    var at=(double[])v.Position;
+                    var box=(double[])v.GetOutline();
+                    for(var ann=v.GetFirstAnnotation3();ann!=null;ann=ann.GetNext3())
+                    {
+                        var n=ann.GetSpecificAnnotation() as INote;
+                        if(n!=null && ann.GetLeaderCount()==0)
+                            log.WriteLine("GB TITLE "+ann.SetPosition2(at[0],box[3]+0.005,0));
+                    }
+                }
+                log.Flush();
+            }
+            doc.ForceRebuild3(false);
             AnnotationGeometry.PlaceDatumsAndFinish(main,parameterJson,log);
             for(var view=main;view!=null;view=(IView)view.GetNextView())
             {
@@ -72,6 +177,16 @@ public static class PrintLayoutFix
                 Require(bounds!=null && bounds.Length>=4 && bounds[2]>bounds[0] && bounds[3]>bounds[1],
                     "Invalid outline for "+view.Name);
                 var origin=(double[])view.Position;
+                if(view!=main && plan.Slots.Length>0)
+                {
+                    var targets=plan.Identify(view,true);
+                    for(var a=view.GetFirstAnnotation3();a!=null;a=a.GetNext3())
+                    {
+                        if(!targets.ContainsKey(a.GetName()) || targets[a.GetName()].kind!="floor") continue;
+                        var spot=(double[])a.GetPosition();
+                        Require(a.SetPosition2(spot[0]+0.013,spot[1],0),"Cannot clear key width witness.");
+                    }
+                }
                 foreach(var dim in SectionDimensions(view))
                 {
                     var ann=(IAnnotation)dim.GetAnnotation();
@@ -113,10 +228,37 @@ public static class PrintLayoutFix
                     PlaceFrame(radial[1],bounds,0.596,0.009,log);
                 }
             }
+            var frames=plan.Identify(main,false);
+            double outerTip=Double.NegativeInfinity;
+            for(var a=main.GetFirstAnnotation3();a!=null;a=a.GetNext3())
+                if(frames.ContainsKey(a.GetName()) && frames[a.GetName()].symbol=="CYL")
+                    outerTip=Math.Max(outerTip,((double[])((IDisplayData)a.GetDisplayData()).GetArrowHeadAtIndex2(0))[0]);
+            for(var a=main.GetFirstAnnotation3();a!=null;a=a.GetNext3())
+            {
+                if(!(a.GetSpecificAnnotation() is IGtol)) continue;
+                var data=(IDisplayData)a.GetDisplayData();
+                var h=(double[])data.GetArrowHeadAtIndex2(0);
+                var p=(double[])a.GetLeaderPointsAtIndex(0);
+                var at=(double[])a.GetPosition();
+                var target=frames[a.GetName()];
+                bool face=target.kind=="face";
+                int j=Math.Abs(h[0]-p[0])+Math.Abs(h[1]-p[1])<1e-6?p.Length-3:0;
+                int axis=face?1:0;
+                at[axis]+=h[axis]-p[j+axis];
+                if(face && outerTip>h[0] && at[0]>h[0]) at[0]=Math.Max(at[0],outerTip+0.005);
+                log.WriteLine("GB NORMAL "+target.id+" "+a.SetPosition2(at[0],at[1],0));
+            }
             Require(Call(log,"IModelDoc2.ForceRebuild3",()=>doc.ForceRebuild3(false)),"Cannot rebuild final correction.");
             AnnotationGeometry.Validate(drawing, parameterJson, log, "REBUILT");
             Require(Call(log,"IModelDoc2.Save3",()=>doc.Save3((int)swSaveAsOptions_e.swSaveAsOptions_Silent,
                 ref errors,ref warnings)) && errors==0,"Cannot save final correction.");
+            foreach(var item in names)
+            {
+                if(item.Key.Name==item.Value) continue;
+                var position=baseline[item.Value];
+                baseline.Remove(item.Value);
+                baseline.Add(item.Key.Name,position);
+            }
             DrawingLayout.Compare(drawing, log, baseline);
         }
         finally

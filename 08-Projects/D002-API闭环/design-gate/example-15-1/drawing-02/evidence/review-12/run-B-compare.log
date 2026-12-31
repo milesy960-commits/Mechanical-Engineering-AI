@@ -1,0 +1,43 @@
+review-12/run-B matches baseline {'dimensions': 23, 'frames': 7, 'datums': 4}
+{
+  "dimensions": {
+    "D1": "55",
+    "D2": "62",
+    "D3": "65",
+    "D4": "70",
+    "D5": "82",
+    "D6": "77",
+    "D7": "65",
+    "A1": "76",
+    "A2": "140",
+    "A3": "82",
+    "A4": "12",
+    "A5": "94",
+    "A6": "36",
+    "A7": "402",
+    "A8": "50",
+    "K1": "80",
+    "K2": "70",
+    "K3": "3",
+    "PinOffset": "16",
+    "KeyWidthA": "16",
+    "KeyDepthA": "49",
+    "KeyWidthB": "20",
+    "KeyDepthB": "62.5"
+  },
+  "frames": {
+    "shoulder_x366": "axial_runout 0.015",
+    "shaft_segment_1_axis": "circular_runout 0.025",
+    "shaft_segment_4_axis": "circular_runout 0.025",
+    "bearing_seat_left_axis": "cylindricity 0.005",
+    "bearing_seat_right_axis": "cylindricity 0.005",
+    "keyway_1": "symmetry 0.012",
+    "keyway_4": "symmetry 0.015"
+  },
+  "datums": {
+    "A": "D3",
+    "B": "D7",
+    "C": "D1",
+    "D": "D4"
+  }
+}

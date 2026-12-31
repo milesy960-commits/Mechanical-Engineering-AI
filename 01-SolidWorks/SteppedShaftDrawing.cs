@@ -503,7 +503,7 @@ public static class SteppedShaftDrawing
     }
 
     public static void ReviseFeaturedMain(string drawingPath, string target, double[][] slots,
-        double totalLength, double gearShoulder, TextWriter log)
+        double totalLength, double gearShoulder, double drillDepth, double drillDiameter, double shaftRadius, TextWriter log)
     {
         Trace(log, "before Connect");
         var app = Connect();
@@ -566,38 +566,61 @@ public static class SteppedShaftDrawing
             Trace(log, "before CreateBreakOutSection");
             doc.ClearSelection2(true);
             Require(drawing.ActivateView(view.Name), "Cannot activate main view for broken-out section.");
-            var point = Project(math, view, 0.009, 0);
-            var local = ViewSketchPoint(math, view, point);
-            var sk = doc.SketchManager;
-            bool old = sk.AddToDB;
-            ISketchSegment circle;
-            try { sk.AddToDB = true; circle = sk.CreateCircleByRadius(local[0], local[1], 0, 0.017); }
-            finally { sk.AddToDB = old; }
-            Require(circle != null && circle.Select4(false, null), "Broken-out profile selection failed.");
-            Require(drawing.CreateBreakOutSection(0.042), "CreateBreakOutSection returned false.");
+            // Closed spline drives the native broken-out section. The left return lies off the part.
+            double far=drillDepth+drillDiameter*0.5;
+            double height=Math.Min(shaftRadius*0.65,drillDiameter*2);
+            Require(drillDepth>0 && drillDiameter>0 && height>drillDiameter, "Invalid breakout envelope");
+            var profile=new List<double>();
+            double[,] shape={{-0.25,0},{-0.18,0.82},{0.15,0.98},{0.48,0.81},{0.75,0.96},
+                             {1,0.7},{1.04,0.2},{0.99,-0.3},{1,-0.65},{0.79,-0.93},
+                             {0.5,-0.8},{0.16,-1},{-0.18,-0.82},{-0.25,0}};
+            for(int i=0;i<shape.GetLength(0);i++)
+            {
+                var local=ViewSketchPoint(math,view,Project(math,view,far*shape[i,0],height*shape[i,1]));
+                profile.Add(local[0]); profile.Add(local[1]); profile.Add(0);
+            }
+            var sk=doc.SketchManager;
+            bool old=sk.AddToDB;
+            var sketch=(ISketch)view.GetSketch();
+            var beforeSegments=(sketch.GetSketchSegments() as Array);
+            int n=beforeSegments==null?0:beforeSegments.Length;
+            ISketchSegment wave=sk.CreateSpline(profile.ToArray());
+            var afterSegments=sketch.GetSketchSegments() as Array;
+            int created=(afterSegments==null?0:afterSegments.Length)-n;
+            Trace(log,"CreateSpline returned="+(wave!=null)+" additional segments="+created);
+            if(wave==null && created==1)
+                foreach(ISketchSegment item in afterSegments)
+                    if(item.GetType()==(int)swSketchSegments_e.swSketchSPLINE)wave=item;
+            if(wave==null)
+            {
+                Require(created==0,"Ambiguous sketch change on spline failure");
+                Trace(log,"GB WAVE UNVERIFIED: CreateSpline returned null. Preserving circular breakout.");
+                var local=ViewSketchPoint(math,view,Project(math,view,drillDepth/2,0));
+                try
+                {
+                    sk.AddToDB=true;
+                    wave=sk.CreateCircleByRadius(local[0],local[1],0,drillDepth/2+drillDiameter*0.75);
+                }
+                finally { sk.AddToDB=old; }
+            }
+            doc.ClearSelection2(true);
+            Require(wave!=null && wave.Select4(false,null),"Cannot select breakout boundary.");
+            Require(drawing.CreateBreakOutSection(shaftRadius+0.001),"CreateBreakOutSection returned false.");
             Trace(log, "after CreateBreakOutSection");
 
             doc.ClearSelection2(true);
             Require(view.SetDisplayMode3(false, (int)swDisplayMode_e.swHIDDEN, false, false), "Cannot suppress hidden lines.");
-            drawing.ActivateView("");
-            var sheet = (double[])drawing.IGetCurrentSheet().GetProperties2();
-            double scale = sheet[2] / sheet[3];
+            Require(drawing.ActivateView(view.Name),"Cannot anchor the axis to the main view.");
+            // The projected view stage moves this view. Keep its line in view coordinates.
+            var firstAxis=ViewSketchPoint(math,view,new[]{axis[0]-0.004,axis[1],0.0});
+            var lastAxis=ViewSketchPoint(math,view,new[]{axisEnd[0]+0.004,axisEnd[1],0.0});
             old = sk.AddToDB;
             try
             {
                 sk.AddToDB = true;
-                double cursor = axis[0] - 0.004;
-                foreach (var slot in slots)
-                {
-                    double left = Project(math, view, slot[0], 0)[0] - 0.002;
-                    double right = Project(math, view, slot[1], 0)[0] + 0.002;
-                    if (left > cursor) AddCenterLine(sk, cursor, left, axis[1], scale);
-                    AddCenterLine(sk, left, right, axis[1], scale);
-                    cursor = right;
-                }
-                AddCenterLine(sk, cursor, axisEnd[0] + 0.004, axis[1], scale);
+                AddCenterLine(sk,firstAxis[0],lastAxis[0],firstAxis[1],1);
             }
-            finally { sk.AddToDB = old; }
+            finally { sk.AddToDB = old; drawing.ActivateView(""); }
             Trace(log, "before rebuild and export");
             Require(doc.ForceRebuild3(false), "Rebuild after revisions failed.");
             Require(doc.Save3((int)swSaveAsOptions_e.swSaveAsOptions_Silent, ref errors, ref warnings) && errors == 0,

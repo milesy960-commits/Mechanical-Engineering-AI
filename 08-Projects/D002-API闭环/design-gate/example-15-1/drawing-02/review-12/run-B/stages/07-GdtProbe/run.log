@@ -1,0 +1,91 @@
+2026-12-31T23:17:20.6403173+09:00 BEFORE GetOpenDocumentByName
+2026-12-31T23:17:20.6423179+09:00 AFTER GetOpenDocumentByName
+2026-12-31T23:17:20.6423179+09:00 BEFORE ISldWorks.OpenDoc6
+2026-12-31T23:17:22.5411460+09:00 AFTER ISldWorks.OpenDoc6
+2026-12-31T23:17:22.5411460+09:00 BEFORE IModelDoc2.GetPathName
+2026-12-31T23:17:22.5451507+09:00 AFTER IModelDoc2.GetPathName
+VIEW BEFORE 工程图视图1 xy_mm=249.2400,235.2000 outline_mm=39.8400,185.8000,458.6400,284.6000
+VIEW BEFORE 工程图视图2 xy_mm=510.6400,235.2000 outline_mm=461.2400,185.8000,560.0400,284.6000
+VIEW BEFORE 剖面视图 A-A xy_mm=130.6800,105.0000 outline_mm=81.2800,55.6000,180.0800,154.4000
+VIEW BEFORE 剖面视图 B-B xy_mm=255.4200,105.0000 outline_mm=206.0200,55.6000,304.8200,154.4000
+VIEW BEFORE 局部视图 E (2 : 1) xy_mm=535.9170,71.7805 outline_mm=367.9170,105.2805,427.9170,147.2805
+VIEW BEFORE count=5
+2026-12-31T23:17:22.6791269+09:00 BEFORE IDrawingDoc.GetFirstView
+2026-12-31T23:17:22.6851253+09:00 AFTER IDrawingDoc.GetFirstView
+2026-12-31T23:17:22.6851253+09:00 BEFORE IView.GetNextView
+2026-12-31T23:17:22.6901124+09:00 AFTER IView.GetNextView
+2026-12-31T23:17:22.6901124+09:00 BEFORE ISheet.GetProperties2
+2026-12-31T23:17:22.7011535+09:00 AFTER ISheet.GetProperties2
+Document detailing standard GB=False datum display square=False
+2026-12-31T23:17:23.0491653+09:00 BEFORE InsertDatumTag2 A
+2026-12-31T23:17:23.0608762+09:00 AFTER InsertDatumTag2 A
+Datum style A square=True filledTriangle=True
+Annotation moved=True, attachments=1, dangling=False
+2026-12-31T23:17:23.2192967+09:00 BEFORE InsertDatumTag2 B
+2026-12-31T23:17:23.2312965+09:00 AFTER InsertDatumTag2 B
+Datum style B square=True filledTriangle=True
+Annotation moved=True, attachments=1, dangling=False
+2026-12-31T23:17:23.3695982+09:00 BEFORE InsertDatumTag2 C
+2026-12-31T23:17:23.3835950+09:00 AFTER InsertDatumTag2 C
+Datum style C square=True filledTriangle=True
+Annotation moved=True, attachments=1, dangling=False
+2026-12-31T23:17:23.5640654+09:00 BEFORE InsertDatumTag2 D
+2026-12-31T23:17:23.5791269+09:00 AFTER InsertDatumTag2 D
+Datum style D square=True filledTriangle=True
+Annotation moved=True, attachments=1, dangling=False
+2026-12-31T23:17:23.6181701+09:00 BEFORE InsertGtol SRUN
+2026-12-31T23:17:23.6858123+09:00 AFTER InsertGtol SRUN
+ConvertFormat status 0
+2026-12-31T23:17:23.7358159+09:00 BEFORE SetSymbolXml SRUN
+2026-12-31T23:17:23.7495268+09:00 AFTER SetSymbolXml SRUN
+Annotation moved=True, attachments=1, dangling=False
+<GtolFrame><ToleranceSymbol>IGTOL-SRUN</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.025</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment><Datums><SubDatums><DatumDetail><DatumLetter>A</DatumLetter></DatumDetail><DatumDetail><DatumLetter>B</DatumLetter></DatumDetail></SubDatums></Datums></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>
+2026-12-31T23:17:23.7782232+09:00 BEFORE InsertGtol SRUN
+2026-12-31T23:17:23.8462303+09:00 AFTER InsertGtol SRUN
+ConvertFormat status 0
+2026-12-31T23:17:23.8837884+09:00 BEFORE SetSymbolXml SRUN
+2026-12-31T23:17:23.9224434+09:00 AFTER SetSymbolXml SRUN
+Annotation moved=True, attachments=1, dangling=False
+<GtolFrame><ToleranceSymbol>IGTOL-SRUN</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.025</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment><Datums><SubDatums><DatumDetail><DatumLetter>A</DatumLetter></DatumDetail><DatumDetail><DatumLetter>B</DatumLetter></DatumDetail></SubDatums></Datums></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>
+2026-12-31T23:17:23.9560589+09:00 BEFORE InsertGtol CYL
+2026-12-31T23:17:24.0187375+09:00 AFTER InsertGtol CYL
+ConvertFormat status 0
+2026-12-31T23:17:24.0525738+09:00 BEFORE SetSymbolXml CYL
+2026-12-31T23:17:24.0641334+09:00 AFTER SetSymbolXml CYL
+Annotation moved=True, attachments=1, dangling=False
+<GtolFrame><ToleranceSymbol>IGTOL-CYL</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.005</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>
+2026-12-31T23:17:24.0872720+09:00 BEFORE InsertGtol CYL
+2026-12-31T23:17:24.1435712+09:00 AFTER InsertGtol CYL
+ConvertFormat status 0
+2026-12-31T23:17:24.1762631+09:00 BEFORE SetSymbolXml CYL
+2026-12-31T23:17:24.2081073+09:00 AFTER SetSymbolXml CYL
+Annotation moved=True, attachments=1, dangling=False
+<GtolFrame><ToleranceSymbol>IGTOL-CYL</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.005</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>
+2026-12-31T23:17:24.2579334+09:00 BEFORE InsertGtol SYMMETRY
+2026-12-31T23:17:24.3266408+09:00 AFTER InsertGtol SYMMETRY
+ConvertFormat status 0
+2026-12-31T23:17:24.3597156+09:00 BEFORE SetSymbolXml SYMMETRY
+2026-12-31T23:17:24.3733122+09:00 AFTER SetSymbolXml SYMMETRY
+Annotation moved=True, attachments=1, dangling=False
+<GtolFrame><ToleranceSymbol>IGTOL-SYMMETRY</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.012</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment><DatumDetail><DatumLetter>C</DatumLetter></DatumDetail></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>
+2026-12-31T23:17:24.4215835+09:00 BEFORE InsertGtol SYMMETRY
+2026-12-31T23:17:24.4893941+09:00 AFTER InsertGtol SYMMETRY
+ConvertFormat status 0
+2026-12-31T23:17:24.5214248+09:00 BEFORE SetSymbolXml SYMMETRY
+2026-12-31T23:17:24.5334797+09:00 AFTER SetSymbolXml SYMMETRY
+Annotation moved=True, attachments=1, dangling=False
+<GtolFrame><ToleranceSymbol>IGTOL-SYMMETRY</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.015</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment><DatumDetail><DatumLetter>D</DatumLetter></DatumDetail></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>
+2026-12-31T23:17:24.5536454+09:00 BEFORE IModelDoc2.Save3
+2026-12-31T23:17:25.1328626+09:00 AFTER IModelDoc2.Save3
+VIEW AFTER 工程图视图1 xy_mm=249.2400,235.2000 outline_mm=39.8400,185.8000,458.6400,284.6000
+VIEW AFTER 工程图视图2 xy_mm=510.6400,235.2000 outline_mm=461.2400,185.8000,560.0400,284.6000
+VIEW AFTER 剖面视图 A-A xy_mm=130.6800,105.0000 outline_mm=81.2800,55.6000,180.0800,154.4000
+VIEW AFTER 剖面视图 B-B xy_mm=255.4200,105.0000 outline_mm=206.0200,55.6000,304.8200,154.4000
+VIEW AFTER 局部视图 E (2 : 1) xy_mm=535.9170,71.7805 outline_mm=367.9170,105.2805,427.9170,147.2805
+VIEW AFTER count=5
+2026-12-31T23:17:25.2630819+09:00 BEFORE IModelDoc2.GetTitle
+2026-12-31T23:17:25.2656112+09:00 AFTER IModelDoc2.GetTitle
+2026-12-31T23:17:25.2656112+09:00 BEFORE ISldWorks.GetDocuments
+2026-12-31T23:17:25.2826747+09:00 AFTER ISldWorks.GetDocuments
+2026-12-31T23:17:25.2978076+09:00 BEFORE ISldWorks.CloseDoc
+2026-12-31T23:17:25.4410824+09:00 AFTER ISldWorks.CloseDoc

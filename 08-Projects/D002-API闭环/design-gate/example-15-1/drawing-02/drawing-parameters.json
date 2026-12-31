@@ -44,6 +44,8 @@
     "键槽两侧 Ra3.2。销孔对键槽 180°。"
   ],
   "fit_tolerances": [
+    { "dimension": "KeyWidthA", "fit": "N9", "upper": 0, "lower": -0.043 },
+    { "dimension": "KeyWidthB", "fit": "N9", "upper": 0, "lower": -0.052 },
     { "dimension": "D1", "fit": "k6", "upper": 0.021, "lower": 0.002 },
     { "dimension": "D3", "fit": "m6", "upper": 0.030, "lower": 0.011 },
     { "dimension": "D4", "fit": "n6", "upper": 0.039, "lower": 0.020 },

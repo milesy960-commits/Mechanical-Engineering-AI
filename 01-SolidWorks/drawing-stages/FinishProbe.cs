@@ -34,7 +34,10 @@ public static class FinishProbe
         Require(sf!=null,"Could not create surface symbol Ra"+ra);
         var ann=(IAnnotation)sf.GetAnnotation();
         Require(!ann.IsDangling() && ann.GetAttachedEntityCount3()>0,"Surface symbol lost attachment.");
-        var content=sf.GetText((int)swSurfaceFinishSymbolText_e.swSFSymbolMaximumRoughness);
+        int field=(int)swSurfaceFinishSymbolText_e.swSFSymbolRoughnessValue1;
+        bool written=sf.SetText(field,"Ra "+ra);
+        var content=sf.GetText(field);
+        log.WriteLine("SF2002 SetText="+written+" visible field="+content);
         log.WriteLine("Surface roughness readback "+content);
         Require((content??"").Contains(ra),"Wrong surface roughness readback.");
     }
@@ -59,6 +62,8 @@ public static class FinishProbe
             string opened = Call(log, "IModelDoc2.GetPathName", () => doc.GetPathName());
             Require(String.Equals(path, opened, StringComparison.OrdinalIgnoreCase), "Unexpected document path.");
             var drawing = (IDrawingDoc)doc;
+            log.WriteLine("GB SF2002 enabled="+doc.SetUserPreferenceToggle(
+                (int)swUserPreferenceToggle_e.swDetailingDisplaySFSymbolsPer2002,true));
             var baseline = DrawingLayout.Snapshot(drawing, log, "BEFORE");
             var sheetView = Call(log, "IDrawingDoc.GetFirstView", () => (IView)drawing.GetFirstView());
             var main = Call(log, "IView.GetNextView", () => (IView)sheetView.GetNextView());

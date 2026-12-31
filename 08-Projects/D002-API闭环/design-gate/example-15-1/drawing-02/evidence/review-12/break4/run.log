@@ -1,0 +1,31 @@
+2026-12-31T13:47:07.5375448+09:00 before Connect
+2026-12-31T13:47:07.5395253+09:00 after Connect
+2026-12-31T13:47:07.5435204+09:00 before OpenDoc6
+2026-12-31T13:47:16.2483741+09:00 after OpenDoc6
+VIEW BEFORE 工程图视图1 xy_mm=273.2400,235.2000 outline_mm=63.8400,185.8000,482.6400,284.6000
+VIEW BEFORE count=1
+2026-12-31T13:47:16.4633091+09:00 before ActivateView and rebuild
+2026-12-31T13:47:16.9813723+09:00 after ActivateView and rebuild
+2026-12-31T13:47:18.7549261+09:00 before finding slot edges
+2026-12-31T13:47:21.3583467+09:00 ShaftKeyway-1 circular edge 0.072,0.0215,0,0,1,0,0.008
+2026-12-31T13:47:21.7270096+09:00 ShaftKeyway-2 circular edge 0.209,0.0275,0,0,1,0,0.01
+2026-12-31T13:47:21.7630950+09:00 ShaftKeyway-2 circular edge 0.209,0.0275,0,0,1,0,0.01
+2026-12-31T13:47:21.8932525+09:00 ShaftKeyway-2 circular edge 0.259,0.0275,0,0,1,0,0.01
+2026-12-31T13:47:22.0884814+09:00 after finding slot edges
+Added K1: 80
+Added K2: 70
+Added K3: 3
+2026-12-31T13:47:23.5927119+09:00 after creating slot dimensions
+2026-12-31T13:47:23.7405120+09:00 before CreateBreakOutSection
+2026-12-31T13:47:27.0545982+09:00 Selected view spline=False
+2026-12-31T13:47:28.7525937+09:00 Sheet spline=False
+2026-12-31T13:47:28.7545865+09:00 before CloseOwned
+2026-12-31T13:47:29.2098518+09:00 after CloseOwned
+System.Management.Automation.MethodInvocationException: Exception calling "ReviseFeaturedMain" with "9" argument(s): "Spline not created" ---> System.InvalidOperationException: Spline not created
+   at SteppedShaftDrawing.ReviseFeaturedMain(String drawingPath, String target, Double[][] slots, Double totalLength, Double gearShoulder, Double drillDepth, Double drillDiameter, Double shaftRadius, TextWriter log)
+   at CallSite.Target(Closure , CallSite , Type , Object , Object , Object , Object , Object , Object , Object , Object , Object )
+   --- End of inner exception stack trace ---
+   at System.Management.Automation.ExceptionHandlingOps.CheckActionPreference(FunctionContext funcContext, Exception exception)
+   at System.Management.Automation.Interpreter.ActionCallInstruction`2.Run(InterpretedFrame frame)
+   at System.Management.Automation.Interpreter.EnterTryCatchFinallyInstruction.Run(InterpretedFrame frame)
+   at System.Management.Automation.Interpreter.EnterTryCatchFinallyInstruction.Run(InterpretedFrame frame)

@@ -1,4 +1,5 @@
 {
+  "section_labels": { "A-A": "E", "B-B": "F" },
   "shaft": "../shaft.json",
   "features": "../model-02-input.json",
   "lower_first": [
