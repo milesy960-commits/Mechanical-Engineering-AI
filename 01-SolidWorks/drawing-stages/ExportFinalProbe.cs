@@ -149,7 +149,7 @@ public static class ExportFinalProbe
                 }
             }
             Require(count==5 && sectionCount==2 && seen.Count==values.Count,"Missing views or dimensions.");
-            Require(datumLetters.SetEquals(new[]{"A","B","C","D"}) && frames.Count==7 && roughness==10,
+            Require(datumLetters.SetEquals(new[]{"A","B","C","D"}) && frames.Count==7 && roughness==Array.FindAll(LeaderPlan.Load(parameterJson).targets,t=>t.symbol=="Ra").Length,
                 "Wrong count of attached datum letters, tolerance frames or surface symbols.");
             var pdf=(IExportPdfData)app.GetExportFileData((int)swExportDataFileType_e.swExportPdfData);
             pdf.ViewPdfAfterSaving=false;

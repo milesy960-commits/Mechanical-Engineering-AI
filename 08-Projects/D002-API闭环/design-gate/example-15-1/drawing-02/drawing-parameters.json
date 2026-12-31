@@ -28,6 +28,8 @@
     { "feature": "segment_1_fit", "value": 1.6 },
     { "feature": "segment_2_seal", "value": 1.6, "basis": "毡圈密封，设计推断" },
     { "feature": "segment_2_full_length", "value": 1.6, "basis": "设计选择" },
+    { "feature": "shoulder_x82", "value": 3.2, "basis": "设计选择，用户确认" },
+    { "feature": "shoulder_x272", "value": 3.2, "basis": "设计选择，用户确认" },
     { "feature": "shoulder_x366", "value": 2.0 },
     { "feature": "keyway_1_sides", "value": 3.2 },
     { "feature": "keyway_4_sides", "value": 3.2 },

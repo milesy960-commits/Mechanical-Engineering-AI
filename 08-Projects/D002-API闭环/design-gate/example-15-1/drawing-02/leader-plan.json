@@ -54,6 +54,22 @@
       "roughness": "1"
     },
     {
+      "id": "Ra-shoulder-left",
+      "feature": "shoulder_x82",
+      "segment": 1,
+      "side": -1,
+      "kind": "face",
+      "symbol": "Ra"
+    },
+    {
+      "id": "Ra-shoulder-right",
+      "feature": "shoulder_x272",
+      "segment": 4,
+      "side": 1,
+      "kind": "face",
+      "symbol": "Ra"
+    },
+    {
       "id": "Ra-face",
       "segment": 6,
       "side": 1,

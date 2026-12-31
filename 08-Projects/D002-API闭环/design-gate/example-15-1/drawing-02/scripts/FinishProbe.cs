@@ -90,7 +90,7 @@ public static class FinishProbe
                 plan.Select(doc,main,t,log);
                 double x=t.kind=="face"?point.X-0.008:(point.Lo+point.Hi)/2-0.017;
                 if(t.fraction>0.5) x=point.X;
-                Finish(doc,t.roughness,x,axis[1]+0.054,log);
+                Finish(doc,t.roughness,x,axis[1]+t.side*0.054,log);
             }
             var axial=plan.Find("Axial");
             var face=plan.Project(main,axial);

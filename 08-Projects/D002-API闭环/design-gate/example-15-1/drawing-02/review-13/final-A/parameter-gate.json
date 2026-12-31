@@ -1,0 +1,13 @@
+﻿{
+    "schema":  "solidworks-drawing-parameters-1.0",
+    "datums":  [
+                   "A",
+                   "B",
+                   "C",
+                   "D"
+               ],
+    "geometric_tolerances":  7,
+    "surface_roughness":  12,
+    "technical_requirements":  7,
+    "status":  "passed"
+}

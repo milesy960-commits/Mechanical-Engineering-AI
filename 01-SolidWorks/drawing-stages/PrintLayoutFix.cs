@@ -182,7 +182,16 @@ public static class PrintLayoutFix
                     var targets=plan.Identify(view,true);
                     for(var a=view.GetFirstAnnotation3();a!=null;a=a.GetNext3())
                     {
-                        if(!targets.ContainsKey(a.GetName()) || targets[a.GetName()].kind!="floor") continue;
+                        if(!targets.ContainsKey(a.GetName())) continue;
+                        var finish=targets[a.GetName()];
+                        if(finish.kind=="side")
+                        {
+                            // Approach the wall through the slot opening.
+                            var lip=plan.Project(view,finish);
+                            Require(a.SetPosition2(lip.Hi+0.026,lip.Y-finish.side*0.005,0),"Cannot place side finish.");
+                            continue;
+                        }
+                        if(finish.kind!="floor") continue;
                         var spot=(double[])a.GetPosition();
                         Require(a.SetPosition2(spot[0]+0.013,spot[1],0),"Cannot clear key width witness.");
                     }
@@ -225,7 +234,7 @@ public static class PrintLayoutFix
                     Require(radial.Count==2,"Expected a radial runout pair in "+view.Name);
                     radial.Sort((a,b)=>((double[])a.GetPosition())[0].CompareTo(((double[])b.GetPosition())[0]));
                     PlaceFrame(radial[0],bounds,0.055,0.012,log);
-                    PlaceFrame(radial[1],bounds,0.596,0.009,log);
+                    PlaceFrame(radial[1],bounds,0.516,0.011,log);
                 }
             }
             var frames=plan.Identify(main,false);
@@ -245,7 +254,25 @@ public static class PrintLayoutFix
                 int j=Math.Abs(h[0]-p[0])+Math.Abs(h[1]-p[1])<1e-6?p.Length-3:0;
                 int axis=face?1:0;
                 at[axis]+=h[axis]-p[j+axis];
-                if(face && outerTip>h[0] && at[0]>h[0]) at[0]=Math.Max(at[0],outerTip+0.005);
+                // Route inside the available gap without shortening the arrow or
+                // moving either attachment. The rotated frame grows upward from
+                // its origin. A perpendicular bend keeps the last leg horizontal.
+                if(face && outerTip>h[0] && at[0]>h[0])
+                {
+                    var g=(IGtol)a.GetSpecificAnnotation();
+                    double width=0;
+                    for(int n=0;n<data.GetLineCount();n++)
+                    {
+                        var edge=(double[])data.GetLineAtIndex3(n);
+                        width=Math.Max(width,Math.Max(edge[4],edge[7])-at[0]);
+                    }
+                    Require(width>0,"Missing runout frame width.");
+                    g.Angle=Math.PI/2;
+                    Require(a.SetLeader3((int)swLeaderStyle_e.swBENT,a.GetLeaderSide(),false,true,false,false)==0,
+                        "Cannot bend the face runout leader.");
+                    at[0]=h[0]+(outerTip-h[0])*0.4;
+                    at[1]=h[1]-width-0.007;
+                }
                 log.WriteLine("GB NORMAL "+target.id+" "+a.SetPosition2(at[0],at[1],0));
             }
             Require(Call(log,"IModelDoc2.ForceRebuild3",()=>doc.ForceRebuild3(false)),"Cannot rebuild final correction.");
