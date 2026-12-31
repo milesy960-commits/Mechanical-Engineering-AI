@@ -1,0 +1,95 @@
+{
+  "producer": "SOLIDWORKS PDF 出版程序",
+  "pages": 1,
+  "size_mm": [
+    594.0002,
+    419.9996
+  ],
+  "fonts": [
+    "NGLESD+ArialUnicodeMS",
+    "QABBIX+HYSWLongFangSong"
+  ],
+  "raster_images": 0,
+  "samples": {
+    "A7": {
+      "target": [
+        48.24,
+        327.6,
+        450.24,
+        327.6
+      ],
+      "start_mm": [
+        48.22473,
+        327.58946
+      ],
+      "end_mm": [
+        450.21498,
+        327.58946
+      ],
+      "max_endpoint_error_mm": 0.02715,
+      "length_mm": 401.99025,
+      "width_mm": 0.25012,
+      "scale": 0.999976
+    },
+    "D1": {
+      "target": [
+        103.24,
+        207.7,
+        103.24,
+        262.7
+      ],
+      "start_mm": [
+        103.22278,
+        207.68028
+      ],
+      "end_mm": [
+        103.22278,
+        262.67834
+      ],
+      "max_endpoint_error_mm": 0.02767,
+      "length_mm": 54.99806,
+      "width_mm": 0.25012,
+      "scale": 0.999965
+    },
+    "D1_outline": {
+      "target": [
+        128.64,
+        262.7,
+        50.24,
+        262.7
+      ],
+      "start_mm": [
+        128.62279,
+        262.67835
+      ],
+      "end_mm": [
+        50.23556,
+        262.67835
+      ],
+      "max_endpoint_error_mm": 0.02766,
+      "length_mm": 78.38723,
+      "width_mm": 0.49989,
+      "scale": 0.999837
+    },
+    "D4_outline": {
+      "target": [
+        318.24,
+        270.2,
+        244.24,
+        270.2
+      ],
+      "start_mm": [
+        318.20556,
+        270.19251
+      ],
+      "end_mm": [
+        244.22807,
+        270.19251
+      ],
+      "max_endpoint_error_mm": 0.03525,
+      "length_mm": 73.97749,
+      "width_mm": 0.49989,
+      "scale": 0.999696
+    }
+  }
+}

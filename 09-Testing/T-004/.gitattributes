@@ -1,0 +1,7 @@
+# Preserve the bytes produced by each CAD exporter and PDF printer.
+*.dxf binary
+*.pdf binary
+*.png binary
+*.scr text eol=crlf
+*.tsv text eol=lf
+*.json text eol=lf
