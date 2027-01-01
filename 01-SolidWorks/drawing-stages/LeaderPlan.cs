@@ -93,7 +93,7 @@ public sealed class LeaderPlan
         {
             var obj=a.GetSpecificAnnotation();
             var g=obj as IGtol;
-            string symbol=g!=null?Symbol(FrameXml(g)):includeFinish && obj is ISFSymbol?"Ra":"";
+            string symbol=g!=null?Symbol(FrameXml(g)):includeFinish && obj is ISFSymbol && a.GetLeaderCount()>0?"Ra":"";
             if(symbol=="" || symbol=="SYMMETRY") continue;
             var pos=(double[])a.GetPosition();
             heights[a.GetName()]=pos[1];

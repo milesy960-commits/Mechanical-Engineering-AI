@@ -233,7 +233,7 @@ public static class PrintLayoutFix
                     // The left and right frames retain their order when the view translates.
                     Require(radial.Count==2,"Expected a radial runout pair in "+view.Name);
                     radial.Sort((a,b)=>((double[])a.GetPosition())[0].CompareTo(((double[])b.GetPosition())[0]));
-                    PlaceFrame(radial[0],bounds,0.055,0.012,log);
+                    PlaceFrame(radial[0],bounds,0.016,0.012,log);
                     PlaceFrame(radial[1],bounds,0.516,0.011,log);
                 }
             }

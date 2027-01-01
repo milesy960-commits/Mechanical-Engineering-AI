@@ -341,8 +341,6 @@
     "45钢调质，217～255 HBW。",
     "未注尺寸公差 GB/T 1804-m。",
     "去毛刺。",
-    "其余表面 Ra12.5。",
-    "第2段整段 Ra1.6。",
     "两端 C2。轴肩圆角从左至右：R1.6、R1.6、R2、R2、R2、R2。",
     "键槽两侧 Ra3.2。销孔对键槽 180°。"
   ],
@@ -451,7 +449,7 @@
       {
         "segment": "D1",
         "side": -1,
-        "fraction": 0.59,
+        "fraction": 0.225,
         "kind": "cylinder",
         "symbol": "SRUN",
         "id": "L10",
@@ -496,7 +494,7 @@
       {
         "segment": "D1",
         "side": 1,
-        "fraction": 0.5,
+        "fraction": 0.68,
         "kind": "floor",
         "symbol": "Ra",
         "face": "K1.floor",
@@ -514,7 +512,7 @@
       {
         "segment": "D4",
         "side": 1,
-        "fraction": 0.5,
+        "fraction": 0.68,
         "kind": "floor",
         "symbol": "Ra",
         "face": "K4.floor",
@@ -723,7 +721,13 @@
             "remaining"
           ]
         }
-      ]
+      ],
+      "hole_annotation": {
+        "feature": "ShaftTappedHole",
+        "fit": "6H",
+        "cylinder_depth_mm": 21,
+        "tolerance_mm": 0.05
+      }
     },
     "roughness_status": {
       "D4.cylinder": "依据待核"
@@ -1004,6 +1008,8 @@
     "/trace/base/revolve_profile_points_mm/16/0": "shaft.json",
     "/trace/base/revolve_profile_points_mm/16/1": "shaft.json",
     "/trace/features/keyway_radial_direction_yz/0": "model-02-input.json",
-    "/trace/features/keyway_radial_direction_yz/1": "model-02-input.json"
+    "/trace/features/keyway_radial_direction_yz/1": "model-02-input.json",
+    "/trace/drawing/hole_annotation/cylinder_depth_mm": "drawing-02/drawing-parameters.json#/hole_annotation/cylinder_depth_mm",
+    "/trace/drawing/hole_annotation/tolerance_mm": "drawing-02/drawing-parameters.json#/hole_annotation/tolerance_mm"
   }
 }
