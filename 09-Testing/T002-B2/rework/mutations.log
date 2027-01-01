@@ -1,0 +1,8 @@
+D002-15-1 omit TITLE -> required rejection missing, test fails
+D002-15-1 omit AXIS -> required rejection missing, test fails
+D002-15-1 omit LABEL -> required rejection missing, test fails
+D002-15-1 omit HLR -> required rejection missing, test fails
+shaft-beta omit TITLE -> required rejection missing, test fails
+shaft-beta omit AXIS -> required rejection missing, test fails
+shaft-beta omit LABEL -> required rejection missing, test fails
+shaft-beta omit HLR -> required rejection missing, test fails

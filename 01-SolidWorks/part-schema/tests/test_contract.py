@@ -138,7 +138,10 @@ class Contract(unittest.TestCase):
     def test_coincident(self):
         def change(p):
             self.add_pin(p, 0, 10)
-            p["holes"].append(dict(p["holes"][0], id="another"))
+            p["holes"].append(dict(id="another", kind="threaded", end="left", thread="M6",
+                location_yz_mm=[0,0], tap_drill_mm=5, thread_depth_mm=8, drill_total_depth_mm=12))
+            for key in ("tap_drill_mm","thread_depth_mm","drill_total_depth_mm"):
+                p["sources"]["/holes/1/"+key]="test"
             for key, value in list(p["sources"].items()):
                 if key.startswith("/holes/0/"):
                     p["sources"][key.replace("/0/", "/1/", 1)] = value
@@ -160,6 +163,23 @@ class Contract(unittest.TestCase):
             (Path(folder)/"part.json").write_text(json.dumps(part), encoding="utf8")
             result = run(folder)
             self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_unsupported_holes(self):
+        self.reject("/holes", lambda p: self.add_pin(p,0,10), "unsupported hole pattern")
+
+    def test_unsupported_end_combinations(self):
+        def change(p, side, paired):
+            p["holes"].append(dict(id="tap", kind="threaded", end=side, thread="M6",
+                location_yz_mm=[0,0], tap_drill_mm=5, thread_depth_mm=8, drill_total_depth_mm=12))
+            for key in ("location_yz_mm/0","location_yz_mm/1","tap_drill_mm","thread_depth_mm","drill_total_depth_mm"):
+                p["sources"]["/holes/0/"+key]="test"
+            if paired:
+                p["holes"].append(dict(id="pin", kind="pin", end=side, location_yz_mm=[6,0],
+                    diameter_mm=4, depth_mm=8))
+                for key in ("location_yz_mm/0","location_yz_mm/1","diameter_mm","depth_mm"):
+                    p["sources"]["/holes/1/"+key]="test"
+        for side,paired in (("left",False),("right",True)):
+            self.reject("/holes", lambda p: change(p,side,paired), "unsupported hole pattern")
 
     def test_mouth(self):
         self.reject("/holes/0/location_yz_mm", lambda p: self.add_pin(p,13,10), "outside end face")
@@ -187,6 +207,10 @@ class Contract(unittest.TestCase):
             self.second_slot(p,66)
             p["slots"][1]["end_x_mm"] = 90
             self.add_pin(p,11,148)
+            p["holes"].append(dict(id="tap", kind="threaded", end="left", thread="M6",
+                location_yz_mm=[0,0], tap_drill_mm=5, thread_depth_mm=8, drill_total_depth_mm=12))
+            for key in ("location_yz_mm/0","location_yz_mm/1","tap_drill_mm","thread_depth_mm","drill_total_depth_mm"):
+                p["sources"]["/holes/1/"+key]="test"
             (Path(folder)/"part.json").write_text(json.dumps(p))
             result = run(Path(folder))
             self.assertEqual(result.returncode, 0, result.stderr)

@@ -1,0 +1,15 @@
+﻿CELL expected=阶梯轴流程样件 actual=阶梯轴 extent=0.55439505926388,0.0363244791016843,-4.72439113824718E-16,0.563844217092951,0.041238041172801,-5.06750334381821E-16
+CELL expected=shaft-beta actual=shaft-beta extent=0.552883194011229,0.02233972551466,-3.74784101469888E-16,0.565356082345602,0.0272532875857767,-4.0909532202699E-16
+CELL expected=未指定，禁止质量及强度放行 actual= extent=0.508283169058016,0.0552227947598253,-6.04405346736651E-16,0.509795034310667,0.060136356830942,-6.38716567293753E-16
+MODE 工程图视图1 1
+MODE 工程图视图2 1
+CENTER MARK 工程图视图2 extensions=True size=0.0025
+Legacy template-dependent center stroke 0.05
+Legacy template-dependent center stroke 0.05
+PATTERN 工程图视图2 strokes=2
+Legacy template-dependent center stroke 0.05
+Legacy template-dependent center stroke 0.05
+PATTERN 剖面视图 E-E strokes=2
+LABEL 剖面视图 E-E gap_mm=11.5838677479726
+CHECK {"TITLE":false,"AXIS":false,"LABEL":false,"HLR":false}
+

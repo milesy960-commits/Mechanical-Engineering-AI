@@ -6,6 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 CASES = {
+    "unsupported_holes": 'not holes or (sorted(h["kind"] for h in holes) == ["pin", "threaded"]\n            and all(h["end"] == "left" for h in holes))',
     "coincident": 'side != other["end"] or center != other["location_yz_mm"]',
     "duplicate_chain": "a != b, f\"/axial_chain",
     "closed_chain": "a != b, f\"/axial_chain",
@@ -29,7 +30,7 @@ def main():
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         shutil.copytree(package, root/package)
-        shutil.copytree(beta, root/beta)
+        shutil.copytree(beta, root/beta, ignore=shutil.ignore_patterns("runs"))
         original = (package/"validate_part.py").read_text(encoding="utf8")
         for name, token in CASES.items():
             if original.count(token) != 1:
