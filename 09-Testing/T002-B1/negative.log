@@ -1,0 +1,4 @@
+hole coincident holes exit 1 unchanged, no process log or CAD
+duplicate duplicate or closed exit 1 unchanged, no process log or CAD
+cycle duplicate or closed exit 1 unchanged, no process log or CAD
+occupied FileExistsError exit 1 unchanged, no process log or CAD

@@ -1,0 +1,7 @@
+﻿{
+  "expected_volume_mm3": 1398350.365499466,
+  "measured_volume_mm3": 1398350.4992160008,
+  "difference_mm3": 0.13371653482317924,
+  "tolerance_mm3": 2.7967007309989316,
+  "passes": true
+}

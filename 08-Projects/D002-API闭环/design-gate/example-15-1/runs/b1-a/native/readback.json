@@ -1,0 +1,141 @@
+﻿{
+    "segments":  [
+                     {
+                         "start_x_mm":  0,
+                         "end_x_mm":  82,
+                         "length_mm":  82,
+                         "diameter_mm":  55,
+                         "end_source":  "shoulder_plane"
+                     },
+                     {
+                         "start_x_mm":  82,
+                         "end_x_mm":  132,
+                         "length_mm":  50,
+                         "diameter_mm":  62,
+                         "end_source":  "torus_virtual_shoulder"
+                     },
+                     {
+                         "start_x_mm":  132,
+                         "end_x_mm":  196,
+                         "length_mm":  64,
+                         "diameter_mm":  65,
+                         "end_source":  "shoulder_plane"
+                     },
+                     {
+                         "start_x_mm":  196,
+                         "end_x_mm":  272,
+                         "length_mm":  76.000000000000014,
+                         "diameter_mm":  70,
+                         "end_source":  "shoulder_plane"
+                     },
+                     {
+                         "start_x_mm":  272,
+                         "end_x_mm":  284.00000000000006,
+                         "length_mm":  12.000000000000011,
+                         "diameter_mm":  82,
+                         "end_source":  "shoulder_plane"
+                     },
+                     {
+                         "start_x_mm":  284.00000000000006,
+                         "end_x_mm":  366,
+                         "length_mm":  81.999999999999957,
+                         "diameter_mm":  77,
+                         "end_source":  "shoulder_plane"
+                     },
+                     {
+                         "start_x_mm":  366,
+                         "end_x_mm":  402,
+                         "length_mm":  36.000000000000028,
+                         "diameter_mm":  65,
+                         "end_source":  "body_end"
+                     }
+                 ],
+    "envelope_mm":  [
+                        0,
+                        -41,
+                        -41,
+                        402,
+                        41,
+                        41
+                    ],
+    "feature_count":  53,
+    "feature_errors":  0,
+    "high_accuracy_volume_mm3":  1398350.4992160008,
+    "volume_mm3":  1398351.8170578529,
+    "body_count":  1,
+    "total_length_mm":  402,
+    "revision":  "31.5.0",
+    "rebuild_passed":  true,
+    "keyways":  [
+                    {
+                        "start_x_mm":  0,
+                        "end_x_mm":  80.000000000000014,
+                        "width_mm":  16,
+                        "depth_mm":  6.0000000000000018
+                    },
+                    {
+                        "start_x_mm":  199,
+                        "end_x_mm":  269,
+                        "width_mm":  20,
+                        "depth_mm":  7.5
+                    }
+                ],
+    "finishes":  {
+                     "fillets":  [
+                                     {
+                                         "shoulder_x_mm":  82,
+                                         "radius_mm":  1.6
+                                     },
+                                     {
+                                         "shoulder_x_mm":  132,
+                                         "radius_mm":  1.6
+                                     },
+                                     {
+                                         "shoulder_x_mm":  196,
+                                         "radius_mm":  2
+                                     },
+                                     {
+                                         "shoulder_x_mm":  272,
+                                         "radius_mm":  2
+                                     },
+                                     {
+                                         "shoulder_x_mm":  284,
+                                         "radius_mm":  2
+                                     },
+                                     {
+                                         "shoulder_x_mm":  366,
+                                         "radius_mm":  2
+                                     }
+                                 ],
+                     "chamfers":  [
+                                      {
+                                          "min_x_mm":  0,
+                                          "max_x_mm":  2.0000000000000573,
+                                          "distance_mm":  2.0000000000000573,
+                                          "angle_deg":  44.999999999999652
+                                      },
+                                      {
+                                          "min_x_mm":  400.00000000000023,
+                                          "max_x_mm":  402,
+                                          "distance_mm":  1.9999999999997797,
+                                          "angle_deg":  45.0000000000004
+                                      }
+                                  ]
+                 },
+    "holes":  [
+                  {
+                      "thread":  "M8",
+                      "thread_depth_mm":  18.000000000000004,
+                      "diameter_mm":  6.7999999999999758,
+                      "total_depth_mm":  22.999999999999993,
+                      "y_mm":  0,
+                      "z_mm":  0
+                  },
+                  {
+                      "diameter_mm":  4,
+                      "depth_mm":  10,
+                      "y_mm":  -16,
+                      "z_mm":  0
+                  }
+              ]
+}

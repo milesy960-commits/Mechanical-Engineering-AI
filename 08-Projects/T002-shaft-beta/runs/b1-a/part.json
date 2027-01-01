@@ -1,0 +1,145 @@
+{
+  "id": "shaft-beta",
+  "title": "\u9636\u68af\u8f74\u6d41\u7a0b\u6837\u4ef6",
+  "notice": "\u6d41\u7a0b\u9a8c\u8bc1\uff0c\u4e0d\u7528\u4e8e\u5236\u9020",
+  "release": false,
+  "units": "mm",
+  "axis": "+X",
+  "origin": "\u5de6\u7aef\u4e2d\u5fc3",
+  "segments": [
+    {
+      "id": "D1",
+      "diameter_mm": 28,
+      "length_mm": 34
+    },
+    {
+      "id": "D2",
+      "diameter_mm": 44,
+      "length_mm": 68
+    },
+    {
+      "id": "D3",
+      "diameter_mm": 36,
+      "length_mm": 46
+    },
+    {
+      "id": "D4",
+      "diameter_mm": 24,
+      "length_mm": 32
+    }
+  ],
+  "slots": [
+    {
+      "id": "K1",
+      "segment": "D2",
+      "form": "A",
+      "direction": "+Y",
+      "start_x_mm": 46,
+      "end_x_mm": 90,
+      "width_mm": 12,
+      "depth_mm": 4
+    }
+  ],
+  "holes": [],
+  "finishes": {
+    "fillets": [],
+    "chamfers": []
+  },
+  "views": {
+    "main": "front",
+    "end": "left",
+    "sections": [
+      {
+        "slot": "K1",
+        "label": "E",
+        "station": "straight_midpoint"
+      }
+    ],
+    "details": [],
+    "breakouts": []
+  },
+  "sheet": {
+    "template": "A2-landscape",
+    "projection": "first_angle",
+    "scale": "1:1",
+    "dpi": 220
+  },
+  "axial_chain": [
+    {
+      "start": "D1.start",
+      "end": "D1.end"
+    },
+    {
+      "start": "D2.start",
+      "end": "D2.end"
+    },
+    {
+      "start": "D3.start",
+      "end": "D3.end"
+    },
+    {
+      "start": "D1.start",
+      "end": "D4.end"
+    }
+  ],
+  "slot_dimensions": [
+    "K1.length",
+    "K1.start_from_segment",
+    "K1.width",
+    "K1.diameter_minus_depth"
+  ],
+  "fits": [],
+  "datums": {
+    "A": "D3.axis"
+  },
+  "gtol": [
+    {
+      "target": "D4.cylinder",
+      "kind": "circular_runout",
+      "datum": "A",
+      "mm": 0.03
+    }
+  ],
+  "roughness_um": {
+    "D3.cylinder": 1.6,
+    "K1.floor": 6.3,
+    "K1.sides": 3.2,
+    "remaining": 12.5
+  },
+  "technical": [
+    "\u4ec5\u4f9b\u51e0\u4f55\u6d41\u7a0b\u9a8c\u8bc1",
+    "\u952e\u69fd\u4e24\u4fa7\u7c97\u7cd9\u5ea6\u76f8\u540c"
+  ],
+  "material": "\u672a\u6307\u5b9a\uff0c\u7981\u6b62\u8d28\u91cf\u53ca\u5f3a\u5ea6\u653e\u884c",
+  "outputs": [
+    "SLDPRT",
+    "SLDDRW",
+    "DWG",
+    "PDF",
+    "PNG"
+  ],
+  "sources": {
+    "/segments/0/diameter_mm": "\u6d4b\u8bd5\u8bbe\u5b9a",
+    "/segments/0/length_mm": "\u6d4b\u8bd5\u8bbe\u5b9a",
+    "/segments/1/diameter_mm": "\u6d4b\u8bd5\u8bbe\u5b9a",
+    "/segments/1/length_mm": "\u6d4b\u8bd5\u8bbe\u5b9a",
+    "/segments/2/diameter_mm": "\u6d4b\u8bd5\u8bbe\u5b9a",
+    "/segments/2/length_mm": "\u6d4b\u8bd5\u8bbe\u5b9a",
+    "/segments/3/diameter_mm": "\u6d4b\u8bd5\u8bbe\u5b9a",
+    "/segments/3/length_mm": "\u6d4b\u8bd5\u8bbe\u5b9a",
+    "/slots/0/start_x_mm": "\u6d4b\u8bd5\u8bbe\u5b9a",
+    "/slots/0/end_x_mm": "\u6d4b\u8bd5\u8bbe\u5b9a",
+    "/slots/0/width_mm": "\u6d4b\u8bd5\u8bbe\u5b9a",
+    "/slots/0/depth_mm": "\u6d4b\u8bd5\u8bbe\u5b9a",
+    "/sheet/dpi": "\u6d4b\u8bd5\u8bbe\u5b9a",
+    "/gtol/0/mm": "\u6d4b\u8bd5\u8bbe\u5b9a",
+    "/roughness_um/D3.cylinder": "\u6d4b\u8bd5\u8bbe\u5b9a",
+    "/roughness_um/K1.floor": "\u6d4b\u8bd5\u8bbe\u5b9a",
+    "/roughness_um/K1.sides": "\u6d4b\u8bd5\u8bbe\u5b9a",
+    "/roughness_um/remaining": "\u6d4b\u8bd5\u8bbe\u5b9a",
+    "/sheet/template": "\u6d4b\u8bd5\u8bbe\u5b9a",
+    "/sheet/scale": "\u6d4b\u8bd5\u8bbe\u5b9a"
+  },
+  "validation_mode": "geometry_only",
+  "attachments": []
+}

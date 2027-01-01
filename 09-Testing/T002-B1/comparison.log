@@ -1,0 +1,10 @@
+legacy raw volume delta 0.0
+legacy fields 9 match at 6 volume decimals
+b1-a D002-15-1 [0, -41, -41, 402, 41, 41] 53 {'expected_volume_mm3': 1398350.365499466, 'measured_volume_mm3': 1398350.4992160008, 'difference_mm3': 0.13371653482317924, 'tolerance_mm3': 2.7967007309989316, 'passes': True}
+manual baseline 183771.319 delta 0.026244591776048765
+b1-a shaft-beta [0, -22, -22, 180, 22, 22] 34 {'expected_volume_mm3': 183771.31910137585, 'measured_volume_mm3': 183771.34524459176, 'difference_mm3': 0.026143215916818008, 'tolerance_mm3': 0.3675426382027517, 'passes': True}
+legacy raw volume delta -2.3283064365386963e-10
+legacy fields 9 match at 6 volume decimals
+b1-b D002-15-1 [0, -41, -41, 402, 41, 41] 53 {'expected_volume_mm3': 1398350.365499466, 'measured_volume_mm3': 1398350.499216001, 'difference_mm3': 0.1337165350560099, 'tolerance_mm3': 2.7967007309989316, 'passes': True}
+manual baseline 183771.319 delta 0.026244591776048765
+b1-b shaft-beta [0, -22, -22, 180, 22, 22] 34 {'expected_volume_mm3': 183771.31910137585, 'measured_volume_mm3': 183771.34524459176, 'difference_mm3': 0.026143215916818008, 'tolerance_mm3': 0.3675426382027517, 'passes': True}
