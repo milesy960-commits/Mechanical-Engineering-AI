@@ -19,6 +19,21 @@ def touch(a, b, gap=.0002):
     return all(a[i] <= b[i+2]+gap and b[i] <= a[i+2]+gap for i in range(2))
 
 
+def intersects(p, q, box):
+    """Clip each parametric leader segment to a padded text/symbol box."""
+    lo, hi = 0., 1.
+    for axis in range(2):
+        delta = q[axis]-p[axis]
+        left, right = box[axis]-.0002, box[axis+2]+.0002
+        if abs(delta)<1e-10:
+            if not left<=p[axis]<=right:
+                return False
+            continue
+        u,v = sorted(((left-p[axis])/delta, (right-p[axis])/delta))
+        lo,hi = max(lo,u),min(hi,v)
+    return lo<=hi
+
+
 def check(plan, scene):
     errors, bodies, obstacles, leaders, record = [], [], [], [], {}
     views, rows = scene["views"], scene["rows"]
@@ -153,6 +168,9 @@ def check(plan, scene):
         if x[0]<.025 or x[2]>.584 or x[1]<.010 or x[3]>.410:
             errors.append("sheet "+a)
     for key,p,q in leaders:
+        for other,box in bodies:
+            if other!=key and intersects(p,q,box):
+                errors.append("leader "+key+" / "+other)
         if key.startswith("frame:"):
             box=record[key][-1]
             if box[0]+EPS<q[0]<box[2]-EPS and abs(p[1]-q[1])>EPS:

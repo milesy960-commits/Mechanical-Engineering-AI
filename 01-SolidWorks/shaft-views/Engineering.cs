@@ -269,9 +269,12 @@ public static partial class ShaftViews
                     bool bottom=key.EndsWith(".floor");
                     Require(bottom || key.EndsWith(".sides"),key);
                     x=bottom?floor:(floor+m[9]+Math.Sqrt((slot.diameter*slot.diameter-slot.width*slot.width)/4))/2;
-                    y=m[10]+slot.width*(bottom?.20:-.5);
+                    // The floor leader must clear the side-finish shelf while
+                    // staying inside the slot until it passes the rim.
+                    double half=slot.width/2;
+                    y=m[10]+(bottom?half-.001:-half);
                     tx=m[9]+slot.diameter/2+(bottom?.046:.010);
-                    ty=m[10]+(bottom?.006:-.005);
+                    ty=m[10]+(bottom?half+.003:-.005);
                     Point(doc,view,x,y);
                 }
             }
