@@ -234,6 +234,9 @@ def validate(directory):
             if (a,b) != (left,right):
                 require(min(b,right) <= max(a,left), path+"start_x_mm", "overlapping slots")
     check_holes(data, bounds, end)
+    holes = data["holes"]
+    require(not holes or (sorted(h["kind"] for h in holes) == ["pin", "threaded"]
+            and all(h["end"] == "left" for h in holes)), "/holes", "unsupported hole pattern")
     faces = check_refs(data, bounds)
     for letter, ref in data["datums"].items():
         require(ref.endswith(".axis") and ref[:-5] in bounds, "/datums/"+letter, "unknown axis")
