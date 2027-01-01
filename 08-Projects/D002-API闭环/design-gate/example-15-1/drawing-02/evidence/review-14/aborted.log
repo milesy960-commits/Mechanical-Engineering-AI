@@ -1,0 +1,13 @@
+出错应用程序名称： SLDWORKS.exe，版本： 31.5.0.52，时间戳： 0x65247c81
+出错模块名称： slduiu.dll， 版本： 31.5.0.52，时间戳： 0x6524951f
+异常代码： 0xc0000005
+错误偏移： 0x0000000000ab4691
+出错进程 ID： 0xA88C
+出错应用程序开始时间： 0x1DD99BD170624CC
+Faulting 应用程序路径： D:\PROGRA~2\SOLIDW~1\SOLIDW~1\SLDWORKS.exe
+Faulting 模块路径： D:\PROGRA~2\SOLIDW~1\SOLIDW~1\slduiu.dll
+Report ID： aa8be5ae-4929-44be-b0c4-b19d01d85d64
+Faulting 包全名： 
+Faulting 程序包相对应用程序 ID：  个
+2027-01-01T15:55:29.5644299+09:00 运行前已存在 0
+2027-01-01T15:55:52.2965903+09:00 本次启动 PID=43148 StartTime=2027-01-01T15:55:30.5130188+09:00
