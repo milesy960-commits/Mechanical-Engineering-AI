@@ -1,0 +1,131 @@
+{
+  "id": "shaft-beta",
+  "title": "阶梯轴流程样件",
+  "notice": "流程验证，不用于制造",
+  "release": false,
+  "units": "mm",
+  "axis": "+X",
+  "origin": "左端中心",
+  "segments": [
+    {
+      "id": "left",
+      "diameter_mm": 28,
+      "length_mm": 34
+    },
+    {
+      "id": "hub",
+      "diameter_mm": 44,
+      "length_mm": 68
+    },
+    {
+      "id": "seat",
+      "diameter_mm": 36,
+      "length_mm": 46
+    },
+    {
+      "id": "tail",
+      "diameter_mm": 24,
+      "length_mm": 32
+    }
+  ],
+  "slots": [
+    {
+      "id": "drive",
+      "segment": "hub",
+      "form": "A",
+      "direction": "+Y",
+      "start_x_mm": 46,
+      "end_x_mm": 90,
+      "width_mm": 12,
+      "depth_mm": 4
+    }
+  ],
+  "holes": [],
+  "finishes": {
+    "fillets": [],
+    "chamfers": []
+  },
+  "views": {
+    "main": "front",
+    "end": "left",
+    "sections": [
+      {
+        "slot": "drive",
+        "label": "E",
+        "station": "straight_midpoint"
+      }
+    ],
+    "details": [],
+    "breakouts": []
+  },
+  "sheet": {
+    "template": "A2-landscape",
+    "projection": "first_angle",
+    "scale": "1:1",
+    "dpi": 220
+  },
+  "axial_chain": [
+    "left.length",
+    "hub.length",
+    "seat.length",
+    "overall"
+  ],
+  "slot_dimensions": [
+    "length",
+    "start_from_segment",
+    "width",
+    "diameter_minus_depth"
+  ],
+  "fits": [],
+  "datums": {
+    "A": "seat.axis"
+  },
+  "gtol": [
+    {
+      "target": "tail.cylinder",
+      "kind": "circular_runout",
+      "datum": "A",
+      "mm": 0.03
+    }
+  ],
+  "roughness_um": {
+    "seat.cylinder": 1.6,
+    "drive.floor": 6.3,
+    "drive.sides": 3.2,
+    "remaining": 12.5
+  },
+  "technical": [
+    "仅供几何流程验证",
+    "键槽两侧粗糙度相同"
+  ],
+  "material": "未指定，禁止质量及强度放行",
+  "outputs": [
+    "SLDPRT",
+    "SLDDRW",
+    "DWG",
+    "PDF",
+    "PNG"
+  ],
+  "sources": {
+    "/segments/0/diameter_mm": "测试设定",
+    "/segments/0/length_mm": "测试设定",
+    "/segments/1/diameter_mm": "测试设定",
+    "/segments/1/length_mm": "测试设定",
+    "/segments/2/diameter_mm": "测试设定",
+    "/segments/2/length_mm": "测试设定",
+    "/segments/3/diameter_mm": "测试设定",
+    "/segments/3/length_mm": "测试设定",
+    "/slots/0/start_x_mm": "测试设定",
+    "/slots/0/end_x_mm": "测试设定",
+    "/slots/0/width_mm": "测试设定",
+    "/slots/0/depth_mm": "测试设定",
+    "/sheet/dpi": "测试设定",
+    "/gtol/0/mm": "测试设定",
+    "/roughness_um/seat.cylinder": "测试设定",
+    "/roughness_um/drive.floor": "测试设定",
+    "/roughness_um/drive.sides": "测试设定",
+    "/roughness_um/remaining": "测试设定",
+    "/sheet/template": "测试设定",
+    "/sheet/scale": "测试设定"
+  }
+}
