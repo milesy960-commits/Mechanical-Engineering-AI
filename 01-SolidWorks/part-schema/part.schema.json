@@ -1,0 +1,1006 @@
+{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "material": {
+      "type": "string",
+      "minLength": 1
+    },
+    "notice": {
+      "type": "string",
+      "minLength": 1
+    },
+    "validation_mode": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "geometry_only",
+        "design"
+      ]
+    },
+    "release": {
+      "type": "boolean"
+    },
+    "units": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "mm"
+      ]
+    },
+    "axis": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "+X"
+      ]
+    },
+    "origin": {
+      "type": "string",
+      "minLength": 1
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "index": {
+            "type": "number"
+          },
+          "start_x_mm": {
+            "type": "number"
+          },
+          "end_x_mm": {
+            "type": "number"
+          },
+          "length_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "diameter_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "required": [
+          "id",
+          "length_mm",
+          "diameter_mm"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2
+    },
+    "slots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "segment": {
+            "type": "string",
+            "minLength": 1
+          },
+          "direction": {
+            "type": "string",
+            "minLength": 1,
+            "enum": [
+              "+Y"
+            ]
+          },
+          "form": {
+            "type": "string",
+            "minLength": 1,
+            "enum": [
+              "A",
+              "C"
+            ]
+          },
+          "width_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "depth_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "start_x_mm": {
+            "type": "number"
+          },
+          "end_x_mm": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "segment",
+          "direction",
+          "form",
+          "width_mm",
+          "depth_mm",
+          "start_x_mm",
+          "end_x_mm"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "holes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "minLength": 1,
+            "enum": [
+              "threaded",
+              "pin"
+            ]
+          },
+          "thread": {
+            "type": "string",
+            "minLength": 1
+          },
+          "location_yz_mm": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "tap_drill_mm": {
+            "type": "number"
+          },
+          "thread_depth_mm": {
+            "type": "number"
+          },
+          "drill_total_depth_mm": {
+            "type": "number"
+          },
+          "diameter_mm": {
+            "type": "number"
+          },
+          "diameter_upper_mm": {
+            "type": "number"
+          },
+          "diameter_lower_mm": {
+            "type": "number"
+          },
+          "depth_mm": {
+            "type": "number"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "end": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "kind",
+          "location_yz_mm",
+          "id",
+          "end"
+        ],
+        "additionalProperties": false,
+        "if": {
+          "properties": {
+            "kind": {
+              "enum": [
+                "threaded"
+              ]
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "thread",
+            "tap_drill_mm",
+            "thread_depth_mm",
+            "drill_total_depth_mm"
+          ]
+        },
+        "else": {
+          "required": [
+            "diameter_mm",
+            "depth_mm"
+          ]
+        }
+      }
+    },
+    "finishes": {
+      "type": "object",
+      "properties": {
+        "fillets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "x_mm": {
+                "type": "number"
+              },
+              "radius_mm": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "x_mm",
+              "radius_mm"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "chamfers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "end": {
+                "type": "string",
+                "minLength": 1
+              },
+              "distance_mm": {
+                "type": "number"
+              },
+              "angle_deg": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "end",
+              "distance_mm",
+              "angle_deg"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "fillets",
+        "chamfers"
+      ],
+      "additionalProperties": false
+    },
+    "views": {
+      "type": "object",
+      "properties": {
+        "main": {
+          "type": "string",
+          "minLength": 1
+        },
+        "end": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "slot": {
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "station": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "slot",
+              "label",
+              "station"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "breakouts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "main",
+        "end",
+        "sections",
+        "details",
+        "breakouts"
+      ],
+      "additionalProperties": false
+    },
+    "sheet": {
+      "type": "object",
+      "properties": {
+        "template": {
+          "type": "string",
+          "minLength": 1
+        },
+        "projection": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dpi": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "template",
+        "projection",
+        "scale",
+        "dpi"
+      ],
+      "additionalProperties": false
+    },
+    "axial_chain": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "string",
+            "minLength": 1
+          },
+          "end": {
+            "type": "string",
+            "minLength": 1
+          },
+          "offset_mm": {
+            "type": "number"
+          },
+          "reference": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "start",
+          "end"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "slot_dimensions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "fits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "dimension": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "upper": {
+            "type": "number"
+          },
+          "lower": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "dimension",
+          "fit",
+          "upper",
+          "lower"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "datums": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "gtol": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mm": {
+            "type": "number"
+          },
+          "datum": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "target",
+          "kind",
+          "mm"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "roughness_um": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      }
+    },
+    "technical": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "attachments": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "layout": {
+      "type": "object",
+      "properties": {
+        "shaft": {
+          "type": "string",
+          "minLength": 1
+        },
+        "features": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lower_first": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "segment": {
+                "type": "string",
+                "minLength": 1
+              },
+              "side": {
+                "type": "number"
+              },
+              "fraction": {
+                "type": "number"
+              },
+              "kind": {
+                "type": "string",
+                "minLength": 1
+              },
+              "symbol": {
+                "type": "string",
+                "minLength": 1
+              },
+              "face": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "segment",
+              "side",
+              "kind",
+              "symbol",
+              "face"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "shaft",
+        "features",
+        "lower_first",
+        "targets"
+      ],
+      "additionalProperties": false
+    },
+    "trace": {
+      "type": "object",
+      "properties": {
+        "base": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "part_type": {
+              "type": "string",
+              "minLength": 1
+            },
+            "origin": {
+              "type": "string",
+              "minLength": 1
+            },
+            "total_length_mm": {
+              "type": "number"
+            },
+            "max_diameter_mm": {
+              "type": "number"
+            },
+            "analytic_volume_mm3": {
+              "type": "number"
+            },
+            "revolve_profile_points_mm": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "geometry_status": {
+              "type": "string",
+              "minLength": 1
+            },
+            "unresolved_manufacturing_details": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "release_status": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "schema_version",
+            "part_type",
+            "origin",
+            "total_length_mm",
+            "max_diameter_mm",
+            "analytic_volume_mm3",
+            "revolve_profile_points_mm",
+            "geometry_status",
+            "unresolved_manufacturing_details",
+            "release_status"
+          ],
+          "additionalProperties": false
+        },
+        "features": {
+          "type": "object",
+          "properties": {
+            "base": {
+              "type": "string",
+              "minLength": 1
+            },
+            "keyway_radial_direction_yz": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "required": [
+            "base",
+            "keyway_radial_direction_yz"
+          ],
+          "additionalProperties": false
+        },
+        "drawing": {
+          "type": "object",
+          "properties": {
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "units": {
+              "type": "string",
+              "minLength": 1
+            },
+            "title": {
+              "type": "object",
+              "properties": {
+                "drawing_name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "drawing_number": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "material": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "notice": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "drawing_name",
+                "drawing_number",
+                "material",
+                "notice"
+              ],
+              "additionalProperties": false
+            },
+            "datums": {
+              "type": "object",
+              "properties": {
+                "A": {
+                  "type": "object",
+                  "properties": {
+                    "feature": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "dimension": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "feature",
+                    "dimension"
+                  ],
+                  "additionalProperties": false
+                },
+                "B": {
+                  "type": "object",
+                  "properties": {
+                    "feature": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "dimension": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "feature",
+                    "dimension"
+                  ],
+                  "additionalProperties": false
+                },
+                "C": {
+                  "type": "object",
+                  "properties": {
+                    "feature": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "dimension": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "feature",
+                    "dimension"
+                  ],
+                  "additionalProperties": false
+                },
+                "D": {
+                  "type": "object",
+                  "properties": {
+                    "feature": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "dimension": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "feature",
+                    "dimension"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "additionalProperties": false
+            },
+            "surface_roughness": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "feature": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "faces": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "basis": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "feature",
+                  "faces"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "schema",
+            "units",
+            "title",
+            "datums",
+            "surface_roughness"
+          ],
+          "additionalProperties": false
+        },
+        "roughness_status": {
+          "type": "object",
+          "properties": {
+            "D4.cylinder": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "D4.cylinder"
+          ],
+          "additionalProperties": false
+        },
+        "legacy": {
+          "type": "object",
+          "properties": {
+            "labels": {
+              "type": "object",
+              "properties": {
+                "A-A": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "B-B": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "A-A",
+                "B-B"
+              ],
+              "additionalProperties": false
+            },
+            "leaders": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "feature": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "section": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "gtol": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "fits": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "details": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "breakouts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "labels",
+            "leaders",
+            "gtol",
+            "fits",
+            "details",
+            "breakouts"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "base",
+        "features",
+        "drawing",
+        "roughness_status"
+      ],
+      "additionalProperties": false
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "operating_conditions": {
+      "type": "object",
+      "properties": {
+        "torque_Nm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "speed_rpm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "torque_Nm",
+        "speed_rpm"
+      ],
+      "additionalProperties": false
+    },
+    "calculation_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "material",
+    "notice",
+    "validation_mode",
+    "release",
+    "units",
+    "axis",
+    "origin",
+    "segments",
+    "slots",
+    "holes",
+    "finishes",
+    "views",
+    "sheet",
+    "axial_chain",
+    "slot_dimensions",
+    "fits",
+    "datums",
+    "gtol",
+    "roughness_um",
+    "technical",
+    "outputs",
+    "attachments",
+    "sources"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "if": {
+    "properties": {
+      "validation_mode": {
+        "enum": [
+          "geometry_only"
+        ]
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "release": {
+        "enum": [
+          false
+        ]
+      }
+    }
+  },
+  "else": {
+    "required": [
+      "operating_conditions",
+      "material",
+      "calculation_evidence"
+    ]
+  }
+}

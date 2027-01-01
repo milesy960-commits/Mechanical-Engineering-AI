@@ -1,0 +1,10 @@
+{
+  "notice":"流程验证，不用于制造",
+  "basis":"用户确认的测试设定，独立手工基线",
+  "dimensions_mm":{"left.diameter":28,"hub.diameter":44,"seat.diameter":36,"tail.diameter":24,"left.length":34,"hub.length":68,"seat.length":46,"overall":180,"drive.length":44,"drive.start_from_segment":12,"drive.width":12,"drive.diameter_minus_depth":40},
+  "datums":{"A":"seat.axis"},
+  "gtol":[{"target":"tail.cylinder","kind":"circular_runout","datum":"A","mm":0.03}],
+  "roughness_um":{"seat.cylinder":1.6,"drive.floor":6.3,"drive.sides":3.2,"remaining":12.5},
+  "views":["front","left","E-E"],
+  "volume_mm3":183771.319
+}
