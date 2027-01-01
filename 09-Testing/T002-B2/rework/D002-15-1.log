@@ -1,0 +1,20 @@
+﻿CELL expected=阶梯轴 actual=阶梯轴 extent=0.55439505926388,0.0363244791016843,-4.72439113824718E-16,0.563844217092951,0.041238041172801,-5.06750334381821E-16
+CELL expected=D002-15-1 actual=D002-15-1 extent=0.55174929507174,0.02233972551466,-3.74784101469888E-16,0.56648998128509,0.0272532875857767,-4.0909532202699E-16
+CELL expected=45钢（调质） actual= extent=0.508283169058016,0.0552227947598253,-6.04405346736651E-16,0.509795034310667,0.060136356830942,-6.38716567293753E-16
+MODE 工程图视图1 1
+MODE 工程图视图2 1
+CENTER MARK 工程图视图2 extensions=True size=0.0025
+CENTER MARK 工程图视图2 extensions=True size=0.0025
+Legacy template-dependent center stroke 0.088
+Legacy template-dependent center stroke 0.088
+PATTERN 工程图视图2 strokes=2
+Legacy template-dependent center stroke 0.061
+Legacy template-dependent center stroke 0.061
+PATTERN 剖面视图 E-E strokes=2
+LABEL 剖面视图 E-E gap_mm=28.7618465377417
+Legacy template-dependent center stroke 0.076
+Legacy template-dependent center stroke 0.076
+PATTERN 剖面视图 F-F strokes=2
+LABEL 剖面视图 F-F gap_mm=21.2618465377417
+CHECK {"TITLE":false,"AXIS":false,"LABEL":false,"HLR":false}
+

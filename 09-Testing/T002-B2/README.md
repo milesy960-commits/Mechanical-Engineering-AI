@@ -1,3 +1,5 @@
+最新返工见[两轴整图和反测](rework/README.md)。以下为 45b2001 的历史记录。
+
 # T-002 B2 · #24 视图和基本尺寸
 
 执行版 96ca43167d7d421add76df84a813291725c6e011。两根轴从各自的 part.json 生成，均标“中间稿，不用于制造”。[命令和边界](../../01-SolidWorks/part-schema/README.md) · [运行顺序](cold.log)。每轮每轴先 -ModelOnly，再由 -ViewsOnly 打开同号零件。两个进程独立冷启动，均有 process.log。原生图引用同级运行目录下的 native/FeaturedShaft-native.SLDPRT，迁移时一起保留。
