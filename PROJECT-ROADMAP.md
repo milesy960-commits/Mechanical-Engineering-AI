@@ -6,6 +6,8 @@
 - **主线**：SolidWorks API／宏自动化。优先完成共享命令行建模、原生文件保存重开、实际几何回读和Codex复现。记录校验加固与新增计算模块暂停，既有工程质量门继续生效。
 - **D002**：Codex 已在 SolidWorks 2023 SP5.0 通过圆柱及五段阶梯轴零件回读，反向测试按实际几何正确拒绝。见 [操作记录](08-Projects/D002-API闭环/shaft-test/operation-log.md)。
 - **T-002 第二阶段 A 已验收**　[#18](https://github.com/milesy960-commits/Mechanical-Engineering-AI/issues/18) [零件契约与 D002 迁移](01-SolidWorks/part-schema/README.md)，仅校验。第二阶段 B 前置项已完成 [#19](https://github.com/milesy960-commits/Mechanical-Engineering-AI/issues/19)。[review-14 对照基准](08-Projects/D002-API闭环/design-gate/example-15-1/drawing-02/evidence/review-14/README.md) 已连续冷启动两次，验收通过，保留 review-13。
+- **T-002 第二阶段 B3a 待验收**　[#26](https://github.com/milesy960-commits/Mechanical-Engineering-AI/issues/26) [两轴原生标注及验收记录](09-Testing/T002-B3a/README.md)。B2 已以 8c94483 合并，#24 已关。工程标注中间稿不用于制造。
+
 - **T-002 第二阶段 B2 已验收**　[#24](https://github.com/milesy960-commits/Mechanical-Engineering-AI/issues/24) [视图与尺寸返工](09-Testing/T002-B2/rework/README.md)。两轴各两次冷启动，review-14 全流程回归通过。任意端孔组合仍待实现。
 - **T-002 第二阶段 B1 已验收**　[#22](https://github.com/milesy960-commits/Mechanical-Engineering-AI/issues/22) [由 part.json 建模](09-Testing/T002-B1/README.md)。-ModelOnly 已在两根轴各两次冷启动核验。校验拒绝同端同心孔和非参考尺寸闭环，未改出图脚本。
 - **T-002 第一阶段已验收**　[#16](https://github.com/milesy960-commits/Mechanical-Engineering-AI/issues/16) 已提交[通用化方案与第二轴参数草案](10-Documentation/T-002/README.md)，尚未实施。

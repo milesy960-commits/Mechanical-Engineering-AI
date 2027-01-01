@@ -1,0 +1,36 @@
+08-Projects\D002-API闭环\design-gate\example-15-1 b2r-a
+control [] exports=0
+contact ['changed technical', 'contact ( / technical'] exports=0
+obstacle contour ['changed technical', 'obstacle technical / contour'] exports=0
+obstacle dimension ['changed technical', 'obstacle technical / A1'] exports=0
+outside ['changed ra:K1.floor', 'contact K1.width / ra:K1.floor', 'obstacle ra:K1.floor / K1.width', 'obstacle ra:K1.floor / contour', 'outside ra:K1.floor'] exports=0
+center ['center 细节项目273', 'changed ra:K1.floor', 'contact K1.width / ra:K1.floor', 'leader ra:K1.floor / ra:K1.sides', 'obstacle ra:K1.floor / K1.width', 'obstacle ra:K1.floor / contour'] exports=0
+attachment ['attachment ra:K1.floor', 'changed ra:K1.floor'] exports=0
+7ED528197FBBD4EF0B3FCE7CDEBDB13FFDB89F1D8B708C0DBB54632946E63923
+08-Projects\D002-API闭环\design-gate\example-15-1 b2r-b
+control [] exports=0
+contact ['changed technical', 'contact ( / technical'] exports=0
+obstacle contour ['changed technical', 'obstacle technical / contour'] exports=0
+obstacle dimension ['changed technical', 'obstacle technical / A1'] exports=0
+outside ['changed ra:K1.floor', 'contact K1.width / ra:K1.floor', 'obstacle ra:K1.floor / K1.width', 'obstacle ra:K1.floor / contour', 'outside ra:K1.floor'] exports=0
+center ['center 细节项目273', 'changed ra:K1.floor', 'contact K1.width / ra:K1.floor', 'leader ra:K1.floor / ra:K1.sides', 'obstacle ra:K1.floor / K1.width', 'obstacle ra:K1.floor / contour'] exports=0
+attachment ['attachment ra:K1.floor', 'changed ra:K1.floor'] exports=0
+7ED528197FBBD4EF0B3FCE7CDEBDB13FFDB89F1D8B708C0DBB54632946E63923
+08-Projects/T002-shaft-beta b2r-a
+control [] exports=0
+contact ['changed technical', 'contact ( / technical'] exports=0
+obstacle contour ['changed technical', 'obstacle technical / contour'] exports=0
+obstacle dimension ['changed technical', 'obstacle technical / A1', 'obstacle technical / A4'] exports=0
+outside ['changed ra:K1.floor', 'contact ra:K1.floor / ra:K1.sides', 'obstacle ra:K1.floor / K1.width', 'obstacle ra:K1.floor / contour', 'outside ra:K1.floor'] exports=0
+center ['center 细节项目259', 'changed ra:K1.floor', 'contact ra:K1.floor / ra:K1.sides', 'leader ra:K1.floor / ra:K1.sides', 'obstacle ra:K1.floor / K1.width', 'obstacle ra:K1.floor / contour'] exports=0
+attachment ['attachment ra:K1.floor', 'changed ra:K1.floor'] exports=0
+25FE750A9924D2955EDCFABEA59F17FAED0B8EA5352CB6DA6414656C30276419
+08-Projects/T002-shaft-beta b2r-b
+control [] exports=0
+contact ['changed technical', 'contact ( / technical'] exports=0
+obstacle contour ['changed technical', 'obstacle technical / contour'] exports=0
+obstacle dimension ['changed technical', 'obstacle technical / A1', 'obstacle technical / A4'] exports=0
+outside ['changed ra:K1.floor', 'contact ra:K1.floor / ra:K1.sides', 'obstacle ra:K1.floor / K1.width', 'obstacle ra:K1.floor / contour', 'outside ra:K1.floor'] exports=0
+center ['center 细节项目259', 'changed ra:K1.floor', 'contact ra:K1.floor / ra:K1.sides', 'leader ra:K1.floor / ra:K1.sides', 'obstacle ra:K1.floor / K1.width', 'obstacle ra:K1.floor / contour'] exports=0
+attachment ['attachment ra:K1.floor', 'changed ra:K1.floor'] exports=0
+25FE750A9924D2955EDCFABEA59F17FAED0B8EA5352CB6DA6414656C30276419

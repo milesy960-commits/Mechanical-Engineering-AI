@@ -1,0 +1,68 @@
+b2r-a example-15-1 22 dimensions unchanged
+A D3.axis OK
+B D7.axis OK
+C D1.axis OK
+D D4.axis OK
+D1.cylinder Ra1.6 OK
+D2.cylinder Ra1.6 OK
+D3.cylinder Ra1 OK
+D4.cylinder Ra1.6 OK
+D7.cylinder Ra1 OK
+D1.end Ra3.2 OK
+D4.end Ra3.2 OK
+D6.end Ra2 OK
+K1.sides Ra3.2 OK
+K1.floor Ra6.3 OK
+K4.sides Ra3.2 OK
+K4.floor Ra6.3 OK
+shaft_segment_1_axis {'target': 'D1.cylinder', 'kind': 'circular_runout', 'mm': 0.025, 'datum': 'A-B'} OK
+bearing_seat_left_axis {'target': 'D3.cylinder', 'kind': 'cylindricity', 'mm': 0.005} OK
+shaft_segment_4_axis {'target': 'D4.cylinder', 'kind': 'circular_runout', 'mm': 0.025, 'datum': 'A-B'} OK
+bearing_seat_right_axis {'target': 'D7.cylinder', 'kind': 'cylindricity', 'mm': 0.005} OK
+shoulder_x366 {'target': 'D6.end', 'kind': 'axial_runout', 'mm': 0.015, 'datum': 'A-B'} OK
+keyway_1 {'target': 'K1', 'kind': 'symmetry', 'mm': 0.012, 'datum': 'C'} OK
+keyway_4 {'target': 'K4', 'kind': 'symmetry', 'mm': 0.015, 'datum': 'D'} OK
+{'dimension': 'K1.width', 'fit': 'N9', 'upper': 0, 'lower': -0.043} OK
+{'dimension': 'K4.width', 'fit': 'N9', 'upper': 0, 'lower': -0.052} OK
+{'dimension': 'D1', 'fit': 'k6', 'upper': 0.021, 'lower': 0.002} OK
+{'dimension': 'D3', 'fit': 'm6', 'upper': 0.03, 'lower': 0.011} OK
+{'dimension': 'D4', 'fit': 'n6', 'upper': 0.039, 'lower': 0.02} OK
+{'dimension': 'D7', 'fit': 'm6', 'upper': 0.03, 'lower': 0.011} OK
+{'dimension': 'K1.diameter_minus_depth', 'upper': 0, 'lower': -0.2} OK
+{'dimension': 'K4.diameter_minus_depth', 'upper': 0, 'lower': -0.2} OK
+b2r-b example-15-1 22 dimensions unchanged
+A D3.axis OK
+B D7.axis OK
+C D1.axis OK
+D D4.axis OK
+D1.cylinder Ra1.6 OK
+D2.cylinder Ra1.6 OK
+D3.cylinder Ra1 OK
+D4.cylinder Ra1.6 OK
+D7.cylinder Ra1 OK
+D1.end Ra3.2 OK
+D4.end Ra3.2 OK
+D6.end Ra2 OK
+K1.sides Ra3.2 OK
+K1.floor Ra6.3 OK
+K4.sides Ra3.2 OK
+K4.floor Ra6.3 OK
+shaft_segment_1_axis {'target': 'D1.cylinder', 'kind': 'circular_runout', 'mm': 0.025, 'datum': 'A-B'} OK
+bearing_seat_left_axis {'target': 'D3.cylinder', 'kind': 'cylindricity', 'mm': 0.005} OK
+shaft_segment_4_axis {'target': 'D4.cylinder', 'kind': 'circular_runout', 'mm': 0.025, 'datum': 'A-B'} OK
+bearing_seat_right_axis {'target': 'D7.cylinder', 'kind': 'cylindricity', 'mm': 0.005} OK
+shoulder_x366 {'target': 'D6.end', 'kind': 'axial_runout', 'mm': 0.015, 'datum': 'A-B'} OK
+keyway_1 {'target': 'K1', 'kind': 'symmetry', 'mm': 0.012, 'datum': 'C'} OK
+keyway_4 {'target': 'K4', 'kind': 'symmetry', 'mm': 0.015, 'datum': 'D'} OK
+{'dimension': 'K1.width', 'fit': 'N9', 'upper': 0, 'lower': -0.043} OK
+{'dimension': 'K4.width', 'fit': 'N9', 'upper': 0, 'lower': -0.052} OK
+{'dimension': 'D1', 'fit': 'k6', 'upper': 0.021, 'lower': 0.002} OK
+{'dimension': 'D3', 'fit': 'm6', 'upper': 0.03, 'lower': 0.011} OK
+{'dimension': 'D4', 'fit': 'n6', 'upper': 0.039, 'lower': 0.02} OK
+{'dimension': 'D7', 'fit': 'm6', 'upper': 0.03, 'lower': 0.011} OK
+{'dimension': 'K1.diameter_minus_depth', 'upper': 0, 'lower': -0.2} OK
+{'dimension': 'K4.diameter_minus_depth', 'upper': 0, 'lower': -0.2} OK
+b2r-a T002-shaft-beta 12 dimensions unchanged
+beta ['(', ')', 'basic', 'datum:A', 'frame:D4.cylinder', 'ra:D3.cylinder', 'ra:K1.floor', 'ra:K1.sides', 'ra:remaining', 'technical']
+b2r-b T002-shaft-beta 12 dimensions unchanged
+beta ['(', ')', 'basic', 'datum:A', 'frame:D4.cylinder', 'ra:D3.cylinder', 'ra:K1.floor', 'ra:K1.sides', 'ra:remaining', 'technical']
