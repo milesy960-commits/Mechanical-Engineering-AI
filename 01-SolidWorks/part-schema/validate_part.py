@@ -97,6 +97,9 @@ def check_holes(data, bounds, total):
         require(side in ("left", "right"), p+"end", "unknown end")
         center = hole["location_yz_mm"]
         require(len(center) == 2, p+"location_yz_mm", "expected Y,Z")
+        for other in data["holes"][:i]:
+            require(side != other["end"] or center != other["location_yz_mm"],
+                    p+"location_yz_mm", "coincident holes")
         tapped = hole["kind"] == "threaded"
         diameter = "tap_drill_mm" if tapped else "diameter_mm"
         depth = "drill_total_depth_mm" if tapped else "depth_mm"
@@ -134,10 +137,22 @@ def check_refs(data, bounds):
     for i, row in enumerate(data["gtol"]):
         require(row["kind"] in targets, f"/gtol/{i}/kind", "unsupported tolerance")
         require(row["target"] in targets[row["kind"]], f"/gtol/{i}/target", "wrong or missing target")
+    # Union physical stations, including the two aliases of each shoulder.
+    parent = {x: x for x in stations.values()}
+
+    def root(x):
+        while parent[x] != x:
+            x = parent[x]
+        return x
+
     for i, row in enumerate(data["axial_chain"]):
         for key in ("start", "end"):
             require(row[key] in stations, f"/axial_chain/{i}/{key}", "unknown boundary")
         require(stations[row["start"]] < stations[row["end"]], f"/axial_chain/{i}/end", "reversed span")
+        if not row.get("reference", False):
+            a, b = root(stations[row["start"]]), root(stations[row["end"]])
+            require(a != b, f"/axial_chain/{i}/end", "duplicate or closed dimension chain")
+            parent[a] = b
     options = {"length","width","diameter_minus_depth","gap_to_end","start_from_segment"}
     for i, ref in enumerate(data["slot_dimensions"]):
         key, _, kind = ref.partition(".")

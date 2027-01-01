@@ -410,6 +410,16 @@ public static class FeaturedShaft
                 double xMax, y, z, xMin = 0;
                 Require(body.GetExtremePoint(1, 0, 0, out xMax, out y, out z) &&
                     body.GetExtremePoint(-1, 0, 0, out xMin, out y, out z), "Could not read shaft ends.");
+                double yMin, yMax, zLow, zHigh, unused;
+                Require(body.GetExtremePoint(0, -1, 0, out unused, out yMin, out unused), "Missing -Y");
+                Require(body.GetExtremePoint(0, 1, 0, out unused, out yMax, out unused), "Missing +Y");
+                Require(body.GetExtremePoint(0, 0, -1, out unused, out unused, out zLow), "Missing -Z");
+                Require(body.GetExtremePoint(0, 0, 1, out unused, out unused, out zHigh), "Missing +Z");
+                double maxRadius = 0;
+                for (int j = 3; j < profile.Length - 4; j += 4)
+                    maxRadius = Math.Max(maxRadius, profile[j] / 1000);
+                Require(Math.Abs(zHigh - maxRadius) < Tol && Math.Abs(zLow + maxRadius) < Tol &&
+                    Math.Abs(yMin + maxRadius) < Tol && Math.Abs(yMax - maxRadius) < Tol, "Unexpected radial bounds");
                 var readings = new List<object>();
                 for (int i = 0; i < slots.Length; i++)
                 {
@@ -440,6 +450,23 @@ public static class FeaturedShaft
                     readings.Add(new { start_x_mm = min * 1000, end_x_mm = max * 1000,
                         width_mm = width * 1000, depth_mm = depth * 1000 });
                 }
+                int count = 0, slotCount = 0, holeCount = 0;
+                for (var f = doc.FirstFeature() as IFeature; f != null; f = f.GetNextFeature() as IFeature)
+                {
+                    bool warn;
+                    int code = f.GetErrorCode2(out warn);
+                    Require(code == 0, "Feature error " + f.Name + ": " + code);
+                    for (var child = f.GetFirstSubFeature() as IFeature; child != null; child = child.GetNextSubFeature() as IFeature)
+                    {
+                        Require(child.GetErrorCode2(out warn) == 0, "Subfeature error " + child.Name);
+                        count++;
+                    }
+                    count++;
+                    if (f.Name.StartsWith("ShaftKeyway-")) slotCount++;
+                    if (f.Name == "ShaftTappedHole" || f.Name == "ShaftPinHole") holeCount++;
+                }
+                Require(count > 0 && slotCount == slots.Length && holeCount == holes.Length, "Feature count mismatch");
+                log.WriteLine("Tree checked={0} errors=0 slots={1} holes={2}", count, slotCount, holeCount);
                 var finishes = ReadFinishes(doc, fillets, chamfers);
                 var holeReadings = ReadHoles(doc, thread, holes);
                 if (capture) Capture(doc, Path.GetDirectoryName(output));
@@ -447,8 +474,14 @@ public static class FeaturedShaft
                 Require(mass != null, "No mass properties after reopening.");
                 mass.UseSystemUnits = true;
                 mass.AccuracyLevel = (int)swMassPropertyAccuracyLevel_e.swMassPropertyAccuracyLevel_Higher;
+                int status;
+                var mp = (double[])doc.Extension.GetMassProperties2(2, out status, false);
+                Require(status == 0 && mp != null && mp[3] > 0, "High accuracy volume unavailable");
+                log.WriteLine("GetMassProperties2 accuracy=2 status={0} volume_mm3={1:R}", status, mp[3]*1e9);
                 return new { segments = ReadEnvelope(body, profile, xMin, xMax),
-                    volume_mm3 = mass.Volume * 1e9, body_count = bodies.Length, total_length_mm = (xMax - xMin) * 1000,
+                    envelope_mm = new[] { xMin*1000, yMin*1000, zLow*1000, xMax*1000, yMax*1000, zHigh*1000 },
+                    feature_count = count, feature_errors = 0,
+                    high_accuracy_volume_mm3 = mp[3] * 1e9, volume_mm3 = mass.Volume * 1e9, body_count = bodies.Length, total_length_mm = (xMax - xMin) * 1000,
                     revision, rebuild_passed = true, keyways = readings, finishes, holes = holeReadings };
             });
     }

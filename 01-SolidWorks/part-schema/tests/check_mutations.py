@@ -6,6 +6,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 CASES = {
+    "coincident": 'side != other["end"] or center != other["location_yz_mm"]',
+    "duplicate_chain": "a != b, f\"/axial_chain",
+    "closed_chain": "a != b, f\"/axial_chain",
     "target": 'row["target"] in targets[row["kind"]]',
     "chain": 'row[key] in stations',
     "slot_dimension": 'key in slots and kind in options',
@@ -32,7 +35,7 @@ def main():
             if original.count(token) != 1:
                 raise RuntimeError("Review mutation selector " + name)
             # Replace only the predicate, keeping the diagnostic arguments.
-            predicate = token.split(", f\"/views")[0].split(', path+')[0]
+            predicate = token.split(', f"/axial_chain')[0].split(", f\"/views")[0].split(', path+')[0]
             mutant = original.replace(token, "True" + token[len(predicate):])
             (root/package/"validate_part.py").write_text(mutant, encoding="utf8")
             proc = subprocess.run([sys.executable, "-B", "-m", "unittest",
