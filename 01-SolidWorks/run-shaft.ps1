@@ -3,8 +3,10 @@ param(
     [Parameter(Mandatory)][string]$PartDirectory,
     [Parameter(ParameterSetName='Validate')][switch]$ValidateOnly,
     [Parameter(ParameterSetName='Model')][switch]$ModelOnly,
+    [Parameter(Mandatory,ParameterSetName='Annotations')][switch]$AnnotateOnly,
     [Parameter(Mandatory,ParameterSetName='Views')][switch]$ViewsOnly,
     [Parameter(Mandatory,ParameterSetName='Views')]
+    [Parameter(Mandatory,ParameterSetName='Annotations')]
     [Parameter(ParameterSetName='Model')][ValidatePattern('^[A-Za-z0-9_-]+$')]
     [string]$RunId = [guid]::NewGuid().ToString('N')
 )
@@ -12,6 +14,10 @@ $ErrorActionPreference = 'Stop'
 $folder = (Resolve-Path -LiteralPath $PartDirectory).Path
 if ($ValidateOnly) {
     & python -X utf8 -B (Join-Path $PSScriptRoot 'part-schema/validate_part.py') $folder
+    exit $LASTEXITCODE
+}
+if ($AnnotateOnly) {
+    & powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'shaft-views/annotate.ps1') -Folder $folder -RunId $RunId
     exit $LASTEXITCODE
 }
 if ($ViewsOnly) {

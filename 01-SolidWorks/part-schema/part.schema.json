@@ -971,6 +971,30 @@
         "minLength": 1
       },
       "minItems": 1
+    },
+    "dimension_tolerances": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "dimension": {
+            "type": "string",
+            "minLength": 1
+          },
+          "upper": {
+            "type": "number"
+          },
+          "lower": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "dimension",
+          "upper",
+          "lower"
+        ],
+        "additionalProperties": false
+      }
     }
   },
   "required": [

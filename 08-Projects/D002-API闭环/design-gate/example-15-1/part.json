@@ -906,6 +906,10 @@
     "/axial_chain/5/offset_mm": "drawing-02/axial-dimensions.json",
     "/axial_chain/6/offset_mm": "drawing-02/axial-dimensions.json",
     "/axial_chain/7/offset_mm": "drawing-02/axial-dimensions.json",
+    "/dimension_tolerances/0/upper": "parameter-sources.md 乙 p.136 表14-23，d−t 反向偏差",
+    "/dimension_tolerances/0/lower": "parameter-sources.md 乙 p.136 表14-23，d−t 反向偏差",
+    "/dimension_tolerances/1/upper": "parameter-sources.md 乙 p.136 表14-23，d−t 反向偏差",
+    "/dimension_tolerances/1/lower": "parameter-sources.md 乙 p.136 表14-23，d−t 反向偏差",
     "/fits/0/upper": "drawing-02/drawing-parameters.json",
     "/fits/0/lower": "drawing-02/drawing-parameters.json",
     "/fits/1/upper": "drawing-02/drawing-parameters.json",
@@ -1011,5 +1015,17 @@
     "/trace/features/keyway_radial_direction_yz/1": "model-02-input.json",
     "/trace/drawing/hole_annotation/cylinder_depth_mm": "drawing-02/drawing-parameters.json#/hole_annotation/cylinder_depth_mm",
     "/trace/drawing/hole_annotation/tolerance_mm": "drawing-02/drawing-parameters.json#/hole_annotation/tolerance_mm"
-  }
+  },
+  "dimension_tolerances": [
+    {
+      "dimension": "K1.diameter_minus_depth",
+      "upper": 0,
+      "lower": -0.2
+    },
+    {
+      "dimension": "K4.diameter_minus_depth",
+      "upper": 0,
+      "lower": -0.2
+    }
+  ]
 }
