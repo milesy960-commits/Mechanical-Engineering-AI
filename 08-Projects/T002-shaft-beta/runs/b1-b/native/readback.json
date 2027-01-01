@@ -1,0 +1,67 @@
+﻿{
+    "segments":  [
+                     {
+                         "start_x_mm":  0,
+                         "end_x_mm":  34,
+                         "length_mm":  34,
+                         "diameter_mm":  28,
+                         "end_source":  "shoulder_plane"
+                     },
+                     {
+                         "start_x_mm":  34,
+                         "end_x_mm":  102.00000000000001,
+                         "length_mm":  68,
+                         "diameter_mm":  44,
+                         "end_source":  "shoulder_plane"
+                     },
+                     {
+                         "start_x_mm":  102.00000000000001,
+                         "end_x_mm":  148,
+                         "length_mm":  45.999999999999986,
+                         "diameter_mm":  36.000000000000007,
+                         "end_source":  "shoulder_plane"
+                     },
+                     {
+                         "start_x_mm":  148,
+                         "end_x_mm":  180,
+                         "length_mm":  32,
+                         "diameter_mm":  24,
+                         "end_source":  "body_end"
+                     }
+                 ],
+    "envelope_mm":  [
+                        0,
+                        -22,
+                        -22,
+                        180,
+                        22,
+                        22
+                    ],
+    "feature_count":  34,
+    "feature_errors":  0,
+    "high_accuracy_volume_mm3":  183771.34524459176,
+    "volume_mm3":  183771.72785222845,
+    "body_count":  1,
+    "total_length_mm":  180,
+    "revision":  "31.5.0",
+    "rebuild_passed":  true,
+    "keyways":  [
+                    {
+                        "start_x_mm":  46,
+                        "end_x_mm":  90,
+                        "width_mm":  12,
+                        "depth_mm":  4
+                    }
+                ],
+    "finishes":  {
+                     "fillets":  [
+
+                                 ],
+                     "chamfers":  [
+
+                                  ]
+                 },
+    "holes":  [
+
+              ]
+}

@@ -1,10 +1,38 @@
-﻿[CmdletBinding()]
+﻿[CmdletBinding(DefaultParameterSetName='Validate')]
 param(
     [Parameter(Mandatory)][string]$PartDirectory,
-    [switch]$ValidateOnly
+    [Parameter(ParameterSetName='Validate')][switch]$ValidateOnly,
+    [Parameter(ParameterSetName='Model')][switch]$ModelOnly,
+    [Parameter(ParameterSetName='Model')][ValidatePattern('^[A-Za-z0-9_-]+$')]
+    [string]$RunId = [guid]::NewGuid().ToString('N')
 )
 $ErrorActionPreference = 'Stop'
-if (!$ValidateOnly) { throw '未实现：当前仅支持 -ValidateOnly' }
 $folder = (Resolve-Path -LiteralPath $PartDirectory).Path
-& python -X utf8 -B (Join-Path $PSScriptRoot 'part-schema/validate_part.py') $folder
-exit $LASTEXITCODE
+if ($ValidateOnly) {
+    & python -X utf8 -B (Join-Path $PSScriptRoot 'part-schema/validate_part.py') $folder
+    exit $LASTEXITCODE
+}
+if (!$ModelOnly) { throw '未实现：请指定 -ValidateOnly 或 -ModelOnly' }
+if ($PSVersionTable.PSEdition -ne 'Desktop') {
+    & powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File $PSCommandPath -PartDirectory $folder -ModelOnly -RunId $RunId
+    exit $LASTEXITCODE
+}
+& python -X utf8 -B (Join-Path $PSScriptRoot 'part-schema/model_input.py') $folder $RunId
+if ($LASTEXITCODE) { throw 'Invalid model input or existing run' }
+$run = Join-Path $folder "runs/$RunId"
+$features = Join-Path $run 'features.json'
+$data = Get-Content $features -Raw -Encoding UTF8 | ConvertFrom-Json
+$native = Join-Path $run 'native'
+$log = Join-Path $run 'process.log'
+. (Join-Path $PSScriptRoot 'drawing-process.ps1')
+$session = Start-DrawingSolidWorks -LogPath $log
+try {
+    & (Join-Path $PSScriptRoot 'build-featured-shaft.ps1') -InputJson $features -OutputDirectory $native -IncludeFinishes -IncludeHoles:($data.left_end_holes.Count -gt 0)
+} finally {
+    Stop-DrawingSolidWorks -Session $session -LogPath $log
+}
+& python -X utf8 -B (Join-Path $PSScriptRoot 'verify-featured-shaft-volume.py') $features (Join-Path $native 'readback.json') |
+    Set-Content -Encoding UTF8 -LiteralPath (Join-Path $run 'volume.json')
+if ($LASTEXITCODE) { throw 'Independent volume verification failed' }
+Get-Content -LiteralPath (Join-Path $run 'volume.json')
+Write-Output $run

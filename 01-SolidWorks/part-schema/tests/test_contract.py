@@ -135,6 +135,32 @@ class Contract(unittest.TestCase):
         for key in ("location_yz_mm/0","location_yz_mm/1","diameter_mm","depth_mm"):
             p["sources"]["/holes/0/"+key]="test"
 
+    def test_coincident(self):
+        def change(p):
+            self.add_pin(p, 0, 10)
+            p["holes"].append(dict(p["holes"][0], id="another"))
+            for key, value in list(p["sources"].items()):
+                if key.startswith("/holes/0/"):
+                    p["sources"][key.replace("/0/", "/1/", 1)] = value
+        self.reject("/holes/1/location_yz_mm", change, "coincident holes")
+
+    def test_duplicate_chain(self):
+        self.reject("/axial_chain/4/end", lambda p: p["axial_chain"].append(
+            dict(start="D1.start", end="D2.start")), "duplicate or closed")
+
+    def test_closed_chain(self):
+        self.reject("/axial_chain/4/end", lambda p: p["axial_chain"].append(
+            dict(start="D4.start", end="D4.end")), "duplicate or closed")
+
+    def test_reference_chain(self):
+        with tempfile.TemporaryDirectory() as folder:
+            part = read(BETA/"part.json")
+            part["axial_chain"].extend([dict(start="D4.start", end="D4.end", reference=True),
+                                        dict(start="D1.start", end="D1.end", reference=True)])
+            (Path(folder)/"part.json").write_text(json.dumps(part), encoding="utf8")
+            result = run(folder)
+            self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_mouth(self):
         self.reject("/holes/0/location_yz_mm", lambda p: self.add_pin(p,13,10), "outside end face")
 

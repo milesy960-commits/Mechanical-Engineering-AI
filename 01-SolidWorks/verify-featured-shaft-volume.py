@@ -101,7 +101,7 @@ def main():
     base = json.loads((args.input.parent / features["base"]).read_text(encoding="utf-8-sig"))
     result = json.loads(args.readback.read_text(encoding="utf-8-sig"))
     expected = expected_volume(base, features)
-    measured = result["volume_mm3"]
+    measured = result.get("high_accuracy_volume_mm3", result["volume_mm3"])
     # Use a relative allowance for the CAD blend trim versus the ideal section integral.
     tolerance = 2e-6 * expected
     check = {"expected_volume_mm3": expected, "measured_volume_mm3": measured,
