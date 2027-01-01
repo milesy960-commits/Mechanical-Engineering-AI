@@ -1,0 +1,24 @@
+name: Shaft part contract
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -B -m unittest discover -s 01-SolidWorks/part-schema/tests -v
+      - shell: pwsh
+        run: |
+          foreach ($part in @('08-Projects/T002-shaft-beta','08-Projects/D002-API闭环/design-gate/example-15-1')) {
+            ./01-SolidWorks/run-shaft.ps1 -PartDirectory $part -ValidateOnly
+            if ($LASTEXITCODE) { throw $part }
+          }
+      - working-directory: 03-Python
+        run: PYTHONPATH=src:. python -B -m unittest discover -s tests/unit

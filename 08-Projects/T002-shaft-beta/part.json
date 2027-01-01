@@ -127,5 +127,7 @@
     "/roughness_um/remaining": "测试设定",
     "/sheet/template": "测试设定",
     "/sheet/scale": "测试设定"
-  }
+  },
+  "validation_mode": "geometry_only",
+  "attachments": []
 }

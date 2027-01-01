@@ -1,6 +1,6 @@
 # T-002 第一阶段 · 阶梯轴出图通用化方案
 
-[任务 #16](https://github.com/milesy960-commits/Mechanical-Engineering-AI/issues/16) · [绑定清单与行号](bindings.md) · [第二根轴参数草案](shaft-beta/part.json)
+[任务 #16](https://github.com/milesy960-commits/Mechanical-Engineering-AI/issues/16) · [绑定清单与行号](bindings.md) · [第二根轴参数草案](../../08-Projects/T002-shaft-beta/part.json)
 
 以合并后 main 的 7f21b7f 为设计基线。适用范围是直线轴线、同轴回转段、可选键槽、端孔和肩部修边。阶段一仅供评审，下面的命令尚未实现。所有样件均为**流程验证，不用于制造**。
 
