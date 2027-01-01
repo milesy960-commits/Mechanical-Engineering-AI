@@ -98,7 +98,9 @@
       ],
       "tap_drill_mm": 6.8,
       "thread_depth_mm": 18,
-      "drill_total_depth_mm": 23
+      "drill_total_depth_mm": 23,
+      "id": "H1",
+      "end": "left"
     },
     {
       "kind": "pin",
@@ -109,7 +111,9 @@
       "diameter_mm": 4,
       "diameter_upper_mm": 0.012,
       "diameter_lower_mm": 0,
-      "depth_mm": 10
+      "depth_mm": 10,
+      "id": "H2",
+      "end": "left"
     }
   ],
   "finishes": {
@@ -168,10 +172,10 @@
       }
     ],
     "details": [
-      "shoulder_x132"
+      "D2.end"
     ],
     "breakouts": [
-      "left.threaded"
+      "H1"
     ]
   },
   "sheet": {
@@ -182,86 +186,89 @@
   },
   "axial_chain": [
     {
-      "start_mm": 196,
-      "end_mm": 272,
-      "offset_mm": 16
-    },
-    {
-      "start_mm": 132,
-      "end_mm": 272,
-      "offset_mm": 30
-    },
-    {
-      "start_mm": 0,
-      "end_mm": 82,
-      "offset_mm": 16
-    },
-    {
-      "start_mm": 272,
-      "end_mm": 284,
-      "offset_mm": 16
-    },
-    {
-      "start_mm": 272,
-      "end_mm": 366,
-      "offset_mm": 30
-    },
-    {
-      "start_mm": 366,
-      "end_mm": 402,
-      "offset_mm": 16
-    },
-    {
-      "start_mm": 0,
-      "end_mm": 402,
-      "offset_mm": 43
-    },
-    {
-      "start_mm": 82,
-      "end_mm": 132,
       "offset_mm": 16,
-      "reference": true
+      "start": "D4.start",
+      "end": "D4.end"
+    },
+    {
+      "offset_mm": 30,
+      "start": "D3.start",
+      "end": "D4.end"
+    },
+    {
+      "offset_mm": 16,
+      "start": "D1.start",
+      "end": "D1.end"
+    },
+    {
+      "offset_mm": 16,
+      "start": "D5.start",
+      "end": "D5.end"
+    },
+    {
+      "offset_mm": 30,
+      "start": "D5.start",
+      "end": "D6.end"
+    },
+    {
+      "offset_mm": 16,
+      "start": "D7.start",
+      "end": "D7.end"
+    },
+    {
+      "offset_mm": 43,
+      "start": "D1.start",
+      "end": "D7.end"
+    },
+    {
+      "offset_mm": 16,
+      "reference": true,
+      "start": "D2.start",
+      "end": "D2.end"
     }
   ],
   "slot_dimensions": [
-    "length",
-    "gap_to_end",
-    "width",
-    "diameter_minus_depth"
+    "K1.length",
+    "K1.width",
+    "K1.diameter_minus_depth",
+    "K4.length",
+    "K4.gap_to_end",
+    "K4.width",
+    "K4.diameter_minus_depth"
   ],
   "fits": [
     {
-      "dimension": "KeyWidthA",
+      "dimension": "K1.width",
       "fit": "N9",
       "upper": 0,
       "lower": -0.043
     },
     {
-      "dimension": "KeyWidthB",
+      "dimension": "K4.width",
       "fit": "N9",
       "upper": 0,
       "lower": -0.052
     },
     {
-      "dimension": "D1",
+      "dimension": "D1.cylinder",
       "fit": "k6",
       "upper": 0.021,
       "lower": 0.002
     },
     {
-      "dimension": "D3",
+      "dimension": "D3.cylinder",
       "fit": "m6",
       "upper": 0.03,
       "lower": 0.011
     },
     {
-      "dimension": "D4",
+      "dimension": "D4.cylinder",
       "fit": "n6",
       "upper": 0.039,
       "lower": 0.02
     },
     {
-      "dimension": "D7",
+      "dimension": "D7.cylinder",
       "fit": "m6",
       "upper": 0.03,
       "lower": 0.011
@@ -275,41 +282,41 @@
   },
   "gtol": [
     {
-      "target": "bearing_seat_left_axis",
+      "target": "D3.cylinder",
       "kind": "cylindricity",
       "mm": 0.005
     },
     {
-      "target": "bearing_seat_right_axis",
+      "target": "D7.cylinder",
       "kind": "cylindricity",
       "mm": 0.005
     },
     {
-      "target": "keyway_1",
+      "target": "K1",
       "kind": "symmetry",
       "mm": 0.012,
       "datum": "C"
     },
     {
-      "target": "keyway_4",
+      "target": "K4",
       "kind": "symmetry",
       "mm": 0.015,
       "datum": "D"
     },
     {
-      "target": "shaft_segment_1_axis",
+      "target": "D1.cylinder",
       "kind": "circular_runout",
       "mm": 0.025,
       "datum": "A-B"
     },
     {
-      "target": "shaft_segment_4_axis",
+      "target": "D4.cylinder",
       "kind": "circular_runout",
       "mm": 0.025,
       "datum": "A-B"
     },
     {
-      "target": "shoulder_x366",
+      "target": "D6.end",
       "kind": "axial_runout",
       "mm": 0.015,
       "datum": "A-B"
@@ -354,174 +361,164 @@
     "drawing-02/leader-plan.json"
   ],
   "layout": {
-    "section_labels": {
-      "A-A": "E",
-      "B-B": "F"
-    },
     "shaft": "../shaft.json",
     "features": "../model-02-input.json",
     "lower_first": [
-      1,
-      3,
-      5
+      "D1",
+      "D3",
+      "D5"
     ],
     "targets": [
       {
-        "id": "Ra-D1",
-        "segment": 1,
+        "segment": "D1",
         "side": 1,
         "fraction": 0.91,
         "kind": "cylinder",
         "symbol": "Ra",
-        "face": "D1.cylinder"
+        "face": "D1.cylinder",
+        "id": "L1"
       },
       {
-        "id": "Ra-D2",
-        "segment": 2,
+        "segment": "D2",
         "side": 1,
         "kind": "cylinder",
         "fraction": 0.26,
         "symbol": "Ra",
-        "face": "D2.cylinder"
+        "face": "D2.cylinder",
+        "id": "L2"
       },
       {
-        "id": "Ra-D3",
         "fraction": 0.32,
-        "segment": 3,
+        "segment": "D3",
         "side": 1,
         "kind": "cylinder",
         "symbol": "Ra",
-        "face": "D3.cylinder"
+        "face": "D3.cylinder",
+        "id": "L3"
       },
       {
-        "id": "Ra-D4",
-        "segment": 4,
+        "segment": "D4",
         "side": 1,
         "fraction": 0.25,
         "kind": "cylinder",
         "symbol": "Ra",
-        "face": "D4.cylinder"
+        "face": "D4.cylinder",
+        "id": "L4"
       },
       {
-        "id": "Ra-D7",
-        "segment": 7,
+        "segment": "D7",
         "side": 1,
         "fraction": 0.83,
         "kind": "cylinder",
         "symbol": "Ra",
-        "face": "D7.cylinder"
+        "face": "D7.cylinder",
+        "id": "L5"
       },
       {
-        "id": "Ra-shoulder-left",
-        "feature": "shoulder_x82",
-        "segment": 1,
+        "segment": "D1",
         "side": -1,
         "kind": "face",
         "symbol": "Ra",
-        "face": "D1.end"
+        "face": "D1.end",
+        "id": "L6"
       },
       {
-        "id": "Ra-shoulder-right",
-        "feature": "shoulder_x272",
-        "segment": 4,
+        "segment": "D4",
         "side": 1,
         "kind": "face",
         "symbol": "Ra",
-        "face": "D4.end"
+        "face": "D4.end",
+        "id": "L7"
       },
       {
-        "id": "Ra-face",
-        "segment": 6,
+        "segment": "D6",
         "side": 1,
         "fraction": 0.5,
         "kind": "face",
         "symbol": "Ra",
-        "face": "D6.end"
+        "face": "D6.end",
+        "id": "L8"
       },
       {
-        "id": "Axial",
-        "segment": 6,
+        "segment": "D6",
         "side": -1,
         "fraction": 0.5,
         "kind": "face",
         "symbol": "SRUN",
-        "feature": "shoulder_x366"
+        "id": "L9",
+        "face": "D6.end"
       },
       {
-        "id": "Radial-D1",
-        "segment": 1,
+        "segment": "D1",
         "side": -1,
         "fraction": 0.59,
         "kind": "cylinder",
         "symbol": "SRUN",
-        "feature": "shaft_segment_1_axis"
+        "id": "L10",
+        "face": "D1.cylinder"
       },
       {
-        "id": "Radial-D4",
-        "segment": 4,
+        "segment": "D4",
         "side": -1,
         "fraction": 0.42,
         "kind": "cylinder",
         "symbol": "SRUN",
-        "feature": "shaft_segment_4_axis"
+        "id": "L11",
+        "face": "D4.cylinder"
       },
       {
-        "id": "Cyl-D3",
         "fraction": 0.68,
-        "segment": 3,
+        "segment": "D3",
         "side": -1,
         "kind": "cylinder",
         "symbol": "CYL",
-        "feature": "bearing_seat_left_axis"
+        "id": "L12",
+        "face": "D3.cylinder"
       },
       {
-        "id": "Cyl-D7",
         "fraction": 0.72,
-        "segment": 7,
+        "segment": "D7",
         "side": -1,
         "kind": "cylinder",
         "symbol": "CYL",
-        "feature": "bearing_seat_right_axis"
+        "id": "L13",
+        "face": "D7.cylinder"
       },
       {
-        "id": "A-A-side",
-        "segment": 1,
+        "segment": "D1",
         "side": 1,
         "fraction": 0.5,
         "kind": "side",
-        "section": "A-A",
         "symbol": "Ra",
-        "face": "K1.sides"
+        "face": "K1.sides",
+        "id": "L14"
       },
       {
-        "id": "A-A-floor",
-        "segment": 1,
+        "segment": "D1",
         "side": 1,
         "fraction": 0.5,
         "kind": "floor",
-        "section": "A-A",
         "symbol": "Ra",
-        "face": "K1.floor"
+        "face": "K1.floor",
+        "id": "L15"
       },
       {
-        "id": "B-B-side",
-        "segment": 4,
+        "segment": "D4",
         "side": 1,
         "fraction": 0.5,
         "kind": "side",
-        "section": "B-B",
         "symbol": "Ra",
-        "face": "K4.sides"
+        "face": "K4.sides",
+        "id": "L16"
       },
       {
-        "id": "B-B-floor",
-        "segment": 4,
+        "segment": "D4",
         "side": 1,
         "fraction": 0.5,
         "kind": "floor",
-        "section": "B-B",
         "symbol": "Ra",
-        "face": "K4.floor"
+        "face": "K4.floor",
+        "id": "L17"
       }
     ]
   },
@@ -730,6 +727,99 @@
     },
     "roughness_status": {
       "D4.cylinder": "依据待核"
+    },
+    "legacy": {
+      "labels": {
+        "A-A": "E",
+        "B-B": "F"
+      },
+      "leaders": [
+        {
+          "id": "Ra-D1"
+        },
+        {
+          "id": "Ra-D2"
+        },
+        {
+          "id": "Ra-D3"
+        },
+        {
+          "id": "Ra-D4"
+        },
+        {
+          "id": "Ra-D7"
+        },
+        {
+          "id": "Ra-shoulder-left",
+          "feature": "shoulder_x82"
+        },
+        {
+          "id": "Ra-shoulder-right",
+          "feature": "shoulder_x272"
+        },
+        {
+          "id": "Ra-face"
+        },
+        {
+          "id": "Axial",
+          "feature": "shoulder_x366"
+        },
+        {
+          "id": "Radial-D1",
+          "feature": "shaft_segment_1_axis"
+        },
+        {
+          "id": "Radial-D4",
+          "feature": "shaft_segment_4_axis"
+        },
+        {
+          "id": "Cyl-D3",
+          "feature": "bearing_seat_left_axis"
+        },
+        {
+          "id": "Cyl-D7",
+          "feature": "bearing_seat_right_axis"
+        },
+        {
+          "id": "A-A-side",
+          "section": "A-A"
+        },
+        {
+          "id": "A-A-floor",
+          "section": "A-A"
+        },
+        {
+          "id": "B-B-side",
+          "section": "B-B"
+        },
+        {
+          "id": "B-B-floor",
+          "section": "B-B"
+        }
+      ],
+      "gtol": {
+        "D3.cylinder": "bearing_seat_left_axis",
+        "D7.cylinder": "bearing_seat_right_axis",
+        "K1": "keyway_1",
+        "K4": "keyway_4",
+        "D1.cylinder": "shaft_segment_1_axis",
+        "D4.cylinder": "shaft_segment_4_axis",
+        "D6.end": "shoulder_x366"
+      },
+      "fits": {
+        "K1.width": "KeyWidthA",
+        "K4.width": "KeyWidthB",
+        "D1.cylinder": "D1",
+        "D3.cylinder": "D3",
+        "D4.cylinder": "D4",
+        "D7.cylinder": "D7"
+      },
+      "details": [
+        "shoulder_x132"
+      ],
+      "breakouts": [
+        "left.threaded"
+      ]
     }
   },
   "sources": {
@@ -804,29 +894,13 @@
     "/finishes/chamfers/1/distance_mm": "model-02-input.json",
     "/finishes/chamfers/1/angle_deg": "model-02-input.json",
     "/sheet/dpi": "01-SolidWorks/generate-engineering-drawing.ps1 L82",
-    "/axial_chain/0/start_mm": "drawing-02/axial-dimensions.json",
-    "/axial_chain/0/end_mm": "drawing-02/axial-dimensions.json",
     "/axial_chain/0/offset_mm": "drawing-02/axial-dimensions.json",
-    "/axial_chain/1/start_mm": "drawing-02/axial-dimensions.json",
-    "/axial_chain/1/end_mm": "drawing-02/axial-dimensions.json",
     "/axial_chain/1/offset_mm": "drawing-02/axial-dimensions.json",
-    "/axial_chain/2/start_mm": "drawing-02/axial-dimensions.json",
-    "/axial_chain/2/end_mm": "drawing-02/axial-dimensions.json",
     "/axial_chain/2/offset_mm": "drawing-02/axial-dimensions.json",
-    "/axial_chain/3/start_mm": "drawing-02/axial-dimensions.json",
-    "/axial_chain/3/end_mm": "drawing-02/axial-dimensions.json",
     "/axial_chain/3/offset_mm": "drawing-02/axial-dimensions.json",
-    "/axial_chain/4/start_mm": "drawing-02/axial-dimensions.json",
-    "/axial_chain/4/end_mm": "drawing-02/axial-dimensions.json",
     "/axial_chain/4/offset_mm": "drawing-02/axial-dimensions.json",
-    "/axial_chain/5/start_mm": "drawing-02/axial-dimensions.json",
-    "/axial_chain/5/end_mm": "drawing-02/axial-dimensions.json",
     "/axial_chain/5/offset_mm": "drawing-02/axial-dimensions.json",
-    "/axial_chain/6/start_mm": "drawing-02/axial-dimensions.json",
-    "/axial_chain/6/end_mm": "drawing-02/axial-dimensions.json",
     "/axial_chain/6/offset_mm": "drawing-02/axial-dimensions.json",
-    "/axial_chain/7/start_mm": "drawing-02/axial-dimensions.json",
-    "/axial_chain/7/end_mm": "drawing-02/axial-dimensions.json",
     "/axial_chain/7/offset_mm": "drawing-02/axial-dimensions.json",
     "/fits/0/upper": "drawing-02/drawing-parameters.json",
     "/fits/0/lower": "drawing-02/drawing-parameters.json",
@@ -860,56 +934,36 @@
     "/roughness_um/K4.floor": "drawing-02/drawing-parameters.json#/surface_roughness/10/value；drawing-02/leader-plan.json#/targets/16/roughness",
     "/roughness_um/remaining": "drawing-02/drawing-parameters.json#/surface_roughness/11/value",
     "/roughness_um/D4.cylinder": "drawing-02/leader-plan.json#/targets/3/roughness",
-    "/layout/lower_first/0": "drawing-02/leader-plan.json",
-    "/layout/lower_first/1": "drawing-02/leader-plan.json",
-    "/layout/lower_first/2": "drawing-02/leader-plan.json",
-    "/layout/targets/0/segment": "drawing-02/leader-plan.json",
     "/layout/targets/0/side": "drawing-02/leader-plan.json",
     "/layout/targets/0/fraction": "drawing-02/leader-plan.json",
-    "/layout/targets/1/segment": "drawing-02/leader-plan.json",
     "/layout/targets/1/side": "drawing-02/leader-plan.json",
     "/layout/targets/1/fraction": "drawing-02/leader-plan.json",
     "/layout/targets/2/fraction": "drawing-02/leader-plan.json",
-    "/layout/targets/2/segment": "drawing-02/leader-plan.json",
     "/layout/targets/2/side": "drawing-02/leader-plan.json",
-    "/layout/targets/3/segment": "drawing-02/leader-plan.json",
     "/layout/targets/3/side": "drawing-02/leader-plan.json",
     "/layout/targets/3/fraction": "drawing-02/leader-plan.json",
-    "/layout/targets/4/segment": "drawing-02/leader-plan.json",
     "/layout/targets/4/side": "drawing-02/leader-plan.json",
     "/layout/targets/4/fraction": "drawing-02/leader-plan.json",
-    "/layout/targets/5/segment": "drawing-02/leader-plan.json",
     "/layout/targets/5/side": "drawing-02/leader-plan.json",
-    "/layout/targets/6/segment": "drawing-02/leader-plan.json",
     "/layout/targets/6/side": "drawing-02/leader-plan.json",
-    "/layout/targets/7/segment": "drawing-02/leader-plan.json",
     "/layout/targets/7/side": "drawing-02/leader-plan.json",
     "/layout/targets/7/fraction": "drawing-02/leader-plan.json",
-    "/layout/targets/8/segment": "drawing-02/leader-plan.json",
     "/layout/targets/8/side": "drawing-02/leader-plan.json",
     "/layout/targets/8/fraction": "drawing-02/leader-plan.json",
-    "/layout/targets/9/segment": "drawing-02/leader-plan.json",
     "/layout/targets/9/side": "drawing-02/leader-plan.json",
     "/layout/targets/9/fraction": "drawing-02/leader-plan.json",
-    "/layout/targets/10/segment": "drawing-02/leader-plan.json",
     "/layout/targets/10/side": "drawing-02/leader-plan.json",
     "/layout/targets/10/fraction": "drawing-02/leader-plan.json",
     "/layout/targets/11/fraction": "drawing-02/leader-plan.json",
-    "/layout/targets/11/segment": "drawing-02/leader-plan.json",
     "/layout/targets/11/side": "drawing-02/leader-plan.json",
     "/layout/targets/12/fraction": "drawing-02/leader-plan.json",
-    "/layout/targets/12/segment": "drawing-02/leader-plan.json",
     "/layout/targets/12/side": "drawing-02/leader-plan.json",
-    "/layout/targets/13/segment": "drawing-02/leader-plan.json",
     "/layout/targets/13/side": "drawing-02/leader-plan.json",
     "/layout/targets/13/fraction": "drawing-02/leader-plan.json",
-    "/layout/targets/14/segment": "drawing-02/leader-plan.json",
     "/layout/targets/14/side": "drawing-02/leader-plan.json",
     "/layout/targets/14/fraction": "drawing-02/leader-plan.json",
-    "/layout/targets/15/segment": "drawing-02/leader-plan.json",
     "/layout/targets/15/side": "drawing-02/leader-plan.json",
     "/layout/targets/15/fraction": "drawing-02/leader-plan.json",
-    "/layout/targets/16/segment": "drawing-02/leader-plan.json",
     "/layout/targets/16/side": "drawing-02/leader-plan.json",
     "/layout/targets/16/fraction": "drawing-02/leader-plan.json",
     "/trace/base/total_length_mm": "shaft.json",

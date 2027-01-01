@@ -8,30 +8,30 @@
   "origin": "左端中心",
   "segments": [
     {
-      "id": "left",
+      "id": "D1",
       "diameter_mm": 28,
       "length_mm": 34
     },
     {
-      "id": "hub",
+      "id": "D2",
       "diameter_mm": 44,
       "length_mm": 68
     },
     {
-      "id": "seat",
+      "id": "D3",
       "diameter_mm": 36,
       "length_mm": 46
     },
     {
-      "id": "tail",
+      "id": "D4",
       "diameter_mm": 24,
       "length_mm": 32
     }
   ],
   "slots": [
     {
-      "id": "drive",
-      "segment": "hub",
+      "id": "K1",
+      "segment": "D2",
       "form": "A",
       "direction": "+Y",
       "start_x_mm": 46,
@@ -50,7 +50,7 @@
     "end": "left",
     "sections": [
       {
-        "slot": "drive",
+        "slot": "K1",
         "label": "E",
         "station": "straight_midpoint"
       }
@@ -65,33 +65,45 @@
     "dpi": 220
   },
   "axial_chain": [
-    "left.length",
-    "hub.length",
-    "seat.length",
-    "overall"
+    {
+      "start": "D1.start",
+      "end": "D1.end"
+    },
+    {
+      "start": "D2.start",
+      "end": "D2.end"
+    },
+    {
+      "start": "D3.start",
+      "end": "D3.end"
+    },
+    {
+      "start": "D1.start",
+      "end": "D4.end"
+    }
   ],
   "slot_dimensions": [
-    "length",
-    "start_from_segment",
-    "width",
-    "diameter_minus_depth"
+    "K1.length",
+    "K1.start_from_segment",
+    "K1.width",
+    "K1.diameter_minus_depth"
   ],
   "fits": [],
   "datums": {
-    "A": "seat.axis"
+    "A": "D3.axis"
   },
   "gtol": [
     {
-      "target": "tail.cylinder",
+      "target": "D4.cylinder",
       "kind": "circular_runout",
       "datum": "A",
       "mm": 0.03
     }
   ],
   "roughness_um": {
-    "seat.cylinder": 1.6,
-    "drive.floor": 6.3,
-    "drive.sides": 3.2,
+    "D3.cylinder": 1.6,
+    "K1.floor": 6.3,
+    "K1.sides": 3.2,
     "remaining": 12.5
   },
   "technical": [
@@ -121,9 +133,9 @@
     "/slots/0/depth_mm": "测试设定",
     "/sheet/dpi": "测试设定",
     "/gtol/0/mm": "测试设定",
-    "/roughness_um/seat.cylinder": "测试设定",
-    "/roughness_um/drive.floor": "测试设定",
-    "/roughness_um/drive.sides": "测试设定",
+    "/roughness_um/D3.cylinder": "测试设定",
+    "/roughness_um/K1.floor": "测试设定",
+    "/roughness_um/K1.sides": "测试设定",
     "/roughness_um/remaining": "测试设定",
     "/sheet/template": "测试设定",
     "/sheet/scale": "测试设定"

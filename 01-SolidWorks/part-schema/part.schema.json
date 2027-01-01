@@ -181,11 +181,21 @@
           },
           "depth_mm": {
             "type": "number"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "end": {
+            "type": "string",
+            "minLength": 1
           }
         },
         "required": [
           "kind",
-          "location_yz_mm"
+          "location_yz_mm",
+          "id",
+          "end"
         ],
         "additionalProperties": false,
         "if": {
@@ -357,36 +367,30 @@
     "axial_chain": {
       "type": "array",
       "items": {
-        "anyOf": [
-          {
+        "type": "object",
+        "properties": {
+          "start": {
             "type": "string",
             "minLength": 1
           },
-          {
-            "type": "object",
-            "properties": {
-              "start_mm": {
-                "type": "number"
-              },
-              "end_mm": {
-                "type": "number"
-              },
-              "offset_mm": {
-                "type": "number"
-              },
-              "reference": {
-                "type": "boolean"
-              }
-            },
-            "required": [
-              "start_mm",
-              "end_mm",
-              "offset_mm"
-            ],
-            "additionalProperties": false
+          "end": {
+            "type": "string",
+            "minLength": 1
+          },
+          "offset_mm": {
+            "type": "number"
+          },
+          "reference": {
+            "type": "boolean"
           }
-        ]
-      }
+        },
+        "required": [
+          "start",
+          "end"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
     },
     "slot_dimensions": {
       "type": "array",
@@ -491,24 +495,6 @@
     "layout": {
       "type": "object",
       "properties": {
-        "section_labels": {
-          "type": "object",
-          "properties": {
-            "A-A": {
-              "type": "string",
-              "minLength": 1
-            },
-            "B-B": {
-              "type": "string",
-              "minLength": 1
-            }
-          },
-          "required": [
-            "A-A",
-            "B-B"
-          ],
-          "additionalProperties": false
-        },
         "shaft": {
           "type": "string",
           "minLength": 1
@@ -520,7 +506,8 @@
         "lower_first": {
           "type": "array",
           "items": {
-            "type": "number"
+            "type": "string",
+            "minLength": 1
           }
         },
         "targets": {
@@ -533,7 +520,8 @@
                 "minLength": 1
               },
               "segment": {
-                "type": "number"
+                "type": "string",
+                "minLength": 1
               },
               "side": {
                 "type": "number"
@@ -552,14 +540,6 @@
               "face": {
                 "type": "string",
                 "minLength": 1
-              },
-              "feature": {
-                "type": "string",
-                "minLength": 1
-              },
-              "section": {
-                "type": "string",
-                "minLength": 1
               }
             },
             "required": [
@@ -567,14 +547,14 @@
               "segment",
               "side",
               "kind",
-              "symbol"
+              "symbol",
+              "face"
             ],
             "additionalProperties": false
           }
         }
       },
       "required": [
-        "section_labels",
         "shaft",
         "features",
         "lower_first",
@@ -839,6 +819,90 @@
           },
           "required": [
             "D4.cylinder"
+          ],
+          "additionalProperties": false
+        },
+        "legacy": {
+          "type": "object",
+          "properties": {
+            "labels": {
+              "type": "object",
+              "properties": {
+                "A-A": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "B-B": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "A-A",
+                "B-B"
+              ],
+              "additionalProperties": false
+            },
+            "leaders": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "feature": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "section": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "gtol": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "fits": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "details": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "breakouts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "labels",
+            "leaders",
+            "gtol",
+            "fits",
+            "details",
+            "breakouts"
           ],
           "additionalProperties": false
         }
