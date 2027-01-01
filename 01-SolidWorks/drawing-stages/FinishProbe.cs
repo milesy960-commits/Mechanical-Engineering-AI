@@ -41,6 +41,28 @@ public static class FinishProbe
         log.WriteLine("Surface roughness readback "+content);
         Require((content??"").Contains(ra),"Wrong surface roughness readback.");
     }
+    static void GeneralFinish(IModelDoc2 doc,string config,double width,TextWriter log)
+    {
+        double x=width-0.082, y=0.078;
+        string ra="Ra "+DrawingParameterConfig.GeneralRa(config);
+        for(int i=0;i<2;i++)
+        {
+            doc.ClearSelection2(true);
+            int kind=(int)(i==0?swSFSymType_e.swSFMachining_Req:swSFSymType_e.swSFBasic);
+            var sf=(ISFSymbol)doc.Extension.InsertSurfaceFinishSymbol3(kind,(int)swLeaderStyle_e.swNO_LEADER,
+                x+i*0.031,y,0,0,(int)swArrowStyle_e.swCLOSED_ARROWHEAD,"","","","",i==0?ra:"","","");
+            Require(sf!=null,"Cannot place sheet finish "+i);
+            if(i==0) sf.SetText((int)swSurfaceFinishSymbolText_e.swSFSymbolRoughnessValue1,ra);
+            Require(((IAnnotation)sf.GetAnnotation()).SetPosition2(x+i*0.031,y,0),"Sheet finish position");
+            log.WriteLine("GENERAL inserted "+sf.GetSymbolType());
+        }
+        doc.ClearSelection2(true);
+        TechNote(doc,"(",x+0.024,y+0.006);
+        doc.ClearSelection2(true);
+        TechNote(doc,")",x+0.038,y+0.006);
+        doc.ClearSelection2(true);
+    }
+
     static void TechNote(IModelDoc2 doc,string text,double x,double y)
     {
         var note=(INote)doc.InsertNote(text);
@@ -127,6 +149,7 @@ public static class FinishProbe
             }
             doc.ClearSelection2(true);
             drawing.ActivateView("");
+            GeneralFinish(doc,parameterJson,props[5],log);
             var requirements = DrawingParameterConfig.TechnicalRequirements(parameterJson);
             var numbered = new System.Text.StringBuilder("技术要求");
             for (int i = 0; i < requirements.Length; i++) numbered.Append("\n").Append(i + 1).Append(". ").Append(requirements[i]);

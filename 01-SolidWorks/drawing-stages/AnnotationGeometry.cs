@@ -140,6 +140,7 @@ public sealed class AnnotationGeometry
         }
         var map=layout.datumDims;
         var ids=layout.plan.Identify(view,true);
+        var bore=DrawingParameterConfig.ReadBore(path,view,log);
         for(var a=view.GetFirstAnnotation3();a!=null;a=a.GetNext3())
         {
             var obj=a.GetSpecificAnnotation();
@@ -174,6 +175,7 @@ public sealed class AnnotationGeometry
                     if(t.kind=="face" && t.symbol=="Ra" && layout.plan.Outside(t)>0 &&
                        map[letter]=="D"+(t.segment+1))
                         x=layout.plan.Project(view,t).X+0.031;
+                if(bore!=null && map[letter]=="D1") x=ClearanceX(view,bore)+0.002;
                 Need(dim.SetPosition2(x,y,0),"Cannot place "+map[letter]);
                 line=new Vertical(dim);
                 double outside=up?line.High+0.009:line.Low-0.009;
@@ -493,6 +495,11 @@ public sealed class AnnotationGeometry
                 Check(caption.Replace(" ","")=="Ra"+t.roughness,"GB_RA "+t.id+" display="+caption+" expected=Ra"+t.roughness);
             measured.Add(t.id);
             var b=plan.Project(v,t);
+            if(t.kind=="floor")
+            {
+                double separation=Math.Abs(h[1]-(b.Lo+b.Hi)/2);
+                Check(separation>0.001,"FLOOR_CENTER "+t.id+" distance_mm="+Mm(separation));
+            }
             if(t.symbol=="Ra")
             {
                 var pts=a.GetLeaderPointsAtIndex(0) as double[];
@@ -606,7 +613,7 @@ public sealed class AnnotationGeometry
             Check(Math.Abs(actual-expected)<1e-9,"FRAME_VALUE "+feature+" "+kind+" "+actual.ToString("F3",CultureInfo.InvariantCulture));
         }
 
-        if(surface || obj is IGtol) Landing(v,a,data,label.Substring(id.Length+1).Trim(),dims);
+        if((surface && a.GetLeaderCount()>0) || obj is IGtol) Landing(v,a,data,label.Substring(id.Length+1).Trim(),dims);
         var local=new List<Stroke>();
         if(!dim)
         {
@@ -766,6 +773,72 @@ public sealed class AnnotationGeometry
             marks.Count,fixedText.Count,lines.Count,leaders.Count);
     }
 
+    static string Compact(string value)
+    {
+        return System.Text.RegularExpressions.Regex.Replace(value??"", @"\s+", "");
+    }
+
+    // The circular local section produced by ReviseFeaturedMain is centred
+    // halfway along the drill. Reserve its full projected axial extent.
+    static double ClearanceX(IView v,DrawingParameterConfig.Bore b)
+    {
+        var m=(double[])v.ModelToViewTransform.ArrayData;
+        return m[9]+(b.total+b.diameter*0.75)*v.ScaleDecimal/1000;
+    }
+
+    void SheetChecks(IView sheet,IView main,IDrawingDoc drawing)
+    {
+        var bore=DrawingParameterConfig.ReadBore(config,main,log);
+        if(bore==null) return;
+        var props=(double[])drawing.IGetCurrentSheet().GetProperties2();
+        var required=DrawingParameterConfig.TechnicalRequirements(config);
+        var expected="技术要求";
+        for(int i=0;i<required.Length;i++) expected+=(i+1)+". "+required[i];
+        bool tech=false,hole=false;
+        double ra=0,basic=0,left=0,right=0;
+        var general=DrawingParameterConfig.GeneralRa(config);
+        for(var v=sheet;v!=null;v=(IView)v.GetNextView())
+        {
+            if(v!=sheet)
+            {
+                log.WriteLine("VIEW QUALITY "+v.Name+" mode="+v.GetDisplayMode2()+" faceted="+v.GetFacettedHlrDisplay());
+                Check(!v.GetFacettedHlrDisplay(),"HIGH_QUALITY "+v.Name);
+            }
+            for(var a=v.GetFirstAnnotation3();a!=null;a=a.GetNext3())
+            {
+                var obj=a.GetSpecificAnnotation();
+                if(!(obj is INote || obj is ISFSymbol)) continue;
+                if(a.OwnerType==(int)swAnnotationOwner_e.swAnnotationOwner_DrawingTemplate) continue;
+                var pos=(double[])a.GetPosition();
+                if(obj is INote)
+                {
+                    var note=Compact(((INote)obj).GetText());
+                    if(note.StartsWith("技术要求")) tech=note==Compact(expected);
+                    if(note==Compact(bore.text) && !a.IsDangling() && a.GetAttachedEntityCount3()>0) hole=true;
+                    if(note=="(") left=pos[0];
+                    if(note==")") right=pos[0];
+                    if(note.Contains("深") || note.Contains("技术要求") || note=="(" || note==")")
+                        log.WriteLine("SHEET NOTE "+note+" xy="+Mm(pos));
+                }
+                else if(a.GetLeaderCount()==0)
+                {
+                    var sf=(ISFSymbol)obj;
+                    string caption=Compact(Caption((IDisplayData)a.GetDisplayData()));
+                    log.WriteLine("GENERAL SF type="+sf.GetSymbolType()+" value="+caption+" xy="+Mm(pos));
+                    if(pos[0]<props[5]-0.19 || pos[1]<0.066 || pos[1]>0.106) continue;
+                    if(sf.GetSymbolType()==(int)swSFSymType_e.swSFBasic && caption=="") basic=pos[0];
+                    if(caption=="Ra"+general) ra=pos[0];
+                }
+            }
+        }
+        Check(tech,"TECH_CONTENT numbered="+required.Length);
+        Check(hole,"HOLE_NOTE "+Compact(bore.text)+" cylinder_mm="+bore.actual);
+        Check(ra>0 && ra<left && left<basic && basic<right,"GENERAL_FINISH Ra"+general);
+        var dim=new Vertical(Dimensions(main)["D1"]);
+        var edge=ClearanceX(main,bore);
+        Check(dim.X>edge+Eps,"BREAKOUT_DIM D1 line_edge_mm="+Mm(dim.X,edge));
+    }
+
     public static void Validate(IDrawingDoc drawing,string path,TextWriter writer,string phase)
     {
         var check=new AnnotationGeometry(path,writer);
@@ -774,6 +847,7 @@ public sealed class AnnotationGeometry
         var sheet=(IView)drawing.GetFirstView();
         var main=(IView)sheet.GetNextView();
         check.shaftView=main.Name;
+        check.SheetChecks(sheet,main,drawing);
         for(var v=sheet;v!=null;v=(IView)v.GetNextView())
         {
             if(v!=sheet) check.Contour(v);

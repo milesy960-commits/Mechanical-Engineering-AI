@@ -1,5 +1,8 @@
 {
-  "section_labels": { "A-A": "E", "B-B": "F" },
+  "section_labels": {
+    "A-A": "E",
+    "B-B": "F"
+  },
   "shaft": "../shaft.json",
   "features": "../model-02-input.json",
   "lower_first": [
@@ -91,7 +94,7 @@
       "id": "Radial-D1",
       "segment": 1,
       "side": -1,
-      "fraction": 0.59,
+      "fraction": 0.225,
       "kind": "cylinder",
       "symbol": "SRUN",
       "feature": "shaft_segment_1_axis"
@@ -137,7 +140,7 @@
       "id": "A-A-floor",
       "segment": 1,
       "side": 1,
-      "fraction": 0.5,
+      "fraction": 0.68,
       "kind": "floor",
       "section": "A-A",
       "symbol": "Ra",
@@ -157,7 +160,7 @@
       "id": "B-B-floor",
       "segment": 4,
       "side": 1,
-      "fraction": 0.5,
+      "fraction": 0.68,
       "kind": "floor",
       "section": "B-B",
       "symbol": "Ra",

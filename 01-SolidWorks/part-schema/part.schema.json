@@ -798,6 +798,30 @@
                 ],
                 "additionalProperties": false
               }
+            },
+            "hole_annotation": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "feature",
+                "fit",
+                "cylinder_depth_mm",
+                "tolerance_mm"
+              ],
+              "properties": {
+                "feature": {
+                  "type": "string"
+                },
+                "fit": {
+                  "type": "string"
+                },
+                "cylinder_depth_mm": {
+                  "type": "number"
+                },
+                "tolerance_mm": {
+                  "type": "number"
+                }
+              }
             }
           },
           "required": [

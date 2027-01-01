@@ -47,7 +47,7 @@ try {
     $stageSources = @((Join-Path $PSScriptRoot ($Stage + '.cs')), (Join-Path $PSScriptRoot 'DrawingLayout.cs'))
     $references = @($dlls + 'System.dll')
     $withGeometry = $Stage -in 'PrintLayoutFix','ExportFinalProbe'
-    $withParameters = $withGeometry -or $Stage -in 'FinishProbe','GdtProbe','DwgLayoutProbe'
+    $withParameters = $withGeometry -or $Stage -in 'FinishProbe','GdtProbe','DwgLayoutProbe','HoleAnnotationProbe'
     if ($withGeometry) { $stageSources += Join-Path $PSScriptRoot 'AnnotationGeometry.cs' }
     if ($withParameters) {
         $stageSources += Join-Path $PSScriptRoot 'DrawingParameterConfig.cs'

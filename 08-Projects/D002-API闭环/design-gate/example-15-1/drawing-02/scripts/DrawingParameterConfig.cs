@@ -1,10 +1,66 @@
 using System;
+using SolidWorks.Interop.sldworks;
 using System.Collections.Generic;
 using System.IO;
 using System.Web.Script.Serialization;
 
 public static class DrawingParameterConfig
 {
+    public sealed class Bore
+    {
+        public string feature,fit;
+        public double cylinder_depth_mm,tolerance_mm;
+        public double actual,diameter,total;
+        public string text;
+    }
+
+    public static string GeneralRa(string path)
+    {
+        foreach(Dictionary<string,object> row in (object[])Load(path)["surface_roughness"])
+            if((string)row["feature"]=="other_surfaces")
+                return Convert.ToDouble(row["value"]).ToString("0.###",System.Globalization.CultureInfo.InvariantCulture);
+        throw new InvalidDataException("Missing general finish");
+    }
+
+    public static Bore ReadBore(string path, SolidWorks.Interop.sldworks.IView view, TextWriter log)
+    {
+        var root=Load(path);
+        if(!root.ContainsKey("hole_annotation")) return null;
+        var json=new JavaScriptSerializer();
+        var b=json.Deserialize<Bore>(json.Serialize(root["hole_annotation"]));
+        var part=(IPartDoc)view.ReferencedDocument;
+        var feature=(IFeature)part.FeatureByName(b.feature);
+        var def=(IWizardHoleFeatureData2)feature.GetDefinition();
+        double max=0;
+        foreach(IFace2 face in (Array)feature.GetFaces())
+        {
+            var surface=(ISurface)face.GetSurface();
+            max=Math.Max(max,((double[])face.GetBox())[3]);
+            if(!surface.IsCylinder()) continue;
+            var cyl=(double[])surface.CylinderParams;
+            if(Math.Abs(cyl[3])<0.999999 || Math.Abs(cyl[1])+Math.Abs(cyl[2])>1e-8) continue;
+            double lo=double.PositiveInfinity,hi=double.NegativeInfinity;
+            foreach(IEdge edge in (Array)face.GetEdges())
+            {
+                var curve=(ICurve)edge.GetCurve();
+                if(!curve.IsCircle()) continue;
+                var ring=(double[])curve.CircleParams;
+                lo=Math.Min(lo,ring[0]); hi=Math.Max(hi,ring[0]);
+            }
+            if(hi-lo>b.actual/1000) { b.actual=(hi-lo)*1000; b.diameter=cyl[6]*2000; }
+        }
+        b.total=max*1000;
+        b.text=String.Format(System.Globalization.CultureInfo.InvariantCulture,
+            "{0}-{1}  有效深 {2:0.###}\n底孔 Φ{3:0.###} 孔深 {4:0.###}",
+            def.FastenerSize,b.fit,def.ThreadDepth*1000,b.diameter,b.cylinder_depth_mm);
+        log.WriteLine("BORE feature={0} cylinder_mm={1:R} total_mm={2:R} callout={3} tolerance_mm={4}",
+            b.feature,b.actual,b.total,b.text.Replace("\n"," "),b.tolerance_mm);
+        if(!(b.actual>0 && b.tolerance_mm>0 && b.tolerance_mm<=0.05 &&
+             Math.Abs(b.actual-b.cylinder_depth_mm)<=b.tolerance_mm))
+            throw new InvalidDataException("Cylinder depth mismatch");
+        return b;
+    }
+
     public sealed class GeometricTolerance
     {
         public string feature;
