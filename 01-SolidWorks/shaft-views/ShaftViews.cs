@@ -463,6 +463,11 @@ public static class ShaftViews
 
     static bool CenterPattern(IView v,double diameter,TextWriter log)
     {
+        bool clear=true;
+        for(var mark=v.GetFirstCenterMark();mark!=null;mark=mark.GetNext()) {
+            log.WriteLine("CENTER MARK "+v.Name+" extensions="+mark.ShowLines+" size="+mark.Size);
+            clear &= !mark.ShowLines && mark.Size<=.0021;
+        }
         var strokes=new List<double[]>();
         foreach(ISketchSegment seg in (Array)((ISketch)v.GetSketch()).GetSketchSegments()) {
             var line=seg as ISketchLine;
@@ -495,7 +500,7 @@ public static class ShaftViews
             }
             if(Math.Abs(spans[spans.Count-1][1]-spans[0][0]-diameter-.006)>Epsilon)return false;
         }
-        return true;
+        return clear;
     }
 
     static Dictionary<string,bool> Measure(IModelDoc2 doc,Plan plan,TextWriter log)
@@ -719,6 +724,13 @@ public static class ShaftViews
                 v.SetDisplayMode3(false,(int)swDisplayMode_e.swHIDDEN,false,false);
             doc.ForceRebuild3(false);
             Axis(doc,drawing,math,main,false,len);
+            // Keep the small cross at each hole, suppress the automatic extension
+            // lines which otherwise fill the gaps in the plotted dash-dot axes.
+            for(var mark=end.GetFirstCenterMark();mark!=null;mark=mark.GetNext()) {
+                mark.UseDocDisplaySettings=false;
+                mark.ShowLines=false;
+                mark.Size=.002;
+            }
             Axis(doc,drawing,math,end,true,max);
             for(int i=0;i<sections.Count;i++) {
                 var s=plan.cuts[i];var sec=sections[i];
