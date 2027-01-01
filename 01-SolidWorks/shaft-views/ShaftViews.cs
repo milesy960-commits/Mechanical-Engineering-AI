@@ -690,6 +690,12 @@ public static class ShaftViews
                 (int)swUserPreferenceIntegerValue_e.swDetailingDimTrailingZero,
                 (int)swUserPreferenceOption_e.swDetailingNoOptionSpecified,
                 (int)swDetailingDimTrailingZero_e.swDimRemoveTrailingZeroes),"Trailing zero display");
+            int opt=(int)swUserPreferenceOption_e.swDetailingNoOptionSpecified;
+            var ext=doc.Extension;
+            Require(ext.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDetailingCenterMarkShowLines,opt,false),
+                "Center mark extension preference");
+            Require(ext.SetUserPreferenceDouble((int)swUserPreferenceDoubleValue_e.swDetailingCenterMarkSize,opt,.002),
+                "Center mark size preference");
             double max=0;
             foreach(var seg in plan.segments)max=Math.Max(max,seg[2]);
             double len=plan.segments[plan.segments.Length-1][1];
