@@ -77,4 +77,4 @@ cuts = [next(s for s in slots if s["id"]==r["slot"]) for r in views["sections"]]
 out=run/"views"
 out.mkdir()
 (out/"plan.json").write_text(json.dumps(dict(segments=segments,chain=chain,slots=slots,cuts=cuts,
-    expected=expected,title=part["id"],dpi=sheet["dpi"]),indent=2),"utf8")
+    expected=expected,title=part["title"],id=part["id"],material=part["material"],dpi=sheet["dpi"]),indent=2),"utf8")

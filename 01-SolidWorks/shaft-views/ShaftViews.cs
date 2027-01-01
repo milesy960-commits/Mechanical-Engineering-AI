@@ -19,7 +19,7 @@ public static class ShaftViews
         public string[] dims;
     }
     public class Plan {
-        public string title;
+        public string title,id,material;
         public double[][] segments,chain;
         public Slot[] slots,cuts;
         public Dictionary<string,double> expected;
@@ -320,6 +320,24 @@ public static class ShaftViews
         return section;
     }
 
+    // Explicit gaps keep short axes legible even if the template dash pitch exceeds the view.
+    static IEnumerable<double[]> Pattern(double diameter)
+    {
+        double length=diameter+.006;
+        int pairs=Math.Max(1,(int)Math.Round(length/.028));
+        double pitch=length/(2*pairs+1);
+        for(int j=0;j<=2*pairs;j++) {
+            double x=j*pitch;
+            yield return new[]{(x+(j==0?0:.0018))/length,(x+pitch-(j==2*pairs?0:.0018))/length};
+            if(j<2*pairs)yield return new[]{(x+pitch-.0005)/length,(x+pitch+.0005)/length};
+        }
+    }
+    static IAnnotation SectionTitle(IView view)
+    {
+        for(var a=view.GetFirstAnnotation3();a!=null;a=a.GetNext3())
+            if(a.GetSpecificAnnotation() is INote && a.GetLeaderCount()==0)return a;
+        return null;
+    }
     static void Axis(IModelDoc2 doc, IDrawingDoc drawing, IMathUtility math, IView v, bool cross, double span)
     {
         doc.ClearSelection2(true);
@@ -334,6 +352,18 @@ public static class ShaftViews
             for(int i=0;i<(cross?2:1);i++) {
                 var a=ViewSketchPoint(math,v,i==0?new[]{b[0]-.003,y}:new[]{x,b[1]-.003});
                 var c=ViewSketchPoint(math,v,i==0?new[]{b[2]+.003,y}:new[]{x,b[3]+.003});
+                if(cross) {
+                    foreach(var interval in Pattern(span)) {
+                        double u=interval[0],w=interval[1];
+                        var dash=sk.CreateLine(a[0]+u*(c[0]-a[0]),a[1]+u*(c[1]-a[1]),0,
+                            a[0]+w*(c[0]-a[0]),a[1]+w*(c[1]-a[1]),0);
+                        Require(dash!=null,"Center stroke");
+                        // Do not apply a second dash pattern to an individual stroke.
+                        dash.Style=(int)swLineStyles_e.swLineCONTINUOUS;
+                        dash.Width=(int)swLineWeights_e.swLW_THIN;
+                    }
+                    continue;
+                }
                 var line=sk.CreateLine(a[0],a[1],0,c[0],c[1],0);
                 Require(line!=null,"Missing centerline");
                 line.Style=(int)swLineStyles_e.swLineCENTER;
@@ -414,13 +444,149 @@ public static class ShaftViews
             return x<=b.r+gap && b.x<=r+gap && y<=b.t+gap && b.y<=t+gap;
         }
     }
+    // GB A2 sheet-format cells, measured from the right edge in sheet metres.
+    static bool Cell(IView sheet,string expected,double x,double y,double r,double top,TextWriter log)
+    {
+        foreach(INote n in (Array)sheet.GetNotes()) {
+            var a=(IAnnotation)n.GetAnnotation();
+            var p=(double[])a.GetPosition();
+            if(p[0]<=x || p[0]>=r || p[1]<=y || p[1]>=top)continue;
+            var box=(double[])n.GetExtent();
+            string actual=n.GetText().Trim();
+            log.WriteLine("CELL expected="+expected+" actual="+actual+" extent="+String.Join(",",box));
+            if(actual==expected && (box[0]<=x || box[3]>=r || box[1]<=y || box[4]>=top))
+                throw new InvalidDataException("Title overflow: "+expected);
+            return actual==expected;
+        }
+        return false;
+    }
+
+    static bool CenterPattern(IView v,double diameter,TextWriter log)
+    {
+        var strokes=new List<double[]>();
+        foreach(ISketchSegment seg in (Array)((ISketch)v.GetSketch()).GetSketchSegments()) {
+            var line=seg as ISketchLine;
+            if(line==null)continue;
+            if(seg.Style!=(int)swLineStyles_e.swLineCONTINUOUS &&
+               seg.Style!=(int)swLineStyles_e.swLineCENTER)continue;
+            if(seg.Style==(int)swLineStyles_e.swLineCENTER)
+                log.WriteLine("Legacy template-dependent center stroke "+seg.GetLength());
+            var a=(ISketchPoint)line.GetStartPoint2();
+            var b=(ISketchPoint)line.GetEndPoint2();
+            strokes.Add(new[]{a.X,a.Y,b.X,b.Y});
+        }
+        log.WriteLine("PATTERN "+v.Name+" strokes="+strokes.Count);
+        for(int axis=0;axis<2;axis++) {
+            var spans=new List<double[]>();
+            foreach(var s in strokes) {
+                int k=1-axis;
+                if(Math.Abs(s[k]-s[k+2])>Epsilon)continue;
+                spans.Add(new[]{Math.Min(s[axis],s[axis+2]),Math.Max(s[axis],s[axis+2]),s[k]});
+            }
+            spans.Sort((a,b)=>a[0].CompareTo(b[0]));
+            if(spans.Count<5 || spans.Count%2==0)return false;
+            for(int j=0;j<spans.Count;j++) {
+                double len=spans[j][1]-spans[j][0];
+                if(j%2==0?len<.005:(len<.0005 || len>.002))return false;
+                if(j>0) {
+                    double gap=spans[j][0]-spans[j-1][1];
+                    if(gap<.0008 || gap>.002 || Math.Abs(spans[j][2]-spans[0][2])>Epsilon)return false;
+                }
+            }
+            if(Math.Abs(spans[spans.Count-1][1]-spans[0][0]-diameter-.006)>Epsilon)return false;
+        }
+        return true;
+    }
+
+    static Dictionary<string,bool> Measure(IModelDoc2 doc,Plan plan,TextWriter log)
+    {
+        var dr=(IDrawingDoc)doc;
+        var sheet=(IView)dr.GetFirstView();
+        double right=((double[])dr.IGetCurrentSheet().GetProperties2())[5]-.010;
+        bool fields=Cell(sheet,plan.title,right-.050,.028,right,.048,log)
+            & Cell(sheet,plan.id,right-.050,.019,right,.028,log)
+            & Cell(sheet,plan.material,right-.100,.048,right-.050,.066,log);
+        bool pattern=true,close=true,hidden=true;
+        var views=new List<Box>();
+        var lanes=new List<Box>();
+        var dims=new List<Box>();
+        int index=0;
+        double max=0;
+        foreach(var seg in plan.segments)max=Math.Max(max,seg[2]);
+        for(var v=(IView)sheet.GetNextView();v!=null;v=(IView)v.GetNextView()) {
+            var p=(double[])v.Position;
+            double d=index<2?max:plan.cuts[index-2].diameter;
+            double w=index==0?plan.segments[plan.segments.Length-1][1]:d;
+            views.Add(new Box(v.Name,p[0]-w/2,p[1]-d/2,p[0]+w/2,p[1]+d/2));
+            if(index<2) {
+                log.WriteLine("MODE "+v.Name+" "+v.GetDisplayMode2());
+                hidden &= v.GetDisplayMode2()==(int)swDisplayMode_e.swHIDDEN;
+            }
+            if(index>0)pattern &= CenterPattern(v,d,log);
+            if(index>1) {
+                var title=SectionTitle(v);
+                if(title==null)close=false;
+                else {
+                    var rect=(double[])((INote)title.GetSpecificAnnotation()).GetExtent();
+                    double y=p[1]+d/2,gap=rect[1]-y;
+                    log.WriteLine("LABEL "+v.Name+" gap_mm="+gap*1000);
+                    close &= gap>=.004 && gap<=.009 && Math.Abs((rect[0]+rect[3])/2-p[0])<.002;
+                    lanes.Add(new Box(v.Name,rect[0],y,rect[3],rect[4]));
+                }
+            }
+            for(var dim=v.GetFirstDisplayDimension5();dim!=null;dim=dim.GetNext5()) {
+                var a=(IAnnotation)dim.GetAnnotation();
+                var data=(IDisplayData)a.GetDisplayData();
+                for(int i=0;i<data.GetLineCount();i++) {
+                    var l=(double[])data.GetLineAtIndex3(i);
+                    dims.Add(new Box(a.GetName(),l[4],l[5],l[7],l[8]));
+                }
+            }
+            index++;
+        }
+        foreach(var lane in lanes) {
+            foreach(var b in views)if(b.owner!=lane.owner && lane.Hits(b))close=false;
+            foreach(var b in dims)if(lane.Hits(b))close=false;
+        }
+        Require(index==plan.cuts.Length+2,"View count");
+        return new Dictionary<string,bool>{{"TITLE",fields},{"AXIS",pattern},{"LABEL",close},{"HLR",hidden}};
+    }
+
+    public static List<string> Failures(Dictionary<string,bool> facts)
+    {
+        var errors=new List<string>();
+        if(!facts["TITLE"])errors.Add("TITLE");
+        if(!facts["AXIS"])errors.Add("AXIS");
+        if(!facts["LABEL"])errors.Add("LABEL");
+        if(!facts["HLR"])errors.Add("HLR");
+        return errors;
+    }
+
+    static void Gate(IModelDoc2 doc,Plan plan,TextWriter log)
+    {
+        var facts=Measure(doc,plan,log);
+        var errors=Failures(facts);
+        log.WriteLine("CHECK "+new JavaScriptSerializer().Serialize(facts));
+        Require(errors.Count==0,"Rejected before export: "+String.Join(",",errors));
+    }
+    public static void TestOriginal(string file,string config,TextWriter log)
+    {
+        var app=(ISldWorks)AppDomain.CurrentDomain.GetData("DrawingOwnedSolidWorks");
+        var plan=new JavaScriptSerializer().Deserialize<Plan>(File.ReadAllText(config));
+        int err=0,warn=0;
+        var doc=(IModelDoc2)app.OpenDoc6(file,3,3,"",ref err,ref warn);
+        Require(doc!=null && err==0,"Cannot read original");
+        try { Gate(doc,plan,log); }
+        finally {app.CloseDoc(doc.GetTitle());}
+    }
     static string Inspect(IModelDoc2 doc,Plan plan,TextWriter log)
     {
         var drawing=(IDrawingDoc)doc;
         var sheet=(IView)drawing.GetFirstView();
+        Gate(doc,plan,log);
         bool marked=false;
         foreach(INote n in (Array)sheet.GetNotes())
-            if(n.GetText()==plan.title+"    中间稿，不用于制造")marked=true;
+            if(n.GetText()==plan.id+"    中间稿，不用于制造")marked=true;
         Require(marked,"Draft note missing");
         var texts=new List<Box>();
         var obstacles=new List<Box>();
@@ -456,8 +622,8 @@ public static class ShaftViews
             int axes=0;
             foreach(ISketchSegment segment in (Array)((ISketch)v.GetSketch()).GetSketchSegments())
                 if(segment.Style==(int)swLineStyles_e.swLineCENTER)axes++;
-            Require(axes>=(count==1?1:2),"Missing axis in "+v.Name);
-            log.WriteLine("AXES "+v.Name+" "+axes);
+            if(count==1)Require(axes>=1,"Missing axis in "+v.Name);
+            log.WriteLine("AXES "+v.Name+" "+(count==1?axes.ToString():"verified X and Y dash-dot strokes"));
             for(var dim=v.GetFirstDisplayDimension5();dim!=null;dim=dim.GetNext5()) {
                 var a=(IAnnotation)dim.GetAnnotation();
                 string key=a.GetName();
@@ -476,7 +642,9 @@ public static class ShaftViews
                     var xy=(double[])data.GetTextPositionAtIndex(i);
                     double w=data.GetTextInBoxWidthAtIndex(i),h=data.GetTextHeightAtIndex(i),angle=data.GetTextAngleAtIndex(i);
                     Require(h>0 && w>0,"Missing text extent");
-                    if(!String.IsNullOrWhiteSpace(data.GetTextAtIndex(i))) {
+                    string visible=data.GetTextAtIndex(i)??"";
+                    Require(!System.Text.RegularExpressions.Regex.IsMatch(visible,@"[.,]\d*0\s*\)?$"),"Trailing zero: "+visible);
+                    if(!String.IsNullOrWhiteSpace(visible)) {
                         var text=new Box(key,xy[0],xy[1],xy[0]+w*Math.Cos(angle)-h*Math.Sin(angle),
                             xy[1]+w*Math.Sin(angle)+h*Math.Cos(angle));
                         texts.Add(text);obstacles.Add(text);
@@ -513,6 +681,10 @@ public static class ShaftViews
         bool old=app.GetUserPreferenceToggle(toggle);
         try {
             app.SetUserPreferenceToggle(toggle,false);
+            Require(doc.Extension.SetUserPreferenceInteger(
+                (int)swUserPreferenceIntegerValue_e.swDetailingDimTrailingZero,
+                (int)swUserPreferenceOption_e.swDetailingNoOptionSpecified,
+                (int)swDetailingDimTrailingZero_e.swDimRemoveTrailingZeroes),"Trailing zero display");
             double max=0;
             foreach(var seg in plan.segments)max=Math.Max(max,seg[2]);
             double len=plan.segments[plan.segments.Length-1][1];
@@ -543,19 +715,45 @@ public static class ShaftViews
                 sections.Add(sec);
             }
             doc.ForceRebuild3(false);
+            foreach(var v in new[]{main,end})
+                v.SetDisplayMode3(false,(int)swDisplayMode_e.swHIDDEN,false,false);
+            doc.ForceRebuild3(false);
             Axis(doc,drawing,math,main,false,len);
             Axis(doc,drawing,math,end,true,max);
             for(int i=0;i<sections.Count;i++) {
                 var s=plan.cuts[i];var sec=sections[i];
                 Axis(doc,drawing,math,sec,true,s.diameter);
+
                 SectionDimensions(doc,drawing,math,sec,s.label,s.station,s.diameter,s.width,s.depth,s,log);
             }
             doc.ClearSelection2(true);
             drawing.ActivateView("");
-            SetNotes(doc,drawing,sheet,new[]{"阶梯轴",plan.title," "},log);
-            var note=(INote)doc.InsertNote(plan.title+"    中间稿，不用于制造");
+            SetNotes(doc,drawing,sheet,new[]{plan.title,plan.id,plan.material},log);
+            var note=(INote)doc.InsertNote(plan.id+"    中间稿，不用于制造");
             Require(note!=null && ((IAnnotation)note.GetAnnotation()).SetPosition2(.025+free*.38,p[6]-.032,0),"Missing draft note");
             doc.ForceRebuild3(false);
+            // SW keeps auto-positioning the label until the new view has been persisted.
+            // Reacquire native annotations from a private working drawing.
+            string work=Path.Combine(folder,"layout.SLDDRW");
+            Save(doc,work,null,log);
+            app.CloseDoc(doc.GetTitle());
+            doc=(IModelDoc2)app.OpenDoc6(work,3,1,"",ref err,ref warn);
+            Require(doc!=null && err==0,"Opening layout failed");
+            drawing=(IDrawingDoc)doc;
+            sections.Clear();
+            for(var v=(IView)((IView)drawing.GetFirstView()).GetNextView();v!=null;v=(IView)v.GetNextView())
+                if(v.GetSection()!=null)sections.Add(v);
+            Require(sections.Count==plan.cuts.Length,"Lost section view");
+            for(int i=0;i<sections.Count;i++) {
+                var sec=sections[i];
+                var center=(double[])sec.Position;
+                var label=SectionTitle(sec);
+                Require(label!=null,"Section label");
+                ((INote)label.GetSpecificAnnotation()).LockPosition=false;
+                Require(label.SetPosition2(center[0],center[1]+plan.cuts[i].diameter/2+.011,0),"Section position");
+            }
+            doc.ForceRebuild3(false);
+            doc.GraphicsRedraw2();
             string path=Path.Combine(folder,"views.SLDDRW");
             string before=Inspect(doc,plan,log);
             Save(doc,path,null,log);
@@ -569,6 +767,11 @@ public static class ShaftViews
             File.WriteAllText(Path.Combine(folder,"readback.json"),result);
             Save(doc,Path.Combine(folder,"views.pdf"),null,log);
             app.CloseDoc(doc.GetTitle());
-        } finally {app.SetUserPreferenceToggle(toggle,old);}
+            doc=null;
+        } finally {
+            app.SetUserPreferenceToggle(toggle,old);
+            if(doc!=null)app.CloseDoc(doc.GetTitle());
+            if(app.GetOpenDocumentByName(model)!=null)app.CloseDoc(part.GetTitle());
+        }
     }
 }
