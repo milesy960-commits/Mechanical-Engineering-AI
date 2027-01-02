@@ -165,9 +165,14 @@ class Contract(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_unsupported_holes(self):
-        self.reject("/holes", lambda p: self.add_pin(p,0,10), "unsupported hole pattern")
+        def overlap(p):
+            self.add_pin(p,0,10)
+            p["holes"].append(dict(p["holes"][0],id="H2",location_yz_mm=[3,0]))
+            for key in ("location_yz_mm/0","location_yz_mm/1","diameter_mm","depth_mm"):
+                p["sources"]["/holes/1/"+key]="test"
+        self.reject("/holes/1/location_yz_mm", overlap, "intersecting holes")
 
-    def test_unsupported_end_combinations(self):
+    def test_supported_end_combinations(self):
         def change(p, side, paired):
             p["holes"].append(dict(id="tap", kind="threaded", end=side, thread="M6",
                 location_yz_mm=[0,0], tap_drill_mm=5, thread_depth_mm=8, drill_total_depth_mm=12))
@@ -178,8 +183,14 @@ class Contract(unittest.TestCase):
                     diameter_mm=4, depth_mm=8))
                 for key in ("location_yz_mm/0","location_yz_mm/1","diameter_mm","depth_mm"):
                     p["sources"]["/holes/1/"+key]="test"
-        for side,paired in (("left",False),("right",True)):
-            self.reject("/holes", lambda p: change(p,side,paired), "unsupported hole pattern")
+        for side in ("left","right"):
+            for paired in (True,False):
+                with tempfile.TemporaryDirectory() as folder:
+                    p=read(BETA/"part.json")
+                    change(p,side,paired)
+                    (Path(folder)/"part.json").write_text(json.dumps(p))
+                    result=run(Path(folder))
+                    self.assertEqual(result.returncode,0,result.stderr)
 
     def test_mouth(self):
         self.reject("/holes/0/location_yz_mm", lambda p: self.add_pin(p,13,10), "outside end face")

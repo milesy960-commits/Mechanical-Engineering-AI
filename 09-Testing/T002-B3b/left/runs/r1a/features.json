@@ -1,0 +1,36 @@
+{
+  "base": "profile.json",
+  "keyways": [
+    {
+      "id": "K1",
+      "segment": 2,
+      "form": "A",
+      "direction": "+Y",
+      "start_x_mm": 46,
+      "end_x_mm": 90,
+      "width_mm": 12,
+      "depth_mm": 4
+    }
+  ],
+  "keyway_radial_direction_yz": [
+    1,
+    0
+  ],
+  "left_end_holes": [
+    {
+      "kind": "threaded",
+      "thread": "M8",
+      "location_yz_mm": [
+        0,
+        0
+      ],
+      "tap_drill_mm": 6.8,
+      "thread_depth_mm": 18,
+      "drill_total_depth_mm": 23,
+      "id": "H1",
+      "end": "left"
+    }
+  ],
+  "shoulder_fillets": [],
+  "end_chamfers": []
+}

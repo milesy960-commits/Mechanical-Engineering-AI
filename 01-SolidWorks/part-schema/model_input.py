@@ -27,8 +27,6 @@ def prepare(folder, run_id):
         require(slot["direction"] == "+Y", f"/slots/{i}/direction", "unsupported orientation")
         slots.append(dict(slot, segment=indices[slot["segment"]]))
     holes = part["holes"]
-    require(not holes or (sorted(h["kind"] for h in holes) == ["pin", "threaded"]
-            and all(h["end"] == "left" for h in holes)), "/holes", "unsupported hole pattern")
     for i, hole in enumerate(holes):
         if hole["kind"] == "pin":
             for key in ("diameter_upper_mm", "diameter_lower_mm"):

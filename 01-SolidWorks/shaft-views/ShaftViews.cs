@@ -9,6 +9,8 @@ using SolidWorks.Interop.swconst;
 // SteppedShaftDrawing, RemovedSectionProbe and AnnotationProbe operations.
 public static partial class ShaftViews
 {
+    public static bool NativeOnly;
+    static bool Detail(IView v) { return v.Type==(int)swDrawingViewTypes_e.swDrawingDetailView; }
     const string DiameterSymbol = "<MOD-DIAM>";
     const double Epsilon = 1e-7;
     public class Slot {
@@ -19,7 +21,7 @@ public static partial class ShaftViews
         public string[] dims;
     }
     public class Plan {
-        public string title,id,material;
+        public string title,id,material,endSide;
         public double[][] segments,chain;
         public Slot[] slots,cuts;
         public Dictionary<string,double> expected;
@@ -271,7 +273,45 @@ public static partial class ShaftViews
         log.WriteLine("Section " + label + " verified widths and d-t depths.");
     }
 
+    static void PrintStyles(IModelDoc2 doc) {
+        var ext=doc.Extension;
+        const int opt=(int)swUserPreferenceOption_e.swDetailingNoOptionSpecified;
+        Require(ext.SetUserPreferenceDouble((int)swUserPreferenceDoubleValue_e.swPageSetupPrinterThinLineWeight,opt,.00025)
+             && ext.SetUserPreferenceDouble((int)swUserPreferenceDoubleValue_e.swPageSetupPrinterNormalLineWeight,opt,.00050),"Print widths");
+        foreach(var pref in new[]{
+            swUserPreferenceIntegerValue_e.swLineFontVisibleEdgesThickness,
+            swUserPreferenceIntegerValue_e.swLineFontDimensionsThickness,
+            swUserPreferenceIntegerValue_e.swLineFontCrosshatchThickness,
+            swUserPreferenceIntegerValue_e.swLineFontCosmeticThreadThickness,
+            swUserPreferenceIntegerValue_e.swLineFontSketchCurvesThickness,
+            swUserPreferenceIntegerValue_e.swLineFontConstructionCurvesThickness,
+            swUserPreferenceIntegerValue_e.swLineFontDetailCircleThickness,
+            swUserPreferenceIntegerValue_e.swLineFontDetailBorderThickness,
+            swUserPreferenceIntegerValue_e.swLineFontBreakLineThickness}) {
+            int weight=(int)(pref==swUserPreferenceIntegerValue_e.swLineFontVisibleEdgesThickness?
+                swLineWeights_e.swLW_NORMAL:swLineWeights_e.swLW_THIN);
+            Require(ext.SetUserPreferenceInteger((int)pref,opt,weight) &&
+                    ext.GetUserPreferenceInteger((int)pref,opt)==weight,"Line style "+pref);
+        }
+    }
+
     private static void Save(IModelDoc2 doc, string path, object export, TextWriter log)
+    {
+        if(!path.EndsWith(".pdf",StringComparison.OrdinalIgnoreCase)) {
+            SaveFile(doc,path,export,log);
+            return;
+        }
+        var app=(ISldWorks)AppDomain.CurrentDomain.GetData("DrawingOwnedSolidWorks");
+        int key=(int)swUserPreferenceToggle_e.swPDFExportUseCurrentPrintLineWeights;
+        bool old=app.GetUserPreferenceToggle(key);
+        try {
+            app.SetUserPreferenceToggle(key,true);
+            Require(app.GetUserPreferenceToggle(key),"PDF print weights");
+            SaveFile(doc,path,export,log);
+        } finally { app.SetUserPreferenceToggle(key,old); }
+    }
+
+    private static void SaveFile(IModelDoc2 doc, string path, object export, TextWriter log)
     {
         Require(!File.Exists(path), "Refusing to overwrite " + path);
         int errors = 0, warnings = 0;
@@ -520,6 +560,7 @@ public static partial class ShaftViews
         foreach(var seg in plan.segments)max=Math.Max(max,seg[2]);
         for(var v=(IView)sheet.GetNextView();v!=null;v=(IView)v.GetNextView()) {
             var p=(double[])v.Position;
+            if(Detail(v) || index>=2+plan.cuts.Length)continue;
             double d=index<2?max:plan.cuts[index-2].diameter;
             double w=index==0?plan.segments[plan.segments.Length-1][1]:d;
             views.Add(new Box(v.Name,p[0]-w/2,p[1]-d/2,p[0]+w/2,p[1]+d/2));
@@ -598,6 +639,7 @@ public static partial class ShaftViews
         int count=0;
         var values=new SortedDictionary<string,double>();
         for(var v=(IView)sheet.GetNextView();v!=null;v=(IView)v.GetNextView()) {
+            if(Detail(v) || count>=2+plan.cuts.Length)continue;
             count++;
             Require(Math.Abs(v.ScaleDecimal-1)<Epsilon,"View scale changed");
             var box=(double[])v.GetOutline();
@@ -622,7 +664,7 @@ public static partial class ShaftViews
                     actual.RemoveAt(index);
                 }
             }
-            if(count==2)Require(((double[])v.ModelToViewTransform.ArrayData)[2]<-.9999,"Not left view");
+            if(count==2)Require(((double[])v.ModelToViewTransform.ArrayData)[2]*(plan.endSide=="right"?1:-1)>.9999,"Wrong end view");
             if(count>2)Require(v.GetSection()!=null && ((IDrSection)v.GetSection()).GetLabel()==plan.cuts[count-3].label,"Missing section");
             int axes=0;
             foreach(ISketchSegment segment in (Array)((ISketch)v.GetSketch()).GetSketchSegments())
@@ -686,6 +728,7 @@ public static partial class ShaftViews
         bool old=app.GetUserPreferenceToggle(toggle);
         try {
             app.SetUserPreferenceToggle(toggle,false);
+            PrintStyles(doc);
             Require(doc.Extension.SetUserPreferenceInteger(
                 (int)swUserPreferenceIntegerValue_e.swDetailingDimTrailingZero,
                 (int)swUserPreferenceOption_e.swDetailingNoOptionSpecified,
@@ -704,7 +747,7 @@ public static partial class ShaftViews
             double y=p[6]*.64;
             IView main=null;
             foreach(var name in new[]{"*上视","*Top","*俯视"}) {
-                main=drawing.CreateDrawViewFromModelView3(model,name,.025+gap+len/2,y,0);
+                main=drawing.CreateDrawViewFromModelView3(model,name,.025+gap+len/2+(plan.endSide=="right"?gap+max:0),y,0);
                 if(main!=null)break;
             }
             Require(main!=null,"Main view creation failed");
@@ -717,7 +760,7 @@ public static partial class ShaftViews
             doc.ClearSelection2(true);
             Require(doc.Extension.SelectByID2(main.Name,"DRAWINGVIEW",0,0,0,false,0,null,0),"Main view selection");
             var bounds=(double[])main.GetOutline();
-            var end=(IView)drawing.CreateUnfoldedViewAt3(bounds[2]+gap+max/2-.008,y,0,false);
+            var end=(IView)drawing.CreateUnfoldedViewAt3(plan.endSide=="right"?bounds[0]-gap-max/2+.008:bounds[2]+gap+max/2-.008,y,0,false);
             Require(end!=null,"Left view");
             var sections=new List<IView>();
             for(int i=0;i<plan.cuts.Length;i++) {
@@ -783,7 +826,7 @@ public static partial class ShaftViews
             string result=Inspect(doc,plan,log);
             Require(before==result,"Reopen mismatch");
             File.WriteAllText(Path.Combine(folder,"readback.json"),result);
-            Save(doc,Path.Combine(folder,"views.pdf"),null,log);
+            if(!NativeOnly)Save(doc,Path.Combine(folder,"views.pdf"),null,log);
             app.CloseDoc(doc.GetTitle());
             doc=null;
         } finally {

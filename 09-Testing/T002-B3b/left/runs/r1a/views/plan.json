@@ -1,0 +1,117 @@
+{
+  "endSide": "left",
+  "segments": [
+    [
+      0.0,
+      0.034,
+      0.028,
+      0.01405
+    ],
+    [
+      0.034,
+      0.102,
+      0.044,
+      -0.010200000000000008
+    ],
+    [
+      0.102,
+      0.148,
+      0.036,
+      0.0
+    ],
+    [
+      0.148,
+      0.18,
+      0.024,
+      0.0
+    ]
+  ],
+  "chain": [
+    [
+      0.0,
+      0.034,
+      0.016,
+      0
+    ],
+    [
+      0.034,
+      0.102,
+      0.016,
+      0
+    ],
+    [
+      0.102,
+      0.148,
+      0.016,
+      0
+    ],
+    [
+      0.0,
+      0.18,
+      0.03,
+      0
+    ]
+  ],
+  "slots": [
+    {
+      "id": "K1",
+      "index": 1,
+      "label": "E",
+      "station": 0.068,
+      "left": 0.046,
+      "right": 0.09,
+      "width": 0.012,
+      "depth": 0.004,
+      "diameter": 0.044,
+      "lo": 0.034,
+      "hi": 0.102,
+      "opened": false,
+      "dims": [
+        "length",
+        "start_from_segment",
+        "width",
+        "diameter_minus_depth"
+      ]
+    }
+  ],
+  "cuts": [
+    {
+      "id": "K1",
+      "index": 1,
+      "label": "E",
+      "station": 0.068,
+      "left": 0.046,
+      "right": 0.09,
+      "width": 0.012,
+      "depth": 0.004,
+      "diameter": 0.044,
+      "lo": 0.034,
+      "hi": 0.102,
+      "opened": false,
+      "dims": [
+        "length",
+        "start_from_segment",
+        "width",
+        "diameter_minus_depth"
+      ]
+    }
+  ],
+  "expected": {
+    "D1": 28,
+    "D2": 44,
+    "D3": 36,
+    "D4": 24,
+    "A1": 34,
+    "A2": 68,
+    "A3": 46,
+    "A4": 180,
+    "K1.length": 44,
+    "K1.start_from_segment": 12,
+    "K1.width": 12,
+    "K1.diameter_minus_depth": 40
+  },
+  "title": "\u9636\u68af\u8f74\u6d41\u7a0b\u6837\u4ef6",
+  "id": "test-left",
+  "material": "\u672a\u6307\u5b9a\uff0c\u7981\u6b62\u8d28\u91cf\u53ca\u5f3a\u5ea6\u653e\u884c",
+  "dpi": 220
+}

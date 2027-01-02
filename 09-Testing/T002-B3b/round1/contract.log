@@ -1,0 +1,38 @@
+test_beta (test_contract.Contract.test_beta) ... ok
+test_breakout (test_contract.Contract.test_breakout) ... ok
+test_chain (test_contract.Contract.test_chain) ... ok
+test_closed_chain (test_contract.Contract.test_closed_chain) ... ok
+test_coincident (test_contract.Contract.test_coincident) ... ok
+test_crossing (test_contract.Contract.test_crossing) ... ok
+test_datum (test_contract.Contract.test_datum) ... ok
+test_depth (test_contract.Contract.test_depth) ... ok
+test_design (test_contract.Contract.test_design) ... ok
+test_detail (test_contract.Contract.test_detail) ... ok
+test_duplicate (test_contract.Contract.test_duplicate) ... ok
+test_duplicate_chain (test_contract.Contract.test_duplicate_chain) ... ok
+test_escape (test_contract.Contract.test_escape) ... ok
+test_length (test_contract.Contract.test_length) ... ok
+test_migration (test_contract.Contract.test_migration) ... ok
+test_missing (test_contract.Contract.test_missing) ... ok
+test_mouth (test_contract.Contract.test_mouth) ... ok
+test_overlap (test_contract.Contract.test_overlap) ... ok
+test_packages (test_contract.Contract.test_packages) ... ok
+test_projection (test_contract.Contract.test_projection) ... ok
+test_reference_chain (test_contract.Contract.test_reference_chain) ... ok
+test_release (test_contract.Contract.test_release) ... ok
+test_repeat (test_contract.Contract.test_repeat) ... ok
+test_section (test_contract.Contract.test_section) ... ok
+test_slot_dimension (test_contract.Contract.test_slot_dimension) ... ok
+test_source (test_contract.Contract.test_source) ... ok
+test_supported_end_combinations (test_contract.Contract.test_supported_end_combinations) ... ok
+test_target (test_contract.Contract.test_target) ... ok
+test_touching_and_depth_limit (test_contract.Contract.test_touching_and_depth_limit) ... ok
+test_unknown (test_contract.Contract.test_unknown) ... ok
+test_unsupported_holes (test_contract.Contract.test_unsupported_holes) ... ok
+test_volume (test_contract.Contract.test_volume) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 14.748s
+
+OK
+beta volume 183771.319100 mm3

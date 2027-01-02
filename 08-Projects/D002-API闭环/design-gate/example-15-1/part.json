@@ -1014,7 +1014,11 @@
     "/trace/features/keyway_radial_direction_yz/0": "model-02-input.json",
     "/trace/features/keyway_radial_direction_yz/1": "model-02-input.json",
     "/trace/drawing/hole_annotation/cylinder_depth_mm": "drawing-02/drawing-parameters.json#/hole_annotation/cylinder_depth_mm",
-    "/trace/drawing/hole_annotation/tolerance_mm": "drawing-02/drawing-parameters.json#/hole_annotation/tolerance_mm"
+    "/trace/drawing/hole_annotation/tolerance_mm": "drawing-02/drawing-parameters.json#/hole_annotation/tolerance_mm",
+    "/hole_notes/0/cylinder_depth_mm": "用户确认 #19，drawing-02/drawing-parameters.json",
+    "/hole_notes/0/tolerance_mm": "用户确认 #19，drawing-02/drawing-parameters.json",
+    "/detail_specs/0/scale": "review-14 DetailViewProbe.cs",
+    "/detail_specs/0/radius_mm": "review-14 DetailViewProbe.cs"
   },
   "dimension_tolerances": [
     {
@@ -1026,6 +1030,27 @@
       "dimension": "K4.diameter_minus_depth",
       "upper": 0,
       "lower": -0.2
+    }
+  ],
+  "hole_notes": [
+    {
+      "hole": "H1",
+      "fit": "6H",
+      "cylinder_depth_mm": 21,
+      "tolerance_mm": 0.05
+    },
+    {
+      "hole": "H2",
+      "fit": "H7",
+      "offset_from": "H1"
+    }
+  ],
+  "detail_specs": [
+    {
+      "target": "D2.end",
+      "label": "Ⅰ",
+      "radius_mm": 9,
+      "scale": 2
     }
   ]
 }

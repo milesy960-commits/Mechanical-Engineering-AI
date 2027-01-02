@@ -1,0 +1,176 @@
+{
+  "id": "test-left",
+  "title": "阶梯轴流程样件",
+  "notice": "流程验证，不用于制造",
+  "release": false,
+  "units": "mm",
+  "axis": "+X",
+  "origin": "左端中心",
+  "segments": [
+    {
+      "id": "D1",
+      "diameter_mm": 28,
+      "length_mm": 34
+    },
+    {
+      "id": "D2",
+      "diameter_mm": 44,
+      "length_mm": 68
+    },
+    {
+      "id": "D3",
+      "diameter_mm": 36,
+      "length_mm": 46
+    },
+    {
+      "id": "D4",
+      "diameter_mm": 24,
+      "length_mm": 32
+    }
+  ],
+  "slots": [
+    {
+      "id": "K1",
+      "segment": "D2",
+      "form": "A",
+      "direction": "+Y",
+      "start_x_mm": 46,
+      "end_x_mm": 90,
+      "width_mm": 12,
+      "depth_mm": 4
+    }
+  ],
+  "holes": [
+    {
+      "kind": "threaded",
+      "thread": "M8",
+      "location_yz_mm": [
+        0,
+        0
+      ],
+      "tap_drill_mm": 6.8,
+      "thread_depth_mm": 18,
+      "drill_total_depth_mm": 23,
+      "id": "H1",
+      "end": "left"
+    }
+  ],
+  "finishes": {
+    "fillets": [],
+    "chamfers": []
+  },
+  "views": {
+    "main": "front",
+    "end": "left",
+    "sections": [
+      {
+        "slot": "K1",
+        "label": "E",
+        "station": "straight_midpoint"
+      }
+    ],
+    "details": [],
+    "breakouts": [
+      "H1"
+    ]
+  },
+  "sheet": {
+    "template": "A2-landscape",
+    "projection": "first_angle",
+    "scale": "1:1",
+    "dpi": 220
+  },
+  "axial_chain": [
+    {
+      "start": "D1.start",
+      "end": "D1.end"
+    },
+    {
+      "start": "D2.start",
+      "end": "D2.end"
+    },
+    {
+      "start": "D3.start",
+      "end": "D3.end"
+    },
+    {
+      "start": "D1.start",
+      "end": "D4.end"
+    }
+  ],
+  "slot_dimensions": [
+    "K1.length",
+    "K1.start_from_segment",
+    "K1.width",
+    "K1.diameter_minus_depth"
+  ],
+  "fits": [],
+  "datums": {
+    "A": "D3.axis"
+  },
+  "gtol": [
+    {
+      "target": "D4.cylinder",
+      "kind": "circular_runout",
+      "datum": "A",
+      "mm": 0.03
+    }
+  ],
+  "roughness_um": {
+    "D3.cylinder": 1.6,
+    "K1.floor": 6.3,
+    "K1.sides": 3.2,
+    "remaining": 12.5
+  },
+  "technical": [
+    "仅供几何流程验证",
+    "键槽两侧粗糙度相同"
+  ],
+  "material": "未指定，禁止质量及强度放行",
+  "outputs": [
+    "SLDPRT",
+    "SLDDRW",
+    "DWG",
+    "PDF",
+    "PNG"
+  ],
+  "sources": {
+    "/segments/0/diameter_mm": "测试设定",
+    "/segments/0/length_mm": "测试设定",
+    "/segments/1/diameter_mm": "测试设定",
+    "/segments/1/length_mm": "测试设定",
+    "/segments/2/diameter_mm": "测试设定",
+    "/segments/2/length_mm": "测试设定",
+    "/segments/3/diameter_mm": "测试设定",
+    "/segments/3/length_mm": "测试设定",
+    "/slots/0/start_x_mm": "测试设定",
+    "/slots/0/end_x_mm": "测试设定",
+    "/slots/0/width_mm": "测试设定",
+    "/slots/0/depth_mm": "测试设定",
+    "/sheet/dpi": "测试设定",
+    "/gtol/0/mm": "测试设定",
+    "/roughness_um/D3.cylinder": "测试设定",
+    "/roughness_um/K1.floor": "测试设定",
+    "/roughness_um/K1.sides": "测试设定",
+    "/roughness_um/remaining": "测试设定",
+    "/sheet/template": "测试设定",
+    "/sheet/scale": "测试设定",
+    "/holes/0/location_yz_mm/0": "沿用已验证孔参数，端别为流程测试设定",
+    "/holes/0/location_yz_mm/1": "沿用已验证孔参数，端别为流程测试设定",
+    "/holes/0/tap_drill_mm": "沿用已验证孔参数，端别为流程测试设定",
+    "/holes/0/thread_depth_mm": "沿用已验证孔参数，端别为流程测试设定",
+    "/holes/0/drill_total_depth_mm": "沿用已验证孔参数，端别为流程测试设定",
+    "/hole_notes/0/cylinder_depth_mm": "沿用已验证孔参数，端别为流程测试设定",
+    "/hole_notes/0/tolerance_mm": "沿用已验证孔参数，端别为流程测试设定"
+  },
+  "validation_mode": "geometry_only",
+  "attachments": [],
+  "hole_notes": [
+    {
+      "hole": "H1",
+      "fit": "6H",
+      "cylinder_depth_mm": 21,
+      "tolerance_mm": 0.05
+    }
+  ]
+}

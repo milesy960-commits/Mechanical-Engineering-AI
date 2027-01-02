@@ -55,6 +55,10 @@ for i, text in enumerate(part["technical"]):
             face = slot["id"]+".sides"
             if part["roughness_um"].get(face) != float(raw):
                 raise ValueError(f"/technical/{i} conflicts with /roughness_um/{face}")
-out = run/"annotations"
+complete = "--complete" in sys.argv
+if complete:
+    from completion import prepare
+    prepare(part,plan,read(run/"native/readback.json"))
+out = run/("final" if complete else "annotations")
 out.mkdir()
 (out/"plan.json").write_text(json.dumps(plan, indent=2), "utf8")

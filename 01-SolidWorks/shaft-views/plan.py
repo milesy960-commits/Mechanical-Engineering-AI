@@ -22,7 +22,7 @@ sheet = part["sheet"]
 if (sheet["template"], sheet["projection"], sheet["scale"]) != ("A2-landscape","first_angle","1:1"):
     raise ValueError("Unsupported sheet")
 views = part["views"]
-if (views["main"], views["end"]) != ("front","left"):
+if views["main"]!="front" or views["end"] not in ("left","right"):
     raise ValueError("Unsupported orientation")
 stations, by_id, expected, segments = {}, {}, {}, []
 x = 0
@@ -64,6 +64,8 @@ for i, s in enumerate(part["slots"],1):
         left=left/1000, right=right/1000, width=width/1000, depth=s["depth_mm"]/1000,
         diameter=diameter/1000, lo=lo/1000, hi=hi/1000, opened=opened, dims=dims))
 # Keep diameter lines clear of slot witnesses and cutting planes.
+from breakout import circles, choose
+zones=circles(part, segments[-1][1])
 for segment in segments:
     lo, hi, _ = segment
     obstacles = [lo, hi]
@@ -72,9 +74,9 @@ for segment in segments:
     mid = (lo+hi)/2
     best = max((lo+(hi-lo)*j/20 for j in range(3,18)),
                key=lambda pos: min(abs(pos-x) for x in obstacles) - .1*abs(pos-mid))
-    segment.append(best-mid)
+    segment.append(choose(best,lo,hi,obstacles,zones)-mid)
 cuts = [next(s for s in slots if s["id"]==r["slot"]) for r in views["sections"]]
 out=run/"views"
 out.mkdir()
-(out/"plan.json").write_text(json.dumps(dict(segments=segments,chain=chain,slots=slots,cuts=cuts,
+(out/"plan.json").write_text(json.dumps(dict(endSide=views["end"],segments=segments,chain=chain,slots=slots,cuts=cuts,
     expected=expected,title=part["title"],id=part["id"],material=part["material"],dpi=sheet["dpi"]),indent=2),"utf8")

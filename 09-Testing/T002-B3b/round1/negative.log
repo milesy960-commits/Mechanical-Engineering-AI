@@ -1,0 +1,7 @@
+example-15-1 width ['dimension', 'outline', 'axis'] {'outline': [0.2501], 'minor:H1': [0.2501], 'axis': [0.1799], 'dimension': [0.1799]} exports=0
+T002-shaft-beta width ['dimension', 'outline', 'axis'] {'outline': [0.2501], 'axis': [0.1799], 'dimension': [0.1799]} exports=0
+left width ['dimension', 'outline', 'axis'] {'outline': [0.2501], 'minor:H1': [0.2501], 'axis': [0.1799], 'dimension': [0.1799]} exports=0
+right width ['dimension', 'outline', 'axis'] {'outline': [0.2501], 'minor:H1': [0.2501], 'axis': [0.1799], 'dimension': [0.1799]} exports=0
+left breakout ['breakout H1 / D1']  exports=0
+right breakout ['breakout H1 / D4']  exports=0
+no room diameter [0,0.01]: no lane clear of breakout exports=0

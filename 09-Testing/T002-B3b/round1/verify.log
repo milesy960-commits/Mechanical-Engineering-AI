@@ -1,0 +1,18 @@
+example-15-1 r1a 23 delta=0 {'outline': [0.4999], 'minor:H1': [0.4999], 'axis': [0.2501], 'major:H1': [0.2501], 'dimension': [0.2501]}
+hatch 53 {0.2501} leaders 34 {0.2501}
+d949633dc72d1f16545b691a8813a15320e2ec101ffafc099637bcbc65cc5d09
+example-15-1 r1b 23 delta=0 {'outline': [0.4999], 'minor:H1': [0.4999], 'axis': [0.2501], 'major:H1': [0.2501], 'dimension': [0.2501]}
+hatch 53 {0.2501} leaders 34 {0.2501}
+d949633dc72d1f16545b691a8813a15320e2ec101ffafc099637bcbc65cc5d09
+T002-shaft-beta r1a 12 delta=0 {'outline': [0.4999], 'axis': [0.2501], 'dimension': [0.2501]}
+hatch 14 {0.2501} leaders 7 {0.2501}
+1a1ddaa6395fc3888bfb2cffd1fea86fd9761ec9b5e55bf830047955f6a3bea8
+T002-shaft-beta r1b 12 delta=0 {'outline': [0.4999], 'axis': [0.2501], 'dimension': [0.2501]}
+hatch 14 {0.2501} leaders 7 {0.2501}
+1a1ddaa6395fc3888bfb2cffd1fea86fd9761ec9b5e55bf830047955f6a3bea8
+left r1a 12 delta=0 {'outline': [0.4999], 'minor:H1': [0.4999], 'axis': [0.2501], 'major:H1': [0.2501], 'dimension': [0.2501]}
+hatch 28 {0.2501} leaders 8 {0.2501}
+f7f55e23e3ec9ec1bc90f771f6bed0792ef8a78d161c3f361a19d75eaee3e922
+right r1a 12 delta=0 {'outline': [0.4999], 'minor:H1': [0.4999], 'axis': [0.2501], 'major:H1': [0.2501], 'dimension': [0.2501]}
+hatch 29 {0.2501} leaders 8 {0.2501}
+1f65716851dfa2ce791149f7e7cb698125716706b86c6ec690d7a2aa03833a0d
