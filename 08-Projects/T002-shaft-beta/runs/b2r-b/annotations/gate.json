@@ -1,0 +1,154 @@
+{
+  "errors": [],
+  "readback": {
+    "ra:remaining": [
+      0,
+      0,
+      "Ra 12.5",
+      [],
+      [
+        0.5090505,
+        0.078,
+        0.5294854,
+        0.0879995
+      ]
+    ],
+    "basic": [
+      0,
+      0,
+      "",
+      [],
+      [
+        0.5400506,
+        0.078,
+        0.5488989,
+        0.0879995
+      ]
+    ],
+    "(": [
+      0,
+      0,
+      "(",
+      [],
+      [
+        0.5358747,
+        0.0790347,
+        0.5366306,
+        0.0843262
+      ]
+    ],
+    ")": [
+      0,
+      0,
+      ")",
+      [],
+      [
+        0.5498595,
+        0.0790347,
+        0.5506154,
+        0.0843262
+      ]
+    ],
+    "technical": [
+      0,
+      0,
+      "技术要求\r\n1. 仅供几何流程验证\r\n2. 键槽两侧粗糙度相同",
+      [],
+      [
+        0.3778848,
+        0.3821637,
+        0.4100119,
+        0.3961484
+      ]
+    ],
+    "ra:D3.cylinder": [
+      1,
+      1,
+      "Ra 1.6",
+      [
+        0.24786667,
+        0.2868
+      ],
+      [
+        0.2369172,
+        0.2948,
+        0.2558111,
+        0.3047995
+      ]
+    ],
+    "datum:A": [
+      1,
+      1,
+      "A",
+      [
+        0.26306667,
+        0.2508
+      ],
+      [
+        0.2581667,
+        0.2348,
+        0.2651667,
+        0.2418
+      ]
+    ],
+    "frame:D4.cylinder": [
+      1,
+      1,
+      "<GtolFrame><ToleranceSymbol>IGTOL-SRUN</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.03</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment><DatumDetail><DatumLetter>A</DatumLetter></DatumDetail></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>",
+      [
+        0.31378667,
+        0.2568
+      ],
+      [
+        0.3237867,
+        0.2358,
+        0.34152,
+        0.2428
+      ]
+    ],
+    "ra:K1.floor": [
+      3,
+      1,
+      "Ra 6.3",
+      [
+        0.3225,
+        0.1242
+      ],
+      [
+        0.3405506,
+        0.1048,
+        0.3594444,
+        0.1147995
+      ]
+    ],
+    "ra:K1.sides": [
+      3,
+      1,
+      "Ra 3.2",
+      [
+        0.32408301,
+        0.1278
+      ],
+      [
+        0.3335506,
+        0.1173,
+        0.3524493,
+        0.1272995
+      ]
+    ]
+  },
+  "dimensions": {
+    "A1": 34,
+    "A2": 68,
+    "A3": 46,
+    "A4": 180,
+    "D1": 28,
+    "D2": 44,
+    "D3": 36,
+    "D4": 24,
+    "K1.diameter_minus_depth": 40,
+    "K1.length": 44,
+    "K1.start_from_segment": 12,
+    "K1.width": 12
+  }
+}

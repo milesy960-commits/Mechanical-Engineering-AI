@@ -157,6 +157,13 @@ def check_refs(data, bounds):
     for i, ref in enumerate(data["slot_dimensions"]):
         key, _, kind = ref.partition(".")
         require(key in slots and kind in options, f"/slot_dimensions/{i}", "unknown slot dimension")
+    used = {x["dimension"] for x in data["fits"]}
+    for i, row in enumerate(data.get("dimension_tolerances", [])):
+        ref = row["dimension"]
+        require(ref in data["slot_dimensions"] and ref not in used,
+                f"/dimension_tolerances/{i}/dimension", "unknown or repeated dimension")
+        require(row["upper"] > row["lower"], f"/dimension_tolerances/{i}/upper", "invalid limits")
+        used.add(ref)
     for i, fit in enumerate(data["fits"]):
         require(fit["dimension"] in cylinders or fit["dimension"] in data["slot_dimensions"],
                 f"/fits/{i}/dimension", "unknown fit dimension")

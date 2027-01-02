@@ -1,0 +1,434 @@
+{
+  "errors": [],
+  "readback": {
+    "ra:remaining": [
+      0,
+      0,
+      "Ra 12.5",
+      [],
+      [
+        0.5090505,
+        0.078,
+        0.5294854,
+        0.0879995
+      ]
+    ],
+    "basic": [
+      0,
+      0,
+      "",
+      [],
+      [
+        0.5400506,
+        0.078,
+        0.5488989,
+        0.0879995
+      ]
+    ],
+    "(": [
+      0,
+      0,
+      "(",
+      [],
+      [
+        0.5358747,
+        0.0790347,
+        0.5366306,
+        0.0843262
+      ]
+    ],
+    ")": [
+      0,
+      0,
+      ")",
+      [],
+      [
+        0.5498595,
+        0.0790347,
+        0.5506154,
+        0.0843262
+      ]
+    ],
+    "technical": [
+      0,
+      0,
+      "技术要求\r\n1. 45钢调质，217～255 HBW。\r\n2. 未注尺寸公差 GB/T 1804-m。\r\n3. 去毛刺。\r\n4. 两端 C2。轴肩圆角从左至右：R1.6、R1.6、R2、R2、R2、R2。\r\n5. 键槽两侧 Ra3.2。销孔对键槽 180°。",
+      [],
+      [
+        0.3778848,
+        0.3685569,
+        0.4667069,
+        0.3961484
+      ]
+    ],
+    "ra:D3.cylinder": [
+      1,
+      1,
+      "Ra 1",
+      [
+        0.1948,
+        0.3013
+      ],
+      [
+        0.1838506,
+        0.3138,
+        0.1996819,
+        0.3237995
+      ]
+    ],
+    "ra:D7.cylinder": [
+      1,
+      1,
+      "Ra 1",
+      [
+        0.44876,
+        0.3013
+      ],
+      [
+        0.4558105,
+        0.3138,
+        0.4716419,
+        0.3237995
+      ]
+    ],
+    "ra:D1.cylinder": [
+      1,
+      1,
+      "Ra 1.6",
+      [
+        0.0664,
+        0.2963
+      ],
+      [
+        0.0554505,
+        0.3138,
+        0.0743444,
+        0.3237995
+      ]
+    ],
+    "ra:D2.cylinder": [
+      1,
+      1,
+      "Ra 1.6",
+      [
+        0.142,
+        0.2998
+      ],
+      [
+        0.1310506,
+        0.3138,
+        0.1499444,
+        0.3237995
+      ]
+    ],
+    "ra:D1.end": [
+      1,
+      1,
+      "Ra 3.2",
+      [
+        0.132,
+        0.2992
+      ],
+      [
+        0.1090505,
+        0.3278,
+        0.1279493,
+        0.3377995
+      ]
+    ],
+    "ra:D4.end": [
+      1,
+      1,
+      "Ra 3.2",
+      [
+        0.322,
+        0.3092
+      ],
+      [
+        0.2990505,
+        0.3278,
+        0.3179493,
+        0.3377995
+      ]
+    ],
+    "ra:D6.end": [
+      1,
+      1,
+      "Ra 2",
+      [
+        0.416,
+        0.3067
+      ],
+      [
+        0.4220505,
+        0.3108,
+        0.4378819,
+        0.3207995
+      ]
+    ],
+    "ra:D4.cylinder": [
+      1,
+      1,
+      "Ra 1.6",
+      [
+        0.29768,
+        0.3038
+      ],
+      [
+        0.2867305,
+        0.3068,
+        0.3056244,
+        0.3167995
+      ]
+    ],
+    "datum:A": [
+      1,
+      1,
+      "A",
+      [
+        0.2154,
+        0.2363
+      ],
+      [
+        0.2105,
+        0.2203,
+        0.2175,
+        0.2273
+      ]
+    ],
+    "datum:B": [
+      1,
+      1,
+      "B",
+      [
+        0.44404,
+        0.2363
+      ],
+      [
+        0.43914,
+        0.2203,
+        0.44614,
+        0.2273
+      ]
+    ],
+    "datum:C": [
+      1,
+      1,
+      "C",
+      [
+        0.1088,
+        0.2413
+      ],
+      [
+        0.1039,
+        0.2253,
+        0.1109,
+        0.2323
+      ]
+    ],
+    "datum:D": [
+      1,
+      1,
+      "D",
+      [
+        0.2664,
+        0.2338
+      ],
+      [
+        0.2615,
+        0.2178,
+        0.2685,
+        0.2248
+      ]
+    ],
+    "frame:D3.cylinder": [
+      1,
+      1,
+      "<GtolFrame><ToleranceSymbol>IGTOL-CYL</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.005</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>",
+      [
+        0.20376,
+        0.2363
+      ],
+      [
+        0.184,
+        0.2168,
+        0.2002069,
+        0.2238
+      ]
+    ],
+    "frame:D7.cylinder": [
+      1,
+      1,
+      "<GtolFrame><ToleranceSymbol>IGTOL-CYL</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.005</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>",
+      [
+        0.44876,
+        0.2363
+      ],
+      [
+        0.45876,
+        0.2168,
+        0.4749669,
+        0.2238
+      ]
+    ],
+    "frame:D1.cylinder": [
+      1,
+      1,
+      "<GtolFrame><ToleranceSymbol>IGTOL-SRUN</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.025</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment><DatumDetail><DatumLetter>A-B</DatumLetter></DatumDetail></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>",
+      [
+        0.07788,
+        0.2413
+      ],
+      [
+        0.052,
+        0.2168,
+        0.074959,
+        0.2238
+      ]
+    ],
+    "frame:D4.cylinder": [
+      1,
+      1,
+      "<GtolFrame><ToleranceSymbol>IGTOL-SRUN</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.025</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment><DatumDetail><DatumLetter>A-B</DatumLetter></DatumDetail></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>",
+      [
+        0.29388,
+        0.2338
+      ],
+      [
+        0.29688,
+        0.2188,
+        0.319839,
+        0.2258
+      ]
+    ],
+    "frame:D6.end": [
+      1,
+      1,
+      "<GtolFrame><ToleranceSymbol>IGTOL-SRUN</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.015</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment><DatumDetail><DatumLetter>A-B</DatumLetter></DatumDetail></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>",
+      [
+        0.416,
+        0.2309
+      ],
+      [
+        0.42,
+        0.2108,
+        0.442959,
+        0.2178
+      ]
+    ],
+    "ra:K1.sides": [
+      3,
+      1,
+      "Ra 3.2",
+      [
+        0.23523866,
+        0.1298
+      ],
+      [
+        0.2458839,
+        0.1193,
+        0.2647826,
+        0.1292995
+      ]
+    ],
+    "ra:K1.floor": [
+      3,
+      1,
+      "Ra 6.3",
+      [
+        0.23283333,
+        0.125
+      ],
+      [
+        0.2528839,
+        0.1028,
+        0.2717778,
+        0.1127995
+      ]
+    ],
+    "frame:K1": [
+      3,
+      1,
+      "<GtolFrame><ToleranceSymbol>IGTOL-SYMMETRY</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.012</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment><DatumDetail><DatumLetter>C</DatumLetter></DatumDetail></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>",
+      [
+        0.27383333,
+        0.1138
+      ],
+      [
+        0.2738333,
+        0.0828,
+        0.2931076,
+        0.0898
+      ]
+    ],
+    "ra:K4.sides": [
+      4,
+      1,
+      "Ra 3.2",
+      [
+        0.42818718,
+        0.1318
+      ],
+      [
+        0.4397172,
+        0.1213,
+        0.458616,
+        0.1312995
+      ]
+    ],
+    "ra:K4.floor": [
+      4,
+      1,
+      "Ra 6.3",
+      [
+        0.42516667,
+        0.1258
+      ],
+      [
+        0.4467172,
+        0.1008,
+        0.4656111,
+        0.1107995
+      ]
+    ],
+    "frame:K4": [
+      4,
+      1,
+      "<GtolFrame><ToleranceSymbol>IGTOL-SYMMETRY</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.015</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment><DatumDetail><DatumLetter>D</DatumLetter></DatumDetail></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>",
+      [
+        0.46766667,
+        0.1118
+      ],
+      [
+        0.4676667,
+        0.0828,
+        0.4869361,
+        0.0898
+      ]
+    ]
+  },
+  "dimensions": {
+    "A1": 76,
+    "A2": 140,
+    "A3": 82,
+    "A4": 12,
+    "A5": 94,
+    "A6": 36,
+    "A7": 402,
+    "A8": 50,
+    "D1": 55,
+    "D2": 62,
+    "D3": 65,
+    "D4": 70,
+    "D5": 82,
+    "D6": 77,
+    "D7": 65,
+    "K1.diameter_minus_depth": 49,
+    "K1.length": 80,
+    "K1.width": 16,
+    "K4.diameter_minus_depth": 62.5,
+    "K4.gap_to_end": 3,
+    "K4.length": 70,
+    "K4.width": 20
+  }
+}

@@ -7,7 +7,7 @@ using SolidWorks.Interop.swconst;
 
 // Isolated native drafting adapter. Geometry selection follows the proven
 // SteppedShaftDrawing, RemovedSectionProbe and AnnotationProbe operations.
-public static class ShaftViews
+public static partial class ShaftViews
 {
     const string DiameterSymbol = "<MOD-DIAM>";
     const double Epsilon = 1e-7;
@@ -551,7 +551,7 @@ public static class ShaftViews
         }
         foreach(var lane in lanes) {
             foreach(var b in views)if(b.owner!=lane.owner && lane.Hits(b))close=false;
-            foreach(var b in dims)if(lane.Hits(b))close=false;
+            foreach(var b in dims)if(lane.Hits(b)){log.WriteLine("LANE "+lane.owner+" "+b.owner); close=false;}
         }
         Require(index==plan.cuts.Length+2,"View count");
         return new Dictionary<string,bool>{{"TITLE",fields},{"AXIS",pattern},{"LABEL",close},{"HLR",hidden}};
@@ -648,7 +648,7 @@ public static class ShaftViews
                     double w=data.GetTextInBoxWidthAtIndex(i),h=data.GetTextHeightAtIndex(i),angle=data.GetTextAngleAtIndex(i);
                     Require(h>0 && w>0,"Missing text extent");
                     string visible=data.GetTextAtIndex(i)??"";
-                    Require(!System.Text.RegularExpressions.Regex.IsMatch(visible,@"[.,]\d*0\s*\)?$"),"Trailing zero: "+visible);
+                    Require((dim.GetDimension2(0).Tolerance.Type==(int)swTolType_e.swTolFITWITHTOL && i>0 && !visible.StartsWith(" ")) || !System.Text.RegularExpressions.Regex.IsMatch(visible,@"[.,]\d*0\s*\)?$"),"Trailing zero: "+visible);
                     if(!String.IsNullOrWhiteSpace(visible)) {
                         var text=new Box(key,xy[0],xy[1],xy[0]+w*Math.Cos(angle)-h*Math.Sin(angle),
                             xy[1]+w*Math.Sin(angle)+h*Math.Cos(angle));
