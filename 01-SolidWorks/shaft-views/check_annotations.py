@@ -67,6 +67,21 @@ def leader_errors(key,p,q,dimensions):
             yield "cross "+key+" / "+owner
 
 
+def segments_touch(a, b, c, d):
+    """Closed segments, including tangencies, collinear overlap and shared tips."""
+    def side(p,q,t):
+        area=(q[0]-p[0])*(t[1]-p[1])-(q[1]-p[1])*(t[0]-p[0])
+        return 0 if abs(area)<=EPS*math.dist(p,q) else (1 if area>0 else -1)
+    return (touch(bounds([a+b]),bounds([c+d]),EPS) and
+            side(a,b,c)*side(a,b,d)<=0 and side(c,d,a)*side(c,d,b)<=0)
+
+
+def leader_pairs(paths):
+    for (name,p,q),(other,a,b) in combinations(paths,2):
+        if name!=other and segments_touch(p,q,a,b):
+            yield "leader intersection "+" / ".join(sorted((name,other)))
+
+
 def check(plan, scene):
     errors, bodies, obstacles, leaders, record = [], [], [], [], {}
     views, rows = scene["views"], scene["rows"]
@@ -105,6 +120,9 @@ def check(plan, scene):
     frames = {f["target"]: f for f in plan["gtol"]}
     expected.update("frame:"+k for k in frames)
     expected.update(["basic","technical","(",")"])
+    arrows = {}
+    connectors = []
+    anchors = []
     for row in rows:
         kind, val, view = row["kind"], row["value"], row["view"]
         if kind == "dim":
@@ -130,6 +148,10 @@ def check(plan, scene):
             dx = (tip[0]+tip[3])/2
             if abs(dx-dims[key]["lines"][0][0])>EPS or abs(abs(tip[1]-oy)-shaft[2]/2)>EPS or (tip[7]-tip[1])*(tip[1]-oy)<=0:
                 errors.append("datum landing "+name)
+            for line in lines:
+                if abs(line[0]-dx)<=EPS and abs(line[2]-dx)<=EPS:
+                    connectors.append((name,tuple(line[:2]),tuple(line[2:])))
+            anchors.append((name,bounds([tip[:2],tip[3:5],tip[6:8]])))
             lines = [l for l in lines if abs(l[0]-dx)>EPS or abs(l[2]-dx)>EPS]
         elif not view and kind=="ra":
             name = "ra:remaining" if val else "basic"
@@ -178,6 +200,12 @@ def check(plan, scene):
                 errors.append("landing "+name)
                 continue
             name=kind+":"+key
+            arrows[name]=(tip,row["name"])
+            if key.endswith((".floor",".sides")):
+                if len(points)<3 or abs(points[0][1]-points[1][1])>EPS or math.dist(*points[:2])<=EPS:
+                    errors.append("missing shelf "+name)
+                if key.endswith(".sides") and y<=cy:
+                    errors.append("lower side "+name)
             if normal[0]*(px-x)+normal[1]*(py-y)<=EPS:
                 errors.append("outside "+name)
             if kind=="frame":
@@ -210,22 +238,19 @@ def check(plan, scene):
                 errors.append("obstacle "+a+" / "+b)
         if x[0]<.025 or x[2]>.584 or x[1]<.010 or x[3]>.410:
             errors.append("sheet "+a)
+    errors.extend(leader_pairs(leaders+connectors))
     for key,p,q in leaders:
         errors.extend(leader_errors(key,p,q,dimensions))
-        if key.startswith("ra:") and key.endswith(".floor"):
-            # Check the native arrow envelope in its own longitudinal frame.
-            for item in rows:
-                if item["kind"]!="ra" or not item["tip"]:
-                    continue
-                arrow=item["tip"]
-                if math.dist(arrow[:2],record[key][3])<EPS:
-                    continue
-                def local(point):
-                    dx,dy=point[0]-arrow[0],point[1]-arrow[1]
-                    return (dx*arrow[3]+dy*arrow[4],dy*arrow[3]-dx*arrow[4])
-                if intersects(local(p),local(q),(0,-arrow[7]/2,arrow[6],arrow[7]/2)):
-                    errors.append("arrow clearance "+key+" / "+item["name"])
-        for other,box in bodies:
+    for key,p,q in leaders+connectors:
+        for other,(arrow,identifier) in arrows.items():
+            if other==key:
+                continue
+            def local(point):
+                dx,dy=point[0]-arrow[0],point[1]-arrow[1]
+                return (dx*arrow[3]+dy*arrow[4],dy*arrow[3]-dx*arrow[4])
+            if intersects(local(p),local(q),(0,-arrow[7]/2,arrow[6],arrow[7]/2)):
+                errors.append("arrow clearance "+key+" / "+identifier)
+        for other,box in bodies+anchors:
             if other!=key and intersects(p,q,box):
                 errors.append("leader "+key+" / "+other)
         if key.startswith("frame:"):

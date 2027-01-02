@@ -103,10 +103,10 @@ public static partial class ShaftViews
         log.WriteLine(actual);
     }
 
-    static void Finish(IModelDoc2 doc,string ra,double x,double y,TextWriter log,bool floor)
+    static void Finish(IModelDoc2 doc,string ra,double x,double y,TextWriter log)
     {
         var sf=Call(log,"InsertSurfaceFinishSymbol3 Ra"+ra,()=>(ISFSymbol)doc.Extension.InsertSurfaceFinishSymbol3(
-            (int)swSFSymType_e.swSFMachining_Req,(int)(floor?swLeaderStyle_e.swSTRAIGHT:swLeaderStyle_e.swBENT),x,y,0,0,
+            (int)swSFSymType_e.swSFMachining_Req,(int)swLeaderStyle_e.swBENT,x,y,0,0,
             (int)swArrowStyle_e.swCLOSED_ARROWHEAD,"","","","","Ra "+ra,"",""));
         Require(sf!=null,"Could not create surface symbol Ra"+ra);
         var ann=(IAnnotation)sf.GetAnnotation();
@@ -270,7 +270,6 @@ public static partial class ShaftViews
                     Require(bottom || key.EndsWith(".sides"),key);
                     x=bottom?floor:(floor+m[9]+Math.Sqrt((slot.diameter*slot.diameter-slot.width*slot.width)/4))/2;
                     double rim=m[9]+slot.diameter/2;
-                    const double sideShelf=.005;
                     if(bottom) {
                         // Reserve the full 19 mm GB symbol body and clear the
                         // lower witness by one extra millimetre (10 mm glyph).
@@ -279,15 +278,17 @@ public static partial class ShaftViews
                         ty=m[10]-slot.width/2-.011;
                         Require(tx-.00635>rim,"No floor leader lane "+key);
                     } else {
-                        y=m[10]-slot.width/2;
+                        // Approach the upper inner wall from the slot opening.
+                        // The GB mark rises 10 mm above its horizontal shelf.
+                        y=m[10]+slot.width/2;
                         tx=rim+.010;
-                        ty=m[10]-sideShelf;
+                        ty=y-.0105;
                     }
                     Point(doc,view,x,y);
                 }
             }
             log.WriteLine("AIM {0} {1} {2} {3} {4}",key,x,y,tx,ty);
-            if(ra)Finish(doc,Num(entry.Value),tx,ty,log,key.EndsWith(".floor"));
+            if(ra)Finish(doc,Num(entry.Value),tx,ty,log);
             else Tolerance(doc,g.kind=="symmetry"?"SYMMETRY":g.kind=="cylindricity"?"CYL":"SRUN",
                 Num(g.mm),tx,ty,log,g.datum==null?new string[0]:new[]{g.datum});
         }
