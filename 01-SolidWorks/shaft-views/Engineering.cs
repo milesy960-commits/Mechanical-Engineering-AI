@@ -272,17 +272,12 @@ public static partial class ShaftViews
                     double rim=m[9]+slot.diameter/2;
                     const double sideShelf=.005;
                     if(bottom) {
-                        // Aim 15% of the slot width above the centre. Route down
-                        // through the gap between side-leader elbow and glyph.
-                        const double elbowInset=.00635; // native GB bent leader
-                        const double gapCentre=.00535;
-                        double rise=.15*slot.width;
-                        double slope=(rise+sideShelf)/(slot.depth+gapCentre);
-                        double elbow=PositionOf(dims[id+".width"])[0]-.011;
-                        Require(elbow>rim+gapCentre,"No floor leader lane "+key);
-                        y=m[10]+rise;
-                        tx=elbow+elbowInset;
-                        ty=y-slope*(elbow-floor);
+                        // Reserve the full 19 mm GB symbol body and clear the
+                        // lower witness by one extra millimetre (10 mm glyph).
+                        y=m[10]+.15*slot.width;
+                        tx=PositionOf(dims[id+".width"])[0]-.018;
+                        ty=m[10]-slot.width/2-.011;
+                        Require(tx-.00635>rim,"No floor leader lane "+key);
                     } else {
                         y=m[10]-slot.width/2;
                         tx=rim+.010;
