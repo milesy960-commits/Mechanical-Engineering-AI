@@ -103,10 +103,10 @@ public static partial class ShaftViews
         log.WriteLine(actual);
     }
 
-    static void Finish(IModelDoc2 doc,string ra,double x,double y,TextWriter log)
+    static void Finish(IModelDoc2 doc,string ra,double x,double y,TextWriter log,bool floor)
     {
         var sf=Call(log,"InsertSurfaceFinishSymbol3 Ra"+ra,()=>(ISFSymbol)doc.Extension.InsertSurfaceFinishSymbol3(
-            (int)swSFSymType_e.swSFMachining_Req,(int)swLeaderStyle_e.swBENT,x,y,0,0,
+            (int)swSFSymType_e.swSFMachining_Req,(int)(floor?swLeaderStyle_e.swSTRAIGHT:swLeaderStyle_e.swBENT),x,y,0,0,
             (int)swArrowStyle_e.swCLOSED_ARROWHEAD,"","","","","Ra "+ra,"",""));
         Require(sf!=null,"Could not create surface symbol Ra"+ra);
         var ann=(IAnnotation)sf.GetAnnotation();
@@ -274,7 +274,7 @@ public static partial class ShaftViews
                     if(bottom) {
                         // Reserve the full 19 mm GB symbol body and clear the
                         // lower witness by one extra millimetre (10 mm glyph).
-                        y=m[10]+.15*slot.width;
+                        y=m[10]+.20*slot.width;
                         tx=PositionOf(dims[id+".width"])[0]-.018;
                         ty=m[10]-slot.width/2-.011;
                         Require(tx-.00635>rim,"No floor leader lane "+key);
@@ -287,7 +287,7 @@ public static partial class ShaftViews
                 }
             }
             log.WriteLine("AIM {0} {1} {2} {3} {4}",key,x,y,tx,ty);
-            if(ra)Finish(doc,Num(entry.Value),tx,ty,log);
+            if(ra)Finish(doc,Num(entry.Value),tx,ty,log,key.EndsWith(".floor"));
             else Tolerance(doc,g.kind=="symmetry"?"SYMMETRY":g.kind=="cylindricity"?"CYL":"SRUN",
                 Num(g.mm),tx,ty,log,g.datum==null?new string[0]:new[]{g.datum});
         }

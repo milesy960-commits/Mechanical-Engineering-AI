@@ -212,6 +212,19 @@ def check(plan, scene):
             errors.append("sheet "+a)
     for key,p,q in leaders:
         errors.extend(leader_errors(key,p,q,dimensions))
+        if key.startswith("ra:") and key.endswith(".floor"):
+            # Check the native arrow envelope in its own longitudinal frame.
+            for item in rows:
+                if item["kind"]!="ra" or not item["tip"]:
+                    continue
+                arrow=item["tip"]
+                if math.dist(arrow[:2],record[key][3])<EPS:
+                    continue
+                def local(point):
+                    dx,dy=point[0]-arrow[0],point[1]-arrow[1]
+                    return (dx*arrow[3]+dy*arrow[4],dy*arrow[3]-dx*arrow[4])
+                if intersects(local(p),local(q),(0,-arrow[7]/2,arrow[6],arrow[7]/2)):
+                    errors.append("arrow clearance "+key+" / "+item["name"])
         for other,box in bodies:
             if other!=key and intersects(p,q,box):
                 errors.append("leader "+key+" / "+other)
