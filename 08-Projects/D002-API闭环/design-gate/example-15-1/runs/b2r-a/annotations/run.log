@@ -58,155 +58,155 @@ AXES 剖面视图 F-F verified X and Y dash-dot strokes
 TEXT K4.width 0.455666666433836 0.118732638809085 0.00613472214899957 0.0035 1.5707963267949  20 
 TEXT K4.diameter_minus_depth 0.389318055632214 0.0708000002328307 0.00919722206890583 0.0035 -7.105427357601E-15  62.5 
 CLEARANCE views=4 dimensions=22 text_runs=29 contacts=0
-2027-01-02T15:33:09.8354384+09:00 BEFORE InsertDatumTag2 A
-2027-01-02T15:33:09.8651636+09:00 AFTER InsertDatumTag2 A
+2027-01-02T15:56:27.3251835+09:00 BEFORE InsertDatumTag2 A
+2027-01-02T15:56:27.3960478+09:00 AFTER InsertDatumTag2 A
 Datum style A square=True filledTriangle=True
 Annotation moved=True, attachments=1, dangling=False
-2027-01-02T15:33:10.0692089+09:00 BEFORE InsertDatumTag2 B
-2027-01-02T15:33:10.0970179+09:00 AFTER InsertDatumTag2 B
+2027-01-02T15:56:27.8014357+09:00 BEFORE InsertDatumTag2 B
+2027-01-02T15:56:27.8623214+09:00 AFTER InsertDatumTag2 B
 Datum style B square=True filledTriangle=True
 Annotation moved=True, attachments=1, dangling=False
-2027-01-02T15:33:10.3176361+09:00 BEFORE InsertDatumTag2 C
-2027-01-02T15:33:10.3442494+09:00 AFTER InsertDatumTag2 C
+2027-01-02T15:56:28.2327163+09:00 BEFORE InsertDatumTag2 C
+2027-01-02T15:56:28.2861180+09:00 AFTER InsertDatumTag2 C
 Datum style C square=True filledTriangle=True
 Annotation moved=True, attachments=1, dangling=False
-2027-01-02T15:33:10.5658738+09:00 BEFORE InsertDatumTag2 D
-2027-01-02T15:33:10.6099885+09:00 AFTER InsertDatumTag2 D
+2027-01-02T15:56:28.6867970+09:00 BEFORE InsertDatumTag2 D
+2027-01-02T15:56:28.7517564+09:00 AFTER InsertDatumTag2 D
 Datum style D square=True filledTriangle=True
 Annotation moved=True, attachments=1, dangling=False
 TARGET D3.cylinder
 AIM D3.cylinder 0.1948 0.3013 0.1868 0.3138
-2027-01-02T15:33:10.8165656+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra1
-2027-01-02T15:33:10.9515868+09:00 AFTER InsertSurfaceFinishSymbol3 Ra1
+2027-01-02T15:56:29.0629274+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra1
+2027-01-02T15:56:29.2681765+09:00 AFTER InsertSurfaceFinishSymbol3 Ra1
 SF2002 SetText=True visible field=Ra 1
 Surface roughness readback Ra 1
 TARGET D7.cylinder
 AIM D7.cylinder 0.44876 0.3013 0.45876 0.3138
-2027-01-02T15:33:11.0882267+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra1
-2027-01-02T15:33:11.1797096+09:00 AFTER InsertSurfaceFinishSymbol3 Ra1
+2027-01-02T15:56:29.4828937+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra1
+2027-01-02T15:56:29.6352788+09:00 AFTER InsertSurfaceFinishSymbol3 Ra1
 SF2002 SetText=True visible field=Ra 1
 Surface roughness readback Ra 1
 TARGET D1.cylinder
 AIM D1.cylinder 0.0664 0.2963 0.0584 0.3138
-2027-01-02T15:33:11.3253744+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra1.6
-2027-01-02T15:33:11.4125640+09:00 AFTER InsertSurfaceFinishSymbol3 Ra1.6
+2027-01-02T15:56:29.8148854+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra1.6
+2027-01-02T15:56:29.9676536+09:00 AFTER InsertSurfaceFinishSymbol3 Ra1.6
 SF2002 SetText=True visible field=Ra 1.6
 Surface roughness readback Ra 1.6
 TARGET D2.cylinder
 AIM D2.cylinder 0.142 0.2998 0.134 0.3138
-2027-01-02T15:33:11.5226803+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra1.6
-2027-01-02T15:33:11.6006331+09:00 AFTER InsertSurfaceFinishSymbol3 Ra1.6
+2027-01-02T15:56:30.1738043+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra1.6
+2027-01-02T15:56:30.3224346+09:00 AFTER InsertSurfaceFinishSymbol3 Ra1.6
 SF2002 SetText=True visible field=Ra 1.6
 Surface roughness readback Ra 1.6
 TARGET D1.end
 AIM D1.end 0.132 0.2992 0.112 0.3278
-2027-01-02T15:33:11.7006280+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra3.2
-2027-01-02T15:33:11.7949573+09:00 AFTER InsertSurfaceFinishSymbol3 Ra3.2
+2027-01-02T15:56:30.5045374+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra3.2
+2027-01-02T15:56:30.6677829+09:00 AFTER InsertSurfaceFinishSymbol3 Ra3.2
 SF2002 SetText=True visible field=Ra 3.2
 Surface roughness readback Ra 3.2
 TARGET D4.end
 AIM D4.end 0.322 0.3092 0.302 0.3278
-2027-01-02T15:33:11.9045100+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra3.2
-2027-01-02T15:33:12.0155048+09:00 AFTER InsertSurfaceFinishSymbol3 Ra3.2
+2027-01-02T15:56:30.8758445+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra3.2
+2027-01-02T15:56:31.0304898+09:00 AFTER InsertSurfaceFinishSymbol3 Ra3.2
 SF2002 SetText=True visible field=Ra 3.2
 Surface roughness readback Ra 3.2
 TARGET D6.end
 AIM D6.end 0.416 0.3067 0.425 0.3108
-2027-01-02T15:33:12.1350314+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra2
-2027-01-02T15:33:12.2396210+09:00 AFTER InsertSurfaceFinishSymbol3 Ra2
+2027-01-02T15:56:31.2306381+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra2
+2027-01-02T15:56:31.3797746+09:00 AFTER InsertSurfaceFinishSymbol3 Ra2
 SF2002 SetText=True visible field=Ra 2
 Surface roughness readback Ra 2
 TARGET K1.sides
-AIM K1.sides 0.235238655450257 0.1138 0.248833333333334 0.1168
-2027-01-02T15:33:12.3931101+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra3.2
-2027-01-02T15:33:12.4781644+09:00 AFTER InsertSurfaceFinishSymbol3 Ra3.2
+AIM K1.sides 0.235238655450257 0.1298 0.248833333333334 0.1193
+2027-01-02T15:56:31.6526059+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra3.2
+2027-01-02T15:56:31.8098348+09:00 AFTER InsertSurfaceFinishSymbol3 Ra3.2
 SF2002 SetText=True visible field=Ra 3.2
 Surface roughness readback Ra 3.2
 TARGET K4.sides
-AIM K4.sides 0.428187176497916 0.1118 0.442666666666668 0.1168
-2027-01-02T15:33:12.6265053+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra3.2
-2027-01-02T15:33:12.7277663+09:00 AFTER InsertSurfaceFinishSymbol3 Ra3.2
+AIM K4.sides 0.428187176497916 0.1318 0.442666666666668 0.1213
+2027-01-02T15:56:32.0921255+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra3.2
+2027-01-02T15:56:32.2502685+09:00 AFTER InsertSurfaceFinishSymbol3 Ra3.2
 SF2002 SetText=True visible field=Ra 3.2
 Surface roughness readback Ra 3.2
 TARGET K1.floor
 AIM K1.floor 0.232833333333334 0.125 0.255833333333334 0.1028
-2027-01-02T15:33:12.8679726+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra6.3
-2027-01-02T15:33:12.9597092+09:00 AFTER InsertSurfaceFinishSymbol3 Ra6.3
+2027-01-02T15:56:32.5276461+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra6.3
+2027-01-02T15:56:32.6794018+09:00 AFTER InsertSurfaceFinishSymbol3 Ra6.3
 SF2002 SetText=True visible field=Ra 6.3
 Surface roughness readback Ra 6.3
 TARGET K4.floor
 AIM K4.floor 0.425166666666668 0.1258 0.449666666666667 0.1008
-2027-01-02T15:33:13.0731091+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra6.3
-2027-01-02T15:33:13.1577810+09:00 AFTER InsertSurfaceFinishSymbol3 Ra6.3
+2027-01-02T15:56:32.9829738+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra6.3
+2027-01-02T15:56:33.1335798+09:00 AFTER InsertSurfaceFinishSymbol3 Ra6.3
 SF2002 SetText=True visible field=Ra 6.3
 Surface roughness readback Ra 6.3
 TARGET D4.cylinder
 AIM D4.cylinder 0.29768 0.3038 0.28968 0.3068
-2027-01-02T15:33:13.2814183+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra1.6
-2027-01-02T15:33:13.3736734+09:00 AFTER InsertSurfaceFinishSymbol3 Ra1.6
+2027-01-02T15:56:33.3635964+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra1.6
+2027-01-02T15:56:33.5261625+09:00 AFTER InsertSurfaceFinishSymbol3 Ra1.6
 SF2002 SetText=True visible field=Ra 1.6
 Surface roughness readback Ra 1.6
 TARGET D3.cylinder
 AIM D3.cylinder 0.20376 0.2363 0.184 0.2238
-2027-01-02T15:33:13.5039315+09:00 BEFORE InsertGtol CYL
-2027-01-02T15:33:13.6211047+09:00 AFTER InsertGtol CYL
+2027-01-02T15:56:33.7341695+09:00 BEFORE InsertGtol CYL
+2027-01-02T15:56:33.9207332+09:00 AFTER InsertGtol CYL
 ConvertFormat status 0
-2027-01-02T15:33:13.8476021+09:00 BEFORE SetSymbolXml CYL
-2027-01-02T15:33:13.9191717+09:00 AFTER SetSymbolXml CYL
+2027-01-02T15:56:34.7963538+09:00 BEFORE SetSymbolXml CYL
+2027-01-02T15:56:34.8686856+09:00 AFTER SetSymbolXml CYL
 Annotation moved=True, attachments=1, dangling=False
 <GtolFrame><ToleranceSymbol>IGTOL-CYL</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.005</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>
 TARGET D7.cylinder
 AIM D7.cylinder 0.44876 0.2363 0.45876 0.2238
-2027-01-02T15:33:14.0165811+09:00 BEFORE InsertGtol CYL
-2027-01-02T15:33:14.0972776+09:00 AFTER InsertGtol CYL
+2027-01-02T15:56:35.0265757+09:00 BEFORE InsertGtol CYL
+2027-01-02T15:56:35.2021199+09:00 AFTER InsertGtol CYL
 ConvertFormat status 0
-2027-01-02T15:33:14.1339883+09:00 BEFORE SetSymbolXml CYL
-2027-01-02T15:33:14.1864968+09:00 AFTER SetSymbolXml CYL
+2027-01-02T15:56:35.3012258+09:00 BEFORE SetSymbolXml CYL
+2027-01-02T15:56:35.3611686+09:00 AFTER SetSymbolXml CYL
 Annotation moved=True, attachments=1, dangling=False
 <GtolFrame><ToleranceSymbol>IGTOL-CYL</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.005</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>
 TARGET K1
 AIM K1 0.273833333333334 0.1138 0.273833333333334 0.0898
-2027-01-02T15:33:14.3488470+09:00 BEFORE InsertGtol SYMMETRY
-2027-01-02T15:33:14.4389502+09:00 AFTER InsertGtol SYMMETRY
+2027-01-02T15:56:35.6034391+09:00 BEFORE InsertGtol SYMMETRY
+2027-01-02T15:56:35.7810644+09:00 AFTER InsertGtol SYMMETRY
 ConvertFormat status 0
-2027-01-02T15:33:14.4901722+09:00 BEFORE SetSymbolXml SYMMETRY
-2027-01-02T15:33:14.5489138+09:00 AFTER SetSymbolXml SYMMETRY
+2027-01-02T15:56:35.9117590+09:00 BEFORE SetSymbolXml SYMMETRY
+2027-01-02T15:56:35.9799295+09:00 AFTER SetSymbolXml SYMMETRY
 Annotation moved=True, attachments=1, dangling=False
 <GtolFrame><ToleranceSymbol>IGTOL-SYMMETRY</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.012</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment><DatumDetail><DatumLetter>C</DatumLetter></DatumDetail></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>
 TARGET K4
 AIM K4 0.467666666666667 0.1118 0.467666666666667 0.0898
-2027-01-02T15:33:14.6717725+09:00 BEFORE InsertGtol SYMMETRY
-2027-01-02T15:33:14.7631030+09:00 AFTER InsertGtol SYMMETRY
+2027-01-02T15:56:36.2801889+09:00 BEFORE InsertGtol SYMMETRY
+2027-01-02T15:56:36.4656784+09:00 AFTER InsertGtol SYMMETRY
 ConvertFormat status 0
-2027-01-02T15:33:14.8031714+09:00 BEFORE SetSymbolXml SYMMETRY
-2027-01-02T15:33:14.8211629+09:00 AFTER SetSymbolXml SYMMETRY
+2027-01-02T15:56:36.6011716+09:00 BEFORE SetSymbolXml SYMMETRY
+2027-01-02T15:56:36.6701611+09:00 AFTER SetSymbolXml SYMMETRY
 Annotation moved=True, attachments=1, dangling=False
 <GtolFrame><ToleranceSymbol>IGTOL-SYMMETRY</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.015</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment><DatumDetail><DatumLetter>D</DatumLetter></DatumDetail></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>
 TARGET D1.cylinder
 AIM D1.cylinder 0.07788 0.2413 0.052 0.2238
-2027-01-02T15:33:14.9259159+09:00 BEFORE InsertGtol SRUN
-2027-01-02T15:33:15.0446383+09:00 AFTER InsertGtol SRUN
+2027-01-02T15:56:36.8833820+09:00 BEFORE InsertGtol SRUN
+2027-01-02T15:56:37.0458173+09:00 AFTER InsertGtol SRUN
 ConvertFormat status 0
-2027-01-02T15:33:15.1064468+09:00 BEFORE SetSymbolXml SRUN
-2027-01-02T15:33:15.1767329+09:00 AFTER SetSymbolXml SRUN
+2027-01-02T15:56:37.1498083+09:00 BEFORE SetSymbolXml SRUN
+2027-01-02T15:56:37.2170145+09:00 AFTER SetSymbolXml SRUN
 Annotation moved=True, attachments=1, dangling=False
 <GtolFrame><ToleranceSymbol>IGTOL-SRUN</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.025</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment><DatumDetail><DatumLetter>A-B</DatumLetter></DatumDetail></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>
 TARGET D4.cylinder
 AIM D4.cylinder 0.29388 0.2338 0.29688 0.2258
-2027-01-02T15:33:15.2767820+09:00 BEFORE InsertGtol SRUN
-2027-01-02T15:33:15.3927973+09:00 AFTER InsertGtol SRUN
+2027-01-02T15:56:37.4177682+09:00 BEFORE InsertGtol SRUN
+2027-01-02T15:56:37.5770132+09:00 AFTER InsertGtol SRUN
 ConvertFormat status 0
-2027-01-02T15:33:15.4623238+09:00 BEFORE SetSymbolXml SRUN
-2027-01-02T15:33:15.5257762+09:00 AFTER SetSymbolXml SRUN
+2027-01-02T15:56:37.6703875+09:00 BEFORE SetSymbolXml SRUN
+2027-01-02T15:56:37.7470712+09:00 AFTER SetSymbolXml SRUN
 Annotation moved=True, attachments=1, dangling=False
 <GtolFrame><ToleranceSymbol>IGTOL-SRUN</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.025</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment><DatumDetail><DatumLetter>A-B</DatumLetter></DatumDetail></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>
 TARGET D6.end
 AIM D6.end 0.416 0.2309 0.42 0.2178
-2027-01-02T15:33:15.6355592+09:00 BEFORE InsertGtol SRUN
-2027-01-02T15:33:15.7366920+09:00 AFTER InsertGtol SRUN
+2027-01-02T15:56:37.9309217+09:00 BEFORE InsertGtol SRUN
+2027-01-02T15:56:38.0896789+09:00 AFTER InsertGtol SRUN
 ConvertFormat status 0
-2027-01-02T15:33:15.7866871+09:00 BEFORE SetSymbolXml SRUN
-2027-01-02T15:33:15.8415704+09:00 AFTER SetSymbolXml SRUN
+2027-01-02T15:56:38.1935021+09:00 BEFORE SetSymbolXml SRUN
+2027-01-02T15:56:38.2484894+09:00 AFTER SetSymbolXml SRUN
 Annotation moved=True, attachments=1, dangling=False
 <GtolFrame><ToleranceSymbol>IGTOL-SRUN</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.015</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment><DatumDetail><DatumLetter>A-B</DatumLetter></DatumDetail></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>
 GENERAL inserted 1

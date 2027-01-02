@@ -33,7 +33,9 @@ def unchanged(old, current):
     assert before["readback"].keys() == after["readback"].keys()
     for key, v in before["readback"].items():
         w = after["readback"][key]
-        if key.endswith(".floor"):
+        if key.endswith(".sides"):
+            assert v[:3] == w[:3] and v[3][0] == w[3][0]
+        elif key.endswith(".floor"):
             assert v[:3] == w[:3] and v[3][0] == w[3][0]
         else:
             assert v == w, (key, v, w)
@@ -45,12 +47,19 @@ def unchanged(old, current):
             if row["kind"]=="ra" and row["view"]>=3:
                 s = read(current/"plan.json")["cuts"][row["view"]-3]
                 x,y = new["views"][row["view"]-1]
+                pts=updated["leader"]
+                assert len(pts)==9 and abs(pts[1]-pts[4])<1e-7 and abs(pts[0]-pts[3])>.001
                 if abs(row["tip"][0]-x-s["diameter"]/2+s["depth"])<1e-7:
                     assert abs((updated["tip"][1]-y)/s["width"]-.20)<1e-6
                     assert updated["leader"][-5]<y
-                    continue
+                    assert row["tip"][:2]==updated["tip"][:2]
+                else:
+                    assert abs(updated["tip"][1]-y-s["width"]/2)<1e-7
+                    assert updated["leader"][4]<updated["tip"][1]
+                    assert max(max(t[1],t[3]) for t in updated["text"])>y
+                continue
             assert row == updated, (row["name"], updated["name"])
-    print(current, "unchanged non-floor rows, attachments and values")
+    print(current, "unchanged other annotations, floor tips, attachments and values")
 
 
 arrow = here/"arrow"
@@ -63,6 +72,11 @@ for case, part in (("primary","D002-API闭环/design-gate/example-15-1"),
         for problem in [f"endpoint {key}.floor",f"cross ra:{key}.floor / {key}.width",
                         f"parallel ra:{key}.floor / {key}.width"]:
             reject(old, problem)
+    old = here.parent/"rework2/c266756"/case
+    for slot in read(old/"plan.json")["cuts"]:
+        key=slot["id"]
+        reject(old,f"leader intersection ra:{key}.floor / ra:{key}.sides")
+        reject(old,f"missing shelf ra:{key}.floor")
     if "--negative-only" not in sys.argv:
         for run in ("b2r-a","b2r-b"):
             unchanged(old, Path("08-Projects")/part/"runs"/run/"annotations")

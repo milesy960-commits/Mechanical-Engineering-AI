@@ -42,3 +42,4 @@ for part in ("D002-API闭环/design-gate/example-15-1","T002-shaft-beta"):
 for fixture in ("rejected","rejected-native"):
     replay(here/fixture, reject=True)
 invoke(here/"rework/cases.py")
+invoke(here/"rework2/intersections.py")

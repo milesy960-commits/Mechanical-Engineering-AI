@@ -1,6 +1,6 @@
 # T-002 B3a 工程标注验收记录
 
-最新为 [槽底引线返工](rework/README.md)。下文记录首轮，当前 annotations 目录已换为返工后两轮输出。
+最新为 [二次返工](rework2/README.md)，另见[第一次返工](rework/README.md)。下文记录首轮，当前 annotations 目录已换为返工后两轮输出。
 
 [Issue #26](https://github.com/milesy960-commits/Mechanical-Engineering-AI/issues/26) · Codex · SolidWorks 2023 SP5 · 代码 a89e92d · 中间稿，不用于制造
 

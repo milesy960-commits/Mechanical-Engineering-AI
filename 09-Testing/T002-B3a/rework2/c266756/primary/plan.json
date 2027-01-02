@@ -1,0 +1,333 @@
+{
+  "segments": [
+    [
+      0.0,
+      0.082,
+      0.055,
+      0.016400000000000005
+    ],
+    [
+      0.082,
+      0.132,
+      0.062,
+      0.0
+    ],
+    [
+      0.132,
+      0.196,
+      0.065,
+      0.0
+    ],
+    [
+      0.196,
+      0.272,
+      0.07,
+      -0.01899999999999999
+    ],
+    [
+      0.272,
+      0.284,
+      0.082,
+      0.0
+    ],
+    [
+      0.284,
+      0.366,
+      0.077,
+      0.0
+    ],
+    [
+      0.366,
+      0.402,
+      0.065,
+      0.0
+    ]
+  ],
+  "chain": [
+    [
+      0.196,
+      0.272,
+      0.016,
+      0
+    ],
+    [
+      0.132,
+      0.272,
+      0.03,
+      0
+    ],
+    [
+      0.0,
+      0.082,
+      0.016,
+      0
+    ],
+    [
+      0.272,
+      0.284,
+      0.016,
+      0
+    ],
+    [
+      0.272,
+      0.366,
+      0.03,
+      0
+    ],
+    [
+      0.366,
+      0.402,
+      0.016,
+      0
+    ],
+    [
+      0.0,
+      0.402,
+      0.044,
+      0
+    ],
+    [
+      0.082,
+      0.132,
+      0.016,
+      1
+    ]
+  ],
+  "slots": [
+    {
+      "id": "K1",
+      "index": 1,
+      "label": "E",
+      "station": 0.036,
+      "left": 0.0,
+      "right": 0.08,
+      "width": 0.016,
+      "depth": 0.006,
+      "diameter": 0.055,
+      "lo": 0.0,
+      "hi": 0.082,
+      "opened": true,
+      "dims": [
+        "length",
+        "width",
+        "diameter_minus_depth"
+      ]
+    },
+    {
+      "id": "K4",
+      "index": 2,
+      "label": "F",
+      "station": 0.234,
+      "left": 0.199,
+      "right": 0.269,
+      "width": 0.02,
+      "depth": 0.0075,
+      "diameter": 0.07,
+      "lo": 0.196,
+      "hi": 0.272,
+      "opened": false,
+      "dims": [
+        "length",
+        "gap_to_end",
+        "width",
+        "diameter_minus_depth"
+      ]
+    }
+  ],
+  "cuts": [
+    {
+      "id": "K1",
+      "index": 1,
+      "label": "E",
+      "station": 0.036,
+      "left": 0.0,
+      "right": 0.08,
+      "width": 0.016,
+      "depth": 0.006,
+      "diameter": 0.055,
+      "lo": 0.0,
+      "hi": 0.082,
+      "opened": true,
+      "dims": [
+        "length",
+        "width",
+        "diameter_minus_depth"
+      ]
+    },
+    {
+      "id": "K4",
+      "index": 2,
+      "label": "F",
+      "station": 0.234,
+      "left": 0.199,
+      "right": 0.269,
+      "width": 0.02,
+      "depth": 0.0075,
+      "diameter": 0.07,
+      "lo": 0.196,
+      "hi": 0.272,
+      "opened": false,
+      "dims": [
+        "length",
+        "gap_to_end",
+        "width",
+        "diameter_minus_depth"
+      ]
+    }
+  ],
+  "expected": {
+    "D1": 55.0,
+    "D2": 62.0,
+    "D3": 65.0,
+    "D4": 70.0,
+    "D5": 82.0,
+    "D6": 77.0,
+    "D7": 65.0,
+    "A1": 76.0,
+    "A2": 140.0,
+    "A3": 82.0,
+    "A4": 12.0,
+    "A5": 94.0,
+    "A6": 36.0,
+    "A7": 402.0,
+    "A8": 50.0,
+    "K1.length": 80,
+    "K1.width": 16,
+    "K1.diameter_minus_depth": 49.0,
+    "K4.length": 70,
+    "K4.gap_to_end": 3.0,
+    "K4.width": 20,
+    "K4.diameter_minus_depth": 62.5
+  },
+  "title": "\u9636\u68af\u8f74",
+  "id": "D002-15-1",
+  "material": "45\u94a2\uff08\u8c03\u8d28\uff09",
+  "dpi": 220,
+  "ids": {
+    "D1": "D1",
+    "D2": "D2",
+    "D3": "D3",
+    "D4": "D4",
+    "D5": "D5",
+    "D6": "D6",
+    "D7": "D7"
+  },
+  "limits": [
+    {
+      "dimension": "K1.width",
+      "fit": "N9",
+      "upper": 0,
+      "lower": -0.043
+    },
+    {
+      "dimension": "K4.width",
+      "fit": "N9",
+      "upper": 0,
+      "lower": -0.052
+    },
+    {
+      "dimension": "D1",
+      "fit": "k6",
+      "upper": 0.021,
+      "lower": 0.002
+    },
+    {
+      "dimension": "D3",
+      "fit": "m6",
+      "upper": 0.03,
+      "lower": 0.011
+    },
+    {
+      "dimension": "D4",
+      "fit": "n6",
+      "upper": 0.039,
+      "lower": 0.02
+    },
+    {
+      "dimension": "D7",
+      "fit": "m6",
+      "upper": 0.03,
+      "lower": 0.011
+    },
+    {
+      "dimension": "K1.diameter_minus_depth",
+      "upper": 0,
+      "lower": -0.2
+    },
+    {
+      "dimension": "K4.diameter_minus_depth",
+      "upper": 0,
+      "lower": -0.2
+    }
+  ],
+  "datums": {
+    "A": "D3.axis",
+    "B": "D7.axis",
+    "C": "D1.axis",
+    "D": "D4.axis"
+  },
+  "gtol": [
+    {
+      "target": "D3.cylinder",
+      "kind": "cylindricity",
+      "mm": 0.005
+    },
+    {
+      "target": "D7.cylinder",
+      "kind": "cylindricity",
+      "mm": 0.005
+    },
+    {
+      "target": "K1",
+      "kind": "symmetry",
+      "mm": 0.012,
+      "datum": "C"
+    },
+    {
+      "target": "K4",
+      "kind": "symmetry",
+      "mm": 0.015,
+      "datum": "D"
+    },
+    {
+      "target": "D1.cylinder",
+      "kind": "circular_runout",
+      "mm": 0.025,
+      "datum": "A-B"
+    },
+    {
+      "target": "D4.cylinder",
+      "kind": "circular_runout",
+      "mm": 0.025,
+      "datum": "A-B"
+    },
+    {
+      "target": "D6.end",
+      "kind": "axial_runout",
+      "mm": 0.015,
+      "datum": "A-B"
+    }
+  ],
+  "roughness_um": {
+    "D3.cylinder": 1.0,
+    "D7.cylinder": 1.0,
+    "D1.cylinder": 1.6,
+    "D2.cylinder": 1.6,
+    "D1.end": 3.2,
+    "D4.end": 3.2,
+    "D6.end": 2.0,
+    "K1.sides": 3.2,
+    "K4.sides": 3.2,
+    "K1.floor": 6.3,
+    "K4.floor": 6.3,
+    "remaining": 12.5,
+    "D4.cylinder": 1.6
+  },
+  "technical": [
+    "45\u94a2\u8c03\u8d28\uff0c217\uff5e255 HBW\u3002",
+    "\u672a\u6ce8\u5c3a\u5bf8\u516c\u5dee GB/T 1804-m\u3002",
+    "\u53bb\u6bdb\u523a\u3002",
+    "\u4e24\u7aef C2\u3002\u8f74\u80a9\u5706\u89d2\u4ece\u5de6\u81f3\u53f3\uff1aR1.6\u3001R1.6\u3001R2\u3001R2\u3001R2\u3001R2\u3002",
+    "\u952e\u69fd\u4e24\u4fa7 Ra3.2\u3002\u9500\u5b54\u5bf9\u952e\u69fd 180\u00b0\u3002"
+  ]
+}
