@@ -49,6 +49,8 @@ def prepare(part, plan, readback=None):
             raise ValueError(key+" off-axis breakout unsupported")
         jobs.append(dict(id=key,end=h["end"],y=y/1000,z=z/1000,dia=dia/1000,depth=depth/1000,
                          text=text,reference=ref,offset=offset,cut=cut))
+        if tapped:
+            jobs[-1]["major"]=float(h["thread"][1:])/1000
     details=[]
     if [d["target"] for d in part.get("detail_specs",[])]!=part["views"]["details"]:
         raise ValueError("/detail_specs: unresolved views")

@@ -64,6 +64,8 @@ for i, s in enumerate(part["slots"],1):
         left=left/1000, right=right/1000, width=width/1000, depth=s["depth_mm"]/1000,
         diameter=diameter/1000, lo=lo/1000, hi=hi/1000, opened=opened, dims=dims))
 # Keep diameter lines clear of slot witnesses and cutting planes.
+from breakout import circles, choose
+zones=circles(part, segments[-1][1])
 for segment in segments:
     lo, hi, _ = segment
     obstacles = [lo, hi]
@@ -72,7 +74,7 @@ for segment in segments:
     mid = (lo+hi)/2
     best = max((lo+(hi-lo)*j/20 for j in range(3,18)),
                key=lambda pos: min(abs(pos-x) for x in obstacles) - .1*abs(pos-mid))
-    segment.append(best-mid)
+    segment.append(choose(best,lo,hi,obstacles,zones)-mid)
 cuts = [next(s for s in slots if s["id"]==r["slot"]) for r in views["sections"]]
 out=run/"views"
 out.mkdir()

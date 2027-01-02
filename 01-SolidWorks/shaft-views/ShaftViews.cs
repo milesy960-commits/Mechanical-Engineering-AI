@@ -273,7 +273,45 @@ public static partial class ShaftViews
         log.WriteLine("Section " + label + " verified widths and d-t depths.");
     }
 
+    static void PrintStyles(IModelDoc2 doc) {
+        var ext=doc.Extension;
+        const int opt=(int)swUserPreferenceOption_e.swDetailingNoOptionSpecified;
+        Require(ext.SetUserPreferenceDouble((int)swUserPreferenceDoubleValue_e.swPageSetupPrinterThinLineWeight,opt,.00025)
+             && ext.SetUserPreferenceDouble((int)swUserPreferenceDoubleValue_e.swPageSetupPrinterNormalLineWeight,opt,.00050),"Print widths");
+        foreach(var pref in new[]{
+            swUserPreferenceIntegerValue_e.swLineFontVisibleEdgesThickness,
+            swUserPreferenceIntegerValue_e.swLineFontDimensionsThickness,
+            swUserPreferenceIntegerValue_e.swLineFontCrosshatchThickness,
+            swUserPreferenceIntegerValue_e.swLineFontCosmeticThreadThickness,
+            swUserPreferenceIntegerValue_e.swLineFontSketchCurvesThickness,
+            swUserPreferenceIntegerValue_e.swLineFontConstructionCurvesThickness,
+            swUserPreferenceIntegerValue_e.swLineFontDetailCircleThickness,
+            swUserPreferenceIntegerValue_e.swLineFontDetailBorderThickness,
+            swUserPreferenceIntegerValue_e.swLineFontBreakLineThickness}) {
+            int weight=(int)(pref==swUserPreferenceIntegerValue_e.swLineFontVisibleEdgesThickness?
+                swLineWeights_e.swLW_NORMAL:swLineWeights_e.swLW_THIN);
+            Require(ext.SetUserPreferenceInteger((int)pref,opt,weight) &&
+                    ext.GetUserPreferenceInteger((int)pref,opt)==weight,"Line style "+pref);
+        }
+    }
+
     private static void Save(IModelDoc2 doc, string path, object export, TextWriter log)
+    {
+        if(!path.EndsWith(".pdf",StringComparison.OrdinalIgnoreCase)) {
+            SaveFile(doc,path,export,log);
+            return;
+        }
+        var app=(ISldWorks)AppDomain.CurrentDomain.GetData("DrawingOwnedSolidWorks");
+        int key=(int)swUserPreferenceToggle_e.swPDFExportUseCurrentPrintLineWeights;
+        bool old=app.GetUserPreferenceToggle(key);
+        try {
+            app.SetUserPreferenceToggle(key,true);
+            Require(app.GetUserPreferenceToggle(key),"PDF print weights");
+            SaveFile(doc,path,export,log);
+        } finally { app.SetUserPreferenceToggle(key,old); }
+    }
+
+    private static void SaveFile(IModelDoc2 doc, string path, object export, TextWriter log)
     {
         Require(!File.Exists(path), "Refusing to overwrite " + path);
         int errors = 0, warnings = 0;
@@ -690,6 +728,7 @@ public static partial class ShaftViews
         bool old=app.GetUserPreferenceToggle(toggle);
         try {
             app.SetUserPreferenceToggle(toggle,false);
+            PrintStyles(doc);
             Require(doc.Extension.SetUserPreferenceInteger(
                 (int)swUserPreferenceIntegerValue_e.swDetailingDimTrailingZero,
                 (int)swUserPreferenceOption_e.swDetailingNoOptionSpecified,

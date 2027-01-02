@@ -109,6 +109,8 @@ def check(plan, scene):
     views, rows = scene["views"], scene["rows"]
     jobs=plan.get("bores",[])
     if plan.get("complete"):
+        from breakout import collisions
+        errors.extend(collisions(plan,scene))
         errors.extend(parallel_gaps(scene))
         for x,y,r in scene["enlarged"]:
             obstacles.append(("detail",(x-r,y-r,x+r,y+r)))

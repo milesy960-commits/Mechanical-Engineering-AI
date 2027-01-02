@@ -1,0 +1,19 @@
+{
+  "measured_mm": {
+    "outline": [
+      0.4999
+    ],
+    "axis": [
+      0.2501
+    ],
+    "dimension": [
+      0.2501
+    ]
+  },
+  "required_mm": {
+    "dimension": 0.25,
+    "outline": 0.5,
+    "axis": 0.25
+  },
+  "errors": []
+}

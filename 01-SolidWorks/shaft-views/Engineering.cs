@@ -324,6 +324,7 @@ public static partial class ShaftViews
                 doc=(IModelDoc2)app.OpenDoc6(path,3,1,"",ref err,ref warn);
                 Require(doc!=null && err==0,"Open "+path);
                 if(i==0) {
+                    PrintStyles(doc);
                     Inspect(doc,cfg,log);
                     Apply(doc,cfg,log);
                     if(cfg.complete)CompleteDrawing(app,doc,cfg,log);
@@ -339,8 +340,18 @@ public static partial class ShaftViews
                     }
                 }
                 if(i==1) {
+                    string pdf=Path.Combine(folder,"annotations.pdf");
+                    string scratch=Path.Combine(Path.GetTempPath(),Guid.NewGuid().ToString("N")+".pdf");
+                    Save(doc,scratch,null,log);
+                    string weights=Path.Combine(Path.GetDirectoryName(checker),"pdf_weights.py");
+                    var test=new System.Diagnostics.ProcessStartInfo("python","-B -X utf8 \""+weights+"\" \""+folder+"\" \""+scratch+"\"");
+                    test.UseShellExecute=false;
+                    using(var proc=System.Diagnostics.Process.Start(test)) {
+                        proc.WaitForExit();
+                        Require(proc.ExitCode==0,"PDF stroke widths rejected: "+scratch);
+                    }
                     if(cfg.complete)Save(doc,Path.Combine(folder,"annotations.dwg"),null,log);
-                    Save(doc,Path.Combine(folder,"annotations.pdf"),null,log);
+                    File.Move(scratch,pdf);
                 }
                 app.CloseDoc(doc.GetTitle()); doc=null;
             }
