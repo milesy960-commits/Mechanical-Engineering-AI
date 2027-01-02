@@ -36,35 +36,35 @@ AXES 剖面视图 E-E verified X and Y dash-dot strokes
 TEXT K1.width 0.34949999976717 0.118732638809085 0.00613472214899957 0.0035 1.5707963267949  12 
 TEXT K1.diameter_minus_depth 0.299432638809085 0.0838000002328307 0.00613472214899957 0.0035 -7.105427357601E-15  40 
 CLEARANCE views=3 dimensions=12 text_runs=16 contacts=0
-2027-01-02T02:25:07.1520466+09:00 BEFORE InsertDatumTag2 A
-2027-01-02T02:25:07.1696893+09:00 AFTER InsertDatumTag2 A
+2027-01-02T15:31:25.9194152+09:00 BEFORE InsertDatumTag2 A
+2027-01-02T15:31:25.9588498+09:00 AFTER InsertDatumTag2 A
 Datum style A square=True filledTriangle=True
 Annotation moved=True, attachments=1, dangling=False
 TARGET D3.cylinder
 AIM D3.cylinder 0.247866666666667 0.2868 0.239866666666667 0.2948
-2027-01-02T02:25:07.2601301+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra1.6
-2027-01-02T02:25:07.3101199+09:00 AFTER InsertSurfaceFinishSymbol3 Ra1.6
+2027-01-02T15:31:26.1454757+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra1.6
+2027-01-02T15:31:26.2580970+09:00 AFTER InsertSurfaceFinishSymbol3 Ra1.6
 SF2002 SetText=True visible field=Ra 1.6
 Surface roughness readback Ra 1.6
 TARGET K1.floor
-AIM K1.floor 0.3225 0.1268 0.3725 0.1308
-2027-01-02T02:25:07.3903037+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra6.3
-2027-01-02T02:25:07.4397312+09:00 AFTER InsertSurfaceFinishSymbol3 Ra6.3
+AIM K1.floor 0.3225 0.1242 0.3435 0.1048
+2027-01-02T15:31:26.4490228+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra6.3
+2027-01-02T15:31:26.5368993+09:00 AFTER InsertSurfaceFinishSymbol3 Ra6.3
 SF2002 SetText=True visible field=Ra 6.3
 Surface roughness readback Ra 6.3
 TARGET K1.sides
 AIM K1.sides 0.324083005244259 0.1158 0.3365 0.1168
-2027-01-02T02:25:07.5167810+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra3.2
-2027-01-02T02:25:07.5717350+09:00 AFTER InsertSurfaceFinishSymbol3 Ra3.2
+2027-01-02T15:31:26.6810476+09:00 BEFORE InsertSurfaceFinishSymbol3 Ra3.2
+2027-01-02T15:31:26.7742691+09:00 AFTER InsertSurfaceFinishSymbol3 Ra3.2
 SF2002 SetText=True visible field=Ra 3.2
 Surface roughness readback Ra 3.2
 TARGET D4.cylinder
 AIM D4.cylinder 0.313786666666667 0.2568 0.323786666666667 0.2428
-2027-01-02T02:25:07.6524049+09:00 BEFORE InsertGtol SRUN
-2027-01-02T02:25:07.7163875+09:00 AFTER InsertGtol SRUN
+2027-01-02T15:31:26.9070380+09:00 BEFORE InsertGtol SRUN
+2027-01-02T15:31:27.0368496+09:00 AFTER InsertGtol SRUN
 ConvertFormat status 0
-2027-01-02T02:25:07.8303807+09:00 BEFORE SetSymbolXml SRUN
-2027-01-02T02:25:07.8467392+09:00 AFTER SetSymbolXml SRUN
+2027-01-02T15:31:27.2311749+09:00 BEFORE SetSymbolXml SRUN
+2027-01-02T15:31:27.2674077+09:00 AFTER SetSymbolXml SRUN
 Annotation moved=True, attachments=1, dangling=False
 <GtolFrame><ToleranceSymbol>IGTOL-SRUN</ToleranceSymbol><ToleranceRangeInfo><PrimaryToleranceValue>0.03</PrimaryToleranceValue><PrimaryRangeSymbol></PrimaryRangeSymbol></ToleranceRangeInfo><DatumCompartment><DatumDetail><DatumLetter>A</DatumLetter></DatumDetail></DatumCompartment><DatumCompartment></DatumCompartment><DatumCompartment></DatumCompartment></GtolFrame>
 GENERAL inserted 1

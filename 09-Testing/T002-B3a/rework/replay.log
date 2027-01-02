@@ -1,0 +1,116 @@
+b2r-a example-15-1 22 dimensions unchanged
+A D3.axis OK
+B D7.axis OK
+C D1.axis OK
+D D4.axis OK
+D1.cylinder Ra1.6 OK
+D2.cylinder Ra1.6 OK
+D3.cylinder Ra1 OK
+D4.cylinder Ra1.6 OK
+D7.cylinder Ra1 OK
+D1.end Ra3.2 OK
+D4.end Ra3.2 OK
+D6.end Ra2 OK
+K1.sides Ra3.2 OK
+K1.floor Ra6.3 OK
+K4.sides Ra3.2 OK
+K4.floor Ra6.3 OK
+shaft_segment_1_axis {'target': 'D1.cylinder', 'kind': 'circular_runout', 'mm': 0.025, 'datum': 'A-B'} OK
+bearing_seat_left_axis {'target': 'D3.cylinder', 'kind': 'cylindricity', 'mm': 0.005} OK
+shaft_segment_4_axis {'target': 'D4.cylinder', 'kind': 'circular_runout', 'mm': 0.025, 'datum': 'A-B'} OK
+bearing_seat_right_axis {'target': 'D7.cylinder', 'kind': 'cylindricity', 'mm': 0.005} OK
+shoulder_x366 {'target': 'D6.end', 'kind': 'axial_runout', 'mm': 0.015, 'datum': 'A-B'} OK
+keyway_1 {'target': 'K1', 'kind': 'symmetry', 'mm': 0.012, 'datum': 'C'} OK
+keyway_4 {'target': 'K4', 'kind': 'symmetry', 'mm': 0.015, 'datum': 'D'} OK
+{'dimension': 'K1.width', 'fit': 'N9', 'upper': 0, 'lower': -0.043} OK
+{'dimension': 'K4.width', 'fit': 'N9', 'upper': 0, 'lower': -0.052} OK
+{'dimension': 'D1', 'fit': 'k6', 'upper': 0.021, 'lower': 0.002} OK
+{'dimension': 'D3', 'fit': 'm6', 'upper': 0.03, 'lower': 0.011} OK
+{'dimension': 'D4', 'fit': 'n6', 'upper': 0.039, 'lower': 0.02} OK
+{'dimension': 'D7', 'fit': 'm6', 'upper': 0.03, 'lower': 0.011} OK
+{'dimension': 'K1.diameter_minus_depth', 'upper': 0, 'lower': -0.2} OK
+{'dimension': 'K4.diameter_minus_depth', 'upper': 0, 'lower': -0.2} OK
+b2r-b example-15-1 22 dimensions unchanged
+A D3.axis OK
+B D7.axis OK
+C D1.axis OK
+D D4.axis OK
+D1.cylinder Ra1.6 OK
+D2.cylinder Ra1.6 OK
+D3.cylinder Ra1 OK
+D4.cylinder Ra1.6 OK
+D7.cylinder Ra1 OK
+D1.end Ra3.2 OK
+D4.end Ra3.2 OK
+D6.end Ra2 OK
+K1.sides Ra3.2 OK
+K1.floor Ra6.3 OK
+K4.sides Ra3.2 OK
+K4.floor Ra6.3 OK
+shaft_segment_1_axis {'target': 'D1.cylinder', 'kind': 'circular_runout', 'mm': 0.025, 'datum': 'A-B'} OK
+bearing_seat_left_axis {'target': 'D3.cylinder', 'kind': 'cylindricity', 'mm': 0.005} OK
+shaft_segment_4_axis {'target': 'D4.cylinder', 'kind': 'circular_runout', 'mm': 0.025, 'datum': 'A-B'} OK
+bearing_seat_right_axis {'target': 'D7.cylinder', 'kind': 'cylindricity', 'mm': 0.005} OK
+shoulder_x366 {'target': 'D6.end', 'kind': 'axial_runout', 'mm': 0.015, 'datum': 'A-B'} OK
+keyway_1 {'target': 'K1', 'kind': 'symmetry', 'mm': 0.012, 'datum': 'C'} OK
+keyway_4 {'target': 'K4', 'kind': 'symmetry', 'mm': 0.015, 'datum': 'D'} OK
+{'dimension': 'K1.width', 'fit': 'N9', 'upper': 0, 'lower': -0.043} OK
+{'dimension': 'K4.width', 'fit': 'N9', 'upper': 0, 'lower': -0.052} OK
+{'dimension': 'D1', 'fit': 'k6', 'upper': 0.021, 'lower': 0.002} OK
+{'dimension': 'D3', 'fit': 'm6', 'upper': 0.03, 'lower': 0.011} OK
+{'dimension': 'D4', 'fit': 'n6', 'upper': 0.039, 'lower': 0.02} OK
+{'dimension': 'D7', 'fit': 'm6', 'upper': 0.03, 'lower': 0.011} OK
+{'dimension': 'K1.diameter_minus_depth', 'upper': 0, 'lower': -0.2} OK
+{'dimension': 'K4.diameter_minus_depth', 'upper': 0, 'lower': -0.2} OK
+b2r-a T002-shaft-beta 12 dimensions unchanged
+beta ['(', ')', 'basic', 'datum:A', 'frame:D4.cylinder', 'ra:D3.cylinder', 'ra:K1.floor', 'ra:K1.sides', 'ra:remaining', 'technical']
+b2r-b T002-shaft-beta 12 dimensions unchanged
+beta ['(', ')', 'basic', 'datum:A', 'frame:D4.cylinder', 'ra:D3.cylinder', 'ra:K1.floor', 'ra:K1.sides', 'ra:remaining', 'technical']
+PASS native annotations
+control [] exports=0
+contact ['changed technical', 'contact ( / technical'] exports=0
+obstacle contour ['changed technical', 'obstacle technical / contour'] exports=0
+obstacle dimension ['changed technical', 'obstacle technical / A1'] exports=0
+outside ['changed ra:K1.floor', 'contact ra:K1.sides / ra:K1.floor', 'direction K1.floor', 'leader ra:K1.sides / ra:K1.floor', 'obstacle ra:K1.floor / K1.diameter_minus_depth', 'obstacle ra:K1.floor / K1.width', 'obstacle ra:K1.floor / contour', 'outside ra:K1.floor'] exports=0
+center ['center 细节项目273', 'changed ra:K1.floor', 'contact ra:K1.sides / ra:K1.floor', 'leader ra:K1.sides / ra:K1.floor', 'obstacle ra:K1.floor / K1.diameter_minus_depth', 'obstacle ra:K1.floor / K1.width', 'obstacle ra:K1.floor / contour'] exports=0
+attachment ['attachment ra:K1.floor', 'changed ra:K1.floor'] exports=0
+PASS native annotations
+control [] exports=0
+contact ['changed technical', 'contact ( / technical'] exports=0
+obstacle contour ['changed technical', 'obstacle technical / contour'] exports=0
+obstacle dimension ['changed technical', 'obstacle technical / A1'] exports=0
+outside ['changed ra:K1.floor', 'contact ra:K1.sides / ra:K1.floor', 'direction K1.floor', 'leader ra:K1.sides / ra:K1.floor', 'obstacle ra:K1.floor / K1.diameter_minus_depth', 'obstacle ra:K1.floor / K1.width', 'obstacle ra:K1.floor / contour', 'outside ra:K1.floor'] exports=0
+center ['center 细节项目273', 'changed ra:K1.floor', 'contact ra:K1.sides / ra:K1.floor', 'leader ra:K1.sides / ra:K1.floor', 'obstacle ra:K1.floor / K1.diameter_minus_depth', 'obstacle ra:K1.floor / K1.width', 'obstacle ra:K1.floor / contour'] exports=0
+attachment ['attachment ra:K1.floor', 'changed ra:K1.floor'] exports=0
+PASS native annotations
+control [] exports=0
+contact ['changed technical', 'contact ( / technical'] exports=0
+obstacle contour ['changed technical', 'obstacle technical / contour'] exports=0
+obstacle dimension ['changed technical', 'obstacle technical / A1', 'obstacle technical / A4'] exports=0
+outside ['changed ra:K1.floor', 'contact ra:K1.floor / ra:K1.sides', 'direction K1.floor', 'leader ra:K1.sides / ra:K1.floor', 'obstacle ra:K1.floor / K1.diameter_minus_depth', 'obstacle ra:K1.floor / K1.width', 'obstacle ra:K1.floor / contour', 'outside ra:K1.floor'] exports=0
+center ['arrow clearance ra:K1.floor / 细节项目260', 'center 细节项目259', 'changed ra:K1.floor', 'contact ra:K1.floor / ra:K1.sides', 'leader ra:K1.sides / ra:K1.floor', 'obstacle ra:K1.floor / K1.diameter_minus_depth', 'obstacle ra:K1.floor / K1.width', 'obstacle ra:K1.floor / contour'] exports=0
+attachment ['attachment ra:K1.floor', 'changed ra:K1.floor'] exports=0
+PASS native annotations
+control [] exports=0
+contact ['changed technical', 'contact ( / technical'] exports=0
+obstacle contour ['changed technical', 'obstacle technical / contour'] exports=0
+obstacle dimension ['changed technical', 'obstacle technical / A1', 'obstacle technical / A4'] exports=0
+outside ['changed ra:K1.floor', 'contact ra:K1.floor / ra:K1.sides', 'direction K1.floor', 'leader ra:K1.sides / ra:K1.floor', 'obstacle ra:K1.floor / K1.diameter_minus_depth', 'obstacle ra:K1.floor / K1.width', 'obstacle ra:K1.floor / contour', 'outside ra:K1.floor'] exports=0
+center ['arrow clearance ra:K1.floor / 细节项目260', 'center 细节项目259', 'changed ra:K1.floor', 'contact ra:K1.floor / ra:K1.sides', 'leader ra:K1.sides / ra:K1.floor', 'obstacle ra:K1.floor / K1.diameter_minus_depth', 'obstacle ra:K1.floor / K1.width', 'obstacle ra:K1.floor / contour'] exports=0
+attachment ['attachment ra:K1.floor', 'changed ra:K1.floor'] exports=0
+['cross ra:K1.floor / K1.width', 'direction K1.floor', 'leader ra:K1.floor / ra:K1.sides', 'parallel ra:K1.floor / K1.width']
+['cross ra:K1.floor / K1.width', 'cross ra:K4.floor / K4.width', 'direction K1.floor', 'direction K4.floor', 'leader ra:K1.floor / ra:K1.sides', 'leader ra:K4.floor / ra:K4.sides']
+arrow arrow clearance ra:K1.floor / 细节项目260 exit=1 exports=0
+primary endpoint K1.floor exit=1 exports=0
+primary cross ra:K1.floor / K1.width exit=1 exports=0
+primary parallel ra:K1.floor / K1.width exit=1 exports=0
+primary endpoint K4.floor exit=1 exports=0
+primary cross ra:K4.floor / K4.width exit=1 exports=0
+primary parallel ra:K4.floor / K4.width exit=1 exports=0
+08-Projects\D002-API闭环\design-gate\example-15-1\runs\b2r-a\annotations unchanged non-floor rows, attachments and values
+08-Projects\D002-API闭环\design-gate\example-15-1\runs\b2r-b\annotations unchanged non-floor rows, attachments and values
+beta endpoint K1.floor exit=1 exports=0
+beta cross ra:K1.floor / K1.width exit=1 exports=0
+beta parallel ra:K1.floor / K1.width exit=1 exports=0
+08-Projects\T002-shaft-beta\runs\b2r-a\annotations unchanged non-floor rows, attachments and values
+08-Projects\T002-shaft-beta\runs\b2r-b\annotations unchanged non-floor rows, attachments and values

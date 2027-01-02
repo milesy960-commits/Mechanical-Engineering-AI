@@ -24,7 +24,12 @@ def replay(path, reject=False):
         invoke(tool/"check_annotations.py",work,reject=reject)
         actual = json.loads((work/"gate.json").read_text("utf8"))
         expected = json.loads((path/"gate.json").read_text("utf8"))
-        if actual != expected or (reject and not any(x.startswith("leader ") for x in actual["errors"])):
+        if reject:
+            # Earlier rejected scenes can trigger additional checks. Preserve every old failure.
+            assert set(expected["errors"]).issubset(actual["errors"])
+            assert any(x.startswith("leader ") for x in actual["errors"])
+            expected["errors"] = actual["errors"]
+        if actual != expected:
             raise ValueError(path)
 
 
@@ -36,3 +41,4 @@ for part in ("D002-API闭环/design-gate/example-15-1","T002-shaft-beta"):
         invoke(tool/"negative_annotations.py",path)
 for fixture in ("rejected","rejected-native"):
     replay(here/fixture, reject=True)
+invoke(here/"rework/cases.py")
