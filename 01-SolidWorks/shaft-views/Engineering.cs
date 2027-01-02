@@ -269,12 +269,25 @@ public static partial class ShaftViews
                     bool bottom=key.EndsWith(".floor");
                     Require(bottom || key.EndsWith(".sides"),key);
                     x=bottom?floor:(floor+m[9]+Math.Sqrt((slot.diameter*slot.diameter-slot.width*slot.width)/4))/2;
-                    // The floor leader must clear the side-finish shelf while
-                    // staying inside the slot until it passes the rim.
-                    double half=slot.width/2;
-                    y=m[10]+(bottom?half-.001:-half);
-                    tx=m[9]+slot.diameter/2+(bottom?.046:.010);
-                    ty=m[10]+(bottom?half+.003:-.005);
+                    double rim=m[9]+slot.diameter/2;
+                    const double sideShelf=.005;
+                    if(bottom) {
+                        // Aim 15% of the slot width above the centre. Route down
+                        // through the gap between side-leader elbow and glyph.
+                        const double elbowInset=.00635; // native GB bent leader
+                        const double gapCentre=.00535;
+                        double rise=.15*slot.width;
+                        double slope=(rise+sideShelf)/(slot.depth+gapCentre);
+                        double elbow=PositionOf(dims[id+".width"])[0]-.011;
+                        Require(elbow>rim+gapCentre,"No floor leader lane "+key);
+                        y=m[10]+rise;
+                        tx=elbow+elbowInset;
+                        ty=y-slope*(elbow-floor);
+                    } else {
+                        y=m[10]-slot.width/2;
+                        tx=rim+.010;
+                        ty=m[10]-sideShelf;
+                    }
                     Point(doc,view,x,y);
                 }
             }

@@ -34,6 +34,39 @@ def intersects(p, q, box):
     return lo<=hi
 
 
+def near_witness(p, q, line):
+    """Clip the projected run to both the witness span and its clearance band."""
+    x,y,u,v = line
+    length = math.hypot(u-x,v-y)
+    if length < EPS:
+        return False
+    c,s = (u-x)/length,(v-y)/length
+    def local(point):
+        dx,dy = point[0]-x,point[1]-y
+        return c*dx+s*dy, c*dy-s*dx
+    (a,b),(h,k) = sorted((local(p),local(q)))
+    if h-a < .0035 or abs(k-b) > (h-a)*math.tan(math.radians(8)):
+        return False
+    low,high = max(a,0),min(h,length)
+    if abs(k-b)<EPS:
+        return abs(b)<=.0007 and high-low>=.0035-EPS
+    start,end = sorted(a+(offset-b)*(h-a)/(k-b) for offset in (-.0007,.0007))
+    return min(high,end)-max(low,start)>=.0035-EPS
+
+
+def leader_errors(key,p,q,dimensions):
+    for owner,line,witness in dimensions:
+        if witness:
+            if near_witness(p,q,line):
+                yield "parallel "+key+" / "+owner
+        elif intersects(p,q,bounds([line])):
+            # Symmetry shares the width extension endpoint by design.
+            if key=="frame:"+owner.split(".")[0] and owner.endswith(".width"):
+                if min(math.dist(q,line[:2]),math.dist(q,line[2:]))<EPS and p[1]<q[1]<=min(line[1],line[3])+EPS:
+                    continue
+            yield "cross "+key+" / "+owner
+
+
 def check(plan, scene):
     errors, bodies, obstacles, leaders, record = [], [], [], [], {}
     views, rows = scene["views"], scene["rows"]
@@ -52,7 +85,13 @@ def check(plan, scene):
         errors.append("cut count")
     limits = {l["dimension"]: l for l in plan["limits"]}
     dims = {r["name"]: r for r in rows if r["kind"] == "dim"}
+    dimensions = []
+    vertical = set(plan["ids"].values()) | {s["id"]+".width" for s in plan["cuts"]}
     for key, row in dims.items():
+        for line in row["lines"]:
+            x,y,u,v = line
+            if math.hypot(x-u,y-v)>EPS:
+                dimensions.append((key,line,(abs(x-u)<EPS)!=(key in vertical)))
         l = limits.get(key)
         if l:
             if not row["limits"] or any(abs(x-l[k]) > 1e-6 for x,k in zip(row["limits"],("lower","upper"))) or row["value"] != l.get("fit",""):
@@ -127,6 +166,10 @@ def check(plan, scene):
                         normal=(0,math.copysign(1,y-cy))
                 elif abs(x-floor)<EPS and abs(y-cy)<w:
                     key+=".floor"
+                    if w-abs(y-cy)<.25*slot["width"]-EPS:
+                        errors.append("endpoint "+key)
+                    if py>=cy-EPS:
+                        errors.append("direction "+key)
                     normal=(1,0)
                 elif floor<x<cx+math.sqrt(r*r-w*w) and abs(abs(y-cy)-w)<EPS:
                     key+=".sides"
@@ -168,6 +211,7 @@ def check(plan, scene):
         if x[0]<.025 or x[2]>.584 or x[1]<.010 or x[3]>.410:
             errors.append("sheet "+a)
     for key,p,q in leaders:
+        errors.extend(leader_errors(key,p,q,dimensions))
         for other,box in bodies:
             if other!=key and intersects(p,q,box):
                 errors.append("leader "+key+" / "+other)
