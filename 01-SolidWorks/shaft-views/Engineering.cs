@@ -149,6 +149,9 @@ public static partial class ShaftViews
     public class Limit { public string dimension,fit; public double lower,upper; }
     public class Frame { public string kind,target,datum; public double mm; }
     public class Specs : Plan {
+        public bool complete;
+        public Bore[] bores;
+        public Enlargement[] details;
         public Dictionary<string,string> ids,datums;
         public Dictionary<string,double> roughness_um;
         public Frame[] gtol;
@@ -282,7 +285,7 @@ public static partial class ShaftViews
                         // The GB mark rises 10 mm above its horizontal shelf.
                         y=m[10]+slot.width/2;
                         tx=rim+.010;
-                        ty=y-.0105;
+                        ty=y-.011;
                     }
                     Point(doc,view,x,y);
                 }
@@ -323,6 +326,7 @@ public static partial class ShaftViews
                 if(i==0) {
                     Inspect(doc,cfg,log);
                     Apply(doc,cfg,log);
+                    if(cfg.complete)CompleteDrawing(app,doc,cfg,log);
                     Require(doc.Save3(1,ref err,ref warn),"save");
                 }
                 Audit(doc,cfg,log,folder,i,model);
@@ -334,7 +338,10 @@ public static partial class ShaftViews
                         Require(proc.ExitCode==0,"Annotation gate: see rejection log");
                     }
                 }
-                if(i==1)Save(doc,Path.Combine(folder,"annotations.pdf"),null,log);
+                if(i==1) {
+                    if(cfg.complete)Save(doc,Path.Combine(folder,"annotations.dwg"),null,log);
+                    Save(doc,Path.Combine(folder,"annotations.pdf"),null,log);
+                }
                 app.CloseDoc(doc.GetTitle()); doc=null;
             }
             File.Move(path,Path.Combine(folder,"annotations.SLDDRW"));
@@ -348,7 +355,10 @@ public static partial class ShaftViews
         var views=new List<double[]>();
         var sheet=(IView)((IDrawingDoc)doc).GetFirstView();
         var main=(IView)sheet.GetNextView();
+        var enlarged=new List<double[]>();
+        var mouths=new Dictionary<string,double[]>();
         var info=(double[])main.GetSectionLineInfo2();
+        if(cfg.complete)Require(main.GetBreakOutSectionCount()==cfg.bores.Count(h=>h.cut),"Breakout count");
         var field=(IDisplayData)main.GetDisplayData4();
         var cuts=new List<double[]>();
         for(int i=0;i<field.GetTextCount();i++) {
@@ -366,6 +376,21 @@ public static partial class ShaftViews
             if(v!=sheet) {
                 Require(String.Equals(((IModelDoc2)v.ReferencedDocument).GetPathName(),model,StringComparison.OrdinalIgnoreCase),"Stale model "+v.Name);
                 var m=(double[])v.ModelToViewTransform.ArrayData;
+                if(Detail(v)) {
+                    var label=((IDetailCircle)v.GetDetail()).GetLabel();
+                    var spec=cfg.details.Single(z=>z.label==label);
+                    Require(Math.Abs(v.ScaleDecimal-spec.scale)<Epsilon,"Detail scale "+label);
+                    var pos=new[]{m[9]+spec.station*v.ScaleDecimal,m[10]+spec.level*v.ScaleDecimal};
+                    enlarged.Add(new[]{pos[0],pos[1],spec.radius_mm*v.ScaleDecimal/1000});
+                    log.WriteLine("DETAIL "+label+" "+v.ScaleDecimal);
+                } else if(cfg.complete && (views.Count==1 || views.Count>=2+cfg.cuts.Length)) {
+                    var side=m[2]<0?"left":"right";
+                    double length=cfg.segments.Last()[1];
+                    foreach(var h in cfg.bores.Where(x=>x.end==side)) {
+                        Mouth(v,h,length);
+                        mouths.Add(h.id,new[]{m[9]+h.y*m[3]+h.z*m[6],m[10]+h.y*m[4]+h.z*m[7],h.dia/2});
+                    }
+                }
                 views.Add(new[]{m[9],m[10]});
             }
             for(var a=v.GetFirstAnnotation3();a!=null;a=a.GetNext3()) {
@@ -396,19 +421,19 @@ public static partial class ShaftViews
                     kind="frame";
                     value=((IGtolFrame)gt.GetFrame(1)??(IGtolFrame)gt.GetFrame(0)).GetSymbolXml();
                 } else {kind="ra";value=sf.GetText((int)swSurfaceFinishSymbolText_e.swSFSymbolRoughnessValue1);}
-                if((gt!=null || sf!=null) && a.GetLeaderCount()>0) {
+                if((gt!=null || sf!=null || (cfg.complete && note!=null)) && a.GetLeaderCount()>0) {
                     leader=(double[])a.GetLeaderPointsAtIndex(0);
                     tip=(double[])data.GetArrowHeadAtIndex2(0);
                 }
                 var lines=new List<double[]>();
                 var text=new List<double[]>();
-                if(note!=null) {
+                if(note!=null && leader==null) {
                     var b=(double[])note.GetExtent();
                     text.Add(new[]{b[0],b[1],b[3],b[4]});
                 } else {
                     for(int j=0;j<data.GetLineCount();j++) {
                         var l=(double[])data.GetLineAtIndex3(j);
-                        lines.Add(new[]{l[4],l[5],l[7],l[8]});
+                        if(note==null)lines.Add(new[]{l[4],l[5],l[7],l[8]});
                     }
                     for(int j=0;j<data.GetTextCount();j++) {
                         if(String.IsNullOrWhiteSpace(data.GetTextAtIndex(j)))continue;
@@ -420,8 +445,13 @@ public static partial class ShaftViews
                 rows.Add(new {view=views.Count,name,kind,value,tip,leader,lines,text,limits,refs=a.GetAttachedEntityCount3(),dangling=a.IsDangling()});
             }
         }
+        if(cfg.complete) {
+            Require(enlarged.Count==cfg.details.Length && mouths.Count==cfg.bores.Length,"Incomplete details/holes");
+            Require(main.GetBreakOutSectionCount()==cfg.bores.Count(h=>h.cut),"Breakout count");
+            log.WriteLine("BREAKOUT count="+main.GetBreakOutSectionCount());
+        }
         string dimensions=Inspect(doc,cfg,log);
         File.WriteAllText(Path.Combine(folder,pass==0?"saved.json":"reopened.json"),
-            new JavaScriptSerializer().Serialize(new {views,cuts,rows,dimensions}));
+            new JavaScriptSerializer().Serialize(new {views,cuts,rows,dimensions,enlarged,mouths}));
     }
 }

@@ -82,9 +82,36 @@ def leader_pairs(paths):
             yield "leader intersection "+" / ".join(sorted((name,other)))
 
 
+def parallel_gaps(scene):
+    """Projected overlap of parallel strokes. Coincident shared strokes are one line."""
+    lines=[]
+    for row in scene["rows"]:
+        lines.extend((row["name"],s) for s in row["lines"])
+        pts=row["leader"] or []
+        lines.extend((row["name"],pts[i:i+2]+pts[i+3:i+5]) for i in range(0,len(pts)-3,3))
+    for (a,(x,y,u,v)),(b,(h,k,s,t)) in combinations(lines,2):
+        length=math.hypot(u-x,v-y)
+        if length<EPS or math.hypot(s-h,t-k)<EPS:
+            continue
+        c,d=(u-x)/length,(v-y)/length
+        if abs((s-h)*d-(t-k)*c)>EPS:
+            continue
+        start,end=sorted(((h-x)*c+(k-y)*d,(s-x)*c+(t-y)*d))
+        if min(length,end)-max(0,start)<=EPS:
+            continue
+        distance=abs((h-x)*d-(k-y)*c)
+        if EPS<distance<.0007-EPS:
+            yield f"gap {a} / {b} {distance*1000:.4f} mm"
+
+
 def check(plan, scene):
     errors, bodies, obstacles, leaders, record = [], [], [], [], {}
     views, rows = scene["views"], scene["rows"]
+    jobs=plan.get("bores",[])
+    if plan.get("complete"):
+        errors.extend(parallel_gaps(scene))
+        for x,y,r in scene["enlarged"]:
+            obstacles.append(("detail",(x-r,y-r,x+r,y+r)))
     ox, oy = views[0]
     segs = plan["segments"]
     radius = max(s[2] for s in segs)/2
@@ -123,6 +150,9 @@ def check(plan, scene):
     arrows = {}
     connectors = []
     anchors = []
+    expected.update("hole:"+h["id"] for h in jobs)
+    details=plan.get("details",[]) if plan.get("complete") else []
+    expected.update("radius:"+spec["target"] for spec in details)
     for row in rows:
         kind, val, view = row["kind"], row["value"], row["view"]
         if kind == "dim":
@@ -132,7 +162,33 @@ def check(plan, scene):
         lines = row["lines"][:]
         if kind == "note":
             compact = val.replace("\r","").replace("\n","")
-            if compact.startswith("技术要求"):
+            if lead and compact.startswith("R"):
+                matches=[spec for spec,(cx,cy,r) in zip(details,scene["enlarged"])
+                         if spec["callout"]==compact and math.dist(tip[:2],(cx,cy))<=r]
+                if len(matches)!=1:
+                    errors.append("radius reference "+name)
+                    continue
+                name="radius:"+matches[0]["target"]
+                path=list(zip(lead[::3],lead[1::3]))
+                leaders.extend((name,a,b) for a,b in zip(path,path[1:]))
+                arrows[name]=(tip,row["name"])
+            elif lead:
+                matches=[h for h in jobs if h["text"].replace("\n","")==compact and
+                         abs(math.dist(tip[:2],scene["mouths"][h["id"]][:2])-h["dia"]/2)<.00005]
+                if len(matches)!=1:
+                    errors.append("hole reference "+name+" "+compact)
+                    continue
+                h=matches[0]
+                name="hole:"+h["id"]
+                center=scene["mouths"][h["id"]][:2]
+                path=list(zip(lead[::3],lead[1::3]))
+                if math.dist(path[-1],tip[:2])>EPS or sum((tip[i]-center[i])*(path[-2][i]-tip[i]) for i in (0,1))<=0:
+                    errors.append("outside "+name)
+                if abs(tip[0]-center[0])<EPS or abs(tip[1]-center[1])<EPS:
+                    errors.append("center "+name)
+                leaders.extend((name,a,b) for a,b in zip(path,path[1:]))
+                arrows[name]=(tip,row["name"])
+            elif compact.startswith("技术要求"):
                 name = "technical"
                 if compact != technical:
                     errors.append("technical content")
@@ -269,6 +325,10 @@ def run(folder):
     errors,a=check(plan,before)
     second,b=check(plan,after)
     errors+=second
+    if plan.get("complete"):
+        for key in ("mouths","enlarged"):
+            if before[key]!=after[key]:
+                errors.append("changed "+key)
     if before["dimensions"]!=after["dimensions"]:
         errors.append("dimensions changed")
     errors.extend("changed "+key for key in a.keys()|b.keys() if a.get(key)!=b.get(key))

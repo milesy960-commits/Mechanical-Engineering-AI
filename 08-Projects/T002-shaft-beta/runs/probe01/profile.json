@@ -1,0 +1,71 @@
+{
+  "total_length_mm": 180,
+  "segments": [
+    {
+      "start_x_mm": 0,
+      "end_x_mm": 34,
+      "diameter_mm": 28.0
+    },
+    {
+      "start_x_mm": 34,
+      "end_x_mm": 102,
+      "diameter_mm": 44.0
+    },
+    {
+      "start_x_mm": 102,
+      "end_x_mm": 148,
+      "diameter_mm": 36.0
+    },
+    {
+      "start_x_mm": 148,
+      "end_x_mm": 180,
+      "diameter_mm": 24.0
+    }
+  ],
+  "revolve_profile_points_mm": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      14.0
+    ],
+    [
+      34,
+      14.0
+    ],
+    [
+      34,
+      22.0
+    ],
+    [
+      102,
+      22.0
+    ],
+    [
+      102,
+      18.0
+    ],
+    [
+      148,
+      18.0
+    ],
+    [
+      148,
+      12.0
+    ],
+    [
+      180,
+      12.0
+    ],
+    [
+      180,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ]
+}

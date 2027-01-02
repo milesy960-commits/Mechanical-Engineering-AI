@@ -1,0 +1,86 @@
+example-15-1 final-a D1 D1 55.0 delta=0
+example-15-1 final-a D2 D2 62.0 delta=0
+example-15-1 final-a D3 D3 65.0 delta=0
+example-15-1 final-a D4 D4 70.0 delta=0
+example-15-1 final-a D5 D5 82.0 delta=0
+example-15-1 final-a D6 D6 77.0 delta=0
+example-15-1 final-a D7 D7 65.0 delta=0
+example-15-1 final-a A1 A1 76.0 delta=0
+example-15-1 final-a A2 A2 140.0 delta=0
+example-15-1 final-a A3 A3 82.0 delta=0
+example-15-1 final-a A4 A4 12.0 delta=0
+example-15-1 final-a A5 A5 94.0 delta=0
+example-15-1 final-a A6 A6 36.0 delta=0
+example-15-1 final-a A7 A7 402.0 delta=0
+example-15-1 final-a A8 A8 50.0 delta=0
+example-15-1 final-a K1 K1.length 80.0 delta=0
+example-15-1 final-a K2 K4.length 70.0 delta=0
+example-15-1 final-a K3 K4.gap_to_end 3.0 delta=0
+example-15-1 final-a PinOffset H2.offset 16.0 delta=0
+example-15-1 final-a KeyWidthA K1.width 16.0 delta=0
+example-15-1 final-a KeyDepthA K1.diameter_minus_depth 49.0 delta=0
+example-15-1 final-a KeyWidthB K4.width 20.0 delta=0
+example-15-1 final-a KeyDepthB K4.diameter_minus_depth 62.5 delta=0
+hole:H1 M8-6H  有效深 18
+
+底孔 Φ6.8 孔深 21
+hole:H2 Φ4 H7 (+0.012/0)  深 10
+radius:D2.end R1.6
+example-15-1 final-a PASS
+example-15-1 final D1 D1 55.0 delta=0
+example-15-1 final D2 D2 62.0 delta=0
+example-15-1 final D3 D3 65.0 delta=0
+example-15-1 final D4 D4 70.0 delta=0
+example-15-1 final D5 D5 82.0 delta=0
+example-15-1 final D6 D6 77.0 delta=0
+example-15-1 final D7 D7 65.0 delta=0
+example-15-1 final A1 A1 76.0 delta=0
+example-15-1 final A2 A2 140.0 delta=0
+example-15-1 final A3 A3 82.0 delta=0
+example-15-1 final A4 A4 12.0 delta=0
+example-15-1 final A5 A5 94.0 delta=0
+example-15-1 final A6 A6 36.0 delta=0
+example-15-1 final A7 A7 402.0 delta=0
+example-15-1 final A8 A8 50.0 delta=0
+example-15-1 final K1 K1.length 80.0 delta=0
+example-15-1 final K2 K4.length 70.0 delta=0
+example-15-1 final K3 K4.gap_to_end 3.0 delta=0
+example-15-1 final PinOffset H2.offset 16.0 delta=0
+example-15-1 final KeyWidthA K1.width 16.0 delta=0
+example-15-1 final KeyDepthA K1.diameter_minus_depth 49.0 delta=0
+example-15-1 final KeyWidthB K4.width 20.0 delta=0
+example-15-1 final KeyDepthB K4.diameter_minus_depth 62.5 delta=0
+hole:H1 M8-6H  有效深 18
+
+底孔 Φ6.8 孔深 21
+hole:H2 Φ4 H7 (+0.012/0)  深 10
+radius:D2.end R1.6
+example-15-1 final PASS
+T002-shaft-beta final-a left.diameter D1 28 delta=0
+T002-shaft-beta final-a hub.diameter D2 44 delta=0
+T002-shaft-beta final-a seat.diameter D3 36 delta=0
+T002-shaft-beta final-a tail.diameter D4 24 delta=0
+T002-shaft-beta final-a left.length A1 34 delta=0
+T002-shaft-beta final-a hub.length A2 68 delta=0
+T002-shaft-beta final-a seat.length A3 46 delta=0
+T002-shaft-beta final-a overall A4 180 delta=0
+T002-shaft-beta final-a drive.length K1.length 44 delta=0
+T002-shaft-beta final-a drive.start_from_segment K1.start_from_segment 12 delta=0
+T002-shaft-beta final-a drive.width K1.width 12 delta=0
+T002-shaft-beta final-a drive.diameter_minus_depth K1.diameter_minus_depth 40 delta=0
+T002-shaft-beta final-a PASS
+T002-shaft-beta final left.diameter D1 28 delta=0
+T002-shaft-beta final hub.diameter D2 44 delta=0
+T002-shaft-beta final seat.diameter D3 36 delta=0
+T002-shaft-beta final tail.diameter D4 24 delta=0
+T002-shaft-beta final left.length A1 34 delta=0
+T002-shaft-beta final hub.length A2 68 delta=0
+T002-shaft-beta final seat.length A3 46 delta=0
+T002-shaft-beta final overall A4 180 delta=0
+T002-shaft-beta final drive.length K1.length 44 delta=0
+T002-shaft-beta final drive.start_from_segment K1.start_from_segment 12 delta=0
+T002-shaft-beta final drive.width K1.width 12 delta=0
+T002-shaft-beta final drive.diameter_minus_depth K1.diameter_minus_depth 40 delta=0
+T002-shaft-beta final PASS
+left PASS
+right PASS

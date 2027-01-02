@@ -242,8 +242,14 @@ def validate(directory):
                 require(min(b,right) <= max(a,left), path+"start_x_mm", "overlapping slots")
     check_holes(data, bounds, end)
     holes = data["holes"]
-    require(not holes or (sorted(h["kind"] for h in holes) == ["pin", "threaded"]
-            and all(h["end"] == "left" for h in holes)), "/holes", "unsupported hole pattern")
+    for i, hole in enumerate(holes):
+        def radius(h):
+            return (float(h["thread"][1:]) if h["kind"]=="threaded" else h["diameter_mm"])/2
+        for other in holes[:i]:
+            if hole["end"]!=other["end"] and sum(h.get("depth_mm",h.get("drill_total_depth_mm")) for h in (hole,other)) < end:
+                continue
+            distance=math.dist(hole["location_yz_mm"],other["location_yz_mm"])
+            require(distance > radius(hole)+radius(other), f"/holes/{i}/location_yz_mm", "intersecting holes")
     faces = check_refs(data, bounds)
     for letter, ref in data["datums"].items():
         require(ref.endswith(".axis") and ref[:-5] in bounds, "/datums/"+letter, "unknown axis")

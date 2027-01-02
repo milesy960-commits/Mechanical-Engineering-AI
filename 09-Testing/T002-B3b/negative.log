@@ -1,0 +1,10 @@
+08-Projects\D002-API闭环\design-gate\example-15-1\runs\b2r-b\annotations gap  ['gap 细节项目271 / K1.width 0.5005 mm', 'gap 细节项目272 / K4.width 0.5005 mm'] exports=0
+08-Projects\T002-shaft-beta\runs\b2r-b\annotations gap  ['gap 细节项目260 / K1.width 0.5005 mm'] exports=0
+depth H1 measured cylinder depth differs exports=0
+reference H2 invalid offset reference exports=0
+detail /detail_specs: unresolved views exports=0
+08-Projects\D002-API闭环\design-gate\example-15-1\runs\probe01\final missing radius: ['changed radius:D2.end', 'missing radius:D2.end'] exports=0
+08-Projects\D002-API闭环\design-gate\example-15-1\runs\probe01\final hole reference ['changed hole:H1', 'hole reference 细节项目290 M8-6H  有效深 18底孔 Φ6.8 孔深 21?', 'missing hole:H1'] exports=0
+08-Projects\D002-API闭环\design-gate\example-15-1\runs\probe01\final outside hole: ['outside hole:H1'] exports=0
+08-Projects\D002-API闭环\design-gate\example-15-1\runs\probe01\final obstacle hole: ['changed enlarged', 'changed radius:D2.end', 'missing radius:D2.end', 'obstacle hole:H1 / detail', 'radius reference 细节项目289'] exports=0
+08-Projects\D002-API闭环\design-gate\example-15-1\runs\probe01\final changed enlarged ['changed enlarged'] exports=0

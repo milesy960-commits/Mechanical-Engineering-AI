@@ -3,10 +3,14 @@ param(
     [Parameter(Mandatory)][string]$PartDirectory,
     [Parameter(ParameterSetName='Validate')][switch]$ValidateOnly,
     [Parameter(ParameterSetName='Model')][switch]$ModelOnly,
+    [Parameter(Mandatory,ParameterSetName='Full')][switch]$Full,
+    [Parameter(Mandatory,ParameterSetName='Final')][switch]$CompleteOnly,
     [Parameter(Mandatory,ParameterSetName='Annotations')][switch]$AnnotateOnly,
     [Parameter(Mandatory,ParameterSetName='Views')][switch]$ViewsOnly,
     [Parameter(Mandatory,ParameterSetName='Views')]
+    [Parameter(Mandatory,ParameterSetName='Final')]
     [Parameter(Mandatory,ParameterSetName='Annotations')]
+    [Parameter(ParameterSetName='Full')]
     [Parameter(ParameterSetName='Model')][ValidatePattern('^[A-Za-z0-9_-]+$')]
     [string]$RunId = [guid]::NewGuid().ToString('N')
 )
@@ -14,6 +18,18 @@ $ErrorActionPreference = 'Stop'
 $folder = (Resolve-Path -LiteralPath $PartDirectory).Path
 if ($ValidateOnly) {
     & python -X utf8 -B (Join-Path $PSScriptRoot 'part-schema/validate_part.py') $folder
+    exit $LASTEXITCODE
+}
+if ($Full) {
+    & python -B -X utf8 "$PSScriptRoot/shaft-views/completion.py" $folder
+    if ($LASTEXITCODE) {throw 'Invalid complete drawing input'}
+    & powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File $PSCommandPath -PartDirectory $folder -RunId $RunId -ModelOnly
+    if ($LASTEXITCODE) {throw 'Model stage failed'}
+    & powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File "$PSScriptRoot/shaft-views/build.ps1" -Folder $folder -RunId $RunId -NativeOnly
+    if ($LASTEXITCODE) {throw 'View stage failed'}
+}
+if ($CompleteOnly -or $Full) {
+    & powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'shaft-views/annotate.ps1') -Folder $folder -RunId $RunId -Complete
     exit $LASTEXITCODE
 }
 if ($AnnotateOnly) {

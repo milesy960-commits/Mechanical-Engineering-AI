@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 CASES = {
-    "unsupported_holes": 'not holes or (sorted(h["kind"] for h in holes) == ["pin", "threaded"]\n            and all(h["end"] == "left" for h in holes))',
+    "unsupported_holes": 'distance > radius(hole)+radius(other)',
     "coincident": 'side != other["end"] or center != other["location_yz_mm"]',
     "duplicate_chain": "a != b, f\"/axial_chain",
     "closed_chain": "a != b, f\"/axial_chain",

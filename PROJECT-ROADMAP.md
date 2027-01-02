@@ -1,6 +1,8 @@
 # AI Mechanical Engineer — Project Roadmap
 
-## 当前状态摘要（2027-01-01）
+## 当前状态摘要（2027-01-02）
+
+- **T-002 B3b 待第三轴验证**　B3a 已合并（148212f）。[B3b 通过条件、实机证据及限制](09-Testing/T002-B3b/README.md) · [#28](https://github.com/milesy960-commits/Mechanical-Engineering-AI/issues/28)。返工上限两轮。第三轴由 Claude 在推送后给出，不改代码运行，成功后再验收。
 
 - **方向**　目标是让 Codex 依托本仓库成为 AI 机械工程师。只要求 Codex 实现和验收。能力必须进入共享目录，记录环境、输入、命令、预期结果和证据，使 Codex 新会话可按文档复现。仅留在本地或专属目录不算完成。
 - **主线**：SolidWorks API／宏自动化。优先完成共享命令行建模、原生文件保存重开、实际几何回读和Codex复现。记录校验加固与新增计算模块暂停，既有工程质量门继续生效。

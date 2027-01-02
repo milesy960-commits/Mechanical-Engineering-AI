@@ -22,7 +22,7 @@ sheet = part["sheet"]
 if (sheet["template"], sheet["projection"], sheet["scale"]) != ("A2-landscape","first_angle","1:1"):
     raise ValueError("Unsupported sheet")
 views = part["views"]
-if (views["main"], views["end"]) != ("front","left"):
+if views["main"]!="front" or views["end"] not in ("left","right"):
     raise ValueError("Unsupported orientation")
 stations, by_id, expected, segments = {}, {}, {}, []
 x = 0
@@ -76,5 +76,5 @@ for segment in segments:
 cuts = [next(s for s in slots if s["id"]==r["slot"]) for r in views["sections"]]
 out=run/"views"
 out.mkdir()
-(out/"plan.json").write_text(json.dumps(dict(segments=segments,chain=chain,slots=slots,cuts=cuts,
+(out/"plan.json").write_text(json.dumps(dict(endSide=views["end"],segments=segments,chain=chain,slots=slots,cuts=cuts,
     expected=expected,title=part["title"],id=part["id"],material=part["material"],dpi=sheet["dpi"]),indent=2),"utf8")
